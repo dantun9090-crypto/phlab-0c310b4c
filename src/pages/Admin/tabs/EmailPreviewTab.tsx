@@ -49,11 +49,11 @@ function buildPreview(templateId: string): string {
     case 'dispatch':
       return buildDispatchEmail({ firstName: 'James', orderId: DEMO_ORDER_ID, items: DEMO_ITEMS, totalAmount: 99.97, trackingNumber: 'TK123456789GB', courier: 'Royal Mail', estimatedDelivery: 'Mon 3 Feb', trackingUrl: 'https://www.royalmail.com/track-your-item' });
     case 'invoice_bank':
-      return buildProfessionalInvoiceEmail({ firstName: 'James', orderId: DEMO_ORDER_ID, items: DEMO_ITEMS, subtotal: 99.97, discount: 0, shipping: 0, total: 99.97, paymentMethod: 'bank_transfer', bankTransferRef: DEMO_ORDER_ID.slice(-8).toUpperCase(), bankName: 'PH Labs Ltd', bankSortCode: '30-94-52', bankAccountNumber: '12345678' });
+      return buildProfessionalInvoiceEmail({ firstName: 'James', orderId: DEMO_ORDER_ID, items: DEMO_ITEMS, subtotal: 99.97, discount: 0, shipping: 0, total: 99.97, paymentMethod: 'bank_transfer', bankTransferRef: DEMO_ORDER_ID.slice(-8).toUpperCase(), bankName: 'PH Labs', bankSortCode: '30-94-52', bankAccountNumber: '12345678' });
     case 'invoice_card':
       return buildProfessionalInvoiceEmail({ firstName: 'James', orderId: DEMO_ORDER_ID, items: DEMO_ITEMS, subtotal: 99.97, discount: 0, shipping: 0, total: 99.97, paymentMethod: 'card' });
     case 'payment_reminder':
-      return buildPaymentReminderEmail({ firstName: 'James', orderId: DEMO_ORDER_ID, totalAmount: 99.97, bankName: 'PH Labs Ltd', sortCode: '30-94-52', accountNumber: '12345678', reference: DEMO_ORDER_ID.slice(-8).toUpperCase(), hoursElapsed: 27 });
+      return buildPaymentReminderEmail({ firstName: 'James', orderId: DEMO_ORDER_ID, totalAmount: 99.97, bankName: 'PH Labs', sortCode: '30-94-52', accountNumber: '12345678', reference: DEMO_ORDER_ID.slice(-8).toUpperCase(), hoursElapsed: 27 });
     case 'cancellation':
       return buildCancellationEmail({ firstName: 'James', orderId: DEMO_ORDER_ID, totalAmount: 99.97, items: DEMO_ITEMS, hoursElapsed: 72 });
     case 'contact':
@@ -162,7 +162,7 @@ async function sendReminderForOrder(order: PendingOrder, settings: SiteSettings)
     firstName: order.firstName,
     orderId: order.id,
     totalAmount: order.totalAmount,
-    bankName: order.bankName || settings.bankName || 'PH Labs Ltd',
+    bankName: order.bankName || settings.bankName || 'PH Labs',
     sortCode: order.sortCode || settings.sortCode,
     accountNumber: order.accountNumber || settings.accountNumber,
     reference: order.bankTransferRef || order.id.slice(-8).toUpperCase(),

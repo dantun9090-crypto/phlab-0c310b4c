@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 export default function PrivacyPolicy() {
   useSEO('privacy', {
     title: 'Privacy Policy | PH Labs UK',
-    metaDescription: 'Privacy Policy — PH Labs Ltd UK. UK GDPR & Data Protection Act 2018 compliant. How we collect and protect your data when you buy laboratory supplies in the UK.',
+    metaDescription: 'Privacy Policy — PH Labs UK. UK GDPR & Data Protection Act 2018 compliant. How we collect and protect your data when you buy laboratory supplies in the UK.',
     canonical: 'https://phlabs.co.uk/privacy-policy',
     ogImage: 'https://cdn.wegic.ai/assets/onepage/agent/images/1779306071783_0.jpg',
   });
@@ -22,7 +22,7 @@ export default function PrivacyPolicy() {
             The data controller responsible for your personal data under UK GDPR is:
           </p>
           <div className="p-4 rounded-lg border space-y-1 text-xs" style={{ background: 'rgba(34,211,238,0.05)', borderColor: 'rgba(34,211,238,0.2)' }}>
-            <p><span className="font-semibold" style={{ color: '#22d3ee' }}>Company:</span> PH Labs Ltd</p>
+            <p><span className="font-semibold" style={{ color: '#22d3ee' }}>Company:</span> PH Labs</p>
             <p><span className="font-semibold" style={{ color: '#22d3ee' }}>Jurisdiction:</span> United Kingdom</p>
             <p><span className="font-semibold" style={{ color: '#22d3ee' }}>Data Protection contact:</span> <a href="mailto:info@phlabs.co.uk" className="underline">info@phlabs.co.uk</a></p>
             <p><span className="font-semibold" style={{ color: '#22d3ee' }}>Supervisory authority:</span> Information Commissioner's Office (ICO), UK</p>
@@ -332,7 +332,7 @@ export default function PrivacyPolicy() {
             Privacy Policy
           </h1>
           <p className="text-base leading-relaxed max-w-2xl mx-auto" style={{ color: '#9cb8d9' }}>
-            PH Labs Ltd is committed to protecting your personal data. This policy explains how we collect, use, and safeguard your information in compliance with UK GDPR and the Data Protection Act 2018.
+            PH Labs is committed to protecting your personal data. This policy explains how we collect, use, and safeguard your information in compliance with UK GDPR and the Data Protection Act 2018.
           </p>
         </div>
       </section>

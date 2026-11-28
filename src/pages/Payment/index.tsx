@@ -263,7 +263,7 @@ export default function PaymentPage() {
               >
                 <div className="flex justify-between text-sm">
                   <span style={{ color: '#9cb8d9' }}>Account Name</span>
-                  <span className="font-semibold" style={{ color: '#f0f6ff' }}>PH Labs Ltd</span>
+                  <span className="font-semibold" style={{ color: '#f0f6ff' }}>PH Labs</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span style={{ color: '#9cb8d9' }}>Sort Code</span>

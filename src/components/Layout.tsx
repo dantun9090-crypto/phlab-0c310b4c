@@ -1454,7 +1454,7 @@ export function Layout({ children }: LayoutProps) {
                 <Mail className="w-3.5 h-3.5" /> Contact
               </h3>
               <div className="space-y-3 mb-6">
-                <p className="font-semibold text-sm" style={{ color: '#7a9ec2' }}>PH Labs Ltd</p>
+                <p className="font-semibold text-sm" style={{ color: '#7a9ec2' }}>PH Labs</p>
                 <p className="text-xs" style={{ color: '#5a80a6' }}>Registered in England &amp; Wales</p>
                 <a href="mailto:info@phlabs.co.uk"
                   className="group flex items-center gap-2 text-[#5a80a6] hover:text-[#8caad4] transition-colors text-sm break-all">
@@ -1610,7 +1610,7 @@ export function Layout({ children }: LayoutProps) {
 
           <div className="flex flex-col md:flex-row justify-between items-center gap-3">
             <p className="text-[#7a9ec2] text-xs">
-              © 2026 PH Labs Ltd — All rights reserved. Registered in England &amp; Wales, United Kingdom.
+              © 2026 PH Labs — All rights reserved. Registered in England &amp; Wales, United Kingdom.
 
               {siteSettings.companyRegNumber && (
                 /sole\s*trader/i.test(siteSettings.companyRegNumber)

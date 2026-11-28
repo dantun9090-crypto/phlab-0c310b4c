@@ -4,7 +4,7 @@ import { useSEO } from '@/hooks/useSEO';
 export default function Privacy() {
   useSEO('privacy', {
     title: 'Privacy Policy | PH Labs UK',
-    metaDescription: 'Privacy and data protection policy for PH Labs Ltd. UK GDPR compliant. Learn how we collect, process and protect your personal data.',
+    metaDescription: 'Privacy and data protection policy for PH Labs. UK GDPR compliant. Learn how we collect, process and protect your personal data.',
     canonical: 'https://phlabs.co.uk/privacy',
   });
 
