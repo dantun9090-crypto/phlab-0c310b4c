@@ -7,7 +7,6 @@
  */
 import { useEffect, useState } from 'react';
 import { ShieldCheck, ExternalLink } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
 import { toShopProductKey, verifyProductUrl } from '@/lib/lab-tests';
 import { useVerifyBatchEnabled } from '@/lib/verify-feature';
 
@@ -22,10 +21,13 @@ export function LabTestBadge({ productName }: Props) {
   const [count, setCount] = useState<number | null>(null);
 
   useEffect(() => {
-    if (!productKey) return;
+    if (!verifyEnabled || !productKey) return;
     let alive = true;
     void (async () => {
       try {
+        // Lazy-load the Supabase SDK only when the badge actually fetches —
+        // keeps it out of the product-detail chunk every visitor downloads.
+        const { supabase } = await import('@/integrations/supabase/client');
         const { count: c, error } = await supabase
           .from('lab_tests')
           .select('id', { count: 'exact', head: true })
@@ -39,7 +41,7 @@ export function LabTestBadge({ productName }: Props) {
     return () => {
       alive = false;
     };
-  }, [productKey]);
+  }, [productKey, verifyEnabled]);
 
   if (!verifyEnabled || !productKey || !count) return null;
 
