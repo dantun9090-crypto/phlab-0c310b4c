@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import {
-  Users, Search, DollarSign, ShoppingBag, UserX, RefreshCw, Shield, ChevronDown, Crown, Trash2, AlertTriangle, X, KeyRound, MailCheck
+  Users, Search, DollarSign, ShoppingBag, UserX, RefreshCw, Shield, ChevronDown, Crown, Trash2, AlertTriangle, X, KeyRound, MailCheck, Ticket
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { db, collection, getDocs, updateDoc, doc, auth } from '@/lib/firebase';
@@ -23,6 +23,8 @@ interface CustomerProfile {
   totalSpend: number;
   orderCount: number;
   avgOrderValue: number;
+  /** Unique promo codes from this customer's orders, most recent first. */
+  couponCodes: string[];
   lastPurchase?: string | null;
   termsAccepted?: boolean;
   termsAcceptedAt?: any;
@@ -116,6 +118,11 @@ export default function CustomersTab({ readOnly = false, canToggleVip = !readOnl
         const sorted = [...userOrders].sort((a, b) =>
           toMillisSafe(b.orderDate) - toMillisSafe(a.orderDate)
         );
+        // Promo codes used by this customer — unique, most recent first
+        // (`sorted` is newest-first, Set keeps first-seen order).
+        const couponCodes = [...new Set(
+          sorted.map(o => String((o as any).couponCode || '').trim().toUpperCase()).filter(Boolean)
+        )];
         // Check if any order has termsAccepted
         const termsOrder = userOrders.find((o: any) => o.termsAccepted === true);
         return {
@@ -123,6 +130,7 @@ export default function CustomersTab({ readOnly = false, canToggleVip = !readOnl
           totalSpend,
           orderCount: userOrders.length,
           avgOrderValue: userOrders.length > 0 ? totalSpend / userOrders.length : 0,
+          couponCodes,
           lastPurchase: toDateSafe(sorted[0]?.orderDate)?.toLocaleDateString('en-GB') || null,
           termsAccepted: termsOrder ? true : (u.termsAccepted || false),
           termsAcceptedAt: termsOrder ? (termsOrder as any).termsAcceptedAt : u.termsAcceptedAt,
@@ -484,6 +492,24 @@ export default function CustomersTab({ readOnly = false, canToggleVip = !readOnl
                               {c.isActive === false && <span className="ml-1 text-xs text-red-400">(deactivated)</span>}
                             </p>
                             <p className="text-[#9cb8d9] text-xs truncate">{c.email}</p>
+                            {c.couponCodes.length > 0 && (
+                              <p className="flex flex-wrap items-center gap-1 mt-1">
+                                {c.couponCodes.slice(0, 3).map(code => (
+                                  <span
+                                    key={code}
+                                    title={`Promo code used: ${code}`}
+                                    className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25"
+                                  >
+                                    <Ticket className="w-2.5 h-2.5" />{code}
+                                  </span>
+                                ))}
+                                {c.couponCodes.length > 3 && (
+                                  <span className="text-[10px] text-[#7591b8]" title={c.couponCodes.join(', ')}>
+                                    +{c.couponCodes.length - 3}
+                                  </span>
+                                )}
+                              </p>
+                            )}
                           </div>
                         </div>
                       </td>
