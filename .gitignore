@@ -44,3 +44,6 @@ test-results/
 
 # Probe reports (per-run CI artifacts)
 reports/
+
+# Production build logs (CI artifacts — uploaded, never committed)
+build-logs/
