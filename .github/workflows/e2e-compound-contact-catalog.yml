@@ -28,6 +28,9 @@ on:
       - "e2e/compound-contact-catalog-regression.spec.ts"
       - "e2e/compound-catalog-visual.spec.ts"
       - "tests/catalogue-pdf-contents.test.ts"
+      - "package.json"
+      - "bun.lock"
+      - "package-lock.json"
       - "playwright.config.ts"
       - ".github/workflows/e2e-compound-contact-catalog.yml"
   schedule:
