@@ -4,6 +4,7 @@ import { Clock, ArrowLeft, BookOpen, ExternalLink, AlertTriangle, FlaskConical, 
 import DOMPurify from 'isomorphic-dompurify';
 import { getArticle, getRelatedArticles, type Section, type TableData } from './data/articles';
 import { MolecularBackground } from '@/components/MolecularBackground';
+import { filterLinkableProducts } from '@/lib/product-link-availability';
 
 // Maps article slug → relevant product slugs to link to
 const ARTICLE_PRODUCT_MAP: Record<string, Array<{ name: string; slug: string; tagline: string }>> = {
@@ -260,7 +261,7 @@ export default function ArticlePage() {
   if (aliased) return <Navigate to={`/resources/${aliased}`} replace />;
   const article = getArticle(slug ?? '');
   const related = getRelatedArticles(article?.relatedSlugs ?? []);
-  const relatedProducts = ARTICLE_PRODUCT_MAP[article?.slug ?? ''] ?? [];
+  const relatedProducts = filterLinkableProducts(ARTICLE_PRODUCT_MAP[article?.slug ?? ''] ?? []);
   const [activeId, setActiveId] = useState('');
   const observerRef = useRef<IntersectionObserver | null>(null);
 
