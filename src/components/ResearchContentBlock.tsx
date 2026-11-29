@@ -1,5 +1,6 @@
 import { FlaskConical, Beaker, Snowflake, ShieldCheck, FileText, Link2, Atom, Activity, BookOpen } from "lucide-react";
 import { RESEARCH_CONTENT, type ResearchContent } from "@/lib/research-content";
+import { filterLinkableProducts } from "@/lib/product-link-availability";
 
 interface ResearchContentBlockProps {
   slug: string;
@@ -14,6 +15,10 @@ interface ResearchContentBlockProps {
 export function ResearchContentBlock({ slug }: ResearchContentBlockProps) {
   const content: ResearchContent | undefined = RESEARCH_CONTENT[slug];
   if (!content) return null;
+
+  // Never link to VIP-delisted or not-yet-stocked compounds (their product
+  // URLs answer 404 to crawlers and anonymous visitors).
+  const relatedLinks = filterLinkableProducts(content.related);
 
   const Section = ({
     icon: Icon,
@@ -123,9 +128,10 @@ export function ResearchContentBlock({ slug }: ResearchContentBlockProps) {
 
 
 
+      {relatedLinks.length > 0 && (
       <Section icon={Link2} title="Related Research Compounds">
         <ul className="grid sm:grid-cols-2 gap-3">
-          {content.related.map((r) => (
+          {relatedLinks.map((r) => (
             <li key={r.slug}>
               <a
                 href={`/products/${r.slug}`}
@@ -138,6 +144,7 @@ export function ResearchContentBlock({ slug }: ResearchContentBlockProps) {
           ))}
         </ul>
       </Section>
+      )}
     </section>
   );
 }
