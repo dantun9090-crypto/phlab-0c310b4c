@@ -88,7 +88,7 @@ Best regards,
 PH Labs Research Team
 
 ---
-PH Labs Ltd | research@phlabs.co.uk
+PH Labs | research@phlabs.co.uk
 For laboratory research use only. Not approved by MHRA or FDA.
 To unsubscribe from research updates, reply with UNSUBSCRIBE.`,
   },
@@ -118,7 +118,7 @@ Best regards,
 PH Labs Research Team
 
 ---
-PH Labs Ltd | research@phlabs.co.uk
+PH Labs | research@phlabs.co.uk
 For laboratory research use only. Not approved by MHRA or FDA.
 To unsubscribe, reply with UNSUBSCRIBE.`,
   },
@@ -153,7 +153,7 @@ Best regards,
 PH Labs Research Team
 
 ---
-PH Labs Ltd | research@phlabs.co.uk
+PH Labs | research@phlabs.co.uk
 For laboratory research use only. Not approved by MHRA or FDA.
 To unsubscribe, reply with UNSUBSCRIBE.`,
   },
@@ -183,7 +183,7 @@ Best regards,
 PH Labs Research Team
 
 ---
-PH Labs Ltd | research@phlabs.co.uk
+PH Labs | research@phlabs.co.uk
 For laboratory research use only. Not approved by MHRA or FDA.
 To unsubscribe, reply with UNSUBSCRIBE.`,
   },
@@ -218,7 +218,7 @@ Best regards,
 PH Labs Compliance Team
 
 ---
-PH Labs Ltd
+PH Labs
 For laboratory research use only. Not approved by MHRA or FDA.
 To unsubscribe, reply with UNSUBSCRIBE.`,
   },

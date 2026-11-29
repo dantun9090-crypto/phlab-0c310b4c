@@ -529,7 +529,7 @@ footer p{
       <a href="https://phlabs.co.uk/privacy" target="_blank">Privacy</a>
       <a href="https://phlabs.co.uk/shipping" target="_blank">Shipping</a>
     </div>
-    <p>PH Labs Ltd. All products sold on this platform are strictly for in-vitro research and laboratory use only. Not for human consumption, diagnostic, or therapeutic use. Buyers must be 18+ and qualified research professionals. It is the responsibility of the purchaser to ensure compliance with all applicable local laws and regulations.</p>
+    <p>PH Labs. All products sold on this platform are strictly for in-vitro research and laboratory use only. Not for human consumption, diagnostic, or therapeutic use. Buyers must be 18+ and qualified research professionals. It is the responsibility of the purchaser to ensure compliance with all applicable local laws and regulations.</p>
     <p class="copyright">&copy; 2026 PH Labs. All rights reserved.</p>
   </div>
 </footer>
