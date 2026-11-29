@@ -47,3 +47,7 @@ reports/
 
 # Production build logs (CI artifacts — uploaded, never committed)
 build-logs/
+# Lovable assistant artifacts (planning/memory) — may contain PII, never commit
+.lovable/plan/
+.lovable/memory/
+.lovable/mcp/
