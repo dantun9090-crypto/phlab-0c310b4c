@@ -59,7 +59,7 @@ export interface BankSafeInvoiceInput {
 
 export const SELLER = {
   name: 'Ph Labs',
-  legal: 'Daniel Tunski t/a Ph Labs',
+  legal: 'PH Labs',
   country: 'United Kingdom',
   email: 'info@phlabs.co.uk',
   site: 'phlabs.co.uk',

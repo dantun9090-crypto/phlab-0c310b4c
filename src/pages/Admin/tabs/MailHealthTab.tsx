@@ -29,7 +29,7 @@ export default function MailHealthTab() {
   const [err, setErr] = useState<string | null>(null);
   const [filter, setFilter] = useState<'all' | 'failure' | 'defer' | 'success'>('all');
   const [search, setSearch] = useState('');
-  const [testTo, setTestTo] = useState('dantun90@hotmail.com');
+  const [testTo, setTestTo] = useState('info@phlabs.co.uk');
   const [testSending, setTestSending] = useState(false);
   const [testResult, setTestResult] = useState<
     { kind: 'ok'; to: string; subject: string; id: string }

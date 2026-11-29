@@ -17,10 +17,10 @@ import { requireFirebaseAdmin } from "@/lib/server/firebase-auth-admin";
 
 const Input = z.object({
   idToken: z.string().min(10).max(4096),
-  // Recipient bound server-side: only the shop domain or the owner inbox.
+  // Recipient bound server-side: the shop domain only.
   to: z.string().trim().toLowerCase().email().max(320).optional().refine(
-    (a) => !a || a.endsWith("@phlabs.co.uk") || a === "dantun90@hotmail.com",
-    "Test mail can only be sent to a phlabs.co.uk address or the owner inbox",
+    (a) => !a || a.endsWith("@phlabs.co.uk"),
+    "Test mail can only be sent to a phlabs.co.uk address",
   ),
 });
 
@@ -29,7 +29,7 @@ export const sendTestMail = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     await requireFirebaseAdmin(data.idToken);
 
-    const to = data.to || "dantun90@hotmail.com";
+    const to = data.to || "info@phlabs.co.uk";
     const ts = new Date().toISOString();
     const subject = `PH Labs Test - ${ts}`;
 
