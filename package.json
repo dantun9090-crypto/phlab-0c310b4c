@@ -135,7 +135,7 @@
     "tw-animate-css": "^1.3.4",
     "vaul": "^1.1.2",
     "vite-tsconfig-paths": "^6.0.2",
-    "ws": "^8.21.0",
+    "ws": "^8.23.0",
     "zod": "^4.6.6"
   },
   "devDependencies": {
@@ -193,12 +193,12 @@
     "sharp": "^0.35.5",
     "undici": "^8.12.4",
     "uuid": "^11.1.0",
-    "websocket-driver": ">=0.7.5",
-    "ws": "^8.21.0",
+    "websocket-driver": ">=0.8.1",
+    "ws": "^8.23.0",
     "react-router": "^7.18.5",
     "postcss": "^8.5.23",
-    "glob": "^14.0.2",
-    "minimatch": "^11.0.1",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8",
     "vite": "^7.3.7",
     "browserslist": "^4.28.7",
     "qs": "^6.16.1",
@@ -213,7 +213,8 @@
     "zod": "^4.6.6",
     "happy-dom": "^21.0.4",
     "seroval": "^1.7.5",
-    "seroval-plugins": "^1.7.5"
+    "seroval-plugins": "^1.7.5",
+    "cross-spawn": "^7.1.0"
   },
   "resolutions": {
     "launch-editor": "^2.14.2",
@@ -236,12 +237,12 @@
     "sharp": "^0.35.5",
     "undici": "^8.12.4",
     "uuid": "^11.1.0",
-    "websocket-driver": ">=0.7.5",
-    "ws": "^8.21.0",
+    "websocket-driver": ">=0.8.1",
+    "ws": "^8.23.0",
     "react-router": "^7.18.5",
     "postcss": "^8.5.23",
-    "glob": "^14.0.2",
-    "minimatch": "^11.0.1",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8",
     "vite": "^7.3.7",
     "browserslist": "^4.28.7",
     "qs": "^6.16.1",
@@ -256,6 +257,7 @@
     "zod": "^4.6.6",
     "happy-dom": "^21.0.4",
     "seroval": "^1.7.5",
-    "seroval-plugins": "^1.7.5"
+    "seroval-plugins": "^1.7.5",
+    "cross-spawn": "^7.1.0"
   }
 }
