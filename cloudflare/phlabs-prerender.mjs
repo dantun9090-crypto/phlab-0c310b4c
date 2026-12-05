@@ -905,7 +905,14 @@ export default {
           if (["cover", "contain", "scale-down", "crop", "pad"].includes(fitParam)) image.fit = fitParam;
           const upstreamUrl = new URL(request.url);
           upstreamUrl.searchParams.set("__fmt", format);
-          const resized = await fetch(new Request(upstreamUrl.toString(), request), {
+          // The subrequest inherits the browser's Accept, but cf.image refuses
+          // to return a format that isn't in it — a forced f=avif for a
+          // webp-only browser (or negotiated jpeg) then errors and we fall
+          // back to the full-size source. Advertise every format here; the
+          // __fmt cache key already keeps the per-format variants separate.
+          const upstreamReq = new Request(upstreamUrl.toString(), request);
+          upstreamReq.headers.set("accept", "image/avif,image/webp,image/png,image/jpeg,image/*,*/*");
+          const resized = await fetch(upstreamReq, {
             cf: { image, cacheTtl: 2592000, cacheEverything: true },
           });
           if (resized.ok && (resized.headers.get("content-type") || "").toLowerCase().startsWith("image/")) {
