@@ -1557,6 +1557,11 @@ function RootComponent() {
     inline.text =
       "(function(){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;var c={a:false,m:false};try{var r=localStorage.getItem('php_cookie_consent');if(r){var p=JSON.parse(r);c.a=!!p.analytics;c.m=!!p.marketing;}}catch(e){}gtag('consent','default',{ad_storage:c.m?'granted':'denied',ad_user_data:c.m?'granted':'denied',ad_personalization:c.m?'granted':'denied',analytics_storage:c.a?'granted':'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('js',new Date());gtag('set',{'transport_url':'https://phlabs.co.uk/metrics'});gtag('config','G-5HM4YT7HDW',{cookie_domain:'auto',cookie_flags:'SameSite=None;Secure',cookie_expires:63072000,cookie_update:true,send_page_view:false,anonymize_ip:true,allow_google_signals:c.m,allow_ad_personalization_signals:c.m});gtag('config','GT-P3HVF8R5',{send_page_view:false,cookie_domain:'auto'});gtag('config','GT-WRHD4Q69',{send_page_view:false,cookie_domain:'auto'});gtag('config','MC-KJMB7MKB29',{send_page_view:false,cookie_domain:'auto'});gtag('config','AW-18173004380',{send_page_view:false,cookie_domain:'auto',allow_enhanced_conversions:true});window.__phlAdsConfigured=true;window.__phlGaBootstrapped=true;if(!window.__phlPageViewSent){window.__phlPageViewSent=true;gtag('event','page_view',{page_path:location.pathname+location.search,page_location:location.href,page_title:document.title,send_to:'G-5HM4YT7HDW'});}})();";
     document.body.appendChild(inline);
+    // /admin is noindex + internal-only: the inline bootstrap above still
+    // runs (window.gtag/dataLayer exist for any queued calls), but skip the
+    // ~200 KB gtag.js download — analytics on the admin panel is pure noise
+    // and burns main-thread time on every staff session.
+    if (window.location.pathname.startsWith('/admin')) return;
     let loaded = false;
     const loadExt = () => {
       if (loaded) return;
@@ -1614,6 +1619,8 @@ function RootComponent() {
   // pixel scripts that don't need to fire early to be useful.
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    // /admin: no session-recording / pixel scripts (noindex, staff-only).
+    if (window.location.pathname.startsWith('/admin')) return;
     const w = window as unknown as { __phlThirdPartyBootstrapped?: boolean };
     if (w.__phlThirdPartyBootstrapped) return;
     w.__phlThirdPartyBootstrapped = true;
