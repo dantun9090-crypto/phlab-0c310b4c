@@ -878,6 +878,52 @@ export default {
       // Force cacheEverything with a 24h TTL and strip Set-Cookie so the
       // response is safely shareable across users.
       if (path === "/_img" || path === "/_img/") {
+        // The origin /_img handler is a plain byte proxy: it ignores the
+        // w/f/q/fit params and streams the FULL-SIZE source from Firebase
+        // Storage, so every responsive srcset candidate downloads identical
+        // bytes (mobile hero = full-size 113 KB webp). Apply the real
+        // transformation here at the edge via cf.image — Image Resizing is
+        // enabled on this zone (verified 2026-12-05).
+        //
+        // Cache-key note: cf.cacheEverything keys on the URL only and CF
+        // ignores `Vary: Accept`, so the first negotiated variant would be
+        // served to every browser for the whole TTL. Resolve the format
+        // ourselves and stamp it into the upstream URL as `__fmt` — the
+        // origin ignores unknown params, but the cache key now separates
+        // avif/webp/jpeg variants.
+        try {
+          const accept = request.headers.get("accept") || "";
+          const negotiated = accept.includes("image/avif") ? "avif" : accept.includes("image/webp") ? "webp" : "jpeg";
+          const fParam = (url.searchParams.get("f") || "auto").toLowerCase();
+          const requested = ["auto", "avif", "webp", "jpeg", "png"].includes(fParam) ? fParam : "auto";
+          const format = requested === "auto" ? negotiated : requested;
+          const width = Math.max(0, Math.min(2400, parseInt(url.searchParams.get("w") || "0", 10) || 0));
+          const quality = Math.max(30, Math.min(95, parseInt(url.searchParams.get("q") || "80", 10) || 80));
+          const fitParam = (url.searchParams.get("fit") || "").toLowerCase();
+          const image = { format, quality };
+          if (width) image.width = width;
+          if (["cover", "contain", "scale-down", "crop", "pad"].includes(fitParam)) image.fit = fitParam;
+          const upstreamUrl = new URL(request.url);
+          upstreamUrl.searchParams.set("__fmt", format);
+          const resized = await fetch(new Request(upstreamUrl.toString(), request), {
+            cf: { image, cacheTtl: 2592000, cacheEverything: true },
+          });
+          if (resized.ok && (resized.headers.get("content-type") || "").toLowerCase().startsWith("image/")) {
+            const resizedHeaders = new Headers(resized.headers);
+            resizedHeaders.delete("set-cookie");
+            resizedHeaders.delete("Set-Cookie");
+            // Resized variants are immutable per (u, w, q, f, fit, __fmt) key.
+            resizedHeaders.set("Cache-Control", "public, max-age=31536000, immutable");
+            return new Response(resized.body, {
+              status: resized.status,
+              statusText: resized.statusText,
+              headers: resizedHeaders,
+            });
+          }
+        } catch (_) {
+          // Fall through to the plain passthrough — never break an image.
+        }
+        // Fallback: plain passthrough (no transformation), original behaviour.
         const imgRes = await fetch(request, {
           cf: { cacheTtl: 86400, cacheEverything: true },
         });
