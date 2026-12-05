@@ -81,6 +81,45 @@ const PaymentsTab = lazy(() => import('./tabs/PaymentsTab'));
 const BrokkrPayTab = lazy(() => import('./tabs/BrokkrPayTab'));
 const PaymentTriageTab = lazy(() => import('./tabs/PaymentTriageTab'));
 
+// ── Tab chunk prefetch ─────────────────────────────────────────────────
+// Every tab above is a lazy chunk: first click = network wait before the
+// tab renders. Warm the daily-driver chunks on idle and any tab chunk on
+// sidebar hover/focus. Import specifiers mirror the lazy() declarations —
+// Vite dedupes them into the same chunks, so this is pure pre-warming.
+const TAB_PREFETCHERS: Record<string, () => Promise<unknown>> = {
+  orders: () => import('./tabs/OrdersTab'),
+  inventory: () => import('./tabs/InventoryTab'),
+  customers: () => import('./tabs/CustomersTab'),
+  revenue: () => import('./tabs/RevenueTab'),
+  visitors: () => import('./tabs/VisitorsTab'),
+  emailmarketing: () => import('./tabs/EmailMarketingTab'),
+  newsletter: () => import('./tabs/NewsletterTab'),
+  marketing: () => import('./tabs/MarketingTab'),
+  promocodes: () => import('./tabs/PromoCodesTab'),
+  freegift: () => import('./tabs/FreeGiftTab'),
+  banner: () => import('./tabs/BannerTab'),
+  adverts: () => import('./tabs/AdvertsTab'),
+  featured: () => import('./tabs/FeaturedProductsTab'),
+  qc: () => import('./tabs/QCDashboardTab'),
+  labtests: () => import('./tabs/LabTestsTab'),
+  tools: () => import('./tabs/ToolsTab'),
+  settings: () => import('./tabs/SiteSettingsTab'),
+};
+
+const prefetchedTabs = new Set<string>();
+
+/** Warm a lazy tab chunk (hover/focus intent or idle). Fire-and-forget. */
+function prefetchTab(id: string) {
+  if (prefetchedTabs.has(id)) return;
+  const load = TAB_PREFETCHERS[id];
+  if (!load) return;
+  prefetchedTabs.add(id);
+  load().catch(() => {
+    // Prefetch is best-effort — let the click-time lazy() retry on failure.
+    prefetchedTabs.delete(id);
+  });
+}
+
 const AIAssistantTab = lazy(() => import('./tabs/AIAssistantTab'));
 const AIGraphicsTab = lazy(() => import('./tabs/AIGraphicsTab'));
 const ShopifyTab = lazy(() => import('./tabs/ShopifyTab'));
@@ -240,6 +279,21 @@ export default function AdminPage() {
   const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const warningTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // Warm the daily-driver tab chunks once the panel is idle — first clicks
+  // then render instantly instead of waiting on the network.
+  useEffect(() => {
+    const warm = () =>
+      ['orders', 'inventory', 'customers', 'visitors', 'emailmarketing', 'revenue'].forEach(prefetchTab);
+    const ric = (window as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void })
+      .requestIdleCallback;
+    if (typeof ric === 'function') {
+      ric(warm, { timeout: 5000 });
+      return;
+    }
+    const t = window.setTimeout(warm, 2500);
+    return () => window.clearTimeout(t);
+  }, []);
 
   // ⌘K / Ctrl+K opens the command palette
   useEffect(() => {
@@ -696,6 +750,7 @@ export default function AdminPage() {
           allowedTabs={ordersOnly ? ORDERS_ONLY_TABS : undefined}
           collapsed={sidebarCollapsed}
           setCollapsed={setSidebarCollapsed}
+          onPrefetchTab={prefetchTab}
         />
       </div>
 
@@ -732,6 +787,7 @@ export default function AdminPage() {
               setCollapsed={() => {}}
               isMobileOpen={isMobileSidebarOpen}
               onMobileClose={() => setIsMobileSidebarOpen(false)}
+              onPrefetchTab={prefetchTab}
             />
           </motion.div>
         )}

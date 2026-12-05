@@ -12,6 +12,8 @@ import { useState } from 'react';
 interface SidebarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  /** Warm a lazy tab chunk on hover/focus intent (fire-and-forget). */
+  onPrefetchTab?: (id: string) => void;
   /** When set, only these tab ids are shown (packing staff). */
   allowedTabs?: string[];
   collapsed: boolean;
@@ -184,7 +186,7 @@ const ITEM_ACCENTS: Record<string, string> = {
   freegift: 'from-emerald-400 to-teal-500',
 };
 
-export default function AdminSidebar({ activeTab, setActiveTab, collapsed, setCollapsed, isMobileOpen, onMobileClose, allowedTabs }: SidebarProps) {
+export default function AdminSidebar({ activeTab, setActiveTab, onPrefetchTab, collapsed, setCollapsed, isMobileOpen, onMobileClose, allowedTabs }: SidebarProps) {
   const visibleGroups = allowedTabs
     ? navGroups
         .map((g) => ({ ...g, items: g.items.filter((i) => allowedTabs.includes(i.id)) }))
@@ -322,6 +324,8 @@ export default function AdminSidebar({ activeTab, setActiveTab, collapsed, setCo
                           <button
                             key={item.id}
                             onClick={() => handleTabClick(item.id)}
+                            onPointerEnter={() => onPrefetchTab?.(item.id)}
+                            onFocus={() => onPrefetchTab?.(item.id)}
                             title={collapsed ? item.label : undefined}
                             aria-label={item.label}
                             aria-current={isActive ? 'page' : undefined}
