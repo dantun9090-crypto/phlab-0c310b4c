@@ -878,6 +878,14 @@ export default {
       // Force cacheEverything with a 24h TTL and strip Set-Cookie so the
       // response is safely shareable across users.
       if (path === "/_img" || path === "/_img/") {
+        // Image-resizing loop guard (per Cloudflare docs): the resizing
+        // pipeline re-fetches the source through this zone with
+        // `Via: image-resizing`. Pass those straight to origin — otherwise
+        // every cold variant loops back into this branch and re-triggers
+        // cf.image on itself.
+        if ((request.headers.get("via") || "").toLowerCase().includes("image-resizing")) {
+          return fetch(request);
+        }
         // The origin /_img handler is a plain byte proxy: it ignores the
         // w/f/q/fit params and streams the FULL-SIZE source from Firebase
         // Storage, so every responsive srcset candidate downloads identical
@@ -903,16 +911,16 @@ export default {
           const image = { format, quality };
           if (width) image.width = width;
           if (["cover", "contain", "scale-down", "crop", "pad"].includes(fitParam)) image.fit = fitParam;
-          const upstreamUrl = new URL(request.url);
+          // Clean source URL: the resizing pipeline silently declines URLs
+          // carrying transform-shaped query params (`f` is the URL interface's
+          // alias for `format`, so f=avif/webp/jpeg in the client URL broke
+          // the transform and served the full-size source), and the origin
+          // only reads `u` anyway. __fmt keeps per-format variants in
+          // separate cache entries (CF cache keys on the URL, not Vary).
+          const upstreamUrl = new URL(url.origin + "/_img");
+          upstreamUrl.searchParams.set("u", url.searchParams.get("u") || "");
           upstreamUrl.searchParams.set("__fmt", format);
-          // The subrequest inherits the browser's Accept, but cf.image refuses
-          // to return a format that isn't in it — a forced f=avif for a
-          // webp-only browser (or negotiated jpeg) then errors and we fall
-          // back to the full-size source. Advertise every format here; the
-          // __fmt cache key already keeps the per-format variants separate.
-          const upstreamReq = new Request(upstreamUrl.toString(), request);
-          upstreamReq.headers.set("accept", "image/avif,image/webp,image/png,image/jpeg,image/*,*/*");
-          const resized = await fetch(upstreamReq, {
+          const resized = await fetch(upstreamUrl.toString(), {
             cf: { image, cacheTtl: 2592000, cacheEverything: true },
           });
           if (resized.ok && (resized.headers.get("content-type") || "").toLowerCase().startsWith("image/")) {
