@@ -25,13 +25,16 @@ updates:
       - dependency-type: direct
       - dependency-type: indirect
     ignore:
-      # react-start 1.169.x removed ServerFnBuilder.inputValidator AND broke
-      # vite entry resolution with @lovable.dev/vite-tanstack-config
-      # ("Could not resolve entry module index.html") — see #898/#910.
-      # Stay on 1.168.x until the Lovable wrapper supports the 1.169 entry
-      # contract; 1.170+ proposals are still allowed through.
+      # react-start >=1.169 removed ServerFnBuilder.inputValidator (renamed
+      # .validator) and 1.170+ additionally requires vite >=8.0.0 (peerDep):
+      # start-plugin-core 1.173 writes the client build input only to
+      # build.rolldownOptions, which rollup-based Vite 7 ignores, failing the
+      # build with "Could not resolve entry module index.html" — proven on
+      # PR #1054 (CI run 48179600960). Repo pins vite ^7.3.7. Stay on 1.168.x
+      # (1.168.x patches still flow) until a deliberate Vite 8 migration
+      # validated against @lovable.dev/vite-tanstack-config — see #898/#910.
       - dependency-name: "@tanstack/react-start"
-        versions: ["1.169.x"]
+        versions: [">=1.169.0"]
       # @eslint/js 10.x wymaga peera eslint ^10, a repo trzyma eslint ^9 —
       # bun to toleruje, ale npm (job deploya regul Firebase) konczy sie
       # ERESOLVE. Zdjac blokade przy migracji eslint -> 10.
