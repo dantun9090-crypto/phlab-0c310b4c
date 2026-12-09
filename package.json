@@ -57,7 +57,7 @@
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.48",
-    "@cloudflare/vite-plugin": "^1.68.0",
+    "@cloudflare/vite-plugin": "^1.72.1",
     "@fontsource-variable/space-grotesk": "^5.2.10",
     "@jridgewell/sourcemap-codec": "^1.6.0",
     "@lovable.dev/cloud-auth-js": "^1.2.0",
