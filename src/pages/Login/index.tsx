@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { handleUserError, reportClientError } from '@/lib/error-messages';
 import { Mail, Lock, Eye, EyeOff, Loader2, CheckCircle2 } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { loginUser, resetPassword, signInWithGoogle, completeGoogleRedirect, setAuthPersistence, db, doc, getDoc, auth } from '@/lib/firebase';
@@ -123,9 +124,7 @@ export default function Login() {
         setLockoutMs(remaining);
         setError(`Account locked. Try again in ${formatRemaining(remaining)}.`);
         logSecurityEvent({ type: 'login_lockout', message: 'lockout', meta: { email: formData.email } });
-      } else if (err?.code === 'auth/user-not-found') setError('No account found with this email.');
-      else if (err?.code === 'auth/wrong-password' || err?.code === 'auth/invalid-credential') setError('Incorrect email or password.');
-      else setError(err?.message || 'Login failed. Please try again.');
+      } else setError(handleUserError(err, 'login_email'));
     } finally {
       setLoading(false);
     }
@@ -166,7 +165,7 @@ export default function Login() {
       } else if (err?.code === 'auth/unauthorized-domain') {
         setError('This domain is not authorised for Google sign-in. Please use email/password login instead.');
       } else {
-        setError(err?.message || 'Google sign-in failed. Please try again.');
+        setError(handleUserError(err, 'login_google'));
       }
       setGoogleLoading(false);
       return;
@@ -211,7 +210,8 @@ export default function Login() {
         setResetSent(true);
         setResendCooldown(30);
       }
-    } catch {
+    } catch (err) {
+      reportClientError(err, 'login_reset');
       setResetError('Unable to send reset email right now. Please try again later.');
     } finally {
       setResetLoading(false);

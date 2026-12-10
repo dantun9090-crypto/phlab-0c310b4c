@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { handleUserError, reportClientError } from '@/lib/error-messages';
 import { User, Mail, Lock, Eye, EyeOff, CheckCircle2, Loader2, Gift, Phone, Calendar } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { registerUser, signInWithGoogle, ensureAppCheck, setAuthPersistence, auth, sendEmailVerification } from '@/lib/firebase';
@@ -82,6 +83,7 @@ export default function Register() {
       if (res === null) return;
       navigate('/account');
     } catch (err: any) {
+      reportClientError(err, 'register_google');
       setError('Google sign-in failed. Please try again or use email registration below.');
       setGoogleLoading(false);
       return;
@@ -158,12 +160,8 @@ export default function Register() {
         setFieldErrors(prev => ({ ...prev, email: 'Please enter a valid email address.' }));
       } else if (err.code === 'auth/weak-password') {
         setFieldErrors(prev => ({ ...prev, password: 'Password is too weak. Please use at least 8 characters.' }));
-      } else if (err.code === 'auth/invalid-api-key') {
-        setError('System configuration error. Please contact support.');
-      } else if (err.code === 'auth/network-request-failed') {
-        setError('Network error. Please check your connection and try again.');
       } else {
-        setError('An unexpected error occurred. Please try again.');
+        setError(handleUserError(err, 'register'));
       }
     } finally {
       setLoading(false);

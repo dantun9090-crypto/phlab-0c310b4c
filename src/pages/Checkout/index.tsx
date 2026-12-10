@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { getSafeGatewayMessage, reportClientError } from '@/lib/error-messages';
 import { useNavigate, Link } from 'react-router-dom';
 import {
   User as UserIcon, Mail, Phone, MapPin,
@@ -1119,7 +1120,8 @@ export default function CheckoutPage() {
           if (error.code === 'auth/email-already-in-use') {
             setLoginError('Email already registered. Please login or use a different email.');
           } else {
-            setLoginError('Failed to create account: ' + error.message);
+            setLoginError('Failed to create account: ' + getSafeGatewayMessage(error, 'please try again.'));
+            reportClientError(error, 'checkout_register');
           }
           setIsPlacing(false);
           return;
@@ -1221,7 +1223,7 @@ export default function CheckoutPage() {
         if (/no longer exists|could not verify price/i.test(msg)) setCartStale(true);
         setErrors(prev => ({
           ...prev,
-          stock: msg || 'We could not place your order. Please refresh and try again.',
+          stock: getSafeGatewayMessage({ message: msg }, 'We could not place your order. Please refresh and try again.'),
         }));
         setIsPlacing(false);
         return;
@@ -1321,7 +1323,8 @@ export default function CheckoutPage() {
             errorMessage: String(err?.message ?? 'unknown').slice(0, 300),
             timestamp: Date.now(),
           });
-          const failMsg = err?.message || 'Payment could not be started — please try again.';
+          const failMsg = getSafeGatewayMessage(err, 'Payment could not be started — please try again.');
+          reportClientError(err, 'checkout_gateway');
           setLoginError(failMsg);
           console.error('[PAYMENT] gateway_fail method=wallid', err);
           try { toast.error(failMsg); } catch { /* toast optional */ }
@@ -1393,7 +1396,8 @@ export default function CheckoutPage() {
             errorMessage: String(err?.message ?? 'unknown').slice(0, 300),
             timestamp: Date.now(),
           });
-          const failMsg = err?.message || 'Card payment could not be started — please try again.';
+          const failMsg = getSafeGatewayMessage(err, 'Card payment could not be started — please try again.');
+          reportClientError(err, 'checkout_gateway');
           setLoginError(failMsg);
           console.error('[PAYMENT] gateway_fail method=peptidepay', err);
           try { toast.error(failMsg); } catch { /* toast optional */ }
@@ -1465,7 +1469,8 @@ export default function CheckoutPage() {
             errorMessage: String(err?.message ?? 'unknown').slice(0, 300),
             timestamp: Date.now(),
           });
-          const failMsg = err?.message || 'Card payment could not be started — please try again.';
+          const failMsg = getSafeGatewayMessage(err, 'Card payment could not be started — please try again.');
+          reportClientError(err, 'checkout_gateway');
           setLoginError(failMsg);
           console.error('[PAYMENT] gateway_fail method=brokkrpay', err);
           try { toast.error(failMsg); } catch { /* toast optional */ }
@@ -1539,7 +1544,8 @@ export default function CheckoutPage() {
             errorMessage: String(err?.message ?? 'unknown').slice(0, 300),
             timestamp: Date.now(),
           });
-          const failMsg = err?.message || 'Crypto payment could not be started — please try again.';
+          const failMsg = getSafeGatewayMessage(err, 'Crypto payment could not be started — please try again.');
+          reportClientError(err, 'checkout_gateway');
           setLoginError(failMsg);
           console.error('[PAYMENT] gateway_fail method=nowpayments', err);
           try { toast.error(failMsg); } catch { /* toast optional */ }
@@ -1603,7 +1609,8 @@ export default function CheckoutPage() {
         } catch (err: any) {
           if (paymentAttemptRef.current !== paymentAttemptId) return;
           setFenaStep('failed');
-          const failMsg = err?.message || 'Payment could not be started — please try again.';
+          const failMsg = getSafeGatewayMessage(err, 'Payment could not be started — please try again.');
+          reportClientError(err, 'checkout_gateway');
           setLoginError(failMsg);
           console.error('[PAYMENT] gateway_fail method=pay_by_bank', err);
           try { toast.error(failMsg); } catch { /* toast optional */ }

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { getSafeGatewayMessage, reportClientError } from '@/lib/error-messages';
 import {
   User, Package, MapPin, LogOut, ShoppingBag, Loader2, Edit2, Save, X,
   Trash2, CheckCircle2, Clock, Truck, Check, AlertCircle, ChevronRight,
@@ -662,6 +663,7 @@ export default function AccountPage() {
       if (err.code === 'auth/too-many-requests') {
         setVerifError('Too many attempts. Please wait a few minutes before trying again.');
       } else {
+        reportClientError(err, 'account_verify_email');
         setVerifError('Failed to send verification email. Please try again.');
       }
     } finally {
@@ -1580,7 +1582,8 @@ export default function AccountPage() {
                               setRedeemResult({ code, value: val });
                               setProfile(prev => prev ? { ...prev, referralBalance: 0 } : prev);
                             } catch (e: any) {
-                              setRedeemError(e.message || 'Failed to generate code');
+                              setRedeemError(getSafeGatewayMessage(e, 'Failed to generate code'));
+                              reportClientError(e, 'account_redeem');
                             } finally {
                               setRedeemLoading(false);
                             }

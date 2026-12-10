@@ -15,7 +15,8 @@ export type SecurityEventType =
   | 'admin_login_blocked'
   | 'password_changed'
   | 'session_revoke_request'
-  | 'compliance_violation';
+  | 'compliance_violation'
+  | 'client_error';
 
 export interface SecurityEventInput {
   type: SecurityEventType;
