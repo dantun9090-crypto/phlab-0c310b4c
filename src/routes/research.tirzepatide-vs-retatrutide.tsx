@@ -64,17 +64,17 @@ const REFERENCES = [
   {
     citation:
       "Rosenstock J. et al. (2021). Triple hormone receptor agonist Tirzepatide — Dual GIP and GLP-1 receptor agonist. Lancet.",
-    doi: "10.1016/S0140-6736(21)02438-0",
+    doi: "10.1016/S0140-6736(21)01324-6",
   },
   {
     citation:
       "Coskun T. et al. (2022). LY3437943, a novel triple GIP/GLP-1/glucagon receptor agonist. Nat Metab.",
-    doi: "10.1038/s42255-022-00688-5",
+    doi: "10.1016/j.cmet.2022.07.013",
   },
   {
     citation:
       "Urva S. et al. (2022). LY3437943, a novel triple receptor agonist — Phase 1. Lancet.",
-    doi: "10.1016/S0140-6736(22)01617-7",
+    doi: "10.1016/S0140-6736(22)02033-5",
   },
   {
     citation:

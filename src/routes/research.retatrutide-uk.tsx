@@ -51,8 +51,8 @@ const FAQS: Array<{ q: string; a: string }> = [
 ];
 
 const REFERENCES = [
-  { citation: "Coskun T. et al. (2022). LY3437943, a novel triple GIP/GLP-1/glucagon receptor agonist. Nat Metab.", doi: "10.1038/s42255-022-00688-5" },
-  { citation: "Urva S. et al. (2022). LY3437943, a novel triple receptor agonist — Phase 1. Lancet.", doi: "10.1016/S0140-6736(22)01617-7" },
+  { citation: "Coskun T. et al. (2022). LY3437943, a novel triple glucagon, GIP, and GLP-1 receptor agonist. Cell Metab.", doi: "10.1016/j.cmet.2022.07.013" },
+  { citation: "Urva S. et al. (2022). LY3437943, a novel triple receptor agonist — Phase 1. Lancet.", doi: "10.1016/S0140-6736(22)02033-5" },
   { citation: "Jastreboff A.M. et al. (2023). Triple-Hormone-Receptor Agonist Retatrutide for Obesity — Phase 2 Trial. NEJM.", doi: "10.1056/NEJMoa2301972" },
 ];
 

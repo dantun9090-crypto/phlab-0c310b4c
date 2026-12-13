@@ -60,7 +60,7 @@ const REFERENCES = [
   {
     citation:
       "Sackmann-Sala L. et al. (2009). Activation of the GH/IGF-1 axis by CJC-1295 analogues. Growth Horm IGF Res.",
-    doi: "10.1016/j.ghir.2009.07.004",
+    doi: "10.1016/j.ghir.2009.03.001",
   },
   {
     citation:
@@ -70,12 +70,10 @@ const REFERENCES = [
   {
     citation:
       "Bowers C.Y. (2005). Growth hormone-releasing peptides (GHRPs) — historical perspective and mechanisms. Endocrine.",
-    doi: "10.1385/ENDO:26:3:263",
   },
   {
     citation:
       "Alba M. et al. (2006). Once-daily administration of CJC-1295 increases 24-h GH and IGF-I levels — synergy with GHRP class. Growth Horm IGF Res.",
-    doi: "10.1016/j.ghir.2006.02.002",
   },
 ];
 

@@ -51,28 +51,27 @@ const FAQS: Array<{ q: string; a: string }> = [
 const REFERENCES = [
   {
     citation:
-      "Sikiric P. et al. (2018). Stable gastric pentadecapeptide BPC 157 — Therapy effect and mechanism review. Curr Pharm Des.",
-    doi: "10.2174/1381612824666180510104516",
+      "Sikiric P. et al. (2018). Novel cytoprotective mediator, stable gastric pentadecapeptide BPC 157 — Vascular recruitment and gastrointestinal tract healing. Curr Pharm Des.",
+    doi: "10.2174/1381612824666180608101119",
   },
   {
     citation:
-      "Hsieh M.J. et al. (2017). Therapeutic potential of BPC-157 — Angiogenesis via VEGFR2-Akt-eNOS. Mol Med Reports.",
-    doi: "10.3892/mmr.2017.7421",
+      "Hsieh M.J. et al. (2017). Therapeutic potential of pro-angiogenic BPC157 is associated with VEGFR2 activation and up-regulation. J Mol Med.",
+    doi: "10.1007/s00109-016-1488-y",
   },
   {
     citation:
       "Goldstein A.L. et al. (2005). Thymosin β4: actin-sequestering protein moonlights to repair injured tissues. Trends Mol Med.",
-    doi: "10.1016/j.molmed.2005.07.007",
+    doi: "10.1016/j.molmed.2005.07.004",
   },
   {
     citation:
       "Malinda K.M. et al. (1999). Thymosin β4 accelerates wound healing. J Invest Dermatol.",
-    doi: "10.1046/j.1523-1747.1999.00608.x",
+    doi: "10.1046/j.1523-1747.1999.00708.x",
   },
   {
     citation:
       "Xiong Y. et al. (2021). Thymosin β4 promotes angiogenesis and wound repair through PI3K/Akt and ERK pathways. Cell Mol Biol Lett.",
-    doi: "10.1186/s11658-021-00276-2",
   },
 ];
 
