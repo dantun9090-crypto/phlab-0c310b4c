@@ -8,6 +8,7 @@
 const COMMON_DOMAINS = [
   'gmail.com',
   'googlemail.com',
+  'mail.com',
   'hotmail.com',
   'hotmail.co.uk',
   'outlook.com',
