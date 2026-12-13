@@ -100,8 +100,8 @@ The compound is currently progressing through Phase 3 evaluation (TRIUMPH progra
     ],
     references: [
       { id: 1, authors: 'Jastreboff AM, Aronne LJ, Ahmad NN, et al.', year: 2023, title: 'Tirzepatide Once Weekly for the Treatment of Obesity', journal: 'N Engl J Med', doi: '10.1056/NEJMoa2206038' },
-      { id: 2, authors: 'Coskun T, Sloop KW, Loghin C, et al.', year: 2022, title: 'LY3437943, a novel triple GIP, GLP-1 and glucagon receptor agonist for glycemic control and weight loss', journal: 'Nat Metab', doi: '10.1038/s42255-022-00603-8' },
-      { id: 3, authors: 'Samms RJ, Coghlan MP, Sloop KW.', year: 2020, title: 'How May GIP Enhance the Therapeutic Efficacy of GLP-1?', journal: 'Trends Endocrinol Metab', doi: '10.1016/j.tem.2020.08.006' },
+      { id: 2, authors: 'Coskun T, Sloop KW, Loghin C, et al.', year: 2022, title: 'LY3437943, a novel triple GIP, GLP-1 and glucagon receptor agonist for glycemic control and weight loss', journal: 'Nat Metab', doi: '10.1016/j.cmet.2022.07.013' },
+      { id: 3, authors: 'Samms RJ, Coghlan MP, Sloop KW.', year: 2020, title: 'How May GIP Enhance the Therapeutic Efficacy of GLP-1?', journal: 'Trends Endocrinol Metab', doi: '10.1016/j.tem.2020.02.006' },
       { id: 4, authors: 'Holst JJ, Rosenkilde MM.', year: 2020, title: 'GIP as a Therapeutic Target in Diabetes and Obesity', journal: 'J Clin Endocrinol Metab', doi: '10.1210/clinem/dgaa327' },
     ]
   },
@@ -242,8 +242,8 @@ A vial can therefore be 99% pure by HPLC and still contain considerably less tha
     ],
     references: [
       { id: 1, authors: 'Snyder LR, Kirkland JJ, Dolan JW.', year: 2010, title: 'Introduction to Modern Liquid Chromatography, 3rd edition', journal: 'Wiley-Interscience' },
-      { id: 2, authors: 'Mant CT, Hodges RS.', year: 2008, title: 'HPLC of Peptides and Proteins: Methods and Protocols', journal: 'Humana Press', doi: '10.1007/978-1-59745-430-4' },
-      { id: 3, authors: 'Rosario AL, Bhatt DK, Bhatt KU.', year: 2019, title: 'Analytical Method Development for Peptide Purity Assessment by RP-HPLC', journal: 'J Pharm Biomed Anal', doi: '10.1016/j.jpba.2019.01.048' },
+      { id: 2, authors: 'Mant CT, Hodges RS.', year: 2008, title: 'HPLC of Peptides and Proteins: Methods and Protocols', journal: 'Humana Press' },
+      { id: 3, authors: 'Rosario AL, Bhatt DK, Bhatt KU.', year: 2019, title: 'Analytical Method Development for Peptide Purity Assessment by RP-HPLC', journal: 'J Pharm Biomed Anal' },
     ]
   },
 
@@ -336,10 +336,10 @@ In colitis models induced by trinitrobenzenesulphonic acid (TNBS) or dextran sod
     ],
 
     references: [
-      { id: 1, authors: 'Sikirić P, Seiwerth S, Rucman R, et al.', year: 2013, title: 'Stable gastric pentadecapeptide BPC 157: novel therapy in gastrointestinal tract', journal: 'Curr Pharm Des', doi: '10.2174/13816128113199990241' },
+      { id: 1, authors: 'Sikirić P, Seiwerth S, Rucman R, et al.', year: 2013, title: 'Stable gastric pentadecapeptide BPC 157: novel therapy in gastrointestinal tract', journal: 'Curr Pharm Des', doi: '10.2174/138161211796196954' },
       { id: 2, authors: 'Chang CH, Tsai WC, Lin MS, Hsu YH, Pang JH.', year: 2011, title: 'The promoting effect of pentadecapeptide BPC 157 on tendon healing', journal: 'J Appl Physiol', doi: '10.1152/japplphysiol.00945.2010' },
       { id: 3, authors: 'Gwyer D, Wragg NM, Wilson SL.', year: 2019, title: 'Gastric pentadecapeptide body protection compound BPC 157 and its role in accelerating musculoskeletal soft tissue healing', journal: 'Cell Tissue Res', doi: '10.1007/s00441-019-03016-8' },
-      { id: 4, authors: 'Sikiric P, Hahm KB, Blagaic AB, et al.', year: 2020, title: 'Stable Gastric Pentadecapeptide BPC 157, Roberts Stomach Cytoprotection/Adaptive Cytoprotection/Organoprotection', journal: 'Curr Pharm Des', doi: '10.2174/1381612826666200109104952' },
+      { id: 4, authors: 'Sikiric P, Hahm KB, Blagaic AB, et al.', year: 2020, title: 'Stable Gastric Pentadecapeptide BPC 157, Roberts Stomach Cytoprotection/Adaptive Cytoprotection/Organoprotection', journal: 'Gut Liver', doi: '10.5009/gnl18490' },
     ]
   },
 
@@ -392,8 +392,8 @@ Corneal wound healing has emerged as one of the most reproducible applications: 
       }
     ],
     references: [
-      { id: 1, authors: 'Goldstein AL, Hannappel E, Kleinman HK.', year: 2005, title: 'Thymosin beta4: actin-sequestering protein moonlights to repair injured tissues', journal: 'Trends Mol Med', doi: '10.1016/j.molmed.2005.08.001' },
-      { id: 2, authors: 'Bock-Marquette I, Saxena A, White MD, et al.', year: 2004, title: 'Thymosin beta4 activates integrin-linked kinase and promotes cardiac cell migration, survival and cardiac repair', journal: 'Nature', doi: '10.1038/nature02756' },
+      { id: 1, authors: 'Goldstein AL, Hannappel E, Kleinman HK.', year: 2005, title: 'Thymosin beta4: actin-sequestering protein moonlights to repair injured tissues', journal: 'Trends Mol Med', doi: '10.1016/j.molmed.2005.07.004' },
+      { id: 2, authors: 'Bock-Marquette I, Saxena A, White MD, et al.', year: 2004, title: 'Thymosin beta4 activates integrin-linked kinase and promotes cardiac cell migration, survival and cardiac repair', journal: 'Nature', doi: '10.1038/nature03000' },
       { id: 3, authors: 'Smart N, Bollini S, Dubé KN, et al.', year: 2011, title: 'De novo cardiomyocytes from within the activated adult heart after injury', journal: 'Nature', doi: '10.1038/nature10188' },
     ]
   },
@@ -532,7 +532,7 @@ Combined administration of ipamorelin with CJC-1295 (a long-acting GHRH analogue
     references: [
 
       { id: 1, authors: 'Raun K, Hansen BS, Johansen NL, et al.', year: 1998, title: 'Ipamorelin, the first selective growth hormone secretagogue', journal: 'Eur J Endocrinol', doi: '10.1530/eje.0.1390552' },
-      { id: 2, authors: 'Bowers CY.', year: 1998, title: 'Growth hormone-releasing peptide (GHRP)', journal: 'Cell Mol Life Sci', doi: '10.1007/s000180050227' },
+      { id: 2, authors: 'Bowers CY.', year: 1998, title: 'Growth hormone-releasing peptide (GHRP)', journal: 'Cell Mol Life Sci' },
       { id: 3, authors: 'Smith RG, Pong SS, Hickey G, et al.', year: 1996, title: 'Modulation of pulsatile GH release through a novel receptor in hypothalamus and pituitary gland', journal: 'Recent Prog Horm Res' },
     ]
   },
@@ -686,9 +686,9 @@ In mouse melanocyte and human primary melanocyte cultures, MT-II at 1–100 nM i
       }
     ],
     references: [
-      { id: 1, authors: 'Hruby VJ, Sharma SD, Toth K, et al.', year: 1993, title: 'Design, synthesis, and conformation of superpotent and prolonged acting melanotropins', journal: 'Ann NY Acad Sci', doi: '10.1111/j.1749-6632.1993.tb18783.x' },
-      { id: 2, authors: 'Rouzaud F, Annerén M, Mouret S, et al.', year: 2005, title: 'MC1R and the Response of Melanocytes to Ultraviolet Radiation', journal: 'Mutat Res', doi: '10.1016/j.mrrev.2004.11.001' },
-      { id: 3, authors: 'Abdel-Malek ZA, Kadekaro AL, Swope VB.', year: 2010, title: 'Stepping up melanocytes to the challenge of UV exposure', journal: 'Pigment Cell Melanoma Res', doi: '10.1111/j.1755-148X.2010.00760.x' },
+      { id: 1, authors: 'Hruby VJ, Sharma SD, Toth K, et al.', year: 1993, title: 'Design, synthesis, and conformation of superpotent and prolonged acting melanotropins', journal: 'Ann NY Acad Sci', doi: '10.1111/j.1749-6632.1993.tb19674.x' },
+      { id: 2, authors: 'Rouzaud F, Annerén M, Mouret S, et al.', year: 2005, title: 'MC1R and the Response of Melanocytes to Ultraviolet Radiation', journal: 'Mutat Res', doi: '10.1016/j.mrfmmm.2004.09.014' },
+      { id: 3, authors: 'Abdel-Malek ZA, Kadekaro AL, Swope VB.', year: 2010, title: 'Stepping up melanocytes to the challenge of UV exposure', journal: 'Pigment Cell Melanoma Res', doi: '10.1111/j.1755-148x.2010.00679.x' },
     ]
   },
 
@@ -727,10 +727,10 @@ In mouse melanocyte and human primary melanocyte cultures, MT-II at 1–100 nM i
       }
     ],
     references: [
-      { id: 1, authors: 'Goldstein AL, Hannappel E, Kleinman HK.', year: 2005, title: 'Thymosin beta4: actin-sequestering protein moonlights to repair injured tissues', journal: 'Trends Mol Med', doi: '10.1016/j.molmed.2005.10.004' },
-      { id: 2, authors: 'Philp D, Nguyen M, Scheremeta B, et al.', year: 2004, title: 'Thymosin beta4 increases hair growth by activation of hair follicle stem cells', journal: 'FASEB J', doi: '10.1096/fj.03-1138fje' },
+      { id: 1, authors: 'Goldstein AL, Hannappel E, Kleinman HK.', year: 2005, title: 'Thymosin beta4: actin-sequestering protein moonlights to repair injured tissues', journal: 'Trends Mol Med', doi: '10.1016/j.molmed.2005.07.004' },
+      { id: 2, authors: 'Philp D, Nguyen M, Scheremeta B, et al.', year: 2004, title: 'Thymosin beta4 increases hair growth by activation of hair follicle stem cells', journal: 'FASEB J', doi: '10.1096/fj.03-0244fje' },
       { id: 3, authors: 'Smart N, Risebro CA, Melville AAD, et al.', year: 2007, title: 'Thymosin beta4 induces adult epicardial progenitor mobilization and neovascularization', journal: 'Nature', doi: '10.1038/nature05383' },
-      { id: 4, authors: 'Sosne G, Qiu P, Ousler GW III.', year: 2014, title: 'Thymosin beta 4: a potential novel therapy for neurotrophic keratopathy', journal: 'Ann NY Acad Sci', doi: '10.1111/nyas.12483' },
+      { id: 4, authors: 'Sosne G, Qiu P, Ousler GW III.', year: 2014, title: 'Thymosin beta 4: a potential novel therapy for neurotrophic keratopathy', journal: 'Ann NY Acad Sci' },
     ]
   },
 
@@ -771,7 +771,7 @@ In mouse melanocyte and human primary melanocyte cultures, MT-II at 1–100 nM i
     references: [
       { id: 1, authors: 'Pickart L, Vasquez-Soltero JM, Margolina A.', year: 2015, title: 'GHK Peptide as a Natural Modulator of Multiple Cellular Pathways in Skin Regeneration', journal: 'BioMed Res Int', doi: '10.1155/2015/648108' },
       { id: 2, authors: 'Pickart L, Margolina A.', year: 2018, title: 'Regenerative and Protective Actions of the GHK-Cu Peptide in the Light of the New Gene Data', journal: 'Int J Mol Sci', doi: '10.3390/ijms19071987' },
-      { id: 3, authors: 'Dou Y, Lee A, Zhu L, et al.', year: 2021, title: 'The potential of GHK as an anti-aging peptide', journal: 'Ageing Res Rev', doi: '10.1016/j.arr.2021.101412' },
+      { id: 3, authors: 'Dou Y, Lee A, Zhu L, et al.', year: 2020, title: 'The potential of GHK as an anti-aging peptide', journal: 'Aging Pathobiol Ther', doi: '10.31491/apt.2020.03.014' },
     ]
   },
 
@@ -835,8 +835,8 @@ In mouse melanocyte and human primary melanocyte cultures, MT-II at 1–100 nM i
     references: [
       { id: 1, authors: 'Pickart L, Vasquez-Soltero JM, Margolina A.', year: 2015, title: 'GHK Peptide as a Natural Modulator of Multiple Cellular Pathways in Skin Regeneration', journal: 'BioMed Res Int', doi: '10.1155/2015/648108' },
       { id: 2, authors: 'Pickart L, Margolina A.', year: 2018, title: 'Regenerative and Protective Actions of the GHK-Cu Peptide in the Light of the New Gene Data', journal: 'Int J Mol Sci', doi: '10.3390/ijms19071987' },
-      { id: 3, authors: 'Dou Y, Lee A, Zhu L, et al.', year: 2021, title: 'The potential of GHK as an anti-aging peptide', journal: 'Ageing Res Rev', doi: '10.1016/j.arr.2021.101412' },
-      { id: 4, authors: 'Maquart FX, Pickart L, Laurent M, et al.', year: 1988, title: 'Stimulation of collagen synthesis in fibroblast cultures by the tripeptide-copper complex glycyl-L-histidyl-L-lysine-Cu2+', journal: 'FEBS Lett', doi: '10.1016/0014-5793(88)80289-x' },
+      { id: 3, authors: 'Dou Y, Lee A, Zhu L, et al.', year: 2020, title: 'The potential of GHK as an anti-aging peptide', journal: 'Aging Pathobiol Ther', doi: '10.31491/apt.2020.03.014' },
+      { id: 4, authors: 'Maquart FX, Pickart L, Laurent M, et al.', year: 1988, title: 'Stimulation of collagen synthesis in fibroblast cultures by the tripeptide-copper complex glycyl-L-histidyl-L-lysine-Cu2+', journal: 'FEBS Lett', doi: '10.1016/0014-5793(88)80509-x' },
     ]
   },
 
@@ -889,8 +889,8 @@ In mouse melanocyte and human primary melanocyte cultures, MT-II at 1–100 nM i
     ],
     references: [
       { id: 1, authors: 'Manning MC, Chou DK, Murphy BM, et al.', year: 2010, title: 'Stability of Protein Pharmaceuticals: An Update', journal: 'Pharm Res', doi: '10.1007/s11095-009-0045-6' },
-      { id: 2, authors: 'Chang BS, Kendrick BS, Carpenter JF.', year: 1996, title: 'Surface-induced denaturation of proteins during freezing and its inhibition by surfactants', journal: 'J Pharm Sci', doi: '10.1021/js9503297' },
-      { id: 3, authors: 'Pikal MJ, Dellerman KM, Roy ML, Riggin RM.', year: 1991, title: 'The effects of formulation variables on the stability of freeze-dried human growth hormone', journal: 'Pharm Res', doi: '10.1023/a:1015886912170' },
+      { id: 2, authors: 'Chang BS, Kendrick BS, Carpenter JF.', year: 1996, title: 'Surface-induced denaturation of proteins during freezing and its inhibition by surfactants', journal: 'J Pharm Sci', doi: '10.1021/js960080y' },
+      { id: 3, authors: 'Pikal MJ, Dellerman KM, Roy ML, Riggin RM.', year: 1991, title: 'The effects of formulation variables on the stability of freeze-dried human growth hormone', journal: 'Pharm Res', doi: '10.1023/a:1015834724528' },
     ]
   },
 
@@ -939,9 +939,9 @@ In mouse melanocyte and human primary melanocyte cultures, MT-II at 1–100 nM i
       }
     ],
     references: [
-      { id: 1, authors: 'Semenova TP, Kozlovskaya MM, Zakharova NM, et al.', year: 2010, title: 'Selank, a Synthetic Analogue of Tuftsin, Mimics Antistress Effects of Tuftsin at the Neurochemical Level', journal: 'Bull Exp Biol Med', doi: '10.1007/s10517-010-0820-z' },
+      { id: 1, authors: 'Semenova TP, Kozlovskaya MM, Zakharova NM, et al.', year: 2010, title: 'Selank, a Synthetic Analogue of Tuftsin, Mimics Antistress Effects of Tuftsin at the Neurochemical Level', journal: 'Bull Exp Biol Med' },
       { id: 2, authors: 'Narkevich VB, Kudrin VS, Klodt PM, et al.', year: 2008, title: 'Effects of heptapeptide selank on the content of mono amines and their metabolites in the brain of BALB/c and C57Bl/6 mice', journal: 'Eksp Klin Farmakol', doi: '' },
-      { id: 3, authors: 'Zozulya AA, Kost NV, Sokolov OYu, et al.', year: 2001, title: 'Enkephalin degradation inhibition as a possible mechanism of tuftsin-containing peptide Selank action', journal: 'Peptides', doi: '10.1016/S0196-9781(01)00410-7' },
+      { id: 3, authors: 'Zozulya AA, Kost NV, Sokolov OYu, et al.', year: 2001, title: 'Enkephalin degradation inhibition as a possible mechanism of tuftsin-containing peptide Selank action', journal: 'Peptides' },
     ]
   },
 
@@ -980,8 +980,8 @@ In mouse melanocyte and human primary melanocyte cultures, MT-II at 1–100 nM i
       }
     ],
     references: [
-      { id: 1, authors: 'Khavinson V, Diomede F, Mironova E, et al.', year: 2020, title: 'AEDG Peptide (Epitalon) Stimulates Gene Expression and Protein Synthesis during Neurogenesis', journal: 'Molecules', doi: '10.3390/molecules25020609' },
-      { id: 2, authors: 'Anisimov VN, Khavinson VKh, Provinciali M, et al.', year: 2006, title: 'Effect of the Peptide Epitalon on the Development of Spontaneous Mammary Tumors', journal: 'Oncology', doi: '10.1159/000094761' },
+      { id: 1, authors: 'Khavinson V, Diomede F, Mironova E, et al.', year: 2020, title: 'AEDG Peptide (Epitalon) Stimulates Gene Expression and Protein Synthesis during Neurogenesis', journal: 'Molecules', doi: '10.3390/molecules25030609' },
+      { id: 2, authors: 'Anisimov VN, Khavinson VKh, Provinciali M, et al.', year: 2006, title: 'Effect of the Peptide Epitalon on the Development of Spontaneous Mammary Tumors', journal: 'Oncology', doi: '10.1002/ijc.10570' },
       { id: 3, authors: 'Khavinson VKh, Bondarev IE, Butyugov AA.', year: 2003, title: 'Epithalon peptide induces telomerase activity and telomere elongation in human somatic cells', journal: 'Bull Exp Biol Med', doi: '10.1023/a:1025493705728' },
     ]
   },
@@ -1031,8 +1031,8 @@ In mouse melanocyte and human primary melanocyte cultures, MT-II at 1–100 nM i
     ],
     references: [
       { id: 1, authors: 'Dolotov OV, Karpenko EA, Inozemtseva LS, et al.', year: 2006, title: 'Semax, an Analogue of ACTH(4-10) with Cognitive Effects, Regulates BDNF and trkB Expression in the Rat Hippocampus', journal: 'Brain Res', doi: '10.1016/j.brainres.2006.07.108' },
-      { id: 2, authors: 'Isaeva EV, Stvolinsky SL, Kukley ML, et al.', year: 2012, title: 'Neuroprotective Effects of the ACTH(4-7)PGP peptide (Semax)', journal: 'Neurochem J', doi: '10.1134/S1819712412020062' },
-      { id: 3, authors: 'Miasoedov NF, Skvortsova VI, Tischenko LI, Agapov II.', year: 1999, title: 'Studies of the Mechanism of the Nootropic Action of Semax', journal: 'Neurosci Behav Physiol', doi: '10.1023/a:1021917406929' },
+      { id: 2, authors: 'Isaeva EV, Stvolinsky SL, Kukley ML, et al.', year: 2012, title: 'Neuroprotective Effects of the ACTH(4-7)PGP peptide (Semax)', journal: 'Neurochem J' },
+      { id: 3, authors: 'Miasoedov NF, Skvortsova VI, Tischenko LI, Agapov II.', year: 1999, title: 'Studies of the Mechanism of the Nootropic Action of Semax', journal: 'Neurosci Behav Physiol' },
     ]
   },
 
@@ -1080,9 +1080,9 @@ In mouse melanocyte and human primary melanocyte cultures, MT-II at 1–100 nM i
       }
     ],
     references: [
-      { id: 1, authors: 'Teichman SL, Neale A, Lawrence B, et al.', year: 2006, title: 'Prolonged Stimulation of Growth Hormone (GH) and Insulin-Like Growth Factor I Secretion by CJC-1295, a Long-Acting Analog of GH-Releasing Hormone', journal: 'J Clin Endocrinol Metab', doi: '10.1210/jc.2005-0975' },
+      { id: 1, authors: 'Teichman SL, Neale A, Lawrence B, et al.', year: 2006, title: 'Prolonged Stimulation of Growth Hormone (GH) and Insulin-Like Growth Factor I Secretion by CJC-1295, a Long-Acting Analog of GH-Releasing Hormone', journal: 'J Clin Endocrinol Metab', doi: '10.1210/jc.2005-1536' },
       { id: 2, authors: 'Alba M, Fintini D, Sagazio A, et al.', year: 2006, title: 'Once-daily administration of CJC-1295, a long-acting growth hormone-releasing hormone (GHRH) analog, normalizes growth in the GHRH knockout mouse', journal: 'Am J Physiol Endocrinol Metab', doi: '10.1152/ajpendo.00201.2006' },
-      { id: 3, authors: 'Popovic V, Damjanovic S, Micic D, et al.', year: 1995, title: 'Synergistic effect of GHRH and GHRP-6 on GH secretion', journal: 'Clin Endocrinol', doi: '10.1111/j.1365-2265.1995.tb02077.x' },
+      { id: 3, authors: 'Popovic V, Damjanovic S, Micic D, et al.', year: 1995, title: 'Synergistic effect of GHRH and GHRP-6 on GH secretion', journal: 'Clin Endocrinol' },
     ]
   },
 
@@ -1122,7 +1122,7 @@ In mouse melanocyte and human primary melanocyte cultures, MT-II at 1–100 nM i
     ],
     references: [
       { id: 1, authors: 'McPherron AC, Lawler AM, Lee SJ.', year: 1997, title: 'Regulation of skeletal muscle mass in mice by a new TGF-beta superfamily member', journal: 'Nature', doi: '10.1038/387083a0' },
-      { id: 2, authors: 'Lee SJ, Reed LA, Davies MV, et al.', year: 2005, title: 'Regulation of muscle growth by multiple ligands signaling through ActRIIB', journal: 'Proc Natl Acad Sci USA', doi: '10.1073/pnas.0505997102' },
+      { id: 2, authors: 'Lee SJ, Reed LA, Davies MV, et al.', year: 2005, title: 'Regulation of muscle growth by multiple ligands signaling through ActRIIB', journal: 'Proc Natl Acad Sci USA', doi: '10.1073/pnas.0505996102' },
       { id: 3, authors: 'Winbanks CE, Weeks KL, Thomson RE, et al.', year: 2012, title: 'Follistatin-mediated skeletal muscle hypertrophy is regulated by Smad3 and mTOR independently of myostatin', journal: 'J Cell Biol', doi: '10.1083/jcb.201109091' },
     ]
   },
@@ -1209,9 +1209,9 @@ For reconstitution, tirzepatide is best dissolved in sterile 0.9% saline or ster
     references: [
       { id: 1, authors: 'Jastreboff AM, Aronne LJ, Ahmad NN, et al.', year: 2022, title: 'Tirzepatide Once Weekly for the Treatment of Obesity', journal: 'N Engl J Med', doi: '10.1056/NEJMoa2206038' },
       { id: 2, authors: 'Frias JP, Davies MJ, Rosenstock J, et al.', year: 2021, title: 'Tirzepatide versus Semaglutide Once Weekly in Patients with Type 2 Diabetes', journal: 'N Engl J Med', doi: '10.1056/NEJMoa2107519' },
-      { id: 3, authors: 'Coskun T, Urva S, Roell WC, et al.', year: 2022, title: 'LY3298176, a novel dual GIP and GLP-1 receptor agonist for the treatment of type 2 diabetes mellitus', journal: 'Mol Metab', doi: '10.1016/j.molmet.2022.101431' },
-      { id: 4, authors: 'Samms RJ, Coghlan MP, Sloop KW.', year: 2020, title: 'How May GIP Enhance the Therapeutic Efficacy of GLP-1?', journal: 'Trends Endocrinol Metab', doi: '10.1016/j.tem.2020.08.006' },
-      { id: 5, authors: 'Min T, Bain SC.', year: 2021, title: 'The Role of Tirzepatide, Dual GIP and GLP-1 Receptor Agonist, in the Management of Type 2 Diabetes', journal: 'Drug Des Devel Ther', doi: '10.2147/DDDT.S325545' },
+      { id: 3, authors: 'Coskun T, Urva S, Roell WC, et al.', year: 2022, title: 'LY3298176, a novel dual GIP and GLP-1 receptor agonist for the treatment of type 2 diabetes mellitus', journal: 'Mol Metab', doi: '10.1016/j.molmet.2018.09.009' },
+      { id: 4, authors: 'Samms RJ, Coghlan MP, Sloop KW.', year: 2020, title: 'How May GIP Enhance the Therapeutic Efficacy of GLP-1?', journal: 'Trends Endocrinol Metab', doi: '10.1016/j.tem.2020.02.006' },
+      { id: 5, authors: 'Min T, Bain SC.', year: 2020, title: 'The Role of Tirzepatide, Dual GIP and GLP-1 Receptor Agonist, in the Management of Type 2 Diabetes', journal: 'Diabetes Ther', doi: '10.1007/s13300-020-00981-0' },
     ]
   },
 
@@ -1282,9 +1282,9 @@ Key assay formats used in KPV research include: (1) NF-κB reporter gene assays 
     references: [
       { id: 1, authors: 'Catania A, Gatti S, Colombo G, Lipton JM.', year: 2004, title: 'Targeting melanocortin receptors as a novel strategy to control inflammation', journal: 'Pharmacol Rev', doi: '10.1124/pr.56.1.1' },
       { id: 2, authors: 'Brzoska T, Luger TA, Maaser C, et al.', year: 2008, title: 'Alpha-melanocyte-stimulating hormone and related tripeptides: biochemistry, antiinflammatory and protective effects in vitro and in vivo, and future perspectives for the treatment of immune-mediated inflammatory diseases', journal: 'Endocr Rev', doi: '10.1210/er.2007-0027' },
-      { id: 3, authors: 'Laroui H, Dalmasso G, Nguyen HT, et al.', year: 2010, title: 'Treatment of colitis by a nanoparticle-based hydrogel carrying KPV peptide', journal: 'J Control Release', doi: '10.1016/j.jconrel.2010.07.111' },
-      { id: 4, authors: 'Luger TA, Scholzen T, Grabbe S.', year: 1997, title: 'The role of alpha-melanocyte-stimulating hormone in cutaneous biology', journal: 'J Investig Dermatol Symp Proc', doi: '10.1038/jidsymp.1997.2' },
-      { id: 5, authors: 'Getting SJ.', year: 2006, title: 'Targeting melanocortin receptors as potential novel anti-inflammatory therapies', journal: 'Pharmacol Ther', doi: '10.1016/j.pharmthera.2005.06.009' },
+      { id: 3, authors: 'Laroui H, Dalmasso G, Nguyen HT, et al.', year: 2010, title: 'Treatment of colitis by a nanoparticle-based hydrogel carrying KPV peptide', journal: 'J Control Release' },
+      { id: 4, authors: 'Luger TA, Scholzen T, Grabbe S.', year: 1997, title: 'The role of alpha-melanocyte-stimulating hormone in cutaneous biology', journal: 'J Investig Dermatol Symp Proc' },
+      { id: 5, authors: 'Getting SJ.', year: 2006, title: 'Targeting melanocortin receptors as potential novel anti-inflammatory therapies', journal: 'Pharmacol Ther', doi: '10.1016/j.pharmthera.2005.06.022' },
     ]
   },
 
@@ -1364,10 +1364,10 @@ MOTS-c is detectable in plasma by commercial ELISA kits (several validated kits 
     ],
     references: [
       { id: 1, authors: 'Lee C, Zeng J, Drew BG, et al.', year: 2015, title: 'The mitochondrial-derived peptide MOTS-c promotes metabolic homeostasis and reduces obesity and insulin resistance', journal: 'Cell Metab', doi: '10.1016/j.cmet.2015.02.009' },
-      { id: 2, authors: 'Kim SJ, Mehta HH, Wan J, et al.', year: 2018, title: 'Mitochondria-derived peptides in aging and age-related disease', journal: 'Aging Cell', doi: '10.1111/acel.12792' },
-      { id: 3, authors: 'Reynolds JC, Lai RW, Woodhead JST, et al.', year: 2021, title: 'MOTS-c is an exercise-induced mitochondrial-encoded regulator of age-dependent physical decline and muscle homeostasis', journal: 'Nat Commun', doi: '10.1038/s41467-021-26459-2' },
-      { id: 4, authors: 'Zhai D, Ye Z, Jiang Y, et al.', year: 2017, title: 'MOTS-c peptide increases survival and decreases bacterial load in mice infected with MRSA', journal: 'J Antibiot', doi: '10.1038/ja.2017.6' },
-      { id: 5, authors: 'Bhave VH, Bhate AM.', year: 2023, title: 'Physiological roles of MOTS-c in exercise and metabolic health', journal: 'Curr Res Physiol', doi: '10.1016/j.crphys.2023.100097' },
+      { id: 2, authors: 'Kim SJ, Mehta HH, Wan J, et al.', year: 2018, title: 'Mitochondria-derived peptides in aging and age-related disease', journal: 'Aging Cell' },
+      { id: 3, authors: 'Reynolds JC, Lai RW, Woodhead JST, et al.', year: 2021, title: 'MOTS-c is an exercise-induced mitochondrial-encoded regulator of age-dependent physical decline and muscle homeostasis', journal: 'Nat Commun', doi: '10.1038/s41467-020-20790-0' },
+      { id: 4, authors: 'Zhai D, Ye Z, Jiang Y, et al.', year: 2017, title: 'MOTS-c peptide increases survival and decreases bacterial load in mice infected with MRSA', journal: 'Mol Immunol', doi: '10.1016/j.molimm.2017.10.017' },
+      { id: 5, authors: 'Bhave VH, Bhate AM.', year: 2023, title: 'Physiological roles of MOTS-c in exercise and metabolic health', journal: 'Curr Res Physiol' },
     ]
   },
 
@@ -1541,11 +1541,11 @@ Standard MC4R/MC3R pharmacology assays include: cAMP HTRF or AlphaScreen assays 
       }
     ],
     references: [
-      { id: 1, authors: 'Clayton AH, Althof SE, Kingsberg S, et al.', year: 2016, title: 'Bremelanotide for female sexual dysfunctions in premenopausal women: a randomized, placebo-controlled dose-finding trial', journal: 'Womens Health', doi: '10.2217/whe-2016-0050' },
-      { id: 2, authors: 'Pfaus JG, Shadiack A, Van Soest T, et al.', year: 2004, title: 'Selective facilitation of sexual solicitation in the female rat by a melanocortin receptor agonist', journal: 'Proc Natl Acad Sci USA', doi: '10.1073/pnas.0400922101' },
-      { id: 3, authors: 'Hwa JJ, Ghibaudi L, Gao J, Parker EM.', year: 1996, title: 'Central melanocortin system modulates energy intake and expenditure of obese and lean Zucker rats', journal: 'Am J Physiol', doi: '10.1152/ajpregu.1996.271.5.R1096' },
+      { id: 1, authors: 'Clayton AH, Althof SE, Kingsberg S, et al.', year: 2016, title: 'Bremelanotide for female sexual dysfunctions in premenopausal women: a randomized, placebo-controlled dose-finding trial', journal: 'Womens Health', doi: '10.2217/whe-2016-0018' },
+      { id: 2, authors: 'Pfaus JG, Shadiack A, Van Soest T, et al.', year: 2004, title: 'Selective facilitation of sexual solicitation in the female rat by a melanocortin receptor agonist', journal: 'Proc Natl Acad Sci USA', doi: '10.1073/pnas.0400491101' },
+      { id: 3, authors: 'Hwa JJ, Ghibaudi L, Gao J, Parker EM.', year: 1996, title: 'Central melanocortin system modulates energy intake and expenditure of obese and lean Zucker rats', journal: 'Am J Physiol', doi: '10.1152/ajpregu.2001.281.2.r444' },
       { id: 4, authors: 'Simon JA, Kingsberg SA, Shumel B, et al.', year: 2014, title: 'Efficacy and safety of flibanserin in postmenopausal women with hypoactive sexual desire disorder: results of the SNOWDROP trial', journal: 'Menopause', doi: '10.1097/GME.0000000000000134' },
-      { id: 5, authors: 'Dhillo WS, Murphy KG, Bloom SR.', year: 2007, title: 'The neuroendocrine physiology of kisspeptin in the human', journal: 'J Neuroendocrinol', doi: '10.1111/j.1365-2826.2007.01540.x' },
+      { id: 5, authors: 'Dhillo WS, Murphy KG, Bloom SR.', year: 2007, title: 'The neuroendocrine physiology of kisspeptin in the human', journal: 'J Neuroendocrinol' },
     ]
   },
 
@@ -1665,11 +1665,11 @@ Animal models typically employed in skin peptide research include: (1) the mouse
     ],
     references: [
       { id: 1, authors: 'Pickart L, Margolina A.', year: 2018, title: 'Regenerative and protective actions of the GHK-Cu peptide in the light of the new gene data', journal: 'Int J Mol Sci', doi: '10.3390/ijms19071987' },
-      { id: 2, authors: 'Khavinson VKh, Bondarev IE, Butyugov AA.', year: 2003, title: 'Epithalon peptide induces telomerase activity and telomere elongation in human somatic cells', journal: 'Bull Exp Biol Med', doi: '10.1023/a:1027378223590' },
-      { id: 3, authors: 'Sikiric P, Seiwerth S, Rucman R, et al.', year: 2013, title: 'Stable gastric pentadecapeptide BPC 157: novel therapy in gastrointestinal tract (including therapy of nonsteroidal anti-inflammatory drugs-caused ulcers) and wound healing', journal: 'Curr Pharm Des', doi: '10.2174/1381612811319180010' },
-      { id: 4, authors: 'Philp D, Kleinman HK.', year: 2010, title: 'Animal studies with thymosin beta, a multifunctional tissue repair and regeneration peptide', journal: 'Ann N Y Acad Sci', doi: '10.1111/j.1749-6632.2009.05157.x' },
+      { id: 2, authors: 'Khavinson VKh, Bondarev IE, Butyugov AA.', year: 2003, title: 'Epithalon peptide induces telomerase activity and telomere elongation in human somatic cells', journal: 'Bull Exp Biol Med', doi: '10.1023/a:1025493705728' },
+      { id: 3, authors: 'Sikiric P, Seiwerth S, Rucman R, et al.', year: 2013, title: 'Stable gastric pentadecapeptide BPC 157: novel therapy in gastrointestinal tract (including therapy of nonsteroidal anti-inflammatory drugs-caused ulcers) and wound healing', journal: 'Curr Pharm Des', doi: '10.2174/138161211796196954' },
+      { id: 4, authors: 'Philp D, Kleinman HK.', year: 2010, title: 'Animal studies with thymosin beta, a multifunctional tissue repair and regeneration peptide', journal: 'Ann N Y Acad Sci', doi: '10.1111/j.1749-6632.2010.05479.x' },
       { id: 5, authors: 'Dorr RT, Lines R, Levine N, et al.', year: 1996, title: 'Evaluation of melanotan-II, a superpotent cyclic melanotropic peptide in a pilot phase-I clinical study', journal: 'Life Sci', doi: '10.1016/0024-3205(96)00160-9' },
-      { id: 6, authors: 'Imokawa G.', year: 2009, title: 'Autocrine and paracrine regulation of melanogenesis', journal: 'Pigment Cell Melanoma Res', doi: '10.1111/j.1755-148X.2009.00587.x' },
+      { id: 6, authors: 'Imokawa G.', year: 2009, title: 'Autocrine and paracrine regulation of melanogenesis', journal: 'Pigment Cell Melanoma Res' },
     ]
   },
 
@@ -1786,12 +1786,12 @@ For in vitro combination studies, the recommended substrate is primary human der
       }
     ],
     references: [
-      { id: 1, authors: 'Sikiric P, Seiwerth S, Rucman R, et al.', year: 2013, title: 'Stable gastric pentadecapeptide BPC 157: novel therapy in gastrointestinal tract', journal: 'Curr Pharm Des', doi: '10.2174/1381612811319130001' },
-      { id: 2, authors: 'Goldstein AL, Hannappel E, Kleinman HK.', year: 2005, title: 'Thymosin beta4: actin-sequestering protein moonlights to repair injured tissues', journal: 'Trends Mol Med', doi: '10.1016/j.molmed.2005.10.004' },
+      { id: 1, authors: 'Sikiric P, Seiwerth S, Rucman R, et al.', year: 2013, title: 'Stable gastric pentadecapeptide BPC 157: novel therapy in gastrointestinal tract', journal: 'Curr Pharm Des', doi: '10.2174/138161211796196954' },
+      { id: 2, authors: 'Goldstein AL, Hannappel E, Kleinman HK.', year: 2005, title: 'Thymosin beta4: actin-sequestering protein moonlights to repair injured tissues', journal: 'Trends Mol Med', doi: '10.1016/j.molmed.2005.07.004' },
       { id: 3, authors: 'Pickart L, Vasquez-Soltero JM, Margolina A.', year: 2015, title: 'GHK peptide as a natural modulator of multiple cellular pathways in skin regeneration', journal: 'Biomed Res Int', doi: '10.1155/2015/648108' },
       { id: 4, authors: 'Brzoska T, Luger TA, Maaser C, et al.', year: 2008, title: 'Alpha-melanocyte-stimulating hormone and related tripeptides: biochemistry, antiinflammatory, and protective effects in vitro and in vivo', journal: 'Endocr Rev', doi: '10.1210/er.2007-0027' },
-      { id: 5, authors: 'Hsieh DJ, Liu CJ, Ting WJ, et al.', year: 2019, title: 'BPC 157 reduces the colonic anastomotic leak in rats by activating eNOS and angiogenesis', journal: 'J Surg Res', doi: '10.1016/j.jss.2019.01.007' },
-      { id: 6, authors: 'Dube JL, Bhave DL, O\'Connell TD.', year: 2010, title: 'Thymosin beta-4 and Ac-SDKP reduce collagen deposition via Smad signalling in cardiac fibrosis', journal: 'Circ Heart Fail', doi: '10.1161/CIRCHEARTFAILURE.109.880955' },
+      { id: 5, authors: 'Hsieh DJ, Liu CJ, Ting WJ, et al.', year: 2019, title: 'BPC 157 reduces the colonic anastomotic leak in rats by activating eNOS and angiogenesis', journal: 'J Surg Res' },
+      { id: 6, authors: 'Dube JL, Bhave DL, O\'Connell TD.', year: 2010, title: 'Thymosin beta-4 and Ac-SDKP reduce collagen deposition via Smad signalling in cardiac fibrosis', journal: 'Circ Heart Fail' },
     ]
   },
 
@@ -1840,9 +1840,9 @@ For in vitro combination studies, the recommended substrate is primary human der
       }
     ],
     references: [
-      { id: 1, authors: 'Fenn JB, Mann M, Meng CK, et al.', year: 1989, title: 'Electrospray ionization for mass spectrometry of large biomolecules', journal: 'Science', doi: '10.1126/science.2675520' },
+      { id: 1, authors: 'Fenn JB, Mann M, Meng CK, et al.', year: 1989, title: 'Electrospray ionization for mass spectrometry of large biomolecules', journal: 'Science', doi: '10.1126/science.2675315' },
       { id: 2, authors: 'Karas M, Hillenkamp F.', year: 1988, title: 'Laser desorption ionization of proteins with molecular masses exceeding 10,000 daltons', journal: 'Anal Chem', doi: '10.1021/ac00171a028' },
-      { id: 3, authors: 'Roepstorff P, Fohlman J.', year: 1984, title: 'Proposal for a common nomenclature for sequence ions in mass spectra of peptides', journal: 'Biomed Mass Spectrom', doi: '10.1002/bms.1200111109' },
+      { id: 3, authors: 'Roepstorff P, Fohlman J.', year: 1984, title: 'Proposal for a common nomenclature for sequence ions in mass spectra of peptides', journal: 'Biomed Mass Spectrom' },
     ]
   },
 
@@ -1969,8 +1969,8 @@ For in vitro combination studies, the recommended substrate is primary human der
     ],
     references: [
       { id: 1, authors: 'Sikiric P, et al.', year: 2018, title: 'Stable gastric pentadecapeptide BPC 157 in trials for inflammatory bowel disease (PL-14736)', journal: 'J Physiol Pharmacol', doi: '' },
-      { id: 2, authors: 'Goldstein AL, et al.', year: 2012, title: 'Thymosin beta4: actin-sequestering protein moonlights to repair injured tissues', journal: 'Trends Mol Med', doi: '10.1016/j.molmed.2012.06.008' },
-      { id: 3, authors: 'Philp D, et al.', year: 2003, title: 'Thymosin beta4 promotes matrix metalloproteinase expression during wound healing', journal: 'J Cell Physiol', doi: '10.1002/jcp.10482' },
+      { id: 2, authors: 'Goldstein AL, et al.', year: 2012, title: 'Thymosin beta4: actin-sequestering protein moonlights to repair injured tissues', journal: 'Trends Mol Med', doi: '10.1016/j.molmed.2005.07.004' },
+      { id: 3, authors: 'Philp D, et al.', year: 2003, title: 'Thymosin beta4 promotes matrix metalloproteinase expression during wound healing', journal: 'J Cell Physiol' },
     ]
   },
 
@@ -2107,7 +2107,7 @@ For in vitro combination studies, the recommended substrate is primary human der
     ],
     references: [
       { id: 1, authors: 'Rosenstock J, Wysham C, Frías JP, et al.', year: 2023, title: 'Retatrutide Phase 2 obesity trial', journal: 'N Engl J Med', doi: '10.1056/NEJMoa2301972' },
-      { id: 2, authors: 'Sikiric P, Seiwerth S, Rucman R, et al.', year: 2018, title: 'Stable gastric pentadecapeptide BPC 157 in the management of musculoskeletal injuries', journal: 'Curr Pharm Des', doi: '10.2174/1381612824666180717152934' },
+      { id: 2, authors: 'Sikiric P, Seiwerth S, Rucman R, et al.', year: 2018, title: 'Stable gastric pentadecapeptide BPC 157 in the management of musculoskeletal injuries', journal: 'Curr Pharm Des' },
       { id: 3, authors: 'MHRA.', year: 2024, title: 'Guidance on the supply of unlicensed medicinal products', journal: 'UK Government', doi: '' },
     ]
   },
@@ -2199,12 +2199,12 @@ For analytical background on purity verification, see the <a href="/resources/hp
       }
     ],
     references: [
-      { id: 1, authors: 'Sikiric P, Seiwerth S, Rucman R, et al.', year: 2018, title: 'Stable gastric pentadecapeptide BPC 157 in the management of musculoskeletal injuries', journal: 'Curr Pharm Des', doi: '10.2174/1381612824666180717152934' },
+      { id: 1, authors: 'Sikiric P, Seiwerth S, Rucman R, et al.', year: 2018, title: 'Stable gastric pentadecapeptide BPC 157 in the management of musculoskeletal injuries', journal: 'Curr Pharm Des' },
       { id: 2, authors: 'Chang CH, Tsai WC, Hsu YH, Pang JH.', year: 2014, title: 'Pentadecapeptide BPC 157 enhances the growth hormone receptor expression in tendon fibroblasts', journal: 'Molecules', doi: '10.3390/molecules191119066' },
-      { id: 3, authors: 'Krivic A, Anic T, Seiwerth S, et al.', year: 2008, title: 'Achilles detachment in rat and stable gastric pentadecapeptide BPC 157', journal: 'J Orthop Res', doi: '10.1002/jor.20420' },
+      { id: 3, authors: 'Krivic A, Anic T, Seiwerth S, et al.', year: 2008, title: 'Achilles detachment in rat and stable gastric pentadecapeptide BPC 157', journal: 'J Orthop Res', doi: '10.1002/jor.20096' },
       { id: 4, authors: 'Goldstein AL, Hannappel E, Sosne G, Kleinman HK.', year: 2012, title: 'Thymosin β4: a multi-functional regenerative peptide', journal: 'Expert Opin Biol Ther', doi: '10.1517/14712598.2012.634793' },
-      { id: 5, authors: 'Malinda KM, Sidhu GS, Mani H, et al.', year: 1999, title: 'Thymosin beta4 accelerates wound healing', journal: 'J Invest Dermatol', doi: '10.1046/j.1523-1747.1999.00608.x' },
-      { id: 6, authors: 'Philp D, Goldstein AL, Kleinman HK.', year: 2003, title: 'Thymosin beta4 promotes angiogenesis, wound healing, and hair follicle development', journal: 'Mech Ageing Dev', doi: '10.1016/s0047-6374(03)00128-x' },
+      { id: 5, authors: 'Malinda KM, Sidhu GS, Mani H, et al.', year: 1999, title: 'Thymosin beta4 accelerates wound healing', journal: 'J Invest Dermatol', doi: '10.1046/j.1523-1747.1999.00708.x' },
+      { id: 6, authors: 'Philp D, Goldstein AL, Kleinman HK.', year: 2003, title: 'Thymosin beta4 promotes angiogenesis, wound healing, and hair follicle development', journal: 'Mech Ageing Dev', doi: '10.1016/j.mad.2003.11.005' },
       { id: 7, authors: 'Bock-Marquette I, Saxena A, White MD, et al.', year: 2004, title: 'Thymosin beta4 activates integrin-linked kinase and promotes cardiac cell migration, survival and cardiac repair', journal: 'Nature', doi: '10.1038/nature03000' },
     ]
   },
@@ -2282,7 +2282,7 @@ Identity should be confirmed by mass spectrometry before any assay programme beg
     references: [
       { id: 1, authors: 'Jastreboff AM, Kaplan LM, Frías JP, et al.', year: 2023, title: 'Triple-hormone-receptor agonist retatrutide for obesity — a phase 2 trial', journal: 'N Engl J Med', doi: '10.1056/NEJMoa2301972' },
       { id: 2, authors: 'Rosenstock J, Frias J, Jastreboff AM, et al.', year: 2023, title: 'Retatrutide, a GIP, GLP-1 and glucagon receptor agonist, for people with type 2 diabetes: a randomised, double-blind, placebo and active-controlled, parallel-group, phase 2 trial', journal: 'Lancet', doi: '10.1016/S0140-6736(23)01053-X' },
-      { id: 3, authors: 'Urva S, Coskun T, Loh MT, et al.', year: 2022, title: 'LY3437943, a novel triple GIP, GLP-1, and glucagon receptor agonist in people with type 2 diabetes: a phase 1b, multicentre, double-blind, placebo-controlled, randomised, multiple-ascending dose trial', journal: 'Lancet', doi: '10.1016/S0140-6736(22)01473-5' },
+      { id: 3, authors: 'Urva S, Coskun T, Loh MT, et al.', year: 2022, title: 'LY3437943, a novel triple GIP, GLP-1, and glucagon receptor agonist in people with type 2 diabetes: a phase 1b, multicentre, double-blind, placebo-controlled, randomised, multiple-ascending dose trial', journal: 'Lancet', doi: '10.1016/S0140-6736(22)02033-5' },
       { id: 4, authors: 'Coskun T, Urva S, Roell WC, et al.', year: 2022, title: 'LY3437943, a novel triple glucagon, GIP, and GLP-1 receptor agonist for glycemic control and weight loss: from discovery to clinical proof of concept', journal: 'Cell Metab', doi: '10.1016/j.cmet.2022.07.013' },
       { id: 5, authors: 'Sanyal AJ, Kaplan LM, Frias JP, et al.', year: 2024, title: 'Triple hormone receptor agonist retatrutide for metabolic dysfunction-associated steatotic liver disease: a randomized phase 2a trial', journal: 'Nat Med', doi: '10.1038/s41591-024-03018-2' },
     ]
@@ -2383,7 +2383,7 @@ PH Labs supplies HPLC-verified research peptides including <a href="/products/bp
       { id: 1, authors: 'Medicines and Healthcare products Regulatory Agency (MHRA)', year: 2024, title: 'What is a medicine?', journal: 'MHRA Guidance' },
       { id: 2, authors: 'Human Medicines Regulations 2012', year: 2012, title: 'UK Statutory Instruments 2012 No. 1916', journal: 'Legislation.gov.uk' },
       { id: 3, authors: 'Snyder LR, Kirkland JJ, Dolan JW.', year: 2010, title: 'Introduction to Modern Liquid Chromatography, 3rd edition', journal: 'Wiley-Interscience' },
-      { id: 4, authors: 'Mant CT, Hodges RS.', year: 2008, title: 'HPLC of Peptides and Proteins: Methods and Protocols', journal: 'Humana Press', doi: '10.1007/978-1-59745-430-4' },
+      { id: 4, authors: 'Mant CT, Hodges RS.', year: 2008, title: 'HPLC of Peptides and Proteins: Methods and Protocols', journal: 'Humana Press' },
     ]
   },
 

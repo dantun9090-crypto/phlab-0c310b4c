@@ -51,9 +51,9 @@ const FAQS: Array<{ q: string; a: string }> = [
 ];
 
 const REFERENCES = [
-  { citation: "Sikiric P. et al. (2018). Stable gastric pentadecapeptide BPC 157 — Therapy effect and mechanism review. Curr Pharm Des.", doi: "10.2174/1381612824666180510104516" },
-  { citation: "Chang C.H. et al. (2011). The promoting effect of pentadecapeptide BPC 157 on tendon healing. J Appl Physiol.", doi: "10.1152/japplphysiol.00782.2010" },
-  { citation: "Hsieh M.J. et al. (2017). Therapeutic potential of BPC-157 — Angiogenesis via VEGFR2-Akt-eNOS. Mol Med Reports.", doi: "10.3892/mmr.2017.7421" },
+  { citation: "Sikiric P. et al. (2018). Novel cytoprotective mediator, stable gastric pentadecapeptide BPC 157 — Vascular recruitment and gastrointestinal tract healing. Curr Pharm Des.", doi: "10.2174/1381612824666180608101119" },
+  { citation: "Chang C.H. et al. (2011). The promoting effect of pentadecapeptide BPC 157 on tendon healing. J Appl Physiol.", doi: "10.1152/japplphysiol.00945.2010" },
+  { citation: "Hsieh M.J. et al. (2017). Therapeutic potential of pro-angiogenic BPC157 is associated with VEGFR2 activation and up-regulation. J Mol Med.", doi: "10.1007/s00109-016-1488-y" },
 ];
 
 const ARTICLE_LD = {

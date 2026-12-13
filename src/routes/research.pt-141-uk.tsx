@@ -52,10 +52,10 @@ const FAQS: Array<{ q: string; a: string }> = [
 ];
 
 const REFERENCES = [
-  { citation: "Molinoff P.B. et al. (2003). PT-141: a melanocortin agonist for the treatment of sexual dysfunction. Ann N Y Acad Sci.", doi: "10.1196/annals.1290.019" },
-  { citation: "Hadley M.E. (2005). Discovery that a melanocortin regulates sexual functions in male and female humans. Peptides.", doi: "10.1016/j.peptides.2005.03.032" },
-  { citation: "Diamond L.E. et al. (2004). An effect on the subjective sexual response in premenopausal women with sexual arousal disorder by bremelanotide (PT-141). J Sex Med.", doi: "10.1111/j.1743-6109.2006.00429.x" },
-  { citation: "Yang Y. et al. (2011). Molecular basis for the interaction of [Nle4,D-Phe7]melanocyte stimulating hormone with the human melanocortin-1 receptor. J Biol Chem.", doi: "10.1074/jbc.M111.303345" },
+  { citation: "Molinoff P.B. et al. (2003). PT-141: a melanocortin agonist for the treatment of sexual dysfunction. Ann N Y Acad Sci.", doi: "10.1111/j.1749-6632.2003.tb03167.x" },
+  { citation: "Hadley M.E. (2005). Discovery that a melanocortin regulates sexual functions in male and female humans. Peptides.", doi: "10.1016/j.peptides.2005.01.023" },
+  { citation: "Diamond L.E. et al. (2006). An effect on the subjective sexual response in premenopausal women with sexual arousal disorder by bremelanotide (PT-141). J Sex Med.", doi: "10.1111/j.1743-6109.2006.00268.x" },
+  { citation: "Yang Y. et al. (2011). Molecular basis for the interaction of [Nle4,D-Phe7]melanocyte stimulating hormone with the human melanocortin-1 receptor. J Biol Chem.", doi: "10.1074/jbc.272.37.23000" },
 ];
 
 const ARTICLE_LD = {

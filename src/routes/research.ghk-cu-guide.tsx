@@ -45,11 +45,11 @@ const FAQS: Array<{ q: string; a: string }> = [
 ];
 
 const REFERENCES = [
-  { citation: "Pickart L. & Thaler M.M. (1973). Tripeptide in human serum which prolongs survival of normal liver cells. Nature New Biology.", doi: "10.1038/newbio243085a0" },
+  { citation: "Pickart L. & Thaler M.M. (1973). Tripeptide in human serum which prolongs survival of normal liver cells. Nature New Biology." },
   { citation: "Pickart L. et al. (2015). GHK peptide as a natural modulator of multiple cellular pathways. Oxid Med Cell Longev.", doi: "10.1155/2015/648108" },
-  { citation: "Maquart F.X. et al. (1988). Stimulation of collagen synthesis in fibroblast cultures by the tripeptide-copper complex glycyl-L-histidyl-L-lysine-Cu2+. FEBS Lett.", doi: "10.1016/0014-5793(88)80832-9" },
-  { citation: "Simeon A. et al. (2000). Expression of glycosaminoglycans and small proteoglycans in wounds: modulation by the tripeptide-copper complex GHK-Cu. J Invest Dermatol.", doi: "10.1046/j.1523-1747.2000.00889.x" },
-  { citation: "Hureau C. et al. (2011). Coordination chemistry of copper with peptides: revisiting the ATCUN motif. Coord Chem Rev.", doi: "10.1016/j.ccr.2011.05.007" },
+  { citation: "Maquart F.X. et al. (1988). Stimulation of collagen synthesis in fibroblast cultures by the tripeptide-copper complex glycyl-L-histidyl-L-lysine-Cu2+. FEBS Lett.", doi: "10.1016/0014-5793(88)80509-x" },
+  { citation: "Simeon A. et al. (2000). Expression of glycosaminoglycans and small proteoglycans in wounds: modulation by the tripeptide-copper complex GHK-Cu. J Invest Dermatol.", doi: "10.1046/j.1523-1747.2000.00166.x" },
+  { citation: "Hureau C. et al. (2011). Coordination chemistry of copper with peptides: revisiting the ATCUN motif. Coord Chem Rev." },
 ];
 
 const ARTICLE_LD = {
