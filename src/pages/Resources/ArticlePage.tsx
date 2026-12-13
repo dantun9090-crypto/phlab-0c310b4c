@@ -434,7 +434,7 @@ export default function ArticlePage() {
               <Clock className="w-3.5 h-3.5" />
               {article.readTime} min read
             </span>
-            <span className="text-xs" style={{ color: '#2e4e70' }}>{formatDate(article.publishDate)}</span>
+            <time className="text-xs" style={{ color: '#2e4e70' }} dateTime={article.publishDate}>{formatDate(article.publishDate)}</time>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold mb-3 leading-tight" style={{ color: '#eef4ff', letterSpacing: '-0.02em' }}>
             {article.title}
