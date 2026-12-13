@@ -65,6 +65,16 @@ const HASHED_STATIC_ASSET_RE = /(?:^|\/)[^/?#]+(?:[-._][a-f0-9]{8,}|-[A-Za-z0-9_
 // intervals; staleness is bounded by the build-id probe, not the TTL.
 // ═══════════════════════════════════════════════════════════════════════════════
 const HTML_EDGE_TTL_S = 3600; // 1h entry TTL for cached HTML shells
+// Evergreen editorial routes (/research, /resources, /compare): content only
+// changes via deploys and the per-HIT build-id probe evicts stale entries, so
+// a 24h entry TTL is staleness-safe. These pages are visited too rarely for a
+// 1h TTL to ever stay warm — every real visit was paying cold origin TTFB
+// (Ahrefs "Slow page" 13.12.2026: 1.9-6.8s cold vs 50-330ms warm).
+const HTML_EDGE_TTL_EVERGREEN_S = 86400; // 24h for evergreen content routes
+const EVERGREEN_CONTENT_ROUTE_RE = /^\/(?:research|resources|compare)(?:\/|$)/;
+function htmlEdgeTtlFor(path) {
+  return EVERGREEN_CONTENT_ROUTE_RE.test(path) ? HTML_EDGE_TTL_EVERGREEN_S : HTML_EDGE_TTL_S;
+}
 const WARM_SKIP_PREFIXES = [
   "/admin", "/auth", "/login", "/logout", "/account",
   "/cart", "/checkout", "/payment", "/register", "/api/", "/downloads/",
@@ -708,7 +718,7 @@ async function serveWithEdgePopulate(cache, url, path, wEligible, out, ctx) {
             n === "pragma" || n === "expires" || n === "content-length") return;
         snapshotHeaders.set(name, value);
       });
-      snapshotHeaders.set("Cache-Control", "public, max-age=" + HTML_EDGE_TTL_S);
+      snapshotHeaders.set("Cache-Control", "public, max-age=" + htmlEdgeTtlFor(path));
       const cacheKey = edgeHtmlCacheKey(url);
       const snapshot = new Response(buf, {
         status: out.status,
@@ -1335,7 +1345,7 @@ export default {
                   n === "pragma" || n === "expires" || n === "content-length") return;
               snapshotHeaders.set(name, value);
             });
-            snapshotHeaders.set("Cache-Control", "public, max-age=" + HTML_EDGE_TTL_S);
+            snapshotHeaders.set("Cache-Control", "public, max-age=" + htmlEdgeTtlFor(path));
             if (buildId) {
               snapshotHeaders.set("x-build-id", buildId);
               snapshotHeaders.set("x-phl-build-id", buildId);
