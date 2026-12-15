@@ -120,7 +120,6 @@ export async function subscribeEmails(emails: { email: string; source: string }[
               attributes: {
                 email: e.email,
                 subscriptions: { email: { marketing: { consent: "SUBSCRIBED" } } },
-                properties: { signup_source: e.source },
               },
             })),
           },

@@ -159,6 +159,7 @@ function KlaviyoPanel() {
           </p>
         )}
         <p className="text-slate-400 text-xs mt-1">Automatic sync runs every day at about 05:15 (London). New subscribers are sent; opt-outs are suppressed in Klaviyo.</p>
+        <p className="text-slate-400 text-xs mt-1">Sign-up sources stay in the subscriber records here; Klaviyo receives email and marketing consent only.</p>
       </div>
       <button
         onClick={sync}
