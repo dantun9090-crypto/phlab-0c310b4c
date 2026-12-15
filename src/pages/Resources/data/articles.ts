@@ -56,7 +56,7 @@ export const articles: Article[] = [
     relatedSlugs: ['retatrutide-vs-tirzepatide-vs-semaglutide', 'hplc-testing-explained', 'bpc-157-tissue-repair'],
     content: [
       {
-        body: `Retatrutide (LY3437943, Eli Lilly) represents a third generation of incretin-based investigational compounds. Unlike earlier analogues that target a single receptor — or the dual GIP/GLP-1 approach of tirzepatide — retatrutide simultaneously engages three complementary pathways: the glucose-dependent insulinotropic polypeptide receptor (GIPR), the glucagon-like peptide-1 receptor (GLP-1R), and the glucagon receptor (GCGR). This triagonism is designed to create additive and potentially synergistic metabolic effects that exceed what any single pathway can achieve alone. <strong><a href="/vip" style="color: #10b981; text-decoration: underline; font-weight: 700;">Buy research-grade Retatrutide (≥99% HPLC)</a></strong>.`
+        body: `Retatrutide (LY3437943, Eli Lilly) represents a third generation of incretin-based investigational compounds. Unlike earlier analogues that target a single receptor — or the dual GIP/GLP-1 approach of tirzepatide — retatrutide simultaneously engages three complementary pathways: the glucose-dependent insulinotropic polypeptide receptor (GIPR), the glucagon-like peptide-1 receptor (GLP-1R), and the glucagon receptor (GCGR). This triagonism is designed to create additive and potentially synergistic metabolic effects that exceed what any single pathway can achieve alone. <strong><a href="/login" style="color: #10b981; text-decoration: underline; font-weight: 700;">Buy research-grade Retatrutide (≥99% HPLC)</a></strong>.`
       },
       {
         heading: 'Receptor Pharmacology and Molecular Mechanism',
@@ -413,7 +413,7 @@ Corneal wound healing has emerged as one of the most reproducible applications: 
     relatedSlugs: ['what-is-retatrutide', 'hplc-testing-explained', 'peptide-storage-reconstitution'],
     content: [
       {
-        body: `The past decade has seen a dramatic expansion in the number and complexity of incretin-based research compounds. From the first-generation GLP-1 receptor mono-agonists to the novel triple-agonist class, each successive compound incorporates additional receptor targets in an attempt to produce greater metabolic benefit. Understanding the mechanistic distinctions between semaglutide (mono-agonist), tirzepatide (dual-agonist), and retatrutide (triple-agonist) is essential for researchers designing experiments in the metabolic biology space. <strong>Buy research-grade: Semaglutide | <a href="/vip" style="color: #10b981; text-decoration: underline; font-weight: 700;">Tirzepatide</a> | <a href="/vip" style="color: #10b981; text-decoration: underline; font-weight: 700;">Retatrutide</a></strong>.`
+        body: `The past decade has seen a dramatic expansion in the number and complexity of incretin-based research compounds. From the first-generation GLP-1 receptor mono-agonists to the novel triple-agonist class, each successive compound incorporates additional receptor targets in an attempt to produce greater metabolic benefit. Understanding the mechanistic distinctions between semaglutide (mono-agonist), tirzepatide (dual-agonist), and retatrutide (triple-agonist) is essential for researchers designing experiments in the metabolic biology space. <strong>Buy research-grade: Semaglutide | <a href="/login" style="color: #10b981; text-decoration: underline; font-weight: 700;">Tirzepatide</a> | <a href="/login" style="color: #10b981; text-decoration: underline; font-weight: 700;">Retatrutide</a></strong>.`
       },
       {
         heading: 'Structural and Pharmacological Overview',
@@ -2068,8 +2068,8 @@ For in vitro combination studies, the recommended substrate is primary human der
         table: {
           headers: ['Peptide', 'Primary UK Research Use', 'Typical Pack Size', 'Product Page'],
           rows: [
-            ['Retatrutide', 'Triple GLP-1/GIP/Glucagon metabolic research', '10 mg / 20 mg', '/vip'],
-            ['Tirzepatide', 'Dual GLP-1/GIP incretin research', '10 mg / 30 mg', '/vip'],
+            ['Retatrutide', 'Triple GLP-1/GIP/Glucagon metabolic research', '10 mg / 20 mg', 'Sign in'],
+            ['Tirzepatide', 'Dual GLP-1/GIP incretin research', '10 mg / 30 mg', 'Sign in'],
             ['Semaglutide', 'GLP-1 mono-agonist reference standard', '5 mg / 10 mg', '/products'],
             ['BPC-157', 'Tissue repair, angiogenesis, gastroprotection', '5 mg / 10 mg', '/products/bpc-157'],
             ['TB-500', 'Actin sequestration, cell migration, wound healing', '5 mg / 10 mg', '/products/tb-500-thymosin-beta-4'],
@@ -2078,7 +2078,7 @@ For in vitro combination studies, the recommended substrate is primary human der
       },
       {
         heading: 'Retatrutide UK: The Highest-Demand Frontier Compound',
-        body: `<a href="/vip" style="color: #10b981; text-decoration: underline;"><strong>Retatrutide</strong></a> is currently the single most-searched research peptide in the UK, driven by Phase 2 data showing −24.2% body weight reduction at 48 weeks (Rosenstock et al., 2023). Its triple receptor architecture — simultaneous GLP-1, GIP, and glucagon receptor activation — makes it a unique tool for dissecting metabolic pathway contributions. UK ordering volumes for retatrutide have grown roughly 4× year-on-year as British metabolic research groups expand triagonist work.`
+        body: `<a href="/login" style="color: #10b981; text-decoration: underline;"><strong>Retatrutide</strong></a> is currently the single most-searched research peptide in the UK, driven by Phase 2 data showing −24.2% body weight reduction at 48 weeks (Rosenstock et al., 2023). Its triple receptor architecture — simultaneous GLP-1, GIP, and glucagon receptor activation — makes it a unique tool for dissecting metabolic pathway contributions. UK ordering volumes for retatrutide have grown roughly 4× year-on-year as British metabolic research groups expand triagonist work.`
       },
       {
         heading: 'BPC-157 UK: The Tissue-Repair Workhorse',
@@ -2086,7 +2086,7 @@ For in vitro combination studies, the recommended substrate is primary human der
       },
       {
         heading: 'Tirzepatide and Semaglutide: The GLP-1 Reference Standards',
-        body: `For UK metabolic research, <a href="/vip" style="color: #10b981; text-decoration: underline;"><strong>Tirzepatide</strong></a> (dual GLP-1/GIP) and <strong>Semaglutide</strong> (GLP-1 mono-agonist) remain the comparator reference standards against which newer compounds are benchmarked. A direct mechanistic comparison is available in <a href="/resources/retatrutide-vs-tirzepatide-vs-semaglutide" style="color: #10b981; text-decoration: underline;">Retatrutide vs Tirzepatide vs Semaglutide</a>.`
+        body: `For UK metabolic research, <a href="/login" style="color: #10b981; text-decoration: underline;"><strong>Tirzepatide</strong></a> (dual GLP-1/GIP) and <strong>Semaglutide</strong> (GLP-1 mono-agonist) remain the comparator reference standards against which newer compounds are benchmarked. A direct mechanistic comparison is available in <a href="/resources/retatrutide-vs-tirzepatide-vs-semaglutide" style="color: #10b981; text-decoration: underline;">Retatrutide vs Tirzepatide vs Semaglutide</a>.`
       },
       {
         heading: 'What a Real UK CoA Should Show',
@@ -2102,7 +2102,7 @@ For in vitro combination studies, the recommended substrate is primary human der
       },
       {
         heading: 'Where to Buy Research Peptides UK',
-        body: `PH Labs is a UK-based research peptide supplier dispatching from a domestic warehouse with next-day Royal Mail Tracked 24 and DPD options. Every order ships with a batch-specific HPLC ≥99% purity certificate, cold-pack insulation, and full technical documentation. <a href="/products" style="color: #10b981; text-decoration: underline; font-weight: 700;">Browse the full UK research peptide catalogue</a> or jump directly to the most-ordered compounds: <a href="/vip" style="color: #10b981; text-decoration: underline;">Retatrutide</a>, <a href="/vip" style="color: #10b981; text-decoration: underline;">Tirzepatide</a>, Semaglutide, <a href="/products/bpc-157" style="color: #10b981; text-decoration: underline;">BPC-157</a>, <a href="/products/tb-500-thymosin-beta-4" style="color: #10b981; text-decoration: underline;">TB-500</a>. For analytical background, see our <a href="/lab-reports" style="color: #10b981; text-decoration: underline;">Lab Reports</a> archive and the <a href="/quality-control" style="color: #10b981; text-decoration: underline;">Quality Control</a> overview.`
+        body: `PH Labs is a UK-based research peptide supplier dispatching from a domestic warehouse with next-day Royal Mail Tracked 24 and DPD options. Every order ships with a batch-specific HPLC ≥99% purity certificate, cold-pack insulation, and full technical documentation. <a href="/products" style="color: #10b981; text-decoration: underline; font-weight: 700;">Browse the full UK research peptide catalogue</a> or jump directly to the most-ordered compounds: <a href="/login" style="color: #10b981; text-decoration: underline;">Retatrutide</a>, <a href="/login" style="color: #10b981; text-decoration: underline;">Tirzepatide</a>, Semaglutide, <a href="/products/bpc-157" style="color: #10b981; text-decoration: underline;">BPC-157</a>, <a href="/products/tb-500-thymosin-beta-4" style="color: #10b981; text-decoration: underline;">TB-500</a>. For analytical background, see our <a href="/lab-reports" style="color: #10b981; text-decoration: underline;">Lab Reports</a> archive and the <a href="/quality-control" style="color: #10b981; text-decoration: underline;">Quality Control</a> overview.`
       }
     ],
     references: [
@@ -2223,7 +2223,7 @@ For analytical background on purity verification, see the <a href="/resources/hp
     relatedSlugs: ['what-is-retatrutide', 'retatrutide-vs-tirzepatide-vs-semaglutide', 'tirzepatide-dual-agonist-research', 'peptide-storage-reconstitution'],
     content: [
       {
-        body: `Retatrutide (development code <strong>LY3437943</strong>, Eli Lilly) is one of the most actively investigated peptides in contemporary metabolic research. As a single-molecule triagonist engaging the glucose-dependent insulinotropic polypeptide receptor (GIPR), the glucagon-like peptide-1 receptor (GLP-1R), and the glucagon receptor (GCGR), it sits structurally and pharmacologically beyond the dual-agonist class typified by tirzepatide. This guide is written for UK laboratories sourcing research-grade material and summarises what is currently established in peer-reviewed literature, alongside the handling and analytical considerations relevant to in-vitro work. <strong><a href="/vip" style="color: #10b981; text-decoration: underline; font-weight: 700;">Buy research-grade Retatrutide (≥99% HPLC) in the UK</a></strong>. For Research Use Only. Not for Human Consumption.`
+        body: `Retatrutide (development code <strong>LY3437943</strong>, Eli Lilly) is one of the most actively investigated peptides in contemporary metabolic research. As a single-molecule triagonist engaging the glucose-dependent insulinotropic polypeptide receptor (GIPR), the glucagon-like peptide-1 receptor (GLP-1R), and the glucagon receptor (GCGR), it sits structurally and pharmacologically beyond the dual-agonist class typified by tirzepatide. This guide is written for UK laboratories sourcing research-grade material and summarises what is currently established in peer-reviewed literature, alongside the handling and analytical considerations relevant to in-vitro work. <strong><a href="/login" style="color: #10b981; text-decoration: underline; font-weight: 700;">Buy research-grade Retatrutide (≥99% HPLC) in the UK</a></strong>. For Research Use Only. Not for Human Consumption.`
       },
       {
         heading: 'Molecular Structure and Chemistry',
@@ -2272,7 +2272,7 @@ Identity should be confirmed by mass spectrometry before any assay programme beg
         heading: 'Sourcing Research-Grade Retatrutide in the UK',
         body: `When sourcing retatrutide for in-vitro work in the UK, the key acceptance criteria are independent HPLC purity (typically ≥99%), ESI-MS identity confirmation matching the expected monoisotopic mass, residual moisture below 5% by Karl Fischer, and a stated lyophilisation date. PH Labs supplies retatrutide as a lyophilised research compound with a batch-specific CoA covering these parameters. Material is intended exclusively for laboratory research and is not supplied for human or veterinary use.
 
-<strong><a href="/vip" style="color: #10b981; text-decoration: underline; font-weight: 700;">View Retatrutide research peptide product page</a></strong>. For Research Use Only. Not for Human Consumption.`,
+<strong><a href="/login" style="color: #10b981; text-decoration: underline; font-weight: 700;">View Retatrutide research peptide product page</a></strong>. For Research Use Only. Not for Human Consumption.`,
         callout: {
           type: 'warning',
           text: 'Retatrutide is supplied strictly as a research compound. It is not a medicine, is not approved for human or veterinary use, and must not be administered to humans or animals. Buyers must be 18+ and a bona fide research entity.'
@@ -2503,7 +2503,7 @@ PH Labs supplies HPLC-verified research peptides to UK laboratories, with batch-
     relatedSlugs: ['what-is-retatrutide', 'tirzepatide-dual-agonist-research', 'retatrutide-vs-tirzepatide-vs-semaglutide', 'retatrutide-research-guide'],
     content: [
       {
-        body: `Tirzepatide and retatrutide are the two most-studied next-generation multi-agonist research peptides currently characterised in UK laboratories. Both are long-acting acylated peptides engineered for once-weekly dosing in clinical investigation; both originated from Eli Lilly's incretin programme. The mechanistic distinction is simple to state and consequential in research models: <strong>tirzepatide is a dual GLP-1R / GIPR agonist</strong>, while <strong>retatrutide is a triple GLP-1R / GIPR / GCGR agonist</strong>. This article compares the two from a research-pharmacology perspective. <a href="/vip" style="color: #10b981; text-decoration: underline;">Buy research-grade Retatrutide (≥99% HPLC)</a> or <a href="/vip" style="color: #10b981; text-decoration: underline;">Tirzepatide (≥99% HPLC)</a>. For research use only. Not for human consumption.`
+        body: `Tirzepatide and retatrutide are the two most-studied next-generation multi-agonist research peptides currently characterised in UK laboratories. Both are long-acting acylated peptides engineered for once-weekly dosing in clinical investigation; both originated from Eli Lilly's incretin programme. The mechanistic distinction is simple to state and consequential in research models: <strong>tirzepatide is a dual GLP-1R / GIPR agonist</strong>, while <strong>retatrutide is a triple GLP-1R / GIPR / GCGR agonist</strong>. This article compares the two from a research-pharmacology perspective. <a href="/login" style="color: #10b981; text-decoration: underline;">Buy research-grade Retatrutide (≥99% HPLC)</a> or <a href="/login" style="color: #10b981; text-decoration: underline;">Tirzepatide (≥99% HPLC)</a>. For research use only. Not for human consumption.`
       },
       {
         heading: 'Receptor Engagement: Two Pathways vs Three',
