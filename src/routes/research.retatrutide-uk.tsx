@@ -211,7 +211,7 @@ function RetatrutidePillarPage() {
             PH Labs is a UK-based supplier of research peptides for in-vitro work. Every retatrutide lot is QC'd in-house with the protocols above, and each vial ships with a batch-specific Certificate of Analysis.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <a href="/vip" className="rounded-lg bg-emerald-600 px-5 py-3 font-semibold text-white hover:bg-emerald-500">
+            <a href="/login" className="rounded-lg bg-emerald-600 px-5 py-3 font-semibold text-white hover:bg-emerald-500">
               View Retatrutide reference vials →
             </a>
           </div>
