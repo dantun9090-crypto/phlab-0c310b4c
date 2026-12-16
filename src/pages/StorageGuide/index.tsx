@@ -4,7 +4,7 @@ import { Thermometer, Snowflake, Sun, AlertTriangle, Lightbulb, Clock, Droplets,
 
 export default function StorageGuide() {
   useEffect(() => {
-    document.title = "Peptide Storage Guide UK: Fridge Temps, Reconstitution & Shelf Life (2026)";
+    document.title = "Peptide Storage & Reconstitution Guide UK (2026)";
     const setMeta = (name: string, content: string, prop = false) => {
       const sel = prop ? `meta[property="${name}"]` : `meta[name="${name}"]`;
       let el = document.querySelector(sel) as HTMLMetaElement | null;
@@ -15,10 +15,10 @@ export default function StorageGuide() {
       }
       el.setAttribute('content', content);
     };
-    const metaDesc = "How to store research peptides: lyophilised vs reconstituted shelf life, fridge and freezer temperatures, bacteriostatic water handling and safe transport. UK lab best practice, updated for 2026.";
+    const metaDesc = "How to store research peptides: lyophilised vs reconstituted shelf life, fridge and freezer temps, bacteriostatic water handling and safe transport.";
     setMeta('description', metaDesc);
     setMeta('keywords', 'peptide storage guide UK, how to store research peptides, peptide reconstitution, BPC-157 storage, TB-500 storage, GLP-1 peptide storage, peptide shelf life, lyophilised peptide handling');
-    setMeta('og:title', "Peptide Storage Guide UK: Fridge Temps, Reconstitution & Shelf Life (2026)", true);
+    setMeta('og:title', "Peptide Storage & Reconstitution Guide UK (2026)", true);
     setMeta('og:description', metaDesc, true);
     setMeta('og:url', 'https://phlabs.co.uk/storage-guide', true);
     const canonical = document.querySelector('link[rel="canonical"]');
