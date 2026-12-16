@@ -206,8 +206,8 @@ export function metaForPath(splat: string): PageMeta {
       ogType: "website",
     },
     "storage-guide": {
-      title: "Peptide Storage Guide UK: Fridge Temps, Reconstitution & Shelf Life (2026)",
-      description: "How to store research peptides: lyophilised vs reconstituted shelf life, fridge and freezer temperatures, bacteriostatic water handling and safe transport. UK lab best practice, updated for 2026.",
+      title: "Peptide Storage & Reconstitution Guide UK (2026)",
+      description: "How to store research peptides: lyophilised vs reconstituted shelf life, fridge and freezer temps, bacteriostatic water handling and safe transport.",
       ogType: "article",
       exact: true,
     },
