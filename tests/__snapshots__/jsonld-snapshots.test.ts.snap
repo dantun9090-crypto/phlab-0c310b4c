@@ -136,7 +136,7 @@ exports[`Article JSON-LD snapshots > /resources/bpc-157-vs-tb-500-comparison 1`]
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-05-03",
-    "description": "Bpc 157 Vs Tb 500 Comparison: resource notes and references from PH Labs UK.",
+    "description": "BPC-157 vs TB-500 compared: mechanisms, half-life, research applications and key differences side by side. HPLC-verified 99%+ purity, CoA per batch, UK stock.…",
     "headline": "BPC-157 vs TB-500: Which Peptide for Tissue Repair Research? Complete UK Comparison 2025",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -756,7 +756,7 @@ exports[`Article JSON-LD snapshots > /resources/hplc-testing-explained 1`] = `
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-03-05",
-    "description": "What is HPLC testing? How reversed-phase HPLC at 214 nm, peak area % and LC-MS confirm research peptide purity, plus how to check any batch CoA line by line.",
+    "description": "What HPLC purity % really means: reversed-phase at 214 nm, peak area, LC-MS confirmation — plus a line-by-line walkthrough of a real batch CoA so you can…",
     "headline": "HPLC Testing Explained: How Peptide Purity Is Verified",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1624,7 +1624,7 @@ exports[`Article JSON-LD snapshots > /resources/research-peptides-uk 1`] = `
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-05-24",
-    "description": "Research Peptides Uk: resource notes and references from PH Labs UK.",
+    "description": "UK guide to research peptides: how to assess purity (HPLC, LC-MS, CoA), storage, legality for laboratory research and what third-party testing actually…",
     "headline": "Research Peptides UK: The 2026 Sourcing Guide for British Laboratories",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
