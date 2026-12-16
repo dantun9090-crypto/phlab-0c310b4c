@@ -214,7 +214,8 @@
     "happy-dom": "^21.0.4",
     "seroval": "^1.7.5",
     "seroval-plugins": "^1.7.5",
-    "cross-spawn": "^7.1.0"
+    "cross-spawn": "^7.1.0",
+    "semver": "^7.8.6"
   },
   "resolutions": {
     "launch-editor": "^2.14.2",
