@@ -112,8 +112,8 @@ The compound is currently progressing through Phase 3 evaluation (TRIUMPH progra
   {
     slug: 'hplc-testing-explained',
     title: 'HPLC Testing Explained: How Peptide Purity Is Verified',
-    seoTitle: 'HPLC Testing Explained: What Peptide Purity % Really Means',
-    seoDescription: "What is HPLC testing? How reversed-phase HPLC at 214 nm, peak area % and LC-MS confirm research peptide purity, plus how to check any batch CoA line by line.",
+    seoTitle: "HPLC Testing Explained: How to Read Peptide Purity Reports (2026)",
+    seoDescription: "What HPLC purity % really means: reversed-phase at 214 nm, peak area, LC-MS confirmation — plus a line-by-line walkthrough of a real batch CoA so you can verify any peptide report.",
 
     subtitle: 'Understanding reversed-phase HPLC, analytical method development, and how chromatographic data validates research-grade peptide quality',
     category: 'Analytical Chemistry',
@@ -125,7 +125,7 @@ The compound is currently progressing through Phase 3 evaluation (TRIUMPH progra
     content: [
       {
         heading: 'What Is HPLC Testing? (Quick Answer)',
-        body: `<strong>HPLC testing (High-Performance Liquid Chromatography)</strong> is an analytical laboratory technique used to separate, identify, and quantify the components of a mixture. For research peptides, HPLC verifies <strong>purity</strong> (typically reported as peak area % at UV 214 nm) and confirms <strong>identity</strong> by retention time against a reference standard. A result of <strong>≥98% HPLC purity</strong> means at least 98% of the detected material is the target compound, with the remainder being synthesis-related impurities such as truncated sequences or oxidised by-products. All PH Labs research peptides are <a href="/quality-control" style="color: #10b981; text-decoration: underline; font-weight: 700;">tested by reversed-phase HPLC</a> with batch certificates available on request.`
+        body: `<strong>HPLC testing (High-Performance Liquid Chromatography)</strong> is an analytical laboratory technique used to separate, identify, and quantify the components of a mixture. For research peptides, HPLC verifies <strong>purity</strong> (typically reported as peak area % at UV 214 nm) and confirms <strong>identity</strong> by retention time against a reference standard. A result of <strong>≥98% HPLC purity</strong> means at least 98% of the detected material is the target compound, with the remainder being synthesis-related impurities such as truncated sequences or oxidised by-products. All PH Labs research peptides are <a href="/quality-control" style="color: #10b981; text-decoration: underline; font-weight: 700;">tested by reversed-phase HPLC</a> with batch certificates available on request. For related laboratory reference material, see <a href="/lab-reports" style="color: #10b981; text-decoration: underline;">batch CoA lab reports</a>.`
       },
       {
 
@@ -483,7 +483,7 @@ Cardiovascular outcome data are available only for semaglutide (SUSTAIN-6, SELEC
     relatedSlugs: ['what-is-retatrutide', 'hplc-testing-explained', 'bpc-157-tissue-repair'],
     content: [
       {
-        body: `Growth hormone-releasing peptides (GHRPs) are a class of synthetic peptides that bind and activate the growth hormone secretagogue receptor 1a (GHS-R1a) — the same receptor targeted by the endogenous hormone ghrelin. By stimulating GHS-R1a on somatotroph cells of the anterior pituitary, GHRPs promote pulsatile GH release in a dose-dependent manner. The class encompasses several compounds with notably different selectivity profiles: GHRP-6, GHRP-2, hexarelin, and ipamorelin represent the most extensively characterised members.`
+        body: `Growth hormone-releasing peptides (GHRPs) are a class of synthetic peptides that bind and activate the growth hormone secretagogue receptor 1a (GHS-R1a) — the same receptor targeted by the endogenous hormone ghrelin. By stimulating GHS-R1a on somatotroph cells of the anterior pituitary, GHRPs promote pulsatile GH release in a dose-dependent manner. The class encompasses several compounds with notably different selectivity profiles: GHRP-6, GHRP-2, hexarelin, and ipamorelin represent the most extensively characterised members. For related laboratory reference material, see <a href="/resources/bpc-157-vs-tb-500-comparison" style="color: #10b981; text-decoration: underline;">BPC-157 vs TB-500 comparison</a> and <a href="/storage-guide" style="color: #10b981; text-decoration: underline;">peptide storage guide</a>.`
       },
       {
         heading: 'Selectivity Profile of Ipamorelin',
@@ -1914,6 +1914,8 @@ For in vitro combination studies, the recommended substrate is primary human der
   {
     slug: 'bpc-157-vs-tb-500-comparison',
     title: 'BPC-157 vs TB-500: Which Peptide for Tissue Repair Research? Complete UK Comparison 2025',
+    seoTitle: "BPC-157 vs TB-500: Comparative Research Guide (2026) | PH Labs",
+    seoDescription: "BPC-157 vs TB-500 compared: mechanisms, half-life, research applications and key differences side by side. HPLC-verified 99%+ purity, CoA per batch, UK stock. For laboratory research use only.",
     subtitle: 'Head-to-head comparison of BPC-157 (Body Protection Compound) and TB-500 (Thymosin Beta-4) for in vitro and preclinical tissue repair models — mechanisms, research applications, and laboratory protocols',
     category: 'Research Guides',
     readTime: 9,
@@ -1923,7 +1925,7 @@ For in vitro combination studies, the recommended substrate is primary human der
     relatedSlugs: ['bpc-157-tissue-repair', 'peptide-storage-lyophilisation-science', 'tb500-thymosin-beta4-cardiovascular'],
     content: [
       {
-        body: `BPC-157 (Body Protection Compound-157, a 15-amino acid sequence derived from gastric BPC) and TB-500 (Thymosin Beta-4, a 43-amino acid actin-sequestering protein) are the two most widely studied peptides for tissue repair, angiogenesis, and wound healing in preclinical research. Both are used in in vitro cell culture models and rodent injury models to investigate mechanisms of tendon, ligament, muscle, and gastric tissue repair. While they share some overlapping effects (pro-angiogenic, anti-inflammatory), their molecular mechanisms and tissue-specific activity profiles differ. This guide provides a head-to-head comparison to help UK researchers select the appropriate peptide for their experimental models.`
+        body: `BPC-157 (Body Protection Compound-157, a 15-amino acid sequence derived from gastric BPC) and TB-500 (Thymosin Beta-4, a 43-amino acid actin-sequestering protein) are the two most widely studied peptides for tissue repair, angiogenesis, and wound healing in preclinical research. Both are used in in vitro cell culture models and rodent injury models to investigate mechanisms of tendon, ligament, muscle, and gastric tissue repair. While they share some overlapping effects (pro-angiogenic, anti-inflammatory), their molecular mechanisms and tissue-specific activity profiles differ. This guide provides a head-to-head comparison to help UK researchers select the appropriate peptide for their experimental models. For related laboratory reference material, see <a href="/products/bpc-157" style="color: #10b981; text-decoration: underline;">BPC-157 research peptide</a> and <a href="/products/tb-500-thymosin-beta-4" style="color: #10b981; text-decoration: underline;">TB-500 (Thymosin Beta-4)</a>.`
       },
       {
         heading: 'Mechanism of Action: How They Work',
@@ -2047,6 +2049,8 @@ For in vitro combination studies, the recommended substrate is primary human der
   {
     slug: 'research-peptides-uk',
     title: 'Research Peptides UK: The 2026 Sourcing Guide for British Laboratories',
+    seoTitle: "Research Peptides UK: Sourcing, Purity & Compliance Guide (2026) | PH Labs",
+    seoDescription: "UK guide to research peptides: how to assess purity (HPLC, LC-MS, CoA), storage, legality for laboratory research and what third-party testing actually proves. Updated 2026.",
     subtitle: 'Where to buy HPLC-verified research peptides in the UK, what purity to insist on, and which compounds are driving the most active British research programmes',
     category: 'UK Sourcing',
     readTime: 12,
@@ -2056,7 +2060,7 @@ For in vitro combination studies, the recommended substrate is primary human der
     relatedSlugs: ['complete-uk-peptide-guide-2025', 'hplc-testing-explained', 'how-to-read-hplc-certificate-of-analysis'],
     content: [
       {
-        body: `If you are sourcing <strong>research peptides in the UK</strong> in 2026, the calculation has changed. Post-Brexit customs delays, rising shipping temperatures, and tighter expectations from university ethics committees mean a US or EU supplier that worked in 2020 often no longer makes sense. British labs increasingly insist on a <strong>UK-based supplier with HPLC ≥99% purity, batch-specific CoAs, and next-day domestic dispatch</strong>. This guide covers what to insist on, which compounds drive the most active UK research, and how to <a href="/products" style="color: #10b981; text-decoration: underline;">browse the full PH Labs catalogue</a>.`
+        body: `If you are sourcing <strong>research peptides in the UK</strong> in 2026, the calculation has changed. Post-Brexit customs delays, rising shipping temperatures, and tighter expectations from university ethics committees mean a US or EU supplier that worked in 2020 often no longer makes sense. British labs increasingly insist on a <strong>UK-based supplier with HPLC ≥99% purity, batch-specific CoAs, and next-day domestic dispatch</strong>. This guide covers what to insist on, which compounds drive the most active UK research, and how to <a href="/products" style="color: #10b981; text-decoration: underline;">browse the full PH Labs catalogue</a>. For related laboratory reference material, see <a href="/resources/bpc-157-vs-tb-500-comparison" style="color: #10b981; text-decoration: underline;">BPC-157 vs TB-500</a> and <a href="/resources/hplc-testing-explained" style="color: #10b981; text-decoration: underline;">HPLC testing explained</a>.`
       },
       {
         heading: 'Why Source Research Peptides from a UK Supplier',

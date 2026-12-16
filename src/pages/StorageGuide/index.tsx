@@ -4,7 +4,7 @@ import { Thermometer, Snowflake, Sun, AlertTriangle, Lightbulb, Clock, Droplets,
 
 export default function StorageGuide() {
   useEffect(() => {
-    document.title = 'Peptide Storage Guide UK | PH Labs';
+    document.title = "Peptide Storage Guide UK: Fridge Temps, Reconstitution & Shelf Life (2026)";
     const setMeta = (name: string, content: string, prop = false) => {
       const sel = prop ? `meta[property="${name}"]` : `meta[name="${name}"]`;
       let el = document.querySelector(sel) as HTMLMetaElement | null;
@@ -15,10 +15,10 @@ export default function StorageGuide() {
       }
       el.setAttribute('content', content);
     };
-    const metaDesc = 'Complete guide to peptide storage for UK researchers. Proper temperature, reconstitution, and shelf life protocols for BPC-157, TB-500, and GLP-1 peptides.';
+    const metaDesc = "How to store research peptides: lyophilised vs reconstituted shelf life, fridge and freezer temperatures, bacteriostatic water handling and safe transport. UK lab best practice, updated for 2026.";
     setMeta('description', metaDesc);
     setMeta('keywords', 'peptide storage guide UK, how to store research peptides, peptide reconstitution, BPC-157 storage, TB-500 storage, GLP-1 peptide storage, peptide shelf life, lyophilised peptide handling');
-    setMeta('og:title', 'Peptide Storage Guide UK: How to Store Research Peptides (Temperature & Shelf Life)', true);
+    setMeta('og:title', "Peptide Storage Guide UK: Fridge Temps, Reconstitution & Shelf Life (2026)", true);
     setMeta('og:description', metaDesc, true);
     setMeta('og:url', 'https://phlabs.co.uk/storage-guide', true);
     const canonical = document.querySelector('link[rel="canonical"]');
@@ -108,7 +108,7 @@ export default function StorageGuide() {
               ))}
             </ul>
             <p className="text-base leading-relaxed" style={{ color: '#7a9ec2' }}>
-              Research peptides purchased from PH Labs undergo HPLC verification (≥99% purity) and arrive lyophilised (freeze-dried) in sealed vials. Maintaining this purity throughout your research protocol requires strict adherence to storage guidelines.
+              Research peptides purchased from PH Labs undergo HPLC verification (≥99% purity) and arrive lyophilised (freeze-dried) in sealed vials. Maintaining this purity throughout your research protocol requires strict adherence to storage guidelines. See <Link to="/resources/hplc-testing-explained" className="text-green-400 hover:text-green-300 underline">HPLC purity testing</Link> for analytical background.
             </p>
           </section>
 
@@ -156,7 +156,7 @@ export default function StorageGuide() {
                 Reconstituted (Solution) Peptides
               </h3>
               <p className="text-base leading-relaxed mb-3" style={{ color: '#7a9ec2' }}>
-                Once reconstituted with bacteriostatic water or sterile water, peptides have significantly reduced stability. Reconstitute only the amount needed for immediate experimental use.
+                Once reconstituted with <Link to="/products/category/bacteriostatic-water" className="text-green-400 hover:text-green-300 underline">bacteriostatic water</Link> or sterile water, peptides have significantly reduced stability. Reconstitute only the amount needed for immediate experimental use.
               </p>
               <div className="grid md:grid-cols-2 gap-4">
                 <div>

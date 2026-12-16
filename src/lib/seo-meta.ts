@@ -102,6 +102,15 @@ export function metaForPath(splat: string): PageMeta {
   const first = segments[0] ?? "";
   const last = segments[segments.length - 1] ?? "";
 
+  if (path === "products/category/metabolic-signaling") {
+    return {
+      title: "GLP-1 Research Peptides UK — Metabolic Signaling | PH Labs",
+      description: "GLP-1 and metabolic-signaling research peptides: HPLC-verified 99%+ purity, CoA per batch, UK dispatch. For laboratory research use only.",
+      ogType: "website",
+      exact: true,
+    };
+  }
+
   if (first === "products" && segments.length > 1) {
     const name = titleize(last);
     return {
@@ -117,10 +126,24 @@ export function metaForPath(splat: string): PageMeta {
   // Per-slug overrides for articles where the generic pattern under-performs
   // in search (low CTR despite impressions).
   const articleMetaOverrides: Record<string, PageMeta> = {
-    "hplc-testing-explained": {
-      title: "HPLC Testing Explained: What Peptide Purity % Really Means",
+    "research-peptides-uk": {
+      title: "Research Peptides UK: Sourcing, Purity & Compliance Guide (2026) | PH Labs",
       description:
-        "What is HPLC testing? How reversed-phase HPLC at 214 nm, peak area % and LC-MS confirm research peptide purity, plus how to check any batch CoA line by line.",
+        "UK guide to research peptides: how to assess purity (HPLC, LC-MS, CoA), storage, legality for laboratory research and what third-party testing actually proves. Updated 2026.",
+      ogType: "article",
+      exact: true,
+    },
+    "bpc-157-vs-tb-500-comparison": {
+      title: "BPC-157 vs TB-500: Comparative Research Guide (2026) | PH Labs",
+      description:
+        "BPC-157 vs TB-500 compared: mechanisms, half-life, research applications and key differences side by side. HPLC-verified 99%+ purity, CoA per batch, UK stock. For laboratory research use only.",
+      ogType: "article",
+      exact: true,
+    },
+    "hplc-testing-explained": {
+      title: "HPLC Testing Explained: How to Read Peptide Purity Reports (2026)",
+      description:
+        "What HPLC purity % really means: reversed-phase at 214 nm, peak area, LC-MS confirmation — plus a line-by-line walkthrough of a real batch CoA so you can verify any peptide report.",
       ogType: "article",
       exact: true,
     },
@@ -183,9 +206,10 @@ export function metaForPath(splat: string): PageMeta {
       ogType: "website",
     },
     "storage-guide": {
-      title: `Peptide Storage Guide | ${SITE_NAME}`,
-      description: `Best practices for storing, reconstituting, and handling research peptides safely.`,
+      title: "Peptide Storage Guide UK: Fridge Temps, Reconstitution & Shelf Life (2026)",
+      description: "How to store research peptides: lyophilised vs reconstituted shelf life, fridge and freezer temperatures, bacteriostatic water handling and safe transport. UK lab best practice, updated for 2026.",
       ogType: "article",
+      exact: true,
     },
     about: {
       title: `About ${SITE_NAME}`,
