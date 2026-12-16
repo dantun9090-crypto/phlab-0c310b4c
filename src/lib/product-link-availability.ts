@@ -12,11 +12,9 @@
  * links point at the final URL directly (no redirect hop, keeps crawl equity).
  */
 const UNLISTED_PRODUCT_SLUGS = new Set([
-  // VIP-delisted (intentional — not crawlable, see worker DELISTED_PRODUCT_PATHS)
-  "retatrutide",
-  "tirzepatide",
-  "retatrutide-research-peptide",
-  "tirzepatide-research-peptide",
+  // VIP-store only (intentional — not crawlable, see worker DELISTED_PRODUCT_PATHS).
+  // 2026-12-16: retatrutide/tirzepatide slugs relisted for the temporary stock
+  // clearance (owner decision) — put them back here when the clearance ends.
   "r3tatrutid3",
   "r3tatrutid33",
   // No live product page yet (content authored ahead of stock)

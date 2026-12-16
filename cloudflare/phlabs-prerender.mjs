@@ -256,21 +256,19 @@ const SCANNER_PATH_PREFIXES = [
 // every one of those burned a paid render.
 const SCANNER_EXT_RX = /\.(php\d?|phtml|asp|aspx|jsp|cgi|pl|sql|bak|old|swp|ini|zip|tar|tgz|gz|rar|7z|ya?ml|rb|py|sh|log|enc|pem|key|sqlite|orig|dist|lock|conf|properties)$/i;
 
-// ── Delisted VIP-only products (2026-11-18) ─────────────────────────────
-// Retatrutide/Tirzepatide moved to the VIP store (Firestore collection
-// product_stock_vip, data-level access rules). Origin 404s these slugs for
-// anonymous visitors but serves them to signed-in VIP members, so the edge
-// 404 below fires for CRAWLERS ONLY — humans pass through to origin. This
-// kills the stale Prerender.io snapshot that kept serving Googlebot a full
-// 200 product page (name, price, Product JSON-LD) after delisting — see
-// x-prerendered responses on /products/retatrutide-research-peptide. Runs
-// before legacy redirects and before any prerender hop. Keep in sync with
-// Admin → Products VIP state.
+// ── Delisted VIP-only products ──────────────────────────────────────────
+// History: 2026-11-18 Retatrutide/Tirzepatide moved to the VIP store
+// (Firestore product_stock_vip) and the edge 404 below hid their public
+// slugs from crawlers so stale Prerender.io snapshots could not keep
+// serving Googlebot a full 200 product page (name, price, Product JSON-LD).
+// 2026-12-16 — TEMPORARY STOCK CLEARANCE (owner decision): Tirzepatide and
+// Retatrutide public pages are live again, so their four slugs left this
+// set and crawlers now reach origin normally. REVERT when clearance ends.
+// The VIP-store slugs below stay crawler-404 forever — VIP products and
+// prices must never leak to bots. Runs before legacy redirects and before
+// any prerender hop. Keep in sync with Admin → Products VIP state and with
+// src/lib/product-link-availability.ts.
 const DELISTED_PRODUCT_PATHS = new Set([
-  "/products/retatrutide-research-peptide",
-  "/products/retatrutide",
-  "/products/tirzepatide-research-peptide",
-  "/products/tirzepatide",
   "/products/r3tatrutid3",
   "/products/r3tatrutid33",
 ]);
@@ -757,10 +755,10 @@ export default {
       });
     }
 
-    // ── Delisted VIP products — instant edge 404, crawlers only ────────
-    // Bots get the 404 here so stale Prerender.io snapshots can never
-    // serve them again; humans continue to origin, where the app renders
-    // the page for signed-in VIPs and its own 404 for everyone else.
+    // ── VIP-store slugs — instant edge 404, crawlers only ──────────────
+    // Bots get the 404 here so Prerender.io snapshots can never serve
+    // them; humans continue to origin, where the app renders the page for
+    // signed-in VIPs and its own 404 for everyone else.
     if (DELISTED_PRODUCT_PATHS.has(path.toLowerCase()) && isCrawler(request)) {
       return new Response("Not Found", {
         status: 404,
