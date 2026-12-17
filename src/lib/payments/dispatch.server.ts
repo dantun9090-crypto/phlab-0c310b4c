@@ -145,7 +145,10 @@ export async function buildOrderCtxForPayment(
   if (order.userId && (!userUid || order.userId !== userUid) && !tokenMatches) {
     throw new Error("Forbidden: order belongs to another account");
   }
-  if (!order.userId && order.paymentTokenHash && !tokenMatches) {
+  // A guest order can only be paid by whoever holds its payment token. An
+  // order with no owner AND no stored token hash has no way to prove
+  // ownership, so it is refused rather than left open to any caller.
+  if (!order.userId && !tokenMatches) {
     throw new Error("Forbidden: payment token required");
   }
   const status = String(order.status ?? "").toLowerCase();
