@@ -269,7 +269,10 @@ const SCANNER_EXT_RX = /\.(php\d?|phtml|asp|aspx|jsp|cgi|pl|sql|bak|old|swp|ini|
 // any prerender hop. Keep in sync with Admin → Products VIP state and with
 // src/lib/product-link-availability.ts.
 const DELISTED_PRODUCT_PATHS = new Set([
-  "/products/r3tatrutid3",
+  // "/products/r3tatrutid3" — TEMPORARILY lifted 2026-12-17 (owner request):
+  // it now 301s to /products/retatrutide-research-peptide via legacy-redirects.ts
+  // so the stale Merchant Center offer re-crawls clean. REVERT ~2026-12-19
+  // (restore this entry, drop the redirect line) unless owner extends.
   "/products/r3tatrutid33",
 ]);
 
