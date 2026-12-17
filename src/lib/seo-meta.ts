@@ -154,6 +154,13 @@ export function metaForPath(splat: string): PageMeta {
       ogType: "article",
       exact: true,
     },
+    "wolverine-stack-bpc-157-tb-500": {
+      title: "Wolverine Stack: BPC-157 + TB-500 Research Guide | PH Labs",
+      description:
+        "Wolverine stack explained: what BPC-157 and TB-500 each contribute in preclinical models, mechanisms and study design. For laboratory research use only.",
+      ogType: "article",
+      exact: true,
+    },
     "ipamorelin-ghrp-research": {
       title: "Ipamorelin & GHRPs: GH Secretagogue Research Explained | PH Labs",
       description:

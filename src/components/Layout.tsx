@@ -1391,6 +1391,7 @@ export function Layout({ children }: LayoutProps) {
               <ul className="space-y-2.5">
                 {[
                   { label: 'About Us', href: '/about' },
+                  { label: 'Who Tests Our Products', href: '/about#who-tests-our-products' },
                   { label: 'Quality Control', href: '/quality-control' },
                   { label: 'Research Library', href: '/resources' },
                   isContactPage

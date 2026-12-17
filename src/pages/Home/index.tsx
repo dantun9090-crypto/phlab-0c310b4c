@@ -32,6 +32,8 @@ import { sendPublicMail } from '@/lib/sendPublicMail';
 import { cfImgProps } from '@/lib/cf-image';
 // Below-fold: reviews section — code-split, mounted under Suspense.
 const Testimonials = lazy(() => import('@/components/Testimonials'));
+// Below-fold: Trustpilot rating block — code-split with the reviews section.
+const TrustpilotWidget = lazy(() => import('@/components/TrustpilotWidget'));
 
 
 import { useSEO } from '@/hooks/useSEO';
@@ -1136,6 +1138,13 @@ export default function HomePage() {
       {/* Approved customer reviews (Admin → Reviews). Renders nothing when empty. */}
       <Suspense fallback={null}>
         <Testimonials />
+      </Suspense>
+
+      {/* Trustpilot rating — live figures come from Trustpilot itself. */}
+      <Suspense fallback={null}>
+        <div className="container mx-auto px-6 py-6">
+          <TrustpilotWidget className="mx-auto max-w-md" />
+        </div>
       </Suspense>
 
 

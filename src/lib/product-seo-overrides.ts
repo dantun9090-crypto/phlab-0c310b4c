@@ -175,9 +175,10 @@ export const PRODUCT_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {
 
   // "bacteriostatic water uk" 170/mo · KD 3 — very easy win
   "bacteriostatic-water-research-compound": {
-    title: "Bacteriostatic Water UK — Lab Diluent 0.9% BA | PH Labs",
+    // Semrush UK 2026-12: "bacteriostatic water" / "bac water" 8,100/mo each — #12 / #22
+    title: "Bacteriostatic Water UK (Bac Water) 10ml | PH Labs",
     description:
-      "Bacteriostatic water (0.9% benzyl alcohol) UK — sterile laboratory diluent for in-vitro reconstitution. For research use only — not for human consumption.",
+      "Bacteriostatic water (bac water) UK, 10 ml: 0.9% benzyl alcohol lab diluent. For laboratory research use only — not for human consumption.",
     // Semrush UK: "bacteriostatic water" 6,600/mo (#18), "b a c water" 6,600/mo, "... uk" KD 3
     misspellings: [
       "bac water",
@@ -241,23 +242,26 @@ export const PRODUCT_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {
 
   // "klow blend peptide" 170/mo · currently #57
   "klow-blend": {
-    title: "KLOW Blend 80mg UK — Research Peptide Mix | PH Labs",
+    // Semrush UK 2026-12: "klow peptide" 5,400/mo — currently ~#23
+    title: "KLOW Peptide Blend UK — 80mg Research Blend | PH Labs",
     description:
-      "KLOW research peptide blend UK. HPLC-verified components with batch CoA. For laboratory research only — not for human consumption.",
+      "KLOW peptide blend UK, 80 mg. HPLC-verified components, batch CoA, UK dispatch. For laboratory research use only — not for human consumption.",
   },
 
   "glow-blend": {
-    title: "GLOW Blend UK — Research Peptide Mix | PH Labs",
+    // Semrush UK 2026-12: "glow peptide" 5,400/mo · KD 11 — currently ~#19
+    title: "GLOW Peptide Blend UK — 70mg Research Blend | PH Labs",
     description:
-      "GLOW research peptide blend UK. HPLC-verified components with batch CoA. For laboratory research only — not for human consumption.",
+      "GLOW peptide blend UK, 70 mg. HPLC-verified components, batch CoA, UK dispatch. For laboratory research use only — not for human consumption.",
   },
 
   // "mots c peptide uk" 110/mo · KD 48
   // Semrush UK typo cluster: ~3k/mo combined (mots-c 3.6k, mots c 1.3k, mot c 880)
   "mots-c-research-peptide": {
-    title: "MOTS-c UK — Mitochondrial Research Peptide | PH Labs",
+    // Semrush UK 2026-12: "mots c peptide" 4,400/mo — currently ~#12
+    title: "MOTS-c Peptide UK (MOTS C) — Research Grade | PH Labs",
     description:
-      "MOTS-c UK research peptide. HPLC ≥99% purity, batch CoA included. For in-vitro laboratory research only — not for human consumption.",
+      "MOTS-c peptide (MOTS C) UK, 10 mg. HPLC ≥99% purity, batch CoA, UK dispatch. For laboratory research use only — not for human consumption.",
     misspellings: [
       "mots c",
       "mots-c",
@@ -318,10 +322,13 @@ export const PRODUCT_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {
 
   // "melanotan 2" 4,400/mo · KD 63
   // Semrush UK typo cluster: ~6.5k/mo combined (mt2 3.6k, melanotan 2.9k)
-  "melanotan-2-research-peptide": {
-    title: "Melanotan-II UK — Research Peptide, HPLC + CoA | PH Labs",
+  // Key must match the live product slug (melanotan-ii-…); the earlier
+  // "melanotan-2-…" key never matched, so this page had no override at all.
+  "melanotan-ii-research-peptide": {
+    // GSC 2026-12: position ~11.7, 2,546 impressions; "mt2 peptide" 4,400/mo
+    title: "Melanotan-II (MT2) Peptide UK — HPLC + CoA | PH Labs",
     description:
-      "Melanotan-II UK research peptide. HPLC ≥99% purity, batch CoA included. For laboratory research only — not for human consumption.",
+      "Melanotan-II (MT2 peptide) UK, 10 mg. HPLC ≥99% purity, batch CoA, UK dispatch. For laboratory research use only — not for human consumption.",
     misspellings: [
       "melanotan",
       "melanotan 2",

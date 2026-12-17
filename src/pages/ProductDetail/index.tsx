@@ -34,6 +34,7 @@ import RecentlyViewedProducts from '@/components/RecentlyViewedProducts';
 import { ResearchContentBlock } from '@/components/ResearchContentBlock';
 import PuritySignature from '@/components/PuritySignature';
 import ProductTrustStrip from '@/components/ProductTrustStrip';
+import TrustpilotWidget from '@/components/TrustpilotWidget';
 import { StarRating } from '@/components/StarRating';
 import { ReviewPreview } from '@/components/ReviewPreview';
 import { ReviewsModal } from '@/components/ReviewsModal';
@@ -1869,6 +1870,9 @@ export default function ProductDetail() {
 
             {/* ── Trust strip (visual only — no price / availability / JSON-LD) ── */}
             <ProductTrustStrip />
+
+            {/* ── Trustpilot rating (visual only — no JSON-LD of our own) ── */}
+            <TrustpilotWidget />
 
             {/* ── Frequently researched together ──
                 Names + "View" only. Deliberately NO prices, no availability,

@@ -803,6 +803,46 @@ exports[`Article JSON-LD snapshots > /resources/hplc-testing-explained 1`] = `
       },
     ],
   },
+  {
+    "@context": "https://schema.org",
+    "@id": "https://phlabs.co.uk/resources/hplc-testing-explained#faq",
+    "@type": "FAQPage",
+    "inLanguage": "en-GB",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "HPLC purity is the area of the main peptide peak expressed as a percentage of the total peak area in the chromatogram, usually measured by reversed-phase HPLC with UV detection at 214 nm. A result of 99% means related impurities account for about 1% of the detected signal. It does not measure peptide content by weight.",
+        },
+        "name": "What does the HPLC purity percentage mean on a peptide report?",
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "HPLC shows how pure a sample is, but not what the main peak actually is. Mass spectrometry measures molecular mass, confirming that the main peak matches the expected peptide sequence. Together, HPLC purity and LC-MS identity give researchers two independent checks before a batch is used in laboratory experiments.",
+        },
+        "name": "Why is HPLC usually paired with mass spectrometry?",
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A batch Certificate of Analysis should state the compound name, batch or lot number, test date, analytical method, HPLC purity percentage and the observed molecular mass. Ideally it includes the chromatogram itself and names the laboratory that ran the analysis, so the result can be matched to the vial label and verified independently.",
+        },
+        "name": "What should a peptide Certificate of Analysis include?",
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The peptide bond absorbs ultraviolet light strongly at around 214 nm, so every peptide and most peptide-related impurities are detected regardless of sequence. Detection at 280 nm only responds to aromatic residues such as tryptophan and tyrosine, which would miss impurities lacking them and overstate the apparent purity of a sample.",
+        },
+        "name": "Why is 214 nm used for peptide HPLC detection?",
+      },
+    ],
+  },
 ]
 `;
 
@@ -2288,6 +2328,108 @@ exports[`Article JSON-LD snapshots > /resources/what-is-retatrutide 1`] = `
         "item": "https://phlabs.co.uk/resources/what-is-retatrutide",
         "name": "What is Retatrutide and How Does It Work in Research?",
         "position": 3,
+      },
+    ],
+  },
+]
+`;
+
+exports[`Article JSON-LD snapshots > /resources/wolverine-stack-bpc-157-tb-500 1`] = `
+[
+  {
+    "@context": "https://schema.org",
+    "@id": "https://phlabs.co.uk/resources/wolverine-stack-bpc-157-tb-500#article",
+    "@type": "Article",
+    "author": {
+      "@type": "Organization",
+      "name": "PH Labs UK",
+      "url": "https://phlabs.co.uk",
+    },
+    "datePublished": "2026-12-17",
+    "description": "Wolverine stack explained: what BPC-157 and TB-500 each contribute in preclinical models, mechanisms and study design. For laboratory research use only.",
+    "headline": "The “Wolverine Stack”: BPC-157 + TB-500 Preclinical Research Guide",
+    "image": [
+      "https://phlabs.co.uk/og-image.jpg",
+    ],
+    "inLanguage": "en-GB",
+    "isAccessibleForFree": true,
+    "mainEntityOfPage": {
+      "@id": "https://phlabs.co.uk/resources/wolverine-stack-bpc-157-tb-500",
+      "@type": "WebPage",
+    },
+    "publisher": {
+      "@type": "Organization",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://phlabs.co.uk/og-image.jpg",
+      },
+      "name": "PH Labs UK",
+      "url": "https://phlabs.co.uk",
+    },
+    "timeRequired": "PT7M",
+    "url": "https://phlabs.co.uk/resources/wolverine-stack-bpc-157-tb-500",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "item": "https://phlabs.co.uk",
+        "name": "Home",
+        "position": 1,
+      },
+      {
+        "@type": "ListItem",
+        "item": "https://phlabs.co.uk/resources",
+        "name": "Resources",
+        "position": 2,
+      },
+      {
+        "@type": "ListItem",
+        "item": "https://phlabs.co.uk/resources/wolverine-stack-bpc-157-tb-500",
+        "name": "The “Wolverine Stack”: BPC-157 + TB-500 Preclinical Research Guide",
+        "position": 3,
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@id": "https://phlabs.co.uk/resources/wolverine-stack-bpc-157-tb-500#faq",
+    "@type": "FAQPage",
+    "inLanguage": "en-GB",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "“Wolverine stack” is an informal online nickname for the pairing of two research peptides, BPC-157 and TB-500, a synthetic peptide related to Thymosin Beta-4. In the scientific literature they are studied as separate compounds in cell-culture and animal models of tissue repair. PH Labs supplies each as a separate vial for laboratory research use only.",
+        },
+        "name": "What is the “Wolverine stack” in peptide research?",
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In preclinical models, BPC-157 is mainly associated with angiogenic signalling through VEGFR2 and nitric oxide pathways, and with fibroblast migration via FAK–paxillin. TB-500 relates to Thymosin Beta-4, which sequesters G-actin and so regulates cytoskeletal reorganisation and cell migration. The two therefore act on different, potentially complementary, steps of tissue-repair biology.",
+        },
+        "name": "How do BPC-157 and TB-500 differ in mechanism?",
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most published work examines BPC-157 and Thymosin Beta-4 separately, in cell-culture and rodent models. Direct, controlled studies of the combination are scarce, so statements about combined effects are largely extrapolated from single-compound data. Researchers designing combination experiments should include single-compound and vehicle control groups to separate each contribution.",
+        },
+        "name": "Is there published research on BPC-157 and TB-500 used together?",
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PH Labs supplies BPC-157 and TB-500 as separate lyophilised vials, each with its own batch Certificate of Analysis and HPLC purity result. Keeping the compounds separate lets a laboratory verify each one independently and control concentrations in its own experimental design. Both are sold strictly for laboratory research use, not for human consumption.",
+        },
+        "name": "Does PH Labs sell a pre-mixed Wolverine stack?",
       },
     ],
   },

@@ -55,4 +55,5 @@ export const ARTICLE_INDEX: ArticleIndexEntry[] = [
   { slug: 'tirzepatide-vs-retatrutide-mechanism', title: 'Tirzepatide vs Retatrutide: Dual vs Triple Receptor Agonism in Research Models', publishDate: '2026-06-25', readTime: 11 },
   { slug: 'peptide-categories-uk-research', title: 'Peptide Categories in UK Laboratory Research: 7 Classes Studied in Modern Labs', publishDate: '2026-06-28', readTime: 12 },
   { slug: 'peptide-reconstitution-guide', title: 'Peptide Reconstitution Guide for UK Laboratories: Bacteriostatic Water Protocol', publishDate: '2026-07-05', readTime: 10 },
+  { slug: 'wolverine-stack-bpc-157-tb-500', title: 'The “Wolverine Stack”: BPC-157 + TB-500 Preclinical Research Guide', publishDate: '2026-12-17', readTime: 7 },
 ];

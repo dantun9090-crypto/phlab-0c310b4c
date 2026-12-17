@@ -8,6 +8,7 @@ import { SEO_LIMITS, SITE_URL, canonicalUrl, clamp, metaForPath } from "@/lib/se
 // routeTree.gen.ts statically imports every route module.
 import { ARTICLE_INDEX as articles } from "@/pages/Resources/data/articles-index";
 import { KNOWN_ROOTS } from "@/lib/known-roots";
+import { faqPageJsonLd } from "@/lib/aeo-faqs";
 import { DynamicImportFallback } from "@/components/DynamicImportFallback";
 
 const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
@@ -78,6 +79,11 @@ export const Route = createFileRoute("/$")({
             ],
           }),
         });
+        // FAQPage JSON-LD — only for guides that render a visible FAQ block.
+        const faqLd = faqPageJsonLd(`resources/${article.slug}`);
+        if (faqLd) {
+          scripts.push({ type: "application/ld+json", children: JSON.stringify(faqLd) });
+        }
       }
     }
 

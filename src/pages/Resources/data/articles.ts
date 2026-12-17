@@ -749,7 +749,7 @@ In mouse melanocyte and human primary melanocyte cultures, MT-II at 1–100 nM i
     relatedSlugs: ['bpc-157-tissue-repair', 'tb-500-thymosin-beta-4-research', 'hplc-testing-explained'],
     content: [
       {
-        body: `GHK-Cu (glycyl-L-histidyl-L-lysine complexed with copper(II)) was first isolated from human plasma in 1973 by Loren Pickart. The endogenous tripeptide is found at highest concentrations in plasma, saliva, and urine, with plasma levels declining from approximately 200 ng/mL at age 20 to below 80 ng/mL by age 60 — a decline associated with reduced wound repair efficiency and increased systemic oxidative stress. The peptide's copper-chelating capacity is central to its function: the His residue at position 2 coordinates Cu(II) with high affinity (Kd ~10^-14 M), creating a stable complex that modulates copper bioavailability and superoxide dismutase (SOD)-like antioxidant activity in tissue microenvironments.`
+        body: `GHK-Cu (glycyl-L-histidyl-L-lysine complexed with copper(II)) was first isolated from human plasma in 1973 by Loren Pickart. The endogenous tripeptide is found at highest concentrations in plasma, saliva, and urine, with plasma levels declining from approximately 200 ng/mL at age 20 to below 80 ng/mL by age 60 — a decline associated with reduced wound repair efficiency and increased systemic oxidative stress. The peptide's copper-chelating capacity is central to its function: the His residue at position 2 coordinates Cu(II) with high affinity (Kd ~10^-14 M), creating a stable complex that modulates copper bioavailability and superoxide dismutase (SOD)-like antioxidant activity in tissue microenvironments. For the laboratory reference material itself, see the <a href="/products/ghk-cu-research-peptide" style="color: #10b981; text-decoration: underline;">GHK-Cu research peptide</a>, supplied for laboratory research use only.`
       },
       {
         heading: 'Collagen Synthesis and Dermal Remodelling',
@@ -2734,6 +2734,68 @@ For studies designed to dissect the contribution of GCGR-mediated thermogenesis,
       { id: 3, authors: 'Bhatnagar BS, Bogner RH, Pikal MJ.', year: 2007, title: 'Protein stability during freezing: separation of stresses and mechanisms of protein stabilization', journal: 'Pharm Dev Technol', doi: '10.1080/10837450701481157' },
       { id: 4, authors: 'European Pharmacopoeia', year: 2023, title: 'Bacteriostatic water for injections (0169)', journal: 'Ph. Eur. 11th Edition' },
       { id: 5, authors: 'Medicines and Healthcare products Regulatory Agency (MHRA)', year: 2024, title: 'What is a medicine?', journal: 'MHRA Guidance' },
+    ]
+  },
+  {
+    slug: 'wolverine-stack-bpc-157-tb-500',
+    title: 'The “Wolverine Stack”: BPC-157 + TB-500 Preclinical Research Guide',
+    seoTitle: "Wolverine Stack: BPC-157 + TB-500 Research Guide | PH Labs",
+    seoDescription: "Wolverine stack explained: what BPC-157 and TB-500 each contribute in preclinical models, mechanisms and study design. For laboratory research use only.",
+    subtitle: 'What each compound contributes in cell-culture and animal models, where the mechanisms overlap, and what the published evidence does and does not show',
+    category: 'Research Guides',
+    readTime: 7,
+    publishDate: '2026-12-17',
+    excerpt: '“Wolverine stack” is an informal nickname for pairing BPC-157 with TB-500. This guide sets out what each compound contributes in preclinical models, how their mechanisms differ, and how laboratories design combination experiments. For laboratory research use only.',
+    keywords: ['wolverine stack', 'wolverine stack peptide', 'BPC-157 and TB-500', 'BPC-157 TB-500 research', 'thymosin beta-4 research', 'peptide combination research UK'],
+    relatedSlugs: ['bpc-157-vs-tb-500-comparison', 'bpc-157-tissue-repair', 'tb-500-thymosin-beta-4-research'],
+    content: [
+      {
+        body: `“Wolverine stack” is not a scientific term. It is an informal nickname used online for the pairing of two research peptides: <a href="/products/bpc-157" style="color: #10b981; text-decoration: underline;">BPC-157 research peptide</a> and <a href="/products/tb-500-thymosin-beta-4" style="color: #10b981; text-decoration: underline;">TB-500 (Thymosin Beta-4)</a>. In the published literature the two compounds are studied separately, almost entirely in cell-culture systems and rodent models. This guide summarises what each one contributes in those preclinical models and where the evidence stops. For a parameter-by-parameter breakdown, see our <a href="/resources/bpc-157-vs-tb-500-comparison" style="color: #10b981; text-decoration: underline;">BPC-157 vs TB-500 comparison</a>.`,
+        callout: {
+          type: 'warning',
+          text: 'For Research Use Only. Not for Human Consumption. Nothing in this guide describes or recommends use in humans or animals outside a controlled laboratory setting.'
+        }
+      },
+      {
+        heading: 'The Two Compounds at a Glance',
+        body: `<strong>BPC-157</strong> is a synthetic pentadecapeptide (15 amino acids, approximately 1,419 Da) whose sequence is derived from a protein fragment first identified in gastric juice. <strong>TB-500</strong> is a synthetic peptide related to Thymosin Beta-4 (Tβ4), a 43-amino-acid protein that is one of the main actin-binding molecules in mammalian cells.\n\nThey are structurally unrelated and act on different parts of cell biology, which is why researchers treat them as two separate experimental variables rather than as one product.`,
+        table: {
+          headers: ['Parameter', 'BPC-157', 'TB-500 / Thymosin Beta-4'],
+          rows: [
+            ['Type', 'Synthetic pentadecapeptide', 'Synthetic peptide related to Tβ4'],
+            ['Length', '15 amino acids', 'Tβ4: 43 amino acids'],
+            ['Main pathway studied', 'VEGFR2, nitric oxide, FAK–paxillin', 'G-actin sequestration, cell migration'],
+            ['Typical model systems', 'Tendon fibroblasts, endothelial cells, rodent models', 'Endothelial cells, keratinocytes, rodent models'],
+            ['Supplied form', 'Lyophilised powder', 'Lyophilised powder'],
+          ]
+        }
+      },
+      {
+        heading: 'What BPC-157 Contributes in Preclinical Models',
+        body: `Work on BPC-157 centres on blood-vessel signalling and fibroblast behaviour. In endothelial cell cultures, BPC-157 has been reported to increase expression and activation of VEGFR2 and downstream Akt–eNOS signalling, a pathway linked to angiogenesis. In cultured rat tendon fibroblasts, it increased outgrowth from tendon explants, cell survival under oxidative stress and cell migration, with activation of the FAK–paxillin pathway that controls how cells attach and move.\n\nIn short, the BPC-157 literature is mostly about vascular recruitment and fibroblast migration. These are observations from in-vitro systems and animal models, and they have not been established as outcomes in humans.`
+      },
+      {
+        heading: 'What TB-500 Contributes in Preclinical Models',
+        body: `Research relevant to TB-500 comes from Thymosin Beta-4. Tβ4 binds monomeric G-actin and keeps it available for rapid polymerisation, which gives a cell the raw material it needs to reorganise its cytoskeleton and move. In laboratory models, Tβ4 has been associated with endothelial cell migration and tube formation, keratinocyte migration and changes in inflammatory signalling.\n\nThe contribution here is cytoskeletal: where BPC-157 research focuses on the signals that recruit vessels and fibroblasts, Tβ4 research focuses on the machinery cells use to migrate. Again, these are preclinical findings only.`
+      },
+      {
+        heading: 'Why the Two Are Studied Side by Side',
+        body: `The scientific rationale for pairing the compounds is that they act on different steps of the same broad process. One is studied for growth-factor and nitric-oxide signalling; the other for actin dynamics. A model that depends on both vessel formation and cell migration is therefore a logical place to compare single-compound and combined conditions.\n\nIt is important to be precise about the evidence. Direct, controlled studies of the combination are scarce. Most statements about combined effects are extrapolated from single-compound papers, and an additive or synergistic effect should be treated as a hypothesis to test, not an established result.`,
+        callout: {
+          type: 'info',
+          text: 'PH Labs supplies BPC-157 and TB-500 as separate lyophilised vials, each with its own batch Certificate of Analysis, so a laboratory can verify and vary each compound independently.'
+        }
+      },
+      {
+        heading: 'Designing a Combination Experiment',
+        body: `Laboratories that compare the two compounds generally use a four-arm design: vehicle control, BPC-157 alone, TB-500 alone, and both together. Without the single-compound arms it is impossible to tell which compound produced an observed change.\n\nOther points researchers control for:<br>• <strong>Identity and purity:</strong> confirm each batch by HPLC and mass spectrometry before use; see <a href="/resources/hplc-testing-explained" style="color: #10b981; text-decoration: underline;">HPLC testing explained</a>.<br>• <strong>Storage:</strong> keep lyophilised vials at −20°C and reconstituted solutions at 2–8°C; see the <a href="/storage-guide" style="color: #10b981; text-decoration: underline;">peptide storage guide</a>.<br>• <strong>Endpoints:</strong> define measurable endpoints in advance, such as migration distance, tube formation or marker expression.<br>• <strong>Records:</strong> log batch numbers against each experiment so results can be traced to a specific Certificate of Analysis.`
+      },
+    ],
+    references: [
+      { id: 1, authors: 'Chang CH, Tsai WC, Lin MS, Hsu YH, Pang JH.', year: 2011, title: 'The promoting effect of pentadecapeptide BPC 157 on tendon healing involves tendon outgrowth, cell survival, and cell migration', journal: 'J Appl Physiol', doi: '10.1152/japplphysiol.00945.2010' },
+      { id: 2, authors: 'Hsieh MJ, Liu HT, Wang CN, et al.', year: 2017, title: 'Therapeutic potential of pro-angiogenic BPC157 is associated with VEGFR2 activation and up-regulation', journal: 'J Mol Med', doi: '10.1007/s00109-016-1488-y' },
+      { id: 3, authors: 'Goldstein AL, Hannappel E, Kleinman HK.', year: 2005, title: 'Thymosin beta4: actin-sequestering protein moonlights to repair injured tissues', journal: 'Trends Mol Med', doi: '10.1016/j.molmed.2005.07.004' },
+      { id: 4, authors: 'Malinda KM, Sidhu GS, Mani H, et al.', year: 1999, title: 'Thymosin beta4 accelerates wound healing', journal: 'J Invest Dermatol', doi: '10.1046/j.1523-1747.1999.00708.x' },
     ]
   },
 ];

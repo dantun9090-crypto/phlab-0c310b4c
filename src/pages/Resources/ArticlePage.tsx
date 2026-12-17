@@ -5,9 +5,14 @@ import DOMPurify from 'isomorphic-dompurify';
 import { getArticle, getRelatedArticles, type Section, type TableData } from './data/articles';
 import { MolecularBackground } from '@/components/MolecularBackground';
 import { filterLinkableProducts } from '@/lib/product-link-availability';
+import { getAeoFaqs } from '@/lib/aeo-faqs';
 
 // Maps article slug → relevant product slugs to link to
 const ARTICLE_PRODUCT_MAP: Record<string, Array<{ name: string; slug: string; tagline: string }>> = {
+  'wolverine-stack-bpc-157-tb-500': [
+    { name: 'BPC-157', slug: 'bpc-157', tagline: 'Synthetic pentadecapeptide' },
+    { name: 'TB-500', slug: 'tb-500-thymosin-beta-4', tagline: 'Thymosin Beta-4 related peptide' },
+  ],
   'what-is-retatrutide': [
     { name: 'Retatrutide', slug: 'retatrutide', tagline: 'Triple GLP-1/GIP/GCGR agonist' },
     { name: 'Tirzepatide', slug: 'tirzepatide', tagline: 'Dual GIP/GLP-1 agonist' },
@@ -262,6 +267,7 @@ export default function ArticlePage() {
   const article = getArticle(slug ?? '');
   const related = getRelatedArticles(article?.relatedSlugs ?? []);
   const relatedProducts = filterLinkableProducts(ARTICLE_PRODUCT_MAP[article?.slug ?? ''] ?? []);
+  const faqs = article ? getAeoFaqs(`resources/${article.slug}`) : [];
   const [activeId, setActiveId] = useState('');
   const observerRef = useRef<IntersectionObserver | null>(null);
 
@@ -449,6 +455,19 @@ export default function ArticlePage() {
             {article.content.map((section, i) => (
               <SectionBlock key={i} section={section} />
             ))}
+            {faqs.length > 0 && (
+              <section className="mt-12 pt-8 border-t border-white/[0.07]" data-testid="article-faq">
+                <h2 id="faq" className="text-lg font-bold text-[#e0eeff] mb-5 scroll-mt-24">Frequently Asked Questions</h2>
+                <div className="space-y-4">
+                  {faqs.map((faq) => (
+                    <div key={faq.q} className="p-5 rounded-xl border border-white/[0.07] bg-[#0a1828]/50">
+                      <h3 className="text-[#e0eeff] text-sm font-semibold mb-2 leading-snug">{faq.q}</h3>
+                      <p className="text-[#7a9cc0] text-sm leading-relaxed">{faq.a}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
             {article.references.length > 0 && (
               <section className="mt-12 pt-8 border-t border-white/[0.07]">
                 <h2 className="text-lg font-bold text-[#e0eeff] mb-5">References</h2>

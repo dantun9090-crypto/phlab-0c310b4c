@@ -1,6 +1,10 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Thermometer, Snowflake, Sun, AlertTriangle, Lightbulb, Clock, Droplets, PackageCheck, ChevronRight, FlaskConical, Shield } from 'lucide-react';
+import { getAeoFaqs } from '@/lib/aeo-faqs';
+
+/** Shared with the FAQPage JSON-LD in the route head, so both always match. */
+const STORAGE_FAQS = getAeoFaqs('storage-guide');
 
 export default function StorageGuide() {
   useEffect(() => {
@@ -376,32 +380,7 @@ export default function StorageGuide() {
               Frequently Asked Questions
             </h2>
             <div className="space-y-4">
-              {[
-                {
-                  q: 'Can I store reconstituted peptides in the freezer?',
-                  a: 'No. Freezing reconstituted peptides causes ice crystal formation which disrupts peptide structure and causes precipitation. Always store reconstituted solutions at 2-8°C in a refrigerator.',
-                },
-                {
-                  q: 'How long can peptides survive shipping at room temperature?',
-                  a: 'Lyophilised peptides remain stable for 2-4 weeks at room temperature. PH Labs includes cold-pack insulation for UK deliveries, ensuring peptides arrive in optimal condition even during summer months.',
-                },
-                {
-                  q: 'What is the difference between bacteriostatic and sterile water?',
-                  a: 'Bacteriostatic water contains 0.9% benzyl alcohol which inhibits bacterial growth, extending reconstituted peptide shelf life to 14 days. Sterile water has no preservative and reconstituted solutions last only 3-5 days.',
-                },
-                {
-                  q: 'How do I know if my peptide has degraded?',
-                  a: 'Signs of degradation include: cloudiness or turbidity in solution, visible particles or precipitates, discolouration (yellowing), or separation of layers. Discard any peptide showing these signs.',
-                },
-                {
-                  q: 'Should I refrigerate or freeze unopened lyophilised peptides?',
-                  a: 'For long-term storage (6+ months), store at -20°C in a freezer. For medium-term use (1-6 months), 2-8°C refrigerator storage is sufficient. Both methods maintain peptide integrity if unopened.',
-                },
-                {
-                  q: 'Can I re-lyophilise reconstituted peptides to extend shelf life?',
-                  a: 'No. Re-lyophilisation requires specialised freeze-drying equipment unavailable in most laboratories. The process also risks contamination and loss of biological activity. Only reconstitute what you need.',
-                },
-              ].map((faq, idx) => (
+              {STORAGE_FAQS.map((faq, idx) => (
                 <div key={idx} className="p-5 rounded-xl" style={{ background: 'rgba(11,26,48,0.6)', border: '1px solid rgba(255,255,255,0.08)' }}>
                   <h3 className="text-base font-semibold mb-2" style={{ color: '#f0f6ff' }}>{faq.q}</h3>
                   <p className="text-sm leading-relaxed" style={{ color: '#7a9ec2' }}>{faq.a}</p>

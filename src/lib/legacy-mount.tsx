@@ -1,5 +1,6 @@
 import LegacyClientApp from "@/legacy/LegacyClientApp";
 import { SEO_LIMITS, SITE_URL, canonicalUrl, clamp, metaForPath } from "@/lib/seo-meta";
+import { faqPageJsonLd } from "@/lib/aeo-faqs";
 
 const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
@@ -15,6 +16,7 @@ export function legacyHead(path: string) {
     ? pageMeta.description
     : clamp(pageMeta.description, SEO_LIMITS.descriptionMax);
   const url = canonicalUrl(splat);
+  const faqLd = faqPageJsonLd(splat);
   return {
     meta: [
       { title },
@@ -30,6 +32,8 @@ export function legacyHead(path: string) {
       { name: "twitter:url", content: url },
     ],
     links: [{ rel: "canonical", href: url }],
+    // FAQPage JSON-LD — only for pages that render a visible FAQ block.
+    scripts: faqLd ? [{ type: "application/ld+json", children: JSON.stringify(faqLd) }] : [],
   };
 }
 

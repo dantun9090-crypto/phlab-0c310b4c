@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { db, doc, getDoc } from '@/lib/firebase';
 import { useSEO } from '@/hooks/useSEO';
+import { useVerifyBatchEnabled } from '@/lib/verify-feature';
 
 // No external CDN defaults — those URLs are blocked by our CSP (img-src 'self' firebasestorage).
 // When no admin-provided image exists, we render a styled gradient fallback instead of a broken <img>.
@@ -150,6 +151,27 @@ const expertise = [
   },
 ];
 
+/** Anchor used by the footer link "Who Tests Our Products". */
+const TESTING_SECTION_ID = 'who-tests-our-products';
+
+const testingSteps = [
+  {
+    icon: FlaskConical,
+    title: 'Independent analysis',
+    desc: 'Each batch is analysed by an independent analytical laboratory — Janoshik, Chromate or CuriousChems — for net mass and HPLC purity. The analysis is not carried out by PH Labs.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Batch-specific report',
+    desc: 'Every report names the laboratory that ran it and is tied to one batch code, the same code printed on the vial label. The report itself is hosted by the laboratory.',
+  },
+  {
+    icon: CheckCircle2,
+    title: 'Scan or search to verify',
+    desc: 'Scan the QR code on the Certificate of Analysis, or enter the batch code from the vial label, to open the record with net mass, purity and a link to the laboratory report.',
+  },
+];
+
 export default function AboutPage() {
   const [heroImg, setHeroImg]       = useState(HERO_DEFAULT);
   const [missionImg, setMissionImg] = useState(MISSION_DEFAULT);
@@ -163,6 +185,15 @@ export default function AboutPage() {
     metaDescription: 'Learn about PH Labs — UK-based supplier of HPLC-verified research peptides. Batch-tested, third-party certified, shipped from the UK.',
     canonical: 'https://phlabs.co.uk/about',
   });
+
+  const verifyEnabled = useVerifyBatchEnabled();
+
+  // The page mounts after the browser's own anchor jump, so honour
+  // /about#who-tests-our-products (footer link) once the section exists.
+  useEffect(() => {
+    if (window.location.hash !== `#${TESTING_SECTION_ID}`) return;
+    document.getElementById(TESTING_SECTION_ID)?.scrollIntoView({ block: 'start' });
+  }, []);
 
   useEffect(() => {
     getDoc(doc(db, 'settings', 'siteSettings')).then(snap => {
@@ -490,6 +521,62 @@ export default function AboutPage() {
         </div>
       </section>
 
+
+      {/* ── WHO TESTS OUR PRODUCTS ── */}
+      <section id={TESTING_SECTION_ID} data-testid="who-tests-our-products" className="max-w-6xl mx-auto px-6 lg:px-10 pb-24 scroll-mt-24">
+        <FadeIn direction="up" className="text-center mb-12">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <div className="h-px w-8 bg-emerald-400/50" />
+            <span className="text-emerald-400 text-xs font-bold uppercase tracking-[0.2em]">Independent Testing</span>
+            <div className="h-px w-8 bg-emerald-400/50" />
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold text-[#f0f6ff] mb-4">
+            Who Tests Our Products
+          </h2>
+          <p className="text-[#b8ccea] max-w-2xl mx-auto">
+            Purity figures on this site come from named, independent laboratories and are published per batch,
+            so any result can be checked against the vial in your hand.
+          </p>
+        </FadeIn>
+
+        <div className="grid sm:grid-cols-3 gap-6">
+          {testingSteps.map((step, i) => (
+            <FadeIn key={step.title} delay={i * 100} direction="up">
+              <div className="bg-[#0b1a30]/60 border border-white/[0.07] rounded-2xl p-8 h-full">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-600/15 border border-emerald-500/25 flex items-center justify-center mb-5">
+                  <step.icon className="w-5 h-5 text-emerald-400" />
+                </div>
+                <h3 className="text-[#e8f0fe] font-bold text-base mb-2">{step.title}</h3>
+                <p className="text-[#b8ccea] text-sm leading-relaxed">{step.desc}</p>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+
+        <FadeIn direction="up" delay={200}>
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+            {verifyEnabled && (
+              <a
+                href="/verify"
+                className="inline-flex min-h-[48px] items-center gap-2 px-7 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold rounded-2xl transition-colors"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                Verify a batch
+              </a>
+            )}
+            <Link
+              to="/lab-reports"
+              className="inline-flex min-h-[48px] items-center gap-2 px-7 py-3.5 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.12] text-[#e8f0fe] font-semibold rounded-2xl transition-colors"
+            >
+              View lab reports
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <p className="mt-6 text-center text-xs text-[#8caad4]">
+            For Research Use Only. Not for Human Consumption.
+          </p>
+        </FadeIn>
+      </section>
 
       {/* ── CTA BAND ── */}
       <section className="max-w-6xl mx-auto px-6 lg:px-10 pb-24">
