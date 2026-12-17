@@ -66,10 +66,10 @@ export default function StorageGuide() {
               <span className="text-xs font-semibold text-green-400 uppercase tracking-wider">Research Protocol</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-5" style={{ color: '#f0f6ff' }}>
-              Peptide Storage Guide UK: How to Store Research Peptides
+              Peptide Storage &amp; Reconstitution Guide for UK Laboratories
             </h1>
             <p className="text-lg leading-relaxed" style={{ color: '#9cb8d9' }}>
-              Professional storage, reconstitution, and handling protocols for laboratory research peptides including <Link to="/products" className="text-green-400 hover:text-green-300 underline">BPC-157</Link>, <Link to="/products" className="text-green-400 hover:text-green-300 underline">TB-500</Link>, and GLP-1 agonists.
+              Lyophilised research peptides keep 12–24 months at -20°C and 3–6 months at 2–8°C; once reconstituted with bacteriostatic water, 7–14 days at 2–8°C. This laboratory guide covers temperatures, shelf life, light protection, reconstitution handling and common mistakes for compounds such as <Link to="/products" className="text-green-400 hover:text-green-300 underline">BPC-157</Link> and <Link to="/products" className="text-green-400 hover:text-green-300 underline">TB-500</Link>. For research use only.
             </p>
           </div>
         </div>
