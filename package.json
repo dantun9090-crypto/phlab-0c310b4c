@@ -169,7 +169,7 @@
     "prettier": "^3.10.1",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
-    "vite": "^7.3.7",
+    "vite": "^7.3.8",
     "vitest": "^4.1.12"
   },
   "overrides": {
@@ -199,7 +199,7 @@
     "postcss": "^8.5.23",
     "glob": "^14.0.6",
     "minimatch": "^11.0.8",
-    "vite": "^7.3.7",
+    "vite": "^7.3.8",
     "browserslist": "^4.28.7",
     "qs": "^6.16.1",
     "fflate": "^0.8.3",
@@ -244,7 +244,7 @@
     "postcss": "^8.5.23",
     "glob": "^14.0.6",
     "minimatch": "^11.0.8",
-    "vite": "^7.3.7",
+    "vite": "^7.3.8",
     "browserslist": "^4.28.7",
     "qs": "^6.16.1",
     "fflate": "^0.8.3",
