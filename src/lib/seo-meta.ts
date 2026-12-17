@@ -168,6 +168,41 @@ export function metaForPath(splat: string): PageMeta {
       ogType: "article",
       exact: true,
     },
+    "complete-uk-peptide-guide-2025": {
+      title: "UK Peptide Guide 2026: BPC-157, TB-500 & GLP-1 Research",
+      description:
+        "The complete UK guide to research peptides in 2026: sourcing, HPLC purity verification, storage, compliance and the most-studied compounds. CoA per batch.",
+      ogType: "article",
+      exact: true,
+    },
+    "what-is-retatrutide": {
+      title: "What Is Retatrutide? Triple-Agonist Research | PH Labs",
+      description:
+        "Retatrutide explained for researchers: GIP/GLP-1/glucagon triple-agonist mechanism, preclinical findings and purity verification. UK stock, CoA per batch.",
+      ogType: "article",
+      exact: true,
+    },
+    "peptide-storage-reconstitution": {
+      title: "Peptide Reconstitution Protocol: Solvents & Storage",
+      description:
+        "Step-by-step laboratory protocol: solvent selection, concentration calculation, reconstitution technique and long-term storage for research peptides.",
+      ogType: "article",
+      exact: true,
+    },
+    "selank-anxiolytic-nootropic-peptide": {
+      title: "Selank Research Guide: Anxiolytic Peptide Mechanisms",
+      description:
+        "Selank (tuftsin analogue) in preclinical research: GABAergic, serotonergic and BDNF modulation in anxiety, memory and immune models. Research use only.",
+      ogType: "article",
+      exact: true,
+    },
+    "peptide-safety-legality-uk": {
+      title: "Research Peptide Legality & Safety in the UK (2026)",
+      description:
+        "UK rules for buying research peptides: what 'research use only' means in practice, quality verification and the compliance points every laboratory should know.",
+      ogType: "article",
+      exact: true,
+    },
   };
 
   if ((first === "research" || first === "resources") && segments.length > 1) {
