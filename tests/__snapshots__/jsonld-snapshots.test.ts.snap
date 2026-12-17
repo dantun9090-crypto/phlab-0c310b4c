@@ -260,7 +260,7 @@ exports[`Article JSON-LD snapshots > /resources/complete-uk-peptide-guide-2025 1
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-05-03",
-    "description": "Complete Uk Peptide Guide 2025: resource notes and references from PH Labs UK.",
+    "description": "The complete UK guide to research peptides in 2026: sourcing, HPLC purity verification, storage, compliance and the most-studied compounds. CoA per batch.",
     "headline": "Complete UK Research Peptide Guide 2025: BPC-157, TB-500, Semaglutide & GLP-1 Agonists for Laboratory Use",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1416,7 +1416,7 @@ exports[`Article JSON-LD snapshots > /resources/peptide-safety-legality-uk 1`] =
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-06-19",
-    "description": "Peptide Safety Legality Uk: resource notes and references from PH Labs UK.",
+    "description": "UK rules for buying research peptides: what 'research use only' means in practice, quality verification and the compliance points every laboratory should know.",
     "headline": "The Safety and Legality of Buying Research Peptides in the UK",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1540,7 +1540,7 @@ exports[`Article JSON-LD snapshots > /resources/peptide-storage-reconstitution 1
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-03-10",
-    "description": "Peptide Storage Reconstitution: resource notes and references from PH Labs UK.",
+    "description": "Step-by-step laboratory protocol: solvent selection, concentration calculation, reconstitution technique and long-term storage for research peptides.",
     "headline": "Peptide Storage and Reconstitution: A Laboratory Protocol Guide",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1850,7 +1850,7 @@ exports[`Article JSON-LD snapshots > /resources/selank-anxiolytic-nootropic-pept
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-04-05",
-    "description": "Selank Anxiolytic Nootropic Peptide: resource notes and references from PH Labs UK.",
+    "description": "Selank (tuftsin analogue) in preclinical research: GABAergic, serotonergic and BDNF modulation in anxiety, memory and immune models. Research use only.",
     "headline": "Selank: The Synthetic Tuftsin Analogue at the Frontier of Anxiolytic Peptide Research",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -2284,7 +2284,7 @@ exports[`Article JSON-LD snapshots > /resources/what-is-retatrutide 1`] = `
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-03-18",
-    "description": "What Is Retatrutide: resource notes and references from PH Labs UK.",
+    "description": "Retatrutide explained for researchers: GIP/GLP-1/glucagon triple-agonist mechanism, preclinical findings and purity verification. UK stock, CoA per batch.",
     "headline": "What is Retatrutide and How Does It Work in Research?",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",

@@ -47,6 +47,8 @@ export const articles: Article[] = [
   {
     slug: 'what-is-retatrutide',
     title: 'What is Retatrutide and How Does It Work in Research?',
+    seoTitle: "What Is Retatrutide? Triple-Agonist Research | PH Labs",
+    seoDescription: "Retatrutide explained for researchers: GIP/GLP-1/glucagon triple-agonist mechanism, preclinical findings and purity verification. UK stock, CoA per batch.",
     subtitle: 'A comprehensive look at the triple-agonist GIP/GLP-1/glucagon receptor peptide and its mechanistic profile in preclinical models',
     category: 'Metabolic Research',
     readTime: 14,
@@ -585,6 +587,8 @@ Khavinson et al. reported that epithalon (at 0.1–10 nM concentrations in cultu
   {
     slug: 'peptide-storage-reconstitution',
     title: 'Peptide Storage and Reconstitution: A Laboratory Protocol Guide',
+    seoTitle: "Peptide Reconstitution Protocol: Solvents & Storage",
+    seoDescription: "Step-by-step laboratory protocol: solvent selection, concentration calculation, reconstitution technique and long-term storage for research peptides.",
     subtitle: 'Best practices for lyophilised peptide handling, solvent selection, concentration calculation, and long-term storage to maintain research compound integrity',
     category: 'Laboratory Protocols',
     readTime: 9,
@@ -900,6 +904,8 @@ In mouse melanocyte and human primary melanocyte cultures, MT-II at 1–100 nM i
   {
     slug: 'selank-anxiolytic-nootropic-peptide',
     title: 'Selank: The Synthetic Tuftsin Analogue at the Frontier of Anxiolytic Peptide Research',
+    seoTitle: "Selank Research Guide: Anxiolytic Peptide Mechanisms",
+    seoDescription: "Selank (tuftsin analogue) in preclinical research: GABAergic, serotonergic and BDNF modulation in anxiety, memory and immune models. Research use only.",
     subtitle: 'Mechanistic review of Selank, GABAergic, serotonergic, and BDNF-modulating properties in preclinical anxiety, memory, and immune regulation models',
     category: 'Neuroscience',
     readTime: 9,
@@ -1978,13 +1984,15 @@ For in vitro combination studies, the recommended substrate is primary human der
 
   {
     slug: 'complete-uk-peptide-guide-2025',
-    title: 'Complete UK Research Peptide Guide 2025: BPC-157, TB-500, Semaglutide & GLP-1 Agonists for Laboratory Use',
+    title: 'Complete UK Research Peptide Guide 2026: BPC-157, TB-500, Semaglutide & GLP-1 Agonists for Laboratory Use',
+    seoTitle: "UK Peptide Guide 2026: BPC-157, TB-500 & GLP-1 Research",
+    seoDescription: "The complete UK guide to research peptides in 2026: sourcing, HPLC purity verification, storage, compliance and the most-studied compounds. CoA per batch.",
     subtitle: 'Comprehensive guide to sourcing, storing, and using research peptides in UK laboratories — regulatory compliance, analytical verification, experimental protocols, and supplier selection criteria',
     category: 'Research Guides',
     readTime: 12,
     publishDate: '2026-05-03',
-    excerpt: 'The definitive 2025 guide for UK researchers working with peptides. Covers BPC-157, TB-500, GLP-1 agonists (Semaglutide, Tirzepatide, Retatrutide), HPLC verification, storage protocols, regulatory compliance, and how to identify reputable suppliers in the UK market.',
-    keywords: ['UK peptide guide 2025', 'research peptides UK', 'buy peptides UK', 'BPC-157 UK', 'TB-500 UK', 'Semaglutide research', 'peptide suppliers UK', 'laboratory peptides'],
+    excerpt: 'The definitive 2026 guide for UK researchers working with peptides. Covers BPC-157, TB-500, GLP-1 agonists (Semaglutide, Tirzepatide, Retatrutide), HPLC verification, storage protocols, regulatory compliance, and how to identify reputable suppliers in the UK market.',
+    keywords: ['UK peptide guide 2026', 'research peptides UK', 'buy peptides UK', 'BPC-157 UK', 'TB-500 UK', 'Semaglutide research', 'peptide suppliers UK', 'laboratory peptides'],
     relatedSlugs: ['bpc-157-tissue-repair', 'tb500-thymosin-beta4-cardiovascular', 'glp1-agonists-metabolic-signaling', 'hplc-testing-explained'],
     content: [
       {
@@ -2033,8 +2041,8 @@ For in vitro combination studies, the recommended substrate is primary human der
         }
       },
       {
-        heading: '2025 Outlook: Trends in UK Peptide Research',
-        body: `**Emerging research areas:**\n• Triple agonist peptides (Retatrutide, Mazdutide) for metabolic research\n• Oral peptide formulations and permeation enhancers\n• Peptide-drug conjugates (PDCs) for targeted delivery\n• AI-driven peptide design and optimisation\n• Peptide vaccines and immunomodulation\n\n**Regulatory developments:**\n• MHRA may introduce stricter oversight of "research chemical" suppliers (under consideration)\n• University ethics committees increasingly require third-party analytical verification\n• EU regulations (UK still aligned post-Brexit) may tighten peptide import controls\n\n**Market trends:**\n• Increased demand for GLP-1 agonists driven by diabetes/obesity research funding\n• Growing interest in tissue repair peptides for sports medicine applications\n• Shift towards UK/EU suppliers due to Brexit import complexities\n• Higher expectations for analytical documentation (HPLC + MS standard)\n\n**Best practices for 2025:**\n• Always request both HPLC and mass spec data for new peptides\n• Use bacteriostatic water for all reconstitutions (extends shelf life)\n• Document storage temperatures with data-logging thermometers (GLP compliance)\n• Source from UK/EU suppliers to avoid customs delays and temperature excursions\n• Budget for third-party testing of critical peptides (1 in 5 batches recommended)`
+        heading: '2026 Outlook: Trends in UK Peptide Research',
+        body: `**Emerging research areas:**\n• Triple agonist peptides (Retatrutide, Mazdutide) for metabolic research\n• Oral peptide formulations and permeation enhancers\n• Peptide-drug conjugates (PDCs) for targeted delivery\n• AI-driven peptide design and optimisation\n• Peptide vaccines and immunomodulation\n\n**Regulatory developments:**\n• MHRA may introduce stricter oversight of "research chemical" suppliers (under consideration)\n• University ethics committees increasingly require third-party analytical verification\n• EU regulations (UK still aligned post-Brexit) may tighten peptide import controls\n\n**Market trends:**\n• Increased demand for GLP-1 agonists driven by diabetes/obesity research funding\n• Growing interest in tissue repair peptides for sports medicine applications\n• Shift towards UK/EU suppliers due to Brexit import complexities\n• Higher expectations for analytical documentation (HPLC + MS standard)\n\n**Best practices for 2026:**\n• Always request both HPLC and mass spec data for new peptides\n• Use bacteriostatic water for all reconstitutions (extends shelf life)\n• Document storage temperatures with data-logging thermometers (GLP compliance)\n• Source from UK/EU suppliers to avoid customs delays and temperature excursions\n• Budget for third-party testing of critical peptides (1 in 5 batches recommended)`
       }
     ],
     references: [
@@ -2298,6 +2306,8 @@ Identity should be confirmed by mass spectrometry before any assay programme beg
   {
     slug: 'peptide-safety-legality-uk',
     title: 'The Safety and Legality of Buying Research Peptides in the UK',
+    seoTitle: "Research Peptide Legality & Safety in the UK (2026)",
+    seoDescription: "UK rules for buying research peptides: what 'research use only' means in practice, quality verification and the compliance points every laboratory should know.",
     subtitle: 'A compliance-first guide to UK research peptide regulations, quality verification, and responsible laboratory sourcing',
     category: 'Peptide Science',
     readTime: 10,
