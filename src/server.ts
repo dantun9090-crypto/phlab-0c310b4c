@@ -1638,9 +1638,40 @@ export default {
           } catch {
             token = "";
           }
+          // Audit trail for the second unlock: successes go to auditLogs,
+          // wrong secrets to securityEvents. Never blocks the response.
+          const recordUnlock = (ok: boolean): void => {
+            const userAgent = (request.headers.get("user-agent") ?? "").slice(0, 300);
+            const write = import("./lib/server/firestore-admin")
+              .then(({ addDocAdmin }) =>
+                ok
+                  ? addDocAdmin("auditLogs", {
+                      adminUid: "admin-gate",
+                      action: "admin.unlock.gate",
+                      target: "admin_gate",
+                      before: null,
+                      after: { cookieHours: 12 },
+                      ip,
+                      userAgent,
+                      timestamp: new Date(),
+                    })
+                  : addDocAdmin("securityEvents", {
+                      type: "admin_unlock_failed",
+                      route: "/admin-unlock",
+                      message: "wrong unlock secret",
+                      ip,
+                      userAgent,
+                      createdAt: new Date(),
+                    }),
+              )
+              .catch(() => undefined);
+            ctx?.waitUntil?.(write);
+          };
           if (!token || !ctEq(token, adminGateSecret)) {
+            recordUnlock(false);
             return new Response("Forbidden", { status: 403, headers: { ...STRICT_NO_STORE_HEADERS, "referrer-policy": "no-referrer" } });
           }
+          recordUnlock(true);
           adminUnlockAttempts.delete(ip);
           return new Response(null, {
             status: 303,

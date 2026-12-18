@@ -84,13 +84,14 @@ export async function subscribeToNewsletter(
       subscribedAt: Timestamp.now(),
       timestamp: new Date().toISOString(),
     });
-    // Mirror into Klaviyo; never blocks or fails the sign-up.
+    // Email a confirmation link to the address; it joins the marketing list
+    // only after its owner confirms. Never blocks or fails the sign-up.
     void import('@/lib/klaviyo.functions')
       .then(({ subscribeNewsletterToKlaviyo }) =>
         subscribeNewsletterToKlaviyo({ data: { email, source } }),
       )
-      .catch((err) => console.warn('[newsletter] klaviyo mirror skipped:', err));
-    return { success: true, message: "You're subscribed! Check your inbox soon." };
+      .catch((err) => console.warn('[newsletter] confirmation email skipped:', err));
+    return { success: true, message: 'Almost there — check your inbox to confirm your email.' };
   } catch (err) {
     console.error('[newsletter] subscribe failed:', err);
     return {
@@ -144,10 +145,12 @@ export async function updateSubscriberStatus(
   // Mirror opt-outs into Klaviyo. Suppression only — marking someone back
   // 'active' here never re-subscribes them (that needs fresh consent).
   if (status === 'unsubscribed' && email) {
-    void import('@/lib/klaviyo.functions')
-      .then(({ unsubscribeNewsletterFromKlaviyo }) =>
-        unsubscribeNewsletterFromKlaviyo({ data: { email } }),
-      )
+    void Promise.all([import('@/lib/klaviyo.functions'), import('@/lib/firebase')])
+      .then(async ([{ unsubscribeNewsletterFromKlaviyo }, { auth }]) => {
+        const idToken = await auth.currentUser?.getIdToken();
+        if (!idToken) return;
+        await unsubscribeNewsletterFromKlaviyo({ data: { idToken, email } });
+      })
       .catch((err) => console.warn('[newsletter] klaviyo unsubscribe mirror skipped:', err));
   }
 }

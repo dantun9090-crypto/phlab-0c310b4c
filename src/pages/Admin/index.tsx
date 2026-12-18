@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { logoutUser } from '@/lib/firebase';
 import { useAdminGuard } from '@/hooks/useAdminGuard';
+import { ensureAdminUnlock } from '@/lib/admin-unlock';
 
 import { checkAdminIpAllowed } from '@/lib/admin-ip-gate.functions';
 import { logSecurityEvent } from '@/lib/security-events';
@@ -250,6 +251,7 @@ export default function AdminPage() {
   const isAdmin = isFullAdmin || ordersOnly;
   const ORDERS_ONLY_TABS = ['orders', 'customers'];
 
+  const [unlockChecked, setUnlockChecked] = useState(false);
   const [ipChecked, setIpChecked] = useState(false);
   const [ipAllowed, setIpAllowed] = useState(true);
   const [activeTab, setActiveTab] = useState<Tab>(() => {
@@ -386,6 +388,28 @@ export default function AdminPage() {
         setIpChecked(true);
       });
   }, [authChecked, isAdmin]);
+  // Second unlock: bind the /admin-unlock gate to this sign-in session before
+  // any tab loads, so the database (not just this screen) enforces it. The
+  // grant is renewed while the panel stays open.
+  useEffect(() => {
+    if (!authChecked || !isAdmin) return;
+    let alive = true;
+    const run = () =>
+      ensureAdminUnlock().then((state) => {
+        if (!alive) return;
+        if (state === 'unlock_required') {
+          window.location.href = '/admin-unlock';
+          return;
+        }
+        setUnlockChecked(true);
+      });
+    void run();
+    const timer = window.setInterval(() => void run(), 30 * 60 * 1000);
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
+    };
+  }, [authChecked, isAdmin]);
   // D: Admin idle auto-logout — 15 min idle, with 60s warning modal.
   useEffect(() => {
     if (!authChecked || !isAdmin) return;
@@ -510,7 +534,7 @@ export default function AdminPage() {
   }
 
   // Show spinner while IP check runs
-  if (!ipChecked) {
+  if (!ipChecked || !unlockChecked) {
     return (
       <div className="min-h-screen bg-[#060f1e] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">

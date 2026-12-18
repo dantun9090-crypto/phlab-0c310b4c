@@ -93,7 +93,9 @@ export const Route = createFileRoute("/api/payments/cancel")({
 
         // 2) Verify order ownership via Firestore.
         const order = await getDocAdmin("orders", orderId).catch(() => null);
-        if (!order) return json({ error: "Order not found" }, 404);
+        // A missing order answers exactly like one the caller does not own,
+        // so the response never reveals whether an order number exists.
+        if (!order) return json({ error: "Forbidden" }, 403);
 
         const ownerUid = typeof order.userId === "string" ? order.userId : null;
         const ownsByUid = userUid !== null && ownerUid !== null && ownerUid === userUid;

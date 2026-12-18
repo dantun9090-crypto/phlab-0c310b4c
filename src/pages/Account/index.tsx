@@ -225,7 +225,18 @@ async function loadOrderHistory(u: FirebaseUser): Promise<Order[]> {
   try {
     const idToken = await u.getIdToken().catch(() => null);
     if (idToken) {
-      const res = (await getOrdersForVerifiedEmail({ data: { idToken } })) as GuestOrdersResult;
+      // Private one-time tokens this browser holds for guest orders it placed;
+      // the server only returns guest orders proven by one of them.
+      const tokens: Record<string, string> = {};
+      try {
+        for (let i = 0; i < localStorage.length && Object.keys(tokens).length < 50; i += 1) {
+          const key = localStorage.key(i);
+          if (!key || !key.startsWith('php_pt_')) continue;
+          const value = localStorage.getItem(key);
+          if (value) tokens[key.slice('php_pt_'.length)] = value;
+        }
+      } catch { /* storage unavailable */ }
+      const res = (await getOrdersForVerifiedEmail({ data: { idToken, tokens } })) as GuestOrdersResult;
       for (const row of res.orders || []) {
         if (!byId.has(row.id)) byId.set(row.id, row as unknown as Order);
       }

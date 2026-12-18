@@ -13,24 +13,41 @@
  *
  * An unverified email returns nothing, so an attacker cannot register a
  * stranger's address and read their order history.
+ *
+ * A matching email alone is still not enough: each returned order must also
+ * be proven by its private one-time token (the same guard as payment start in
+ * src/lib/payments/dispatch.server.ts). The browser that placed a guest order
+ * keeps that token and sends it here; without it the order is not returned
+ * and never attached to the account.
  */
 import { createServerFn } from '@tanstack/react-start';
 
 /** Public Firebase Web API key (safe in client bundles / not a secret). */
 const FIREBASE_WEB_API_KEY = 'AIzaSyB5sWYCTkzeFFup0mqyg3PzCIzjP2oGJdM';
 
+/** Upper bound on private order tokens accepted per lookup. */
+const MAX_ORDER_TOKENS = 50;
+
 export interface GuestOrdersResult {
   ok: boolean;
-  /** Orders matched by verified email that are not already owned by this UID. */
+  /** Orders matched by verified email AND proven by their private token. */
   orders: Array<any>;
 }
 
 export const getOrdersForVerifiedEmail = createServerFn({ method: 'POST' })
-  .inputValidator((data: { idToken: string }) => {
+  .inputValidator((data: { idToken: string; tokens?: Record<string, string> }) => {
     if (!data?.idToken || typeof data.idToken !== 'string' || data.idToken.length > 4096) {
       throw new Error('idToken required');
     }
-    return data;
+    // Private order tokens held by this browser, keyed by order id.
+    const tokens: Record<string, string> = {};
+    const raw = data.tokens && typeof data.tokens === 'object' ? data.tokens : {};
+    for (const [orderId, token] of Object.entries(raw).slice(0, MAX_ORDER_TOKENS)) {
+      if (!/^[A-Za-z0-9_-]{3,128}$/.test(orderId)) continue;
+      if (typeof token !== 'string' || token.length < 32 || token.length > 256) continue;
+      tokens[orderId] = token;
+    }
+    return { idToken: data.idToken, tokens };
   })
   .handler(async ({ data }) => {
     try {
@@ -61,6 +78,7 @@ export const getOrdersForVerifiedEmail = createServerFn({ method: 'POST' })
       if (!email) return { ok: true, orders: [] as any[] };
 
       const { listDocsAdmin } = await import('@/lib/server/firestore-admin');
+      const { orderTokenMatches } = await import('@/lib/server/order-token.server');
       // Most rows store the address lowercased; a few older ones keep the
       // typed casing, so try both spellings.
       const variants = [...new Set([email.toLowerCase(), email])];
@@ -74,6 +92,9 @@ export const getOrdersForVerifiedEmail = createServerFn({ method: 'POST' })
           for (const row of rows) {
             if (row.userId && row.userId === uid) continue; // already in history
             if (row.id.startsWith('test-')) continue;
+            if (found.has(row.id)) continue;
+            // Email match is not ownership — require the order's private token.
+            if (!(await orderTokenMatches(data.tokens[row.id], row))) continue;
             found.set(row.id, row);
           }
         }

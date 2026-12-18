@@ -21,6 +21,10 @@ export type SendMailInput =
       template: "order-confirmation";
       email: string;
       orderId: string;
+      /** Signed-in owner's Firebase ID token (proves the caller placed the order). */
+      idToken?: string | null;
+      /** Guest order's private one-time token (alternative proof). */
+      paymentToken?: string | null;
       firstName: string;
       subtotal: number;
       shipping: number;

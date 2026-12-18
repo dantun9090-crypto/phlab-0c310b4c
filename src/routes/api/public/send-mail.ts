@@ -12,6 +12,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
+import { enforceRateLimit } from "@/lib/rate-limit";
 import { addDocAdmin, findDocByFieldAdmin, getDocAdmin } from "@/lib/server/firestore-admin";
 import { buildContactFormEmail } from "@/templates/contactFormEmail";
 import { buildProfessionalInvoiceEmail } from "@/templates/professionalInvoiceEmail";
@@ -131,6 +132,11 @@ const OrderInput = z.object({
     .min(1)
     .max(64)
     .regex(/^[A-Z0-9_-]+$/i),
+  // Proof that the caller placed this order: the signed-in owner's Firebase
+  // ID token, or the order's private one-time token. Knowing the order number
+  // and email address is not enough.
+  idToken: z.string().min(10).max(4096).optional().nullable(),
+  paymentToken: z.string().min(32).max(256).optional().nullable(),
   // Bank details are NEVER accepted from the client — they are fetched
   // server-side from settings/bankTransfer (admin-only Firestore doc) to
   // prevent attackers from delivering PH Labs-branded invoices with
@@ -276,7 +282,29 @@ export const Route = createFileRoute("/api/public/send-mail")({
               // branded invoice delivered to any inbox.
               // Missing order and wrong email return the SAME response so
               // callers cannot probe which order references exist.
+              const invoiceLimited = await enforceRateLimit(request, "send-mail:order-confirmation", {
+                limit: 5,
+                windowMs: 60_000,
+                retryAfterSec: 60,
+              });
+              if (invoiceLimited) return invoiceLimited;
               const order = await getDocAdmin("orders", input.orderId);
+              // The caller must prove they placed the order (owner session or
+              // the order's private token) — same guard as payment start. A
+              // failed proof answers exactly like a missing order.
+              let callerUid: string | null = null;
+              if (input.idToken) {
+                try {
+                  const { verifyFirebaseIdToken } = await import("@/lib/server/firebase-auth-admin");
+                  callerUid = (await verifyFirebaseIdToken(input.idToken)).uid;
+                } catch {
+                  callerUid = null;
+                }
+              }
+              const { callerOwnsOrder } = await import("@/lib/server/order-token.server");
+              if (!(await callerOwnsOrder(order, { uid: callerUid, token: input.paymentToken ?? null }))) {
+                return json({ error: "order_not_verified" }, 403);
+              }
               const orderEmail = !order
                 ? null
                 : typeof order.email === "string"

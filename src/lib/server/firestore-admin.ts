@@ -298,6 +298,8 @@ export async function listDocsAdmin(
       gte?: string | number | boolean | Date;
       lte?: string | number | boolean | Date;
     };
+    /** Add the server-set creation time as `__createTime` (ISO string) to each row. */
+    includeCreateTime?: boolean;
   } = {},
 ): Promise<Array<Record<string, unknown> & { id: string }>> {
   const acct = getServiceAccount();
@@ -366,13 +368,14 @@ export async function listDocsAdmin(
     throw new Error(`Firestore list failed: ${res.status} ${await res.text()}`);
   }
   const rows = (await res.json()) as Array<{
-    document?: { name: string; fields?: Record<string, any> };
+    document?: { name: string; createTime?: string; fields?: Record<string, any> };
   }>;
   return rows.flatMap((r) => {
     if (!r.document) return [];
     const out: Record<string, unknown> & { id: string } = {
       id: r.document.name.split("/").pop() ?? "",
     };
+    if (options.includeCreateTime && r.document.createTime) out.__createTime = r.document.createTime;
     for (const [k, v] of Object.entries(r.document.fields || {})) {
       out[k] = fromFirestoreValue(v);
     }

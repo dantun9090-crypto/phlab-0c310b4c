@@ -25,6 +25,22 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/customers/$(request.auth.uid))
         && get(/databases/$(database)/documents/customers/$(request.auth.uid)).data.staffRole == 'orders';
     }
+    // Admin second unlock (server-enforced).
+    // /admin-unlock sets an HttpOnly cookie; POST /api/admin/unlock-session
+    // checks that cookie and stamps the signed-in session with the custom
+    // claim `agu: { "<auth_time>": <expiry ms> }`. Admin and staff reads of
+    // orders, customers and invoices require a live grant for THIS sign-in
+    // session, so a stolen admin sign-in that never passed the unlock reads
+    // nothing. Enforcement is switched on by the server-only document
+    // adminSecurity/gate { enforce: true } (no client can read or write it).
+    function adminGateEnforced() {
+      return exists(/databases/$(database)/documents/adminSecurity/gate)
+        && get(/databases/$(database)/documents/adminSecurity/gate).data.enforce == true;
+    }
+    function adminUnlocked() {
+      return !adminGateEnforced()
+        || request.auth.token.get('agu', {}).get(string(request.auth.token.auth_time), 0) > request.time.toMillis();
+    }
     // Prevent users from elevating their own privileges.
     function notTouchingPrivilegedFields() {
       return !request.resource.data.diff(resource.data).affectedKeys().hasAny([
@@ -39,7 +55,7 @@ service cloud.firestore {
     // Users can read & update their OWN profile (without changing isAdmin/role/isVip).
     // Admins can read & write any.
     match /customers/{uid} {
-      allow read:   if isSelf(uid) || isAdmin() || isOrdersStaff();
+      allow read:   if isSelf(uid) || ((isAdmin() || isOrdersStaff()) && adminUnlocked());
       allow create: if isSelf(uid)
                     && !('isAdmin' in request.resource.data)
                     && !('role'    in request.resource.data)
@@ -77,7 +93,7 @@ service cloud.firestore {
     }
     match /orders/{orderId} {
       allow create: if false; // server-only — see createOrder server fn
-      allow read:   if isAdmin() || isOrdersStaff() || isOrderOwner();
+      allow read:   if ((isAdmin() || isOrdersStaff()) && adminUnlocked()) || isOrderOwner();
       allow update: if isAdmin() || isOrdersStaff() || (isOrderOwner() && ownerNoteOnlyUpdate());
       allow delete: if isAdmin();
 
@@ -85,7 +101,7 @@ service cloud.firestore {
       // server writes bypass rules via service account, but the admin
       // "Force Reconciliation" control also appends here client-side.
       match /paymentTimeline/{eventId} {
-        allow read:   if isAdmin() || isOrdersStaff();
+        allow read:   if (isAdmin() || isOrdersStaff()) && adminUnlocked();
         allow create: if isAdmin();
         allow update, delete: if false;
       }
@@ -257,7 +273,7 @@ service cloud.firestore {
                     && request.resource.data.createdAt == request.time;
       allow update, delete: if false;
     }
-    match /invoices/{id}        { allow read: if isAdmin(); allow write: if isAdmin(); }
+    match /invoices/{id}        { allow read: if isAdmin() && adminUnlocked(); allow write: if isAdmin(); }
     match /backups/{id}         { allow read: if isAdmin(); allow write: if isAdmin(); }
     match /emailMarketing/{id}  { allow read: if isAdmin(); allow write: if isAdmin(); }
     match /emailQueue/{id}      { allow read: if isAdmin(); allow write: if isAdmin(); }

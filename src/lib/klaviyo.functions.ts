@@ -6,31 +6,51 @@ const SubscribeInput = z.object({
   source: z.string().trim().max(40).regex(/^[a-z0-9_-]+$/i).default("popup"),
 });
 
-/** Public: mirror a newsletter sign-up into Klaviyo. Never throws to the client. */
+/**
+ * Public: start double opt-in for a newsletter sign-up. Nothing is added to
+ * the marketing list here — a confirmation link is emailed to the address,
+ * and only its owner can complete the sign-up. Never throws to the client.
+ */
 export const subscribeNewsletterToKlaviyo = createServerFn({ method: "POST" })
   .inputValidator((d) => SubscribeInput.parse(d))
   .handler(async ({ data }) => {
     try {
-      const { subscribeEmails } = await import("./klaviyo.server");
-      await subscribeEmails([{ email: data.email, source: data.source }]);
+      const { getRequest } = await import("@tanstack/react-start/server");
+      const { enforceRateLimit } = await import("./rate-limit");
+      const limited = await enforceRateLimit(getRequest(), "newsletter:subscribe", {
+        limit: 5,
+        windowMs: 60_000,
+        retryAfterSec: 60,
+      });
+      if (limited) return { ok: false };
+      const { requestNewsletterConfirmation } = await import("./server/newsletter-confirm.server");
+      await requestNewsletterConfirmation(data.email, data.source);
       return { ok: true };
     } catch (err) {
-      console.error("[klaviyo] subscribe failed:", err);
+      console.error("[newsletter] confirmation request failed:", err);
       return { ok: false };
     }
   });
 
 const UnsubscribeInput = z.object({
+  idToken: z.string().min(10).max(4096),
   email: z.string().trim().toLowerCase().email().max(254),
 });
 
 /**
- * Public: mirror a newsletter opt-out into Klaviyo (suppression only —
- * never re-subscribes anyone). Never throws to the client.
+ * Admin only: mirror an opt-out made in the admin panel into Klaviyo
+ * (suppression only — never re-subscribes anyone). Customers unsubscribe
+ * through the tokenised link in their email instead. Never throws to the client.
  */
 export const unsubscribeNewsletterFromKlaviyo = createServerFn({ method: "POST" })
   .inputValidator((d) => UnsubscribeInput.parse(d))
   .handler(async ({ data }) => {
+    try {
+      const { requireFirebaseAdmin } = await import("./server/firebase-auth-admin");
+      await requireFirebaseAdmin(data.idToken);
+    } catch {
+      return { ok: false };
+    }
     try {
       const { unsubscribeEmails } = await import("./klaviyo.server");
       await unsubscribeEmails([data.email]);

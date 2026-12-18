@@ -42,6 +42,10 @@ export const Route = createFileRoute("/api/public/protocol-confirm")({
           if (!coupon || coupon.isActive !== true) return redirect("invalid");
 
           await updateDocAdmin("protocolConfirmations", token, { used: true, confirmedAt: new Date() });
+          // The address owner clicked a link sent to their inbox — record it so
+          // this sign-up counts as confirmed for the newsletter list.
+          const { markSubscriberConfirmed } = await import("@/lib/server/newsletter-confirm.server");
+          await markSubscriberConfirmed(email).catch(() => undefined);
           await addDocAdmin("mail", {
             to: email,
             message: {

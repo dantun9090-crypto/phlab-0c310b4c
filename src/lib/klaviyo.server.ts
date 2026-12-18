@@ -185,7 +185,11 @@ export async function runSubscriberSync(actor: { uid: string; email: string | nu
   errors: number;
 }> {
   const { listDocsAdmin } = await import("@/lib/server/firestore-admin");
-  const docs = (await listDocsAdmin("emailSubscribers", { limit: 10000 })) as Record<string, unknown>[];
+  const { isConfirmedForMarketing } = await import("@/lib/newsletter-consent");
+  const docs = (await listDocsAdmin("emailSubscribers", {
+    limit: 10000,
+    includeCreateTime: true,
+  })) as Record<string, unknown>[];
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   // Pass 1: emails with at least one active doc always win over opt-outs.
@@ -229,6 +233,11 @@ export async function runSubscriberSync(actor: { uid: string; email: string | nu
       continue;
     }
     if (!emailRe.test(email)) {
+      skipped++;
+      continue;
+    }
+    // New sign-ups join the list only once the address owner has confirmed.
+    if (!isConfirmedForMarketing(d)) {
       skipped++;
       continue;
     }

@@ -1,0 +1,57 @@
+// Read-only check of the admin second-unlock rules in firestore.rules.
+// Runs the test cases through the Firebase Rules test API — nothing is deployed.
+// Usage: node scripts/test-admin-unlock-rules.mjs  (needs FIREBASE_SERVICE_ACCOUNT_JSON)
+import { cert } from 'firebase-admin/app';
+import { readFileSync } from 'fs';
+const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
+const { access_token } = await cert(sa).getAccessToken();
+const rules = readFileSync('firestore.rules', 'utf8');
+const db = '/databases/(default)/documents';
+const NOW = '2026-12-18T20:00:00Z'; const nowMs = Date.parse(NOW);
+const AT = 1797000000;
+const mocks = (role, enforce) => [
+  { function: 'exists', args: [{ exactValue: `${db}/customers/u1` }], result: { value: true } },
+  { function: 'get', args: [{ exactValue: `${db}/customers/u1` }], result: { value: { data: role } } },
+  { function: 'exists', args: [{ exactValue: `${db}/adminSecurity/gate` }], result: { value: enforce !== null } },
+  { function: 'get', args: [{ exactValue: `${db}/adminSecurity/gate` }], result: { value: { data: { enforce: enforce === true } } } },
+];
+const tc = (name, expectation, path, token, role, enforce, resource = { userId: 'other' }) => ({
+  name, expectation,
+  request: { auth: { uid: 'u1', token: { auth_time: AT, ...token } }, path: `${db}/${path}`, method: 'get', time: NOW },
+  resource: { data: resource },
+  functionMocks: mocks(role, enforce),
+});
+const ADMIN = { isAdmin: true }, STAFF = { staffRole: 'orders' }, CUST = {};
+const good = { agu: { [String(AT)]: nowMs + 3600000 } };
+const cases = [
+  tc('admin, enforcement off, no claim', 'ALLOW', 'orders/o1', {}, ADMIN, null),
+  tc('admin, flag doc enforce=false', 'ALLOW', 'orders/o1', {}, ADMIN, false),
+  tc('admin, enforced, no claim', 'DENY', 'orders/o1', {}, ADMIN, true),
+  tc('admin, enforced, live grant for this session', 'ALLOW', 'orders/o1', good, ADMIN, true),
+  tc('admin, enforced, expired grant', 'DENY', 'orders/o1', { agu: { [String(AT)]: nowMs - 1 } }, ADMIN, true),
+  tc('admin, enforced, grant for another sign-in', 'DENY', 'orders/o1', { agu: { [String(AT - 500)]: nowMs + 3600000 } }, ADMIN, true),
+  tc('admin, enforced, malformed claim', 'DENY', 'orders/o1', { agu: true }, ADMIN, true),
+  tc('staff, enforced, no claim', 'DENY', 'orders/o1', {}, STAFF, true),
+  tc('staff, enforced, live grant', 'ALLOW', 'orders/o1', good, STAFF, true),
+  tc('owner reads own order, enforced, no claim', 'ALLOW', 'orders/o1', {}, CUST, true, { userId: 'u1' }),
+  tc('admin reads own order as owner, enforced, no claim', 'ALLOW', 'orders/o1', {}, ADMIN, true, { userId: 'u1' }),
+  tc('customer reads foreign order', 'DENY', 'orders/o1', good, CUST, true),
+  tc('admin customers other, enforced, no claim', 'DENY', 'customers/u2', {}, ADMIN, true),
+  tc('admin customers other, enforced, grant', 'ALLOW', 'customers/u2', good, ADMIN, true),
+  tc('admin own customer doc, enforced, no claim', 'ALLOW', 'customers/u1', {}, ADMIN, true),
+  tc('admin invoices, enforced, no claim', 'DENY', 'invoices/i1', {}, ADMIN, true),
+  tc('admin invoices, enforced, grant', 'ALLOW', 'invoices/i1', good, ADMIN, true),
+  tc('admin timeline, enforced, no claim', 'DENY', 'orders/o1/paymentTimeline/e1', {}, ADMIN, true),
+  tc('admin timeline, enforced, grant', 'ALLOW', 'orders/o1/paymentTimeline/e1', good, ADMIN, true),
+  tc('nobody reads the gate flag', 'DENY', 'adminSecurity/gate', good, ADMIN, true),
+];
+const res = await fetch(`https://firebaserules.googleapis.com/v1/projects/${sa.project_id}:test`, {
+  method: 'POST', headers: { Authorization: `Bearer ${access_token}`, 'Content-Type': 'application/json' },
+  body: JSON.stringify({ source: { files: [{ name: 'firestore.rules', content: rules }] }, testSuite: { testCases: cases.map(({ name, ...c }) => c) } }),
+});
+const out = await res.json();
+if (!res.ok) { console.log(JSON.stringify(out).slice(0, 2000)); process.exit(1); }
+if (out.issues?.length) console.log('ISSUES', JSON.stringify(out.issues).slice(0, 1500));
+let fail = 0;
+(out.testResults || []).forEach((r, i) => { const ok = r.state === 'SUCCESS'; if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', cases[i].name, ok ? '' : JSON.stringify(r).slice(0, 400)); });
+console.log(`${cases.length - fail}/${cases.length} passed`); process.exit(fail ? 1 : 0);

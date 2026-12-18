@@ -1624,10 +1624,15 @@ export default function CheckoutPage() {
       // "Order received" email; the Tide panel is shown on the success screen.
       if (form.paymentMethod !== 'tide') {
       try {
+        const invoiceIdToken = auth.currentUser
+          ? await auth.currentUser.getIdToken().catch(() => null)
+          : null;
         await sendPublicMail({
           template: 'order-confirmation',
           email: form.email,
           orderId,
+          idToken: invoiceIdToken,
+          paymentToken: serverResult.paymentToken ?? null,
           firstName: form.firstName,
           items: cart.map(item => ({
             name: item.name,

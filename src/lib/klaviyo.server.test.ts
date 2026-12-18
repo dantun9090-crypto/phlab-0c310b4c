@@ -57,8 +57,8 @@ describe('Klaviyo newsletter subscriptions', () => {
 
   it('uses the same supported payload for admin sync and marks accepted subscribers', async () => {
     firestore.listDocsAdmin.mockResolvedValue([
-      { id: 'first', email: 'first@example.com', source: 'popup', status: 'active' },
-      { id: 'second', email: 'second@example.com', source: 'footer', status: 'active' },
+      { id: 'first', email: 'first@example.com', source: 'popup', status: 'active', __createTime: '2026-11-01T00:00:00Z' },
+      { id: 'second', email: 'second@example.com', source: 'footer', status: 'active', confirmedAt: '2026-12-20T00:00:00Z', __createTime: '2026-12-20T00:00:00Z' },
     ]);
     const fetchSpy = vi.fn().mockImplementation(async (_url, init) => {
       const profiles = JSON.parse(init.body).data.attributes.profiles.data;
@@ -82,7 +82,7 @@ describe('Klaviyo newsletter subscriptions', () => {
 
   it('does not mark failed subscriptions as synced or retry a 400 response', async () => {
     firestore.listDocsAdmin.mockResolvedValue([
-      { id: 'failed', email: 'failed@example.com', source: 'popup', status: 'active' },
+      { id: 'failed', email: 'failed@example.com', source: 'popup', status: 'active', __createTime: '2026-11-01T00:00:00Z' },
     ]);
     const fetchSpy = vi.fn().mockResolvedValue(new Response('Invalid request', { status: 400 }));
     vi.stubGlobal('fetch', fetchSpy);
@@ -93,6 +93,19 @@ describe('Klaviyo newsletter subscriptions', () => {
     });
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(firestore.updateDocAdmin).not.toHaveBeenCalledWith('emailSubscribers', 'failed', expect.anything());
+  });
+
+  it('skips a new sign-up whose owner has not confirmed the address', async () => {
+    firestore.listDocsAdmin.mockResolvedValue([
+      { id: 'unconfirmed', email: 'victim@example.com', source: 'popup', status: 'active', __createTime: '2026-12-20T00:00:00Z' },
+    ]);
+    const fetchSpy = vi.fn();
+    vi.stubGlobal('fetch', fetchSpy);
+
+    expect(await runSubscriberSync({ uid: 'test-admin', email: null })).toEqual({
+      sent: 0, suppressed: 0, skipped: 1, errors: 0,
+    });
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
   it('does not send an empty subscription job', async () => {

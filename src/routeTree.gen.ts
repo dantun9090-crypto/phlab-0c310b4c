@@ -90,6 +90,7 @@ import { Route as ApiAdminCustomerVerifyEmailRouteImport } from './routes/api/ad
 import { Route as ApiAdminOrderRemindersRouteImport } from './routes/api/admin/order-reminders'
 import { Route as ApiAdminRoyalMailDeliveriesRouteImport } from './routes/api/admin/royal-mail-deliveries'
 import { Route as ApiAdminSendPaymentLinkRouteImport } from './routes/api/admin/send-payment-link'
+import { Route as ApiAdminUnlockSessionRouteImport } from './routes/api/admin/unlock-session'
 import { Route as ApiAdminWeeklyBriefingRouteImport } from './routes/api/admin/weekly-briefing'
 import { Route as ApiConfigPaymentsRouteImport } from './routes/api/config/payments'
 import { Route as ApiDsrProcessRouteImport } from './routes/api/dsr/process'
@@ -116,6 +117,8 @@ import { Route as ApiPublicLiveOrdersRouteImport } from './routes/api/public/liv
 import { Route as ApiPublicLoginLockoutRouteImport } from './routes/api/public/login-lockout'
 import { Route as ApiPublicMonitorHeadGetRouteImport } from './routes/api/public/monitor-head-get'
 import { Route as ApiPublicMonitorLogRouteImport } from './routes/api/public/monitor-log'
+import { Route as ApiPublicNewsletterConfirmRouteImport } from './routes/api/public/newsletter-confirm'
+import { Route as ApiPublicNewsletterUnsubscribeRouteImport } from './routes/api/public/newsletter-unsubscribe'
 import { Route as ApiPublicNowpaymentsWebhookRouteImport } from './routes/api/public/nowpayments-webhook'
 import { Route as ApiPublicPeptidepayWebhookRouteImport } from './routes/api/public/peptidepay-webhook'
 import { Route as ApiPublicPostPublishCheckRouteImport } from './routes/api/public/post-publish-check'
@@ -580,6 +583,11 @@ const ApiAdminSendPaymentLinkRoute = ApiAdminSendPaymentLinkRouteImport.update({
   path: '/api/admin/send-payment-link',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminUnlockSessionRoute = ApiAdminUnlockSessionRouteImport.update({
+  id: '/api/admin/unlock-session',
+  path: '/api/admin/unlock-session',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminWeeklyBriefingRoute = ApiAdminWeeklyBriefingRouteImport.update({
   id: '/api/admin/weekly-briefing',
   path: '/api/admin/weekly-briefing',
@@ -716,6 +724,18 @@ const ApiPublicMonitorLogRoute = ApiPublicMonitorLogRouteImport.update({
   path: '/api/public/monitor-log',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicNewsletterConfirmRoute =
+  ApiPublicNewsletterConfirmRouteImport.update({
+    id: '/api/public/newsletter-confirm',
+    path: '/api/public/newsletter-confirm',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicNewsletterUnsubscribeRoute =
+  ApiPublicNewsletterUnsubscribeRouteImport.update({
+    id: '/api/public/newsletter-unsubscribe',
+    path: '/api/public/newsletter-unsubscribe',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicNowpaymentsWebhookRoute =
   ApiPublicNowpaymentsWebhookRouteImport.update({
     id: '/api/public/nowpayments-webhook',
@@ -1046,6 +1066,7 @@ export interface FileRoutesByFullPath {
   '/api/admin/order-reminders': typeof ApiAdminOrderRemindersRoute
   '/api/admin/royal-mail-deliveries': typeof ApiAdminRoyalMailDeliveriesRoute
   '/api/admin/send-payment-link': typeof ApiAdminSendPaymentLinkRoute
+  '/api/admin/unlock-session': typeof ApiAdminUnlockSessionRoute
   '/api/admin/weekly-briefing': typeof ApiAdminWeeklyBriefingRoute
   '/api/config/payments': typeof ApiConfigPaymentsRoute
   '/api/dsr/process': typeof ApiDsrProcessRoute
@@ -1072,6 +1093,8 @@ export interface FileRoutesByFullPath {
   '/api/public/login-lockout': typeof ApiPublicLoginLockoutRoute
   '/api/public/monitor-head-get': typeof ApiPublicMonitorHeadGetRoute
   '/api/public/monitor-log': typeof ApiPublicMonitorLogRoute
+  '/api/public/newsletter-confirm': typeof ApiPublicNewsletterConfirmRoute
+  '/api/public/newsletter-unsubscribe': typeof ApiPublicNewsletterUnsubscribeRoute
   '/api/public/nowpayments-webhook': typeof ApiPublicNowpaymentsWebhookRoute
   '/api/public/peptidepay-webhook': typeof ApiPublicPeptidepayWebhookRoute
   '/api/public/post-publish-check': typeof ApiPublicPostPublishCheckRoute
@@ -1197,6 +1220,7 @@ export interface FileRoutesByTo {
   '/api/admin/order-reminders': typeof ApiAdminOrderRemindersRoute
   '/api/admin/royal-mail-deliveries': typeof ApiAdminRoyalMailDeliveriesRoute
   '/api/admin/send-payment-link': typeof ApiAdminSendPaymentLinkRoute
+  '/api/admin/unlock-session': typeof ApiAdminUnlockSessionRoute
   '/api/admin/weekly-briefing': typeof ApiAdminWeeklyBriefingRoute
   '/api/config/payments': typeof ApiConfigPaymentsRoute
   '/api/dsr/process': typeof ApiDsrProcessRoute
@@ -1223,6 +1247,8 @@ export interface FileRoutesByTo {
   '/api/public/login-lockout': typeof ApiPublicLoginLockoutRoute
   '/api/public/monitor-head-get': typeof ApiPublicMonitorHeadGetRoute
   '/api/public/monitor-log': typeof ApiPublicMonitorLogRoute
+  '/api/public/newsletter-confirm': typeof ApiPublicNewsletterConfirmRoute
+  '/api/public/newsletter-unsubscribe': typeof ApiPublicNewsletterUnsubscribeRoute
   '/api/public/nowpayments-webhook': typeof ApiPublicNowpaymentsWebhookRoute
   '/api/public/peptidepay-webhook': typeof ApiPublicPeptidepayWebhookRoute
   '/api/public/post-publish-check': typeof ApiPublicPostPublishCheckRoute
@@ -1351,6 +1377,7 @@ export interface FileRoutesById {
   '/api/admin/order-reminders': typeof ApiAdminOrderRemindersRoute
   '/api/admin/royal-mail-deliveries': typeof ApiAdminRoyalMailDeliveriesRoute
   '/api/admin/send-payment-link': typeof ApiAdminSendPaymentLinkRoute
+  '/api/admin/unlock-session': typeof ApiAdminUnlockSessionRoute
   '/api/admin/weekly-briefing': typeof ApiAdminWeeklyBriefingRoute
   '/api/config/payments': typeof ApiConfigPaymentsRoute
   '/api/dsr/process': typeof ApiDsrProcessRoute
@@ -1377,6 +1404,8 @@ export interface FileRoutesById {
   '/api/public/login-lockout': typeof ApiPublicLoginLockoutRoute
   '/api/public/monitor-head-get': typeof ApiPublicMonitorHeadGetRoute
   '/api/public/monitor-log': typeof ApiPublicMonitorLogRoute
+  '/api/public/newsletter-confirm': typeof ApiPublicNewsletterConfirmRoute
+  '/api/public/newsletter-unsubscribe': typeof ApiPublicNewsletterUnsubscribeRoute
   '/api/public/nowpayments-webhook': typeof ApiPublicNowpaymentsWebhookRoute
   '/api/public/peptidepay-webhook': typeof ApiPublicPeptidepayWebhookRoute
   '/api/public/post-publish-check': typeof ApiPublicPostPublishCheckRoute
@@ -1505,6 +1534,7 @@ export interface FileRouteTypes {
     | '/api/admin/order-reminders'
     | '/api/admin/royal-mail-deliveries'
     | '/api/admin/send-payment-link'
+    | '/api/admin/unlock-session'
     | '/api/admin/weekly-briefing'
     | '/api/config/payments'
     | '/api/dsr/process'
@@ -1531,6 +1561,8 @@ export interface FileRouteTypes {
     | '/api/public/login-lockout'
     | '/api/public/monitor-head-get'
     | '/api/public/monitor-log'
+    | '/api/public/newsletter-confirm'
+    | '/api/public/newsletter-unsubscribe'
     | '/api/public/nowpayments-webhook'
     | '/api/public/peptidepay-webhook'
     | '/api/public/post-publish-check'
@@ -1656,6 +1688,7 @@ export interface FileRouteTypes {
     | '/api/admin/order-reminders'
     | '/api/admin/royal-mail-deliveries'
     | '/api/admin/send-payment-link'
+    | '/api/admin/unlock-session'
     | '/api/admin/weekly-briefing'
     | '/api/config/payments'
     | '/api/dsr/process'
@@ -1682,6 +1715,8 @@ export interface FileRouteTypes {
     | '/api/public/login-lockout'
     | '/api/public/monitor-head-get'
     | '/api/public/monitor-log'
+    | '/api/public/newsletter-confirm'
+    | '/api/public/newsletter-unsubscribe'
     | '/api/public/nowpayments-webhook'
     | '/api/public/peptidepay-webhook'
     | '/api/public/post-publish-check'
@@ -1809,6 +1844,7 @@ export interface FileRouteTypes {
     | '/api/admin/order-reminders'
     | '/api/admin/royal-mail-deliveries'
     | '/api/admin/send-payment-link'
+    | '/api/admin/unlock-session'
     | '/api/admin/weekly-briefing'
     | '/api/config/payments'
     | '/api/dsr/process'
@@ -1835,6 +1871,8 @@ export interface FileRouteTypes {
     | '/api/public/login-lockout'
     | '/api/public/monitor-head-get'
     | '/api/public/monitor-log'
+    | '/api/public/newsletter-confirm'
+    | '/api/public/newsletter-unsubscribe'
     | '/api/public/nowpayments-webhook'
     | '/api/public/peptidepay-webhook'
     | '/api/public/post-publish-check'
@@ -1945,6 +1983,7 @@ export interface RootRouteChildren {
   ApiAdminOrderRemindersRoute: typeof ApiAdminOrderRemindersRoute
   ApiAdminRoyalMailDeliveriesRoute: typeof ApiAdminRoyalMailDeliveriesRoute
   ApiAdminSendPaymentLinkRoute: typeof ApiAdminSendPaymentLinkRoute
+  ApiAdminUnlockSessionRoute: typeof ApiAdminUnlockSessionRoute
   ApiAdminWeeklyBriefingRoute: typeof ApiAdminWeeklyBriefingRoute
   ApiConfigPaymentsRoute: typeof ApiConfigPaymentsRoute
   ApiDsrProcessRoute: typeof ApiDsrProcessRoute
@@ -1971,6 +2010,8 @@ export interface RootRouteChildren {
   ApiPublicLoginLockoutRoute: typeof ApiPublicLoginLockoutRoute
   ApiPublicMonitorHeadGetRoute: typeof ApiPublicMonitorHeadGetRoute
   ApiPublicMonitorLogRoute: typeof ApiPublicMonitorLogRoute
+  ApiPublicNewsletterConfirmRoute: typeof ApiPublicNewsletterConfirmRoute
+  ApiPublicNewsletterUnsubscribeRoute: typeof ApiPublicNewsletterUnsubscribeRoute
   ApiPublicNowpaymentsWebhookRoute: typeof ApiPublicNowpaymentsWebhookRoute
   ApiPublicPeptidepayWebhookRoute: typeof ApiPublicPeptidepayWebhookRoute
   ApiPublicPostPublishCheckRoute: typeof ApiPublicPostPublishCheckRoute
@@ -2584,6 +2625,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminSendPaymentLinkRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/unlock-session': {
+      id: '/api/admin/unlock-session'
+      path: '/api/admin/unlock-session'
+      fullPath: '/api/admin/unlock-session'
+      preLoaderRoute: typeof ApiAdminUnlockSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/weekly-briefing': {
       id: '/api/admin/weekly-briefing'
       path: '/api/admin/weekly-briefing'
@@ -2764,6 +2812,20 @@ declare module '@tanstack/react-router' {
       path: '/api/public/monitor-log'
       fullPath: '/api/public/monitor-log'
       preLoaderRoute: typeof ApiPublicMonitorLogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/newsletter-confirm': {
+      id: '/api/public/newsletter-confirm'
+      path: '/api/public/newsletter-confirm'
+      fullPath: '/api/public/newsletter-confirm'
+      preLoaderRoute: typeof ApiPublicNewsletterConfirmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/newsletter-unsubscribe': {
+      id: '/api/public/newsletter-unsubscribe'
+      path: '/api/public/newsletter-unsubscribe'
+      fullPath: '/api/public/newsletter-unsubscribe'
+      preLoaderRoute: typeof ApiPublicNewsletterUnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/nowpayments-webhook': {
@@ -3232,6 +3294,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAdminOrderRemindersRoute: ApiAdminOrderRemindersRoute,
   ApiAdminRoyalMailDeliveriesRoute: ApiAdminRoyalMailDeliveriesRoute,
   ApiAdminSendPaymentLinkRoute: ApiAdminSendPaymentLinkRoute,
+  ApiAdminUnlockSessionRoute: ApiAdminUnlockSessionRoute,
   ApiAdminWeeklyBriefingRoute: ApiAdminWeeklyBriefingRoute,
   ApiConfigPaymentsRoute: ApiConfigPaymentsRoute,
   ApiDsrProcessRoute: ApiDsrProcessRoute,
@@ -3258,6 +3321,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicLoginLockoutRoute: ApiPublicLoginLockoutRoute,
   ApiPublicMonitorHeadGetRoute: ApiPublicMonitorHeadGetRoute,
   ApiPublicMonitorLogRoute: ApiPublicMonitorLogRoute,
+  ApiPublicNewsletterConfirmRoute: ApiPublicNewsletterConfirmRoute,
+  ApiPublicNewsletterUnsubscribeRoute: ApiPublicNewsletterUnsubscribeRoute,
   ApiPublicNowpaymentsWebhookRoute: ApiPublicNowpaymentsWebhookRoute,
   ApiPublicPeptidepayWebhookRoute: ApiPublicPeptidepayWebhookRoute,
   ApiPublicPostPublishCheckRoute: ApiPublicPostPublishCheckRoute,
