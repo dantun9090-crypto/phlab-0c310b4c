@@ -1567,7 +1567,11 @@ export default {
       // a stolen Firebase ID token alone cannot reach the admin UI. The
       // cookie is provisioned via GET /admin-unlock?token=... (constant-time
       // compared). Disabled when the secret is unset (no behaviour change).
-      const adminGateSecret = env?.ADMIN_GATE_SECRET;
+      // Read the binding first, then process.env: the unlock-session endpoint
+      // reads process.env, and both must agree or the gate page would be
+      // missing while the endpoint still demands its cookie.
+      const adminGateSecret =
+        env?.ADMIN_GATE_SECRET || (typeof process !== "undefined" ? process.env?.["ADMIN_GATE_SECRET"] : undefined);
       if (adminGateSecret) {
         const ctEq = (a: string, b: string): boolean => {
           const ea = new TextEncoder().encode(a);
