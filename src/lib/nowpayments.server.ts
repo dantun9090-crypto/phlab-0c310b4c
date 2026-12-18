@@ -307,6 +307,20 @@ function toHex(buf: ArrayBuffer): string {
   return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+/** Reject prototype-related keys at every depth before signature processing. */
+function containsUnsafeKeys(value: unknown): boolean {
+  const pending: unknown[] = [value];
+  while (pending.length > 0) {
+    const current = pending.pop();
+    if (!current || typeof current !== "object") continue;
+    for (const [key, child] of Object.entries(current)) {
+      if (key === "__proto__" || key === "constructor" || key === "prototype") return true;
+      pending.push(child);
+    }
+  }
+  return false;
+}
+
 /**
  * Verify a NOWPayments IPN callback.
  *
@@ -330,6 +344,8 @@ export async function verifyNowPaymentsSignature(
   } catch {
     return false;
   }
+
+  if (containsUnsafeKeys(parsed)) return false;
 
   const enc = new TextEncoder();
   const key = await globalThis.crypto.subtle.importKey(

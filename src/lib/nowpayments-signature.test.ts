@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
   mapNowPaymentsStatus,
   sortedJsonStringify,
@@ -44,6 +44,36 @@ describe("NOWPayments IPN signature", () => {
   it("accepts a valid signature", async () => {
     const sig = await sign(RAW);
     await expect(verifyNowPaymentsSignature(RAW, sig, { secret: SECRET })).resolves.toBe(true);
+  });
+
+  it("rejects a signed body with an added __proto__ key before computing the signature", async () => {
+    const sig = await sign(RAW);
+    const tampered = RAW.slice(0, -1) + ',"__proto__":{"polluted":true}}';
+    expect(sortedJsonStringify(JSON.parse(tampered))).toBe(sortedJsonStringify(JSON.parse(RAW)));
+    const computeSignature = vi.spyOn(crypto.subtle, "sign");
+    try {
+      await expect(verifyNowPaymentsSignature(tampered, sig, { secret: SECRET })).resolves.toBe(false);
+      expect(computeSignature).not.toHaveBeenCalled();
+    } finally {
+      computeSignature.mockRestore();
+    }
+  });
+
+  it.each(["__proto__", "constructor", "prototype"])(
+    "rejects %s keys at the root, in nested objects and inside arrays",
+    async (key) => {
+      const unsafe = `{"${key}":{"polluted":true}}`;
+      for (const body of [unsafe, `{"nested":${unsafe}}`, `{"nested":[{"deeper":${unsafe}}]}`]) {
+        const sig = await sign(body);
+        await expect(verifyNowPaymentsSignature(body, sig, { secret: SECRET })).resolves.toBe(false);
+      }
+    },
+  );
+
+  it("accepts a normal signed body with nested objects, arrays and key names as values", async () => {
+    const body = JSON.stringify({ ...JSON.parse(RAW), metadata: [{ note: "__proto__ constructor prototype" }] });
+    const sig = await sign(body);
+    await expect(verifyNowPaymentsSignature(body, sig, { secret: SECRET })).resolves.toBe(true);
   });
 
   it("accepts a signature computed over reordered keys (same payload)", async () => {

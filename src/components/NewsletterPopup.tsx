@@ -395,7 +395,7 @@ export default function NewsletterPopup() {
             <div className="flex flex-col items-center justify-center py-4">
               <CheckCircle2 className="w-12 h-12 mb-3" style={{ color: accentColor }} />
               <h3 id="newsletter-popup-title" className="text-xl font-bold text-white mb-1">
-                You're subscribed!
+                Check your inbox to confirm your subscription
               </h3>
               <p className="text-sm text-slate-400 text-center">
                 Check your inbox soon.
