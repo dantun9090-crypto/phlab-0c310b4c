@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 
 const SubscribeInput = z.object({
@@ -15,7 +16,6 @@ export const subscribeNewsletterToKlaviyo = createServerFn({ method: "POST" })
   .inputValidator((d) => SubscribeInput.parse(d))
   .handler(async ({ data }) => {
     try {
-      const { getRequest } = await import("@tanstack/react-start/server");
       const { enforceRateLimit } = await import("./rate-limit");
       const limited = await enforceRateLimit(getRequest(), "newsletter:subscribe", {
         limit: 5,
