@@ -401,10 +401,12 @@ export const Route = createFileRoute("/api/public/error-monitor")({
           // 2) Bump the per-type rolling counter and possibly alert.
           const settings = await loadSettings();
           const counter = await bumpCounter(ev.type, ev.path, settings.windowMinutes);
-          const alerted = await maybeAlert(counter, settings);
+          await maybeAlert(counter, settings);
 
+          // Counter totals and alert state are admin-only; the public answer
+          // only acknowledges the report.
           return new Response(
-            JSON.stringify({ ok: true, count: counter.count, alerted }),
+            JSON.stringify({ ok: true }),
             { status: 200, headers: { "content-type": "application/json", ...corsHeaders(origin) } },
           );
         } catch (err) {

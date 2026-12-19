@@ -238,7 +238,7 @@ export function ctaButton(text: string, href: string): string {
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 0;">
       <tr>
         <td style="background-color:${C.accentDark};border-radius:10px;" bgcolor="${C.accentDark}">
-          <a href="${href}" style="display:inline-block;padding:13px 32px;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;letter-spacing:0.2px;font-family:${EMAIL_FONT};background-color:${C.accentDark};border-radius:10px;" bgcolor="${C.accentDark}">${text}</a>
+          <a href="${escapeHtml(href)}" style="display:inline-block;padding:13px 32px;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;letter-spacing:0.2px;font-family:${EMAIL_FONT};background-color:${C.accentDark};border-radius:10px;" bgcolor="${C.accentDark}">${text}</a>
         </td>
       </tr>
     </table>`;

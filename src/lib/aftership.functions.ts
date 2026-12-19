@@ -28,16 +28,23 @@ export const registerTracker = createServerFn({ method: "POST" })
       "./server/aftership.server"
     );
     if (!aftershipConfigured()) return { ok: false, error: "aftership_api_key_missing" };
+    // Tracking notices go to the address stored on the order, never to one
+    // supplied with the request.
+    const { getDocAdmin, updateDocAdmin } = await import("./server/firestore-admin");
+    const order = await getDocAdmin("orders", data.orderId);
+    if (!order) return { ok: false, error: "order_not_found" };
+    const orderEmail = [order["userEmail"], order["customerEmail"], order["email"]].find(
+      (v): v is string => typeof v === "string" && v.includes("@"),
+    );
     const res = await registerAftershipTracking({
       trackingNumber: data.trackingNumber.trim(),
       ...(data.slug ? { slug: data.slug } : {}),
       orderId: data.orderId,
-      email: data.email,
+      email: orderEmail,
       postcode: data.postcode,
       title: `PH Labs order ${data.orderId}`,
     });
     if (res.ok) {
-      const { updateDocAdmin } = await import("./server/firestore-admin");
       await updateDocAdmin("orders", data.orderId, {
         aftershipRegistered: true,
         aftershipSlug: data.slug || "auto",

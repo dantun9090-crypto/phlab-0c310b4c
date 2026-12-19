@@ -33,6 +33,7 @@ import {
 // DOMAIN GUARD: SITE_URL ze seo-meta to jedyne źródło prawdy dla kanonicznego hosta.
 // Patrz scripts/check-url-consistency.ts.
 import { SITE_URL } from "@/lib/seo-meta";
+import { maskIpForLog } from "@/lib/worker-log";
 const BASE_URL = SITE_URL;
 
 /**
@@ -96,7 +97,16 @@ async function logUnauthorized(ctx: UnauthorizedContext): Promise<void> {
   }
   console.warn(
     "[sitemap-audit] UNAUTHORIZED",
-    JSON.stringify({ ...ctx, ip, ua, ts: new Date().toISOString() }),
+    // The email and full IP stay out of the log stream; the admin-only
+    // sitemap_audit_log record below keeps them for follow-up.
+    JSON.stringify({
+      reason: ctx.reason,
+      uid: ctx.uid ?? null,
+      idTokenPresent: ctx.idTokenPresent,
+      ip: maskIpForLog(ip),
+      ua,
+      ts: new Date().toISOString(),
+    }),
   );
   try {
     const { addDocAdmin } = await import("@/lib/server/firestore-admin");

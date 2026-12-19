@@ -224,12 +224,14 @@ export const lookupBrokkrPayOrder = createServerFn({ method: "POST" })
 
 /** Re-send the hosted payment-link email for an unpaid order. */
 export const resendBrokkrPayLinkEmail = createServerFn({ method: "POST" })
-  .validator((d) => Token.extend({ brokkrOrderId: UUID, customerEmail: z.string().email().max(254).optional() }).parse(d))
+  .validator((d) => Token.extend({ brokkrOrderId: UUID }).parse(d))
   .handler(async ({ data }) => {
     await requireFirebaseAdmin(data.idToken);
     const { resendBrokkrPayEmail, BrokkrPayError } = await import("@/lib/brokkrpay.server");
     try {
-      return await resendBrokkrPayEmail(data.brokkrOrderId, data.customerEmail ?? null);
+      // Always goes to the address already on the payment link — the caller
+      // cannot redirect it.
+      return await resendBrokkrPayEmail(data.brokkrOrderId, null);
     } catch (err) {
       return {
         ok: false,

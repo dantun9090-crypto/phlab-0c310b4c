@@ -585,19 +585,15 @@ async function runCheck(request: Request): Promise<Response> {
           durationMs: result.durationMs,
         });
 
+        // Public response: outcome only. Provider statuses, probe results and
+        // the previous build id are in auditLogs and the admin-only status
+        // route, not in an answer anyone can request.
         return Response.json({
           ok: true,
           changed: stored !== currentBuildId,
           invalidated: true,
           retriedMissingCompletion: stored === currentBuildId && needsInvalidation,
           buildId: currentBuildId,
-          previous: stored,
-          cloudflare: result.cloudflare,
-          worker: result.worker,
-          prerender: result.prerender,
-          probe: result.probe,
-          auditOk: result.auditOk,
-          durationMs: result.durationMs,
         });
 }
 

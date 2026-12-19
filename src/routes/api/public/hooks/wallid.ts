@@ -21,6 +21,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { enforceRateLimit, getClientIp } from "@/lib/rate-limit";
 import { verifyWallidSignature } from "@/lib/webhook-signature";
 import { NO_STORE_HEADERS } from "@/lib/no-store-headers";
+import { maskIpForLog } from "@/lib/worker-log";
 import { allowFromFor } from "@/lib/payment-transitions";
 
 interface WallidEvent {
@@ -114,7 +115,7 @@ export const Route = createFileRoute("/api/public/hooks/wallid")({
         // Verify signature (single canonical scheme — see webhook-signature.ts).
         const match = await verifyWallidSignature(ts, rawBody, sig, secret);
         if (!match) {
-          console.warn("[Wallid webhook] Invalid signature", { ip, eventCount });
+          console.warn("[Wallid webhook] Invalid signature", { ip: maskIpForLog(ip), eventCount });
           return textResp("Invalid signature", 400);
         }
 

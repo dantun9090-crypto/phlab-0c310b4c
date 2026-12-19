@@ -237,18 +237,20 @@ export const Route = createFileRoute("/api/public/send-mail")({
               const recipient = input.email.toLowerCase();
               const subscriber = await findDocByFieldAdmin("emailSubscribers", "email", input.email)
                 ?? (recipient !== input.email ? await findDocByFieldAdmin("emailSubscribers", "email", recipient) : null);
+              // Every outcome below answers the same way, so the reply never
+              // reveals whether an address is on the list.
               if (!subscriber || subscriber.source !== "homepage_protocol_library") {
-                return json({ error: "not_subscribed" }, 403);
+                return json({ ok: true });
               }
               // Only a fresh sign-up (last 15 min) may trigger the offer, so an
               // old subscriber address can't be targeted by third parties.
               const subTs = Date.parse(String(subscriber.timestamp ?? ""));
               if (!Number.isFinite(subTs) || Date.now() - subTs > 15 * 60_000 || subTs > Date.now() + 60_000) {
-                return json({ error: "not_subscribed" }, 403);
+                return json({ ok: true });
               }
               const alreadySent = await findDocByFieldAdmin("mail", "protocolRecipient", recipient);
               if (alreadySent) {
-                return json({ ok: true, deduped: true });
+                return json({ ok: true });
               }
               // Double opt-in: the first email only asks the recipient to
               // confirm. The library + discount code are sent from

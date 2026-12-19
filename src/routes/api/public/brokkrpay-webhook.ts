@@ -22,6 +22,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { enforceRateLimit, getClientIp } from "@/lib/rate-limit";
 import { NO_STORE_HEADERS } from "@/lib/no-store-headers";
+import { maskIpForLog } from "@/lib/worker-log";
 import { verifyBrokkrPaySignature, readBrokkrPayWebhookSecret } from "@/lib/brokkrpay.server";
 import { allowFromFor } from "@/lib/payment-transitions";
 
@@ -91,7 +92,7 @@ export const Route = createFileRoute("/api/public/brokkrpay-webhook")({
           request.headers.get("brokkr-signature") ?? request.headers.get("Brokkr-Signature");
         const valid = await verifyBrokkrPaySignature(rawBody, signature, { secret });
         if (!valid) {
-          console.warn(`[BrokkrPay webhook] signature rejected ip=${ip}`);
+          console.warn(`[BrokkrPay webhook] signature rejected ip=${maskIpForLog(ip)}`);
           return textResp("Invalid signature", 401);
         }
 

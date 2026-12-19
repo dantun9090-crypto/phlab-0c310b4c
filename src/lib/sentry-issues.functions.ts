@@ -164,7 +164,7 @@ export const fetchSentryFilters = createServerFn({ method: "POST" })
 
 const IssueDetailSchema = z.object({
   idToken: z.string().min(10).max(4096),
-  issueId: z.string().min(1).max(64),
+  issueId: z.string().regex(/^\d{1,24}$/),
 });
 
 interface StackFrame {
@@ -194,6 +194,11 @@ export const fetchSentryIssueDetails = createServerFn({ method: "POST" })
         sentryFetch(`/issues/${encodeURIComponent(data.issueId)}/`, token),
         sentryFetch(`/issues/${encodeURIComponent(data.issueId)}/events/latest/`, token),
       ]);
+
+      // Only issues from this site's own Sentry project are returned.
+      if (String(issue?.project?.id ?? "") !== DEFAULT_PROJECT_ID) {
+        return { ok: false as const, error: "Issue not found in this project." };
+      }
 
       const exceptions: ExceptionEntry[] = [];
       const entries: any[] = Array.isArray(event?.entries) ? event.entries : [];

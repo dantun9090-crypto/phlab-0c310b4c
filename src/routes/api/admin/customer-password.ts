@@ -17,6 +17,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { requireFirebaseAdmin } from "@/lib/server/firebase-auth-admin";
 import { addDocAdmin, getDocAdmin } from "@/lib/server/firestore-admin";
+import { assertSessionNotRevoked } from "@/lib/server/session-revocation.server";
 import {
   generateReadablePassword,
   sendPasswordResetLink,
@@ -53,6 +54,10 @@ export const Route = createFileRoute("/api/admin/customer-password")({
         let admin;
         try {
           admin = await requireFirebaseAdmin(body.idToken);
+          // A sign-in that was revoked (password change, "log out everywhere")
+          // or belongs to a disabled account must not set anyone's password,
+          // even while its token has minutes left to run.
+          await assertSessionNotRevoked(admin.uid, body.idToken);
         } catch (e) {
           const msg = (e as Error).message;
           return json(

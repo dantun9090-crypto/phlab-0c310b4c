@@ -53,12 +53,22 @@ export const lookupPostcode = createServerFn({ method: 'POST' })
   });
 
 /** Admin-panel status: which provider is active + live key health. Never returns key values. */
-export const getPostcodeLookupStatus = createServerFn({ method: 'GET' })
-  .handler(async (): Promise<{
+export const getPostcodeLookupStatus = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => {
+    const idToken = (input as { idToken?: unknown })?.idToken;
+    if (typeof idToken !== 'string' || idToken.length < 10 || idToken.length > 4096) {
+      throw new Error('forbidden: admin id token required');
+    }
+    return { idToken };
+  })
+  .handler(async ({ data }): Promise<{
     provider: 'getaddress' | 'ideal' | 'postcodes-io';
     mode: 'outcode' | 'full';
     health: { ok: boolean; status?: number; reason?: string };
   }> => {
+    // Admin only: the health probe spends a call on the paid provider.
+    const { requireFirebaseAdmin } = await import('./server/firebase-auth-admin');
+    await requireFirebaseAdmin(data.idToken);
     const { getLookupProvider, probeProviderHealth } = await import('./postcode-lookup.server');
     const provider = getLookupProvider();
     const health = await probeProviderHealth();

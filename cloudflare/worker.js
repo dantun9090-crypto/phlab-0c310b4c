@@ -475,6 +475,18 @@ async function getHtmlTtlSeconds() {
 //   phl.origin.proxy     — origin response status
 //   phl.request.end      — final response status + total ms
 //   phl.error            — caught exception inside the request handler
+// Logs are kept outside the app, so full visitor IPs are never written:
+// IPv4 keeps the first two octets, IPv6 the first two groups.
+function maskIpForLog(ip) {
+  if (!ip) return null;
+  if (ip.includes(":")) {
+    const parts = ip.split(":").filter(Boolean);
+    return parts.length ? parts.slice(0, 2).join(":") + ":…" : null;
+  }
+  const octets = ip.split(".");
+  return octets.length === 4 ? octets[0] + "." + octets[1] + ".x.x" : "…";
+}
+
 function makeLogger(request, url) {
   const t0 = Date.now();
   const rid = (crypto && crypto.randomUUID ? crypto.randomUUID() : String(t0) + Math.random().toString(36).slice(2)).slice(0, 16);
@@ -484,7 +496,7 @@ function makeLogger(request, url) {
     path: url.pathname,
     host: url.hostname,
     ray: request.headers.get("cf-ray") || null,
-    ip: request.headers.get("cf-connecting-ip") || null,
+    ip: maskIpForLog(request.headers.get("cf-connecting-ip")),
     country: (request.cf && request.cf.country) || null,
   };
   return {

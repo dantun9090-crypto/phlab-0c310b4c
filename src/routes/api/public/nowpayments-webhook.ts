@@ -23,6 +23,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { enforceRateLimit, getClientIp } from "@/lib/rate-limit";
 import { NO_STORE_HEADERS } from "@/lib/no-store-headers";
+import { maskIpForLog } from "@/lib/worker-log";
 import {
   mapNowPaymentsStatus,
   readNowPaymentsCredentials,
@@ -76,7 +77,7 @@ export const Route = createFileRoute("/api/public/nowpayments-webhook")({
         const signature = request.headers.get("x-nowpayments-sig");
         const valid = await verifyNowPaymentsSignature(rawBody, signature, { secret: ipnSecret });
         if (!valid) {
-          console.warn(`[NOWPayments IPN] signature rejected ip=${ip}`);
+          console.warn(`[NOWPayments IPN] signature rejected ip=${maskIpForLog(ip)}`);
           return textResp("Invalid signature", 401);
         }
 

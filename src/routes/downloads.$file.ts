@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { assetOriginFor } from "@/lib/download-origin";
 import cataloguePdfUrl from "@/assets/downloads/PH-Labs-Research-Catalogue.pdf?url";
 
 const DOWNLOAD_NO_STORE_CACHE_CONTROL =
@@ -46,7 +47,11 @@ async function serveDownload(request: Request, file: string, headOnly = false): 
     });
   }
 
-  const assetUrl = new URL(download.url, request.url);
+  const origin = assetOriginFor(request.url);
+  const assetUrl = new URL(download.url, origin);
+  if (assetUrl.origin !== origin) {
+    return new Response("Not Found", { status: 404, headers: { "cache-control": DOWNLOAD_NO_STORE_CACHE_CONTROL } });
+  }
   const assetResponse = await fetch(assetUrl, { method: headOnly ? "HEAD" : "GET" });
   if (!assetResponse.ok) {
     return new Response("Not Found", {

@@ -4,6 +4,7 @@
  */
 import { useEffect, useState } from 'react';
 import { MapPin, Loader2, CheckCircle2, Info, AlertTriangle } from 'lucide-react';
+import { getAdminIdToken } from '@/lib/auth-ready';
 import { getPostcodeLookupStatus } from '@/lib/postcode-lookup.functions';
 
 interface LookupStatus {
@@ -18,7 +19,11 @@ export default function PostcodeLookupCard() {
 
   useEffect(() => {
     let alive = true;
-    getPostcodeLookupStatus()
+    getAdminIdToken()
+      .then(idToken => {
+        if (!idToken) throw new Error('Not signed in');
+        return getPostcodeLookupStatus({ data: { idToken } });
+      })
       .then(res => { if (alive) setStatus(res); })
       .catch(() => { if (alive) setStatus(null); })
       .finally(() => { if (alive) setLoading(false); });

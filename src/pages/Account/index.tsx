@@ -631,6 +631,20 @@ export default function AccountPage() {
     try {
       const cred = EmailAuthProvider.credential(user.email, deletePassword);
       await reauthenticateWithCredential(user, cred);
+      // Remove uploaded lab reports first: their download links keep working
+      // for anyone who has them until the files themselves are gone.
+      const reportsSnap = await getDocs(query(collection(db, 'lab_reports'), where('uid', '==', user.uid)));
+      for (const reportDoc of reportsSnap.docs) {
+        const storagePath = (reportDoc.data() as { storagePath?: unknown }).storagePath;
+        if (typeof storagePath === 'string' && storagePath) {
+          try {
+            await deleteObject(storageRef(storage, storagePath));
+          } catch (storageErr: any) {
+            if (storageErr?.code !== 'storage/object-not-found') throw storageErr;
+          }
+        }
+        await deleteDoc(reportDoc.ref);
+      }
       await deleteDoc(doc(db, 'customers', user.uid));
       await deleteUser(user);
       navigate('/');
