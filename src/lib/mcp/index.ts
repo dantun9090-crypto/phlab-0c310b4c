@@ -4,7 +4,7 @@ import fetchPageTool from "./tools/fetch-page";
 
 // OAuth issuer must be the direct backend auth host; the project ref is the only
 // value that survives publish unchanged and is inlined at build time.
-const projectRef = import.meta.env['VITE_SUPABASE_PROJECT_ID'] ?? "project-ref-unset";
+const projectRef = import.meta.env['VITE_SUPABASE_PROJECT_ID'] || "vvqotfbqmwmukwcmuycg";
 
 export default defineMcp({
   name: "phlabs-mcp",
