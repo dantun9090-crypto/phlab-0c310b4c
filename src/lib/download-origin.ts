@@ -2,8 +2,6 @@ const CANONICAL_ORIGIN = "https://phlabs.co.uk";
 const SITE_HOSTS = new Set([
   "phlabs.co.uk",
   "www.phlabs.co.uk",
-  "prohealthpeptides.co.uk",
-  "www.prohealthpeptides.co.uk",
   "localhost",
   "127.0.0.1",
 ]);
