@@ -10,7 +10,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import {
   requireFirebaseAdmin,
-  verifyFirebaseIdToken,
+  verifyLiveFirebaseIdToken,
 } from "@/lib/server/firebase-auth-admin";
 import {
   buildOrderCtxForPayment,
@@ -151,7 +151,7 @@ export const createGatewayPaymentLink = createServerFn({ method: "POST" })
     async ({
       data,
     }): Promise<{ hppUrl: string; gateway: GatewayId; externalPaymentId: string; sandbox: boolean }> => {
-      const user = await verifyFirebaseIdToken(data.idToken);
+      const user = await verifyLiveFirebaseIdToken(data.idToken);
       const ctx = await buildOrderCtxForPayment(data.orderId, user.uid, user.email);
       const result = await createPaymentLinkForOrder(ctx);
       return {

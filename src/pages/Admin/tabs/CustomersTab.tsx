@@ -175,15 +175,27 @@ export default function CustomersTab({ readOnly = false, canToggleVip = !readOnl
     if (!confirm('Deactivate this account?')) return;
     setSaving(uid);
     try {
-      await updateDoc(doc(db, 'customers', uid), { isActive: false });
-      await logAdminAction({
-        action: 'customer.deactivate',
-        target: `customers/${uid}`,
-        after: { isActive: false },
+      // Server-side: marks the customer inactive, disables their sign-in and
+      // ends every open session (and writes the audit entry).
+      const user = auth.currentUser;
+      if (!user) throw new Error('Not signed in');
+      const res = await fetch('/api/admin/customer-deactivate', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ idToken: await user.getIdToken(), uid }),
       });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(
+          data?.error === 'cannot_deactivate_admin'
+            ? 'Admin accounts cannot be deactivated here.'
+            : `Could not deactivate this account (${data?.error || res.status}).`,
+        );
+      }
       setCustomers(prev => prev.map(c => c.uid === uid ? { ...c, isActive: false } : c));
     } catch (err) {
       console.error(err);
+      alert(err instanceof Error ? err.message : 'Could not deactivate this account.');
     } finally {
       setSaving(null);
     }

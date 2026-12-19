@@ -91,7 +91,7 @@ export async function getAccessToken(): Promise<string> {
 }
 
 // ---- Firestore REST value encoding ----
-function toFirestoreValue(v: unknown): any {
+export function toFirestoreValue(v: unknown): any {
   if (v === null || v === undefined) return { nullValue: null };
   if (typeof v === "string") return { stringValue: v };
   if (typeof v === "boolean") return { booleanValue: v };
@@ -103,7 +103,9 @@ function toFirestoreValue(v: unknown): any {
     return { arrayValue: { values: v.map(toFirestoreValue) } };
   }
   if (typeof v === "object") {
-    const fields: Record<string, any> = {};
+    // No prototype: a key named "__proto__" is stored like any other key
+    // instead of silently replacing the object's prototype and vanishing.
+    const fields: Record<string, any> = Object.create(null);
     for (const [k, val] of Object.entries(v as Record<string, unknown>)) {
       fields[k] = toFirestoreValue(val);
     }
@@ -113,7 +115,7 @@ function toFirestoreValue(v: unknown): any {
 }
 
 function objectToFields(obj: Record<string, unknown>): Record<string, any> {
-  const fields: Record<string, any> = {};
+  const fields: Record<string, any> = Object.create(null);
   for (const [k, v] of Object.entries(obj)) fields[k] = toFirestoreValue(v);
   return fields;
 }

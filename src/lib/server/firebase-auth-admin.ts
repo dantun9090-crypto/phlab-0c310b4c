@@ -149,6 +149,20 @@ export async function verifyFirebaseIdToken(idToken: string): Promise<VerifiedUs
 }
 
 /**
+ * `verifyFirebaseIdToken` plus a check that the sign-in is still live: throws
+ * `session_revoked` for a sign-in cancelled by a password change or "log out
+ * everywhere", and for a disabled account. Use on payment and order-data
+ * actions. If the liveness lookup itself fails the token is accepted, so a
+ * provider outage cannot block payments.
+ */
+export async function verifyLiveFirebaseIdToken(idToken: string): Promise<VerifiedUser> {
+  const user = await verifyFirebaseIdToken(idToken);
+  const { sessionState } = await import("./session-revocation.server");
+  if ((await sessionState(user.uid, idToken)) === "revoked") throw new Error("session_revoked");
+  return user;
+}
+
+/**
  * Verify an ID token AND confirm the user has `isAdmin: true` on their
  * `customers/{uid}` document. Throws on any failure.
  */

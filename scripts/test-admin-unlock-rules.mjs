@@ -21,6 +21,13 @@ const tc = (name, expectation, path, token, role, enforce, resource = { userId: 
   resource: { data: resource },
   functionMocks: mocks(role, enforce),
 });
+const upd = (name, expectation, role, resource) => ({
+  name, expectation,
+  request: { auth: { uid: 'u1', token: { auth_time: AT } }, path: `${db}/orders/o1`, method: 'update', time: NOW,
+    resource: { data: { ...resource, status: 'paid' } } },
+  resource: { data: resource },
+  functionMocks: mocks(role, true),
+});
 const ADMIN = { isAdmin: true }, STAFF = { staffRole: 'orders' }, CUST = {};
 const good = { agu: { [String(AT)]: nowMs + 3600000 } };
 const cases = [
@@ -44,6 +51,14 @@ const cases = [
   tc('admin timeline, enforced, no claim', 'DENY', 'orders/o1/paymentTimeline/e1', {}, ADMIN, true),
   tc('admin timeline, enforced, grant', 'ALLOW', 'orders/o1/paymentTimeline/e1', good, ADMIN, true),
   tc('nobody reads the gate flag', 'DENY', 'adminSecurity/gate', good, ADMIN, true),
+  // Deactivated customers and packing staff's own orders.
+  tc('deactivated owner cannot read own order', 'DENY', 'orders/o1', {}, { isActive: false }, true, { userId: 'u1' }),
+  tc('active owner (isActive true) reads own order', 'ALLOW', 'orders/o1', {}, { isActive: true }, true, { userId: 'u1' }),
+  upd('staff cannot update an order they placed', 'DENY', STAFF, { userId: 'u1', status: 'pending' }),
+  upd('staff can update a customer order', 'ALLOW', STAFF, { userId: 'other', status: 'pending' }),
+  upd('staff can update a guest order (no userId)', 'ALLOW', STAFF, { status: 'pending' }),
+  upd('admin can update any order', 'ALLOW', ADMIN, { userId: 'u1', status: 'pending' }),
+  upd('customer cannot mark own order paid', 'DENY', CUST, { userId: 'u1', status: 'pending' }),
 ];
 const res = await fetch(`https://firebaserules.googleapis.com/v1/projects/${sa.project_id}:test`, {
   method: 'POST', headers: { Authorization: `Bearer ${access_token}`, 'Content-Type': 'application/json' },

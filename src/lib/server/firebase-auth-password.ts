@@ -186,3 +186,30 @@ export async function markAuthUserEmailVerified(uid: string): Promise<void> {
   console.error("[auth-password] verify email failed", { status: res.status });
   throw new Error("verify_email_failed");
 }
+
+/**
+ * Disable the sign-in account for `uid` and cancel every existing session, so
+ * a deactivated customer can neither sign in again nor keep using an open
+ * session. Caller MUST already be a verified admin.
+ */
+export async function disableAuthUser(uid: string): Promise<{ missing: boolean }> {
+  const acct = getServiceAccount();
+  const token = await getIdentityAccessToken();
+  const res = await fetch(
+    `https://identitytoolkit.googleapis.com/v1/projects/${acct.project_id}/accounts:update`,
+    {
+      method: "POST",
+      headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+      body: JSON.stringify({
+        localId: uid,
+        disableUser: true,
+        validSince: String(Math.floor(Date.now() / 1000)),
+      }),
+    },
+  );
+  if (res.ok) return { missing: false };
+  const text = await res.text().catch(() => "");
+  if (/USER_NOT_FOUND/i.test(text) || res.status === 404) return { missing: true };
+  console.error("[auth-password] disable failed", { status: res.status });
+  throw new Error("disable_failed");
+}

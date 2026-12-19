@@ -18,7 +18,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { checkRateLimit, getClientIp, rateLimitedResponse } from "@/lib/rate-limit";
-import { verifyFirebaseIdToken } from "@/lib/server/firebase-auth-admin";
+import { verifyLiveFirebaseIdToken } from "@/lib/server/firebase-auth-admin";
 import { buildOrderCtxForPayment } from "@/lib/payments/dispatch.server";
 import { updateDocAdmin, getDocAdmin } from "@/lib/server/firestore-admin";
 
@@ -91,7 +91,7 @@ export const Route = createFileRoute("/api/payments/peptidepay-create")({
         let user: { uid: string; email?: string | null } | null = null;
         if (idToken) {
           try {
-            user = await verifyFirebaseIdToken(idToken);
+            user = await verifyLiveFirebaseIdToken(idToken);
           } catch {
             if (!paymentToken) return json({ error: "Authentication required" }, 401);
           }

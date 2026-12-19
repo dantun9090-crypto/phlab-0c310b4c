@@ -18,6 +18,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { enforceRateLimit, getClientIp } from "@/lib/rate-limit";
 import { verifyWallidSignature, computeHmacHex } from "@/lib/webhook-signature";
 import { NO_STORE_HEADERS } from "@/lib/no-store-headers";
+import { maskIpForLog } from "@/lib/worker-log";
 import { allowFromFor } from "@/lib/payment-transitions";
 
 interface WallidEvent {
@@ -176,7 +177,7 @@ export const Route = createFileRoute("/api/webhooks/wallid")({
         console.log("[Wallid webhook] rcv", {
           route: "/api/webhooks/wallid",
           receivedAt,
-          ip,
+          ip: maskIpForLog(ip),
           userAgent: userAgent.slice(0, 120),
           ts,
           sigHeaderName,
@@ -224,7 +225,7 @@ export const Route = createFileRoute("/api/webhooks/wallid")({
           } catch { /* ignore */ }
           console.warn("[Wallid webhook] INVALID_SIGNATURE", {
             route: "/api/webhooks/wallid",
-            ip,
+            ip: maskIpForLog(ip),
             ts,
             eventId: eventIdHeader,
             eventCount,

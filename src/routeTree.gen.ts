@@ -84,6 +84,7 @@ import { Route as ResourcesSlugRouteImport } from './routes/resources.$slug'
 import { Route as ResourcesPeptideCategoriesUkResearchRouteImport } from './routes/resources.peptide-categories-uk-research'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as ApiAdminCustomerDeactivateRouteImport } from './routes/api/admin/customer-deactivate'
 import { Route as ApiAdminCustomerDeleteRouteImport } from './routes/api/admin/customer-delete'
 import { Route as ApiAdminCustomerPasswordRouteImport } from './routes/api/admin/customer-password'
 import { Route as ApiAdminCustomerVerifyEmailRouteImport } from './routes/api/admin/customer-verify-email'
@@ -548,6 +549,12 @@ const Char91DotmcpChar93InvokeToolToolRoute =
   Char91DotmcpChar93InvokeToolToolRouteImport.update({
     id: '/.mcp/invoke-tool/$tool',
     path: '/.mcp/invoke-tool/$tool',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAdminCustomerDeactivateRoute =
+  ApiAdminCustomerDeactivateRouteImport.update({
+    id: '/api/admin/customer-deactivate',
+    path: '/api/admin/customer-deactivate',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiAdminCustomerDeleteRoute = ApiAdminCustomerDeleteRouteImport.update({
@@ -1060,6 +1067,7 @@ export interface FileRoutesByFullPath {
   '/resources/': typeof ResourcesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/api/admin/customer-deactivate': typeof ApiAdminCustomerDeactivateRoute
   '/api/admin/customer-delete': typeof ApiAdminCustomerDeleteRoute
   '/api/admin/customer-password': typeof ApiAdminCustomerPasswordRoute
   '/api/admin/customer-verify-email': typeof ApiAdminCustomerVerifyEmailRoute
@@ -1214,6 +1222,7 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/api/admin/customer-deactivate': typeof ApiAdminCustomerDeactivateRoute
   '/api/admin/customer-delete': typeof ApiAdminCustomerDeleteRoute
   '/api/admin/customer-password': typeof ApiAdminCustomerPasswordRoute
   '/api/admin/customer-verify-email': typeof ApiAdminCustomerVerifyEmailRoute
@@ -1371,6 +1380,7 @@ export interface FileRoutesById {
   '/resources/': typeof ResourcesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/api/admin/customer-deactivate': typeof ApiAdminCustomerDeactivateRoute
   '/api/admin/customer-delete': typeof ApiAdminCustomerDeleteRoute
   '/api/admin/customer-password': typeof ApiAdminCustomerPasswordRoute
   '/api/admin/customer-verify-email': typeof ApiAdminCustomerVerifyEmailRoute
@@ -1528,6 +1538,7 @@ export interface FileRouteTypes {
     | '/resources/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/api/admin/customer-deactivate'
     | '/api/admin/customer-delete'
     | '/api/admin/customer-password'
     | '/api/admin/customer-verify-email'
@@ -1682,6 +1693,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/api/admin/customer-deactivate'
     | '/api/admin/customer-delete'
     | '/api/admin/customer-password'
     | '/api/admin/customer-verify-email'
@@ -1838,6 +1850,7 @@ export interface FileRouteTypes {
     | '/resources/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/api/admin/customer-deactivate'
     | '/api/admin/customer-delete'
     | '/api/admin/customer-password'
     | '/api/admin/customer-verify-email'
@@ -1977,6 +1990,7 @@ export interface RootRouteChildren {
   ResourcesIndexRoute: typeof ResourcesIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
+  ApiAdminCustomerDeactivateRoute: typeof ApiAdminCustomerDeactivateRoute
   ApiAdminCustomerDeleteRoute: typeof ApiAdminCustomerDeleteRoute
   ApiAdminCustomerPasswordRoute: typeof ApiAdminCustomerPasswordRoute
   ApiAdminCustomerVerifyEmailRoute: typeof ApiAdminCustomerVerifyEmailRoute
@@ -2581,6 +2595,13 @@ declare module '@tanstack/react-router' {
       path: '/.mcp/invoke-tool/$tool'
       fullPath: '/.mcp/invoke-tool/$tool'
       preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/customer-deactivate': {
+      id: '/api/admin/customer-deactivate'
+      path: '/api/admin/customer-deactivate'
+      fullPath: '/api/admin/customer-deactivate'
+      preLoaderRoute: typeof ApiAdminCustomerDeactivateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin/customer-delete': {
@@ -3288,6 +3309,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesIndexRoute: ResourcesIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
+  ApiAdminCustomerDeactivateRoute: ApiAdminCustomerDeactivateRoute,
   ApiAdminCustomerDeleteRoute: ApiAdminCustomerDeleteRoute,
   ApiAdminCustomerPasswordRoute: ApiAdminCustomerPasswordRoute,
   ApiAdminCustomerVerifyEmailRoute: ApiAdminCustomerVerifyEmailRoute,

@@ -83,6 +83,17 @@ service cloud.firestore {
     function isOrderOwner() {
       return isSignedIn() && resource.data.userId == request.auth.uid;
     }
+    // A customer the shop deactivated (customers/{uid}.isActive == false)
+    // loses access to their orders at once, even while their sign-in lasts.
+    function ownerNotDeactivated() {
+      return !exists(/databases/$(database)/documents/customers/$(request.auth.uid))
+        || get(/databases/$(database)/documents/customers/$(request.auth.uid)).data.get('isActive', true) != false;
+    }
+    // Packing staff may update customers' orders but never an order they
+    // placed themselves, so nobody can mark their own purchase as paid.
+    function staffUpdatingOthersOrder() {
+      return isOrdersStaff() && resource.data.get('userId', '') != request.auth.uid;
+    }
     function ownerNoteOnlyUpdate() {
       // Owner may only touch `customerNote` (and a timestamp) — nothing else.
       let changed = request.resource.data.diff(resource.data).affectedKeys();
@@ -93,8 +104,8 @@ service cloud.firestore {
     }
     match /orders/{orderId} {
       allow create: if false; // server-only — see createOrder server fn
-      allow read:   if ((isAdmin() || isOrdersStaff()) && adminUnlocked()) || isOrderOwner();
-      allow update: if isAdmin() || isOrdersStaff() || (isOrderOwner() && ownerNoteOnlyUpdate());
+      allow read:   if ((isAdmin() || isOrdersStaff()) && adminUnlocked()) || (isOrderOwner() && ownerNotDeactivated());
+      allow update: if isAdmin() || staffUpdatingOthersOrder() || (isOrderOwner() && ownerNotDeactivated() && ownerNoteOnlyUpdate());
       allow delete: if isAdmin();
 
       // Payment audit trail — admin panel PaymentTimeline reads via client SDK;

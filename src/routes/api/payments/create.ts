@@ -16,7 +16,7 @@ import { z } from "zod";
 import { createWallidPayment, WallidError } from "@/lib/wallid.server";
 import { checkRateLimit, getClientIp, rateLimitedResponse } from "@/lib/rate-limit";
 import { readWallidEnabled } from "@/lib/wallid-config.server";
-import { verifyFirebaseIdToken } from "@/lib/server/firebase-auth-admin";
+import { verifyLiveFirebaseIdToken } from "@/lib/server/firebase-auth-admin";
 import { buildOrderCtxForPayment } from "@/lib/payments/dispatch.server";
 import { updateDocAdmin } from "@/lib/server/firestore-admin";
 import { NO_STORE_HEADERS } from "@/lib/no-store-headers";
@@ -80,7 +80,7 @@ export const Route = createFileRoute("/api/payments/create")({
         let user: { uid: string; email?: string | null } | null = null;
         if (idToken) {
           try {
-            user = await verifyFirebaseIdToken(idToken);
+            user = await verifyLiveFirebaseIdToken(idToken);
           } catch {
             if (!paymentToken) return json({ error: "Authentication required" }, 401);
           }

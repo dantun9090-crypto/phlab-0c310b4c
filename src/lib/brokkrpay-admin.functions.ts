@@ -136,7 +136,27 @@ export const createBrokkrPayTestLink = createServerFn({ method: "POST" })
       const amountUsd = data.amountUsd ?? 1;
       const reference = `TEST-${Date.now().toString(36).toUpperCase()}`;
       const delivery = data.delivery ?? "direct";
-      const email = data.customerEmail || admin.email || null;
+      // An emailed link only ever goes to the signed-in admin's own address,
+      // so this tool cannot be used to send payment requests to other people.
+      const email =
+        delivery === "email" ? admin.email || null : data.customerEmail || admin.email || null;
+      const typed = (data.customerEmail || "").trim().toLowerCase();
+      const foreign = delivery === "email" && !!typed && typed !== (email || "").toLowerCase();
+      if (delivery === "email" && (!email || foreign)) {
+        return {
+          ok: false,
+          message: email
+            ? `Test links can only be emailed to your own admin address (${email}).`
+            : "Your admin account has no email address to send the link to.",
+          reference,
+          brokkrOrderId: null,
+          checkoutUrl: null,
+          mode: null,
+          amountUsd: null,
+          state: null,
+          expiresAt: null,
+        };
+      }
 
       try {
         const link = await createBrokkrPayLink({

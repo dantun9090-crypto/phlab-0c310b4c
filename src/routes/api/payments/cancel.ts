@@ -18,7 +18,7 @@
  */
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { verifyFirebaseIdToken } from "@/lib/server/firebase-auth-admin";
+import { verifyLiveFirebaseIdToken } from "@/lib/server/firebase-auth-admin";
 import { getDocAdmin, transitionDocStatusAdmin } from "@/lib/server/firestore-admin";
 import { enforceRateLimit } from "@/lib/rate-limit";
 
@@ -84,7 +84,7 @@ export const Route = createFileRoute("/api/payments/cancel")({
         let userUid: string | null = null;
         if (idToken) {
           try {
-            const user = await verifyFirebaseIdToken(idToken);
+            const user = await verifyLiveFirebaseIdToken(idToken);
             userUid = user.uid;
           } catch {
             // fall through to paymentToken

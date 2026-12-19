@@ -462,7 +462,7 @@ export default function BrokkrPayTab() {
             <input type="number" min="1" max="500" value={testAmount} onChange={(e) => setTestAmount(e.target.value)} className={`${inputClass} mt-1`} />
           </label>
           <label className="block text-sm text-slate-300 sm:col-span-2">
-            Email the link instead (optional)
+            Email the link to your own admin address instead (optional)
             <input
               type="email"
               placeholder="leave blank to open the link directly"

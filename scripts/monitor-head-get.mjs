@@ -213,13 +213,16 @@ for (const r of results) {
 
 // Persist every run to Supabase (best-effort — never fail the job on log write).
 const SUPA_URL = process.env.SUPABASE_URL || "https://vvqotfbqmwmukwcmuycg.supabase.co";
-const SUPA_KEY = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY
-  || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ2cW90ZmJxbXdtdWt3Y211eWNnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3MzM4ODYsImV4cCI6MjA5NTMwOTg4Nn0.kGGXrg1MKg1BiNjRslFdpAJwg55Q12Z_5qlayraJguU";
+// Rows are written with the server-only key. The public key can no longer
+// insert here (anyone could plant fake failures and trigger alerts), so
+// without the server key the run is simply not logged.
+const SUPA_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 const SOURCE = process.env.MONITOR_SOURCE || "ci";
 const RUN_URL = process.env.MONITOR_RUN_URL || process.env.ALERT_RUN_URL || null;
 const DISABLE_LOG = process.env.MONITOR_DISABLE_LOG === "1";
 
-if (!DISABLE_LOG) {
+if (!DISABLE_LOG && !SUPA_KEY) console.log("\nlog write: skipped (no server key configured)");
+if (!DISABLE_LOG && SUPA_KEY) {
   const rows = results.map((r) => ({
     ...r.row,
     had_alert: r.alerts.length > 0,

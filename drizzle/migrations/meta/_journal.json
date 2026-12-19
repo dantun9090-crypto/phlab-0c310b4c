@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797724229216,
+      "tag": "0000_close_public_insert_monitor_log",
+      "breakpoints": true
+    }
+  ]
+}

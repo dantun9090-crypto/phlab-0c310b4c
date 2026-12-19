@@ -19,7 +19,7 @@ import {
   listDocsAdmin,
   updateDocAdmin,
 } from "@/lib/server/firestore-admin";
-import { requireFirebaseAdmin, verifyFirebaseIdToken } from "@/lib/server/firebase-auth-admin";
+import { requireFirebaseAdmin, verifyLiveFirebaseIdToken } from "@/lib/server/firebase-auth-admin";
 import {
   fenaCreateAndProcess,
   fenaGetPayment,
@@ -60,7 +60,7 @@ const CreateInput = z.object({
 export const createFenaPaymentLink = createServerFn({ method: "POST" })
   .validator((d) => CreateInput.parse(d))
   .handler(async ({ data }) => {
-    const user = await verifyFirebaseIdToken(data.idToken);
+    const user = await verifyLiveFirebaseIdToken(data.idToken);
     const order = await getDocAdmin("orders", data.orderId);
     if (!order) throw new Error("Order not found");
     if (typeof order.userId !== "string" || order.userId !== user.uid) {
@@ -124,7 +124,7 @@ const StatusInput = z.object({
 export const getOrderPaymentStatus = createServerFn({ method: "POST" })
   .validator((d) => StatusInput.parse(d))
   .handler(async ({ data }) => {
-    const user = await verifyFirebaseIdToken(data.idToken);
+    const user = await verifyLiveFirebaseIdToken(data.idToken);
     const orderIdFromPayment = data.paymentId
       ? await findDocByFieldAdmin("orders", "truelayerPaymentId", data.paymentId)
       : null;

@@ -10,6 +10,8 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { requireFirebaseOrdersAccess as requireFirebaseAdmin } from './server/firebase-auth-admin';
+import { addDocAdmin, getDocAdmin } from './server/firestore-admin';
+import { recipientMatchesOrder } from './royal-mail-recipient';
 
 const WORKER_URL = 'https://royal-mail-order.dantun9090.workers.dev';
 
@@ -46,7 +48,19 @@ export interface RoyalMailResult {
 export const createRoyalMailOrder = createServerFn({ method: 'POST' })
   .validator((d) => Input.parse(d))
   .handler(async ({ data }): Promise<RoyalMailResult> => {
-    await requireFirebaseAdmin(data.idToken);
+    const caller = await requireFirebaseAdmin(data.idToken);
+
+    // Packing staff may only ship a real order to the address stored on it.
+    // Free-form labels (Admin → Royal Mail) stay with full admins.
+    const callerDoc = await getDocAdmin('customers', caller.uid);
+    const isFullAdmin = callerDoc?.isAdmin === true;
+    if (!isFullAdmin) {
+      const order = await getDocAdmin('orders', data.orderId).catch(() => null);
+      if (!order) return { ok: false, error: 'order_not_found' };
+      if (!recipientMatchesOrder(order, data)) {
+        return { ok: false, error: 'recipient_does_not_match_order' };
+      }
+    }
 
     const token = process.env.ROYAL_MAIL_WORKER_TOKEN;
     if (!token) {
@@ -82,6 +96,22 @@ export const createRoyalMailOrder = createServerFn({ method: 'POST' })
         error: errMsg,
         details: body?.details ? JSON.stringify(body.details).slice(0, 1000) : undefined,
       };
+    }
+
+    // Server-written record of who created which label (best-effort).
+    try {
+      await addDocAdmin('auditLogs', {
+        adminUid: caller.uid,
+        adminEmail: caller.email ?? null,
+        action: 'royalmail.label.create',
+        target: `orders/${data.orderId}`,
+        before: null,
+        after: { royalMailOrderId: body?.orderId ? String(body.orderId) : null },
+        meta: { source: isFullAdmin ? 'admin' : 'orders-staff' },
+        timestamp: new Date().toISOString(),
+      });
+    } catch {
+      /* the label exists; never fail the request on the audit write */
     }
 
     return {
