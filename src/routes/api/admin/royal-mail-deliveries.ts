@@ -18,6 +18,7 @@
  *
  * POST returns a per-order summary { checked, delivered[], skipped[], errors[] }.
  */
+import { orderContactEmail } from "@/lib/order-email";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   addDocAdmin,
@@ -95,7 +96,7 @@ async function checkDelivered(trackingNumber: string): Promise<TrackResult> {
 }
 
 async function sendStatusEmail(order: OrderRow, orderId: string): Promise<void> {
-  const email = order.userEmail;
+  const email = orderContactEmail(order as unknown as Record<string, unknown>);
   if (!email) return;
   const firstName = order.userName?.split(" ")[0] || "Customer";
   const html = buildOrderStatusEmail({

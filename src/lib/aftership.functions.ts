@@ -188,7 +188,7 @@ export const bulkCheckDeliveries = createServerFn({ method: "POST" })
             status: String(o.status || ""),
             trackingNumber: tracking,
             trackingUrl: typeof o.trackingUrl === "string" ? o.trackingUrl : undefined,
-            userEmail: typeof o.userEmail === "string" ? o.userEmail : undefined,
+            userEmail: orderContactEmail(o as Record<string, unknown>),
             userName: typeof o.userName === "string" ? o.userName : undefined,
             userId: typeof o.userId === "string" ? o.userId : undefined,
             courier: typeof o.courier === "string" ? o.courier : undefined,

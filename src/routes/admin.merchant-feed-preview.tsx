@@ -64,6 +64,12 @@ function MerchantFeedPreview() {
     setLoading(true);
     setError(null);
     try {
+      // Server tools need the second unlock on this sign-in session.
+      const { ensureAdminUnlock } = await import('@/lib/admin-unlock');
+      if ((await ensureAdminUnlock()) === 'unlock_required') {
+        window.location.href = '/admin-unlock';
+        return;
+      }
       const token = await fb?.auth.currentUser?.getIdToken(true);
       if (!token) throw new Error('Not signed in');
       const [feedRes, validation] = await Promise.all([

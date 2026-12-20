@@ -12,6 +12,7 @@
  * the customer gets the "Delivered" email and the referral reward fires —
  * identical to the Royal Mail cron path, which stays as a fallback.
  */
+import { orderContactEmail } from "@/lib/order-email";
 import { createFileRoute } from "@tanstack/react-router";
 import { createHmac, timingSafeEqual } from "crypto";
 import { findDocByFieldAdmin, updateDocAdmin } from "@/lib/server/firestore-admin";
@@ -91,7 +92,7 @@ export const Route = createFileRoute("/api/public/hooks/aftership")({
             status: typeof doc.status === "string" ? doc.status : undefined,
             trackingNumber: tracking,
             trackingUrl: typeof doc.trackingUrl === "string" ? doc.trackingUrl : undefined,
-            userEmail: typeof doc.userEmail === "string" ? doc.userEmail : undefined,
+            userEmail: orderContactEmail(doc as Record<string, unknown>),
             userName: typeof doc.userName === "string" ? doc.userName : undefined,
             userId: typeof doc.userId === "string" ? doc.userId : undefined,
             courier: typeof doc.courier === "string" ? doc.courier : undefined,

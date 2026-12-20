@@ -10,6 +10,7 @@ import {
   gateCookieValid,
   hasFreshGrant,
   liveGrants,
+  tokenHoldsUnlock,
   withGrant,
 } from './admin-unlock.server';
 
@@ -58,5 +59,16 @@ describe('admin second unlock (server-side)', () => {
     const payload = btoa(JSON.stringify({ auth_time: SESSION })).replace(/=+$/, '');
     expect(authTimeFromVerifiedToken(`h.${payload}.s`)).toBe(SESSION);
     expect(authTimeFromVerifiedToken('garbage')).toBeNull();
+  });
+
+  it('accepts a server call only from a session that passed the unlock', () => {
+    const token = (claims: object) => `h.${btoa(JSON.stringify(claims)).replace(/=+$/, '')}.s`;
+    const live = { [String(SESSION)]: NOW + 60_000 };
+    expect(tokenHoldsUnlock(token({ auth_time: SESSION, agu: live }), NOW)).toBe(true);
+    // No grant, a grant for another sign-in, an expired grant, a broken token.
+    expect(tokenHoldsUnlock(token({ auth_time: SESSION }), NOW)).toBe(false);
+    expect(tokenHoldsUnlock(token({ auth_time: SESSION + 60, agu: live }), NOW)).toBe(false);
+    expect(tokenHoldsUnlock(token({ auth_time: SESSION, agu: { [String(SESSION)]: NOW - 1 } }), NOW)).toBe(false);
+    expect(tokenHoldsUnlock('garbage', NOW)).toBe(false);
   });
 });

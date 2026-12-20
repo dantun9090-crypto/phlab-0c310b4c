@@ -162,16 +162,45 @@ export async function verifyLiveFirebaseIdToken(idToken: string): Promise<Verifi
   return user;
 }
 
+export interface AdminGuardOptions {
+  /** Only for the unlock endpoint itself, which runs before a grant exists. */
+  allowLocked?: boolean;
+}
+
+let gateFlagCache: { enforce: boolean; at: number } | null = null;
+const GATE_FLAG_TTL_MS = 30_000;
+
+/** Whether the admin second unlock is switched on (adminSecurity/gate). */
+async function adminGateEnforced(): Promise<boolean> {
+  const now = Date.now();
+  if (gateFlagCache && now - gateFlagCache.at < GATE_FLAG_TTL_MS) return gateFlagCache.enforce;
+  const gate = await getDocAdmin("adminSecurity", "gate");
+  gateFlagCache = { enforce: gate?.enforce === true, at: now };
+  return gateFlagCache.enforce;
+}
+
+/**
+ * Server tools for admins and packing staff need the same second unlock as
+ * the database: while enforcement is on, a sign-in session that never passed
+ * /admin-unlock is refused with `unlock_required`.
+ */
+async function assertAdminUnlocked(idToken: string): Promise<void> {
+  if (!(await adminGateEnforced())) return;
+  const { tokenHoldsUnlock } = await import("./admin-unlock.server");
+  if (!tokenHoldsUnlock(idToken, Date.now())) throw new Error("unlock_required");
+}
+
 /**
  * Verify an ID token AND confirm the user has `isAdmin: true` on their
  * `customers/{uid}` document. Throws on any failure.
  */
-export async function requireFirebaseAdmin(idToken: string): Promise<VerifiedUser> {
+export async function requireFirebaseAdmin(idToken: string, opts: AdminGuardOptions = {}): Promise<VerifiedUser> {
   const user = await verifyFirebaseIdToken(idToken);
   const doc = await getDocAdmin("customers", user.uid);
   if (!doc || doc.isAdmin !== true) {
     throw new Error("not_admin");
   }
+  if (!opts.allowLocked) await assertAdminUnlocked(idToken);
   return user;
 }
 
@@ -180,11 +209,15 @@ export async function requireFirebaseAdmin(idToken: string): Promise<VerifiedUse
  * (`customers/{uid}.staffRole === 'orders'`). Use ONLY for order/shipping
  * actions (labels, tracking). Throws on any failure.
  */
-export async function requireFirebaseOrdersAccess(idToken: string): Promise<VerifiedUser> {
+export async function requireFirebaseOrdersAccess(
+  idToken: string,
+  opts: AdminGuardOptions = {},
+): Promise<VerifiedUser> {
   const user = await verifyFirebaseIdToken(idToken);
   const doc = await getDocAdmin("customers", user.uid);
   if (!doc || (doc.isAdmin !== true && doc.staffRole !== "orders")) {
     throw new Error("not_admin");
   }
+  if (!opts.allowLocked) await assertAdminUnlocked(idToken);
   return user;
 }

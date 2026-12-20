@@ -13,45 +13,53 @@ service firebase.storage {
         && firestore.get(/databases/(default)/documents/customers/$(request.auth.uid)).data.isAdmin == true;
     }
 
+    // Admin uploads and deletions also need the second unlock (the same
+    // session-bound grant firestore.rules checks), so a stolen admin sign-in
+    // that never passed /admin-unlock cannot replace shop files.
+    function adminWrite() {
+      return isAdmin()
+        && request.auth.token.get('agu', {}).get(string(request.auth.token.auth_time), 0) > request.time.toMillis();
+    }
+
     function isImage()    { return request.resource.contentType.matches('image/.*'); }
     function isUnder10MB(){ return request.resource.size < 10 * 1024 * 1024; }
 
     // Public, read-only product / marketing imagery
     match /products/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin() && isImage() && isUnder10MB();
+      allow write: if adminWrite() && isImage() && isUnder10MB();
     }
     match /banners/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin() && isImage() && isUnder10MB();
+      allow write: if adminWrite() && isImage() && isUnder10MB();
     }
     match /articles/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin() && isImage() && isUnder10MB();
+      allow write: if adminWrite() && isImage() && isUnder10MB();
     }
     match /newsletter/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin() && isImage() && isUnder10MB();
+      allow write: if adminWrite() && isImage() && isUnder10MB();
     }
     match /email-branding/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin() && isImage() && isUnder10MB();
+      allow write: if adminWrite() && isImage() && isUnder10MB();
     }
     match /public/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin() && isUnder10MB();
+      allow write: if adminWrite() && isUnder10MB();
     }
 
     // Certificates of Analysis — signed-in customers may view, admins upload
     match /coa/{allPaths=**} {
       allow read: if isAuthed();
-      allow write: if isAdmin() && isUnder10MB();
+      allow write: if adminWrite() && isUnder10MB();
     }
 
     // Marketing advert creatives (popup module) — public read, admin write
     match /adverts/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin() && isImage() && isUnder10MB();
+      allow write: if adminWrite() && isImage() && isUnder10MB();
     }
 
     // Per-user private uploads (avatars / order docs). Only owner reads/writes.
@@ -61,7 +69,8 @@ service firebase.storage {
 
     // Admin-only ops storage
     match /admin/{allPaths=**} {
-      allow read, write: if isAdmin();
+      allow read: if isAdmin();
+      allow write: if adminWrite();
     }
 
     // Default deny everything else

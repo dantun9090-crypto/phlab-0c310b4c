@@ -53,7 +53,7 @@ export const Route = createFileRoute("/api/admin/unlock-session")({
 
         let admin;
         try {
-          admin = await requireFirebaseOrdersAccess(body.idToken);
+          admin = await requireFirebaseOrdersAccess(body.idToken, { allowLocked: true });
         } catch (e) {
           const forbidden = (e as Error).message === "not_admin";
           return json({ error: forbidden ? "forbidden" : "unauthorized" }, forbidden ? 403 : 401);

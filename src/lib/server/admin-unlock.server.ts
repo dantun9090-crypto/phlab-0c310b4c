@@ -84,6 +84,23 @@ export function authTimeFromVerifiedToken(idToken: string): number | null {
   }
 }
 
+/**
+ * Whether the sign-in session behind an already-verified ID token holds a
+ * live unlock grant (the same test firestore.rules applies to `agu`).
+ */
+export function tokenHoldsUnlock(idToken: string, nowMs: number): boolean {
+  try {
+    const part = idToken.split(".")[1] ?? "";
+    const b64 = part.replace(/-/g, "+").replace(/_/g, "/");
+    const payload = JSON.parse(atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4))) as Record<string, unknown>;
+    const authTime = payload["auth_time"];
+    if (typeof authTime !== "number" || !Number.isFinite(authTime)) return false;
+    return typeof liveGrants(payload[ADMIN_UNLOCK_CLAIM], nowMs)[String(Math.floor(authTime))] === "number";
+  } catch {
+    return false;
+  }
+}
+
 async function identityFetch(path: string, body: Record<string, unknown>): Promise<Response> {
   const acct = getServiceAccount();
   const token = await getIdentityAccessToken();
