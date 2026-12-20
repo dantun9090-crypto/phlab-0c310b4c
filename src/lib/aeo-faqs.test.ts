@@ -6,9 +6,12 @@ const FORBIDDEN =
   /\b(treats?|cures?|heals?|medicine|drug|prescription|injectable|how to use|how to inject|dosage|weight loss|anti-aging|muscle growth|diabetes|cancer)\b/i;
 
 describe("guide FAQ blocks", () => {
-  it("covers the storage guide, the HPLC guide and the Wolverine stack guide", () => {
+  it("covers the storage guide, the HPLC guide, the Wolverine stack guide and the 2026 comparison guides", () => {
     expect(Object.keys(AEO_FAQS).sort()).toEqual([
+      "resources/cjc-1295-vs-ipamorelin",
+      "resources/ghk-cu-vs-bpc-157",
       "resources/hplc-testing-explained",
+      "resources/ipamorelin-vs-tesamorelin",
       "resources/wolverine-stack-bpc-157-tb-500",
       "storage-guide",
     ]);

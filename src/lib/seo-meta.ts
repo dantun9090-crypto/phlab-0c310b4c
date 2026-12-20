@@ -161,6 +161,27 @@ export function metaForPath(splat: string): PageMeta {
       ogType: "article",
       exact: true,
     },
+    "cjc-1295-vs-ipamorelin": {
+      title: "CJC-1295 vs Ipamorelin: Research Guide (2026) | PH Labs",
+      description:
+        "CJC-1295 vs ipamorelin compared: GHRH analogue vs GHS-R1a agonist, half-life, selectivity and study design. For laboratory research use only.",
+      ogType: "article",
+      exact: true,
+    },
+    "ipamorelin-vs-tesamorelin": {
+      title: "Ipamorelin vs Tesamorelin: Research Guide (2026) | PH Labs",
+      description:
+        "Ipamorelin vs tesamorelin compared: GHS-R1a agonist vs stabilised GHRH(1-44) analogue, pharmacology and published data. Laboratory research use only.",
+      ogType: "article",
+      exact: true,
+    },
+    "ghk-cu-vs-bpc-157": {
+      title: "GHK-Cu vs BPC-157: Research Guide (2026) | PH Labs",
+      description:
+        "GHK-Cu vs BPC-157 compared: copper tripeptide vs pentadecapeptide, signalling pathways, preclinical data and handling. Laboratory research use only.",
+      ogType: "article",
+      exact: true,
+    },
     "ipamorelin-ghrp-research": {
       title: "Ipamorelin & GHRPs: GH Secretagogue Research Explained | PH Labs",
       description:

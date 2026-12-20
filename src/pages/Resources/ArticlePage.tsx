@@ -9,6 +9,11 @@ import { getAeoFaqs } from '@/lib/aeo-faqs';
 
 // Maps article slug → relevant product slugs to link to
 const ARTICLE_PRODUCT_MAP: Record<string, Array<{ name: string; slug: string; tagline: string }>> = {
+  // CJC-1295, ipamorelin and tesamorelin have no live product page, so only the GHK-Cu / BPC-157 guide gets product cards.
+  'ghk-cu-vs-bpc-157': [
+    { name: 'GHK-Cu', slug: 'ghk-cu', tagline: 'Copper tripeptide research' },
+    { name: 'BPC-157', slug: 'bpc-157', tagline: 'Pentadecapeptide research' },
+  ],
   'wolverine-stack-bpc-157-tb-500': [
     { name: 'BPC-157', slug: 'bpc-157', tagline: 'Synthetic pentadecapeptide' },
     { name: 'TB-500', slug: 'tb-500-thymosin-beta-4', tagline: 'Thymosin Beta-4 related peptide' },

@@ -56,6 +56,60 @@ export const AEO_FAQS: Record<string, AeoFaq[]> = {
       a: "The peptide bond absorbs ultraviolet light strongly at around 214 nm, so every peptide and most peptide-related impurities are detected regardless of sequence. Detection at 280 nm only responds to aromatic residues such as tryptophan and tyrosine, which would miss impurities lacking them and overstate the apparent purity of a sample.",
     },
   ],
+  "resources/cjc-1295-vs-ipamorelin": [
+    {
+      q: "Do CJC-1295 and ipamorelin act on the same receptor?",
+      a: "No. CJC-1295 is a growth hormone-releasing hormone analogue that acts at the GHRH receptor and signals through cAMP. Ipamorelin is a ghrelin mimetic that acts at GHS-R1a and signals through calcium. Both reach the pituitary somatotroph, but by different pathways, so results with one do not transfer to the other.",
+    },
+    {
+      q: "What is the difference between CJC-1295 with DAC and without DAC?",
+      a: "The DAC form carries a linker that binds serum albumin, extending the reported half-life from roughly half an hour to several days. The form without DAC, often called modified GRF 1-29, is cleared quickly and produces a brief stimulus. Protocols and labels should always state which form was used.",
+    },
+    {
+      q: "Why is ipamorelin described as a selective growth hormone secretagogue?",
+      a: "In the original rat and swine pharmacology, ipamorelin released growth hormone with potency similar to GHRP-6 but did not raise ACTH or cortisol, even at doses far above those needed for the growth hormone effect. That cleaner profile makes it useful when stress-axis co-release would confound a result.",
+    },
+    {
+      q: "Why do laboratories study the two compounds together?",
+      a: "GHRH receptor and ghrelin receptor signalling are complementary, and published endocrine work reports that combining the two inputs gives a larger response than either alone. A sound design uses four arms: vehicle, each compound alone and the combination, so the contribution of each pathway can be separated.",
+    },
+  ],
+  "resources/ipamorelin-vs-tesamorelin": [
+    {
+      q: "What is the main structural difference between ipamorelin and tesamorelin?",
+      a: "Ipamorelin is a five-residue synthetic peptide of about 0.71 kDa that mimics ghrelin. Tesamorelin is a 44-residue analogue of full-length growth hormone-releasing hormone of about 5.1 kDa, protected from enzymatic cleavage by an N-terminal trans-3-hexenoyl group. They also act at different receptors.",
+    },
+    {
+      q: "Which of the two has the larger body of published human data?",
+      a: "Tesamorelin has the larger and longer human literature, including placebo-controlled studies of 26 and 52 weeks. Ipamorelin is described mainly in preclinical work and pharmacokinetic modelling in human volunteers. No controlled study compares them directly, so cross-paper comparisons of potency or duration remain inferences.",
+    },
+    {
+      q: "Should concentrations be matched by weight or by molarity?",
+      a: "By molarity. Tesamorelin is roughly seven times heavier than ipamorelin, so equal weights would give very different numbers of molecules. Matching on molar concentration is the fair basis for comparing potency, and each compound should also be tested alone before any combined arm is interpreted.",
+    },
+    {
+      q: "Is research-grade tesamorelin the same as the licensed product?",
+      a: "No. Published human studies used a specific manufactured product in a defined study population. Research-grade peptide is a separate material supplied for laboratory use only, so its identity and purity must be established from its own batch Certificate of Analysis, not inferred from published trial results.",
+    },
+  ],
+  "resources/ghk-cu-vs-bpc-157": [
+    {
+      q: "What is the main difference between GHK-Cu and BPC-157?",
+      a: "GHK-Cu is a three-residue copper-binding tripeptide studied mainly for extracellular matrix output and gene-expression effects in fibroblast and skin models. BPC-157 is a synthetic fifteen-residue peptide studied mainly for vascular, nitric oxide and cell-migration signalling. Both appear in tissue-remodelling research, but they act through different pathways.",
+    },
+    {
+      q: "Why does copper matter in GHK-Cu experiments?",
+      a: "The copper complex is the studied form, and copper is a cofactor for enzymes such as lysyl oxidase. Culture media also contain copper, and chelators such as EDTA can strip it from the peptide. A copper-only control helps separate an effect of the metal from an effect of the peptide.",
+    },
+    {
+      q: "Do any controlled studies compare GHK-Cu and BPC-157 directly?",
+      a: "No. The two literatures use different models, laboratories and assays, so any claim that one is stronger is an inference rather than a finding. A four-arm design with vehicle, each compound alone and the combination is the defensible way to compare them in a single model.",
+    },
+    {
+      q: "How should the two compounds be stored?",
+      a: "Keep unopened lyophilised vials sealed, dry and protected from light, at minus 20°C for long-term storage. Once reconstituted with bacteriostatic water, hold solutions at 2 to 8°C and use them within about two weeks. Never freeze reconstituted solutions, and log the batch number with every experiment.",
+    },
+  ],
   "resources/wolverine-stack-bpc-157-tb-500": [
     {
       q: "What is the “Wolverine stack” in peptide research?",

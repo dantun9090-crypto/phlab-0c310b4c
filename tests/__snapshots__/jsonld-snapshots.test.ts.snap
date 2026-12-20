@@ -186,6 +186,108 @@ exports[`Article JSON-LD snapshots > /resources/cjc-1295-mod-grf-ghrh-research 1
 ]
 `;
 
+exports[`Article JSON-LD snapshots > /resources/cjc-1295-vs-ipamorelin 1`] = `
+[
+  {
+    "@context": "https://schema.org",
+    "@id": "https://phlabs.co.uk/resources/cjc-1295-vs-ipamorelin#article",
+    "@type": "Article",
+    "author": {
+      "@type": "Organization",
+      "name": "PH Labs UK",
+      "url": "https://phlabs.co.uk",
+    },
+    "datePublished": "2026-12-20",
+    "description": "CJC-1295 vs ipamorelin compared: GHRH analogue vs GHS-R1a agonist, half-life, selectivity and study design. For laboratory research use only.",
+    "headline": "CJC-1295 vs Ipamorelin: Comparative Research Guide (2026)",
+    "image": [
+      "https://phlabs.co.uk/og-image.jpg",
+    ],
+    "inLanguage": "en-GB",
+    "isAccessibleForFree": true,
+    "mainEntityOfPage": {
+      "@id": "https://phlabs.co.uk/resources/cjc-1295-vs-ipamorelin",
+      "@type": "WebPage",
+    },
+    "publisher": {
+      "@type": "Organization",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://phlabs.co.uk/og-image.jpg",
+      },
+      "name": "PH Labs UK",
+      "url": "https://phlabs.co.uk",
+    },
+    "timeRequired": "PT13M",
+    "url": "https://phlabs.co.uk/resources/cjc-1295-vs-ipamorelin",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "item": "https://phlabs.co.uk",
+        "name": "Home",
+        "position": 1,
+      },
+      {
+        "@type": "ListItem",
+        "item": "https://phlabs.co.uk/resources",
+        "name": "Resources",
+        "position": 2,
+      },
+      {
+        "@type": "ListItem",
+        "item": "https://phlabs.co.uk/resources/cjc-1295-vs-ipamorelin",
+        "name": "CJC-1295 vs Ipamorelin: Comparative Research Guide (2026)",
+        "position": 3,
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@id": "https://phlabs.co.uk/resources/cjc-1295-vs-ipamorelin#faq",
+    "@type": "FAQPage",
+    "inLanguage": "en-GB",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. CJC-1295 is a growth hormone-releasing hormone analogue that acts at the GHRH receptor and signals through cAMP. Ipamorelin is a ghrelin mimetic that acts at GHS-R1a and signals through calcium. Both reach the pituitary somatotroph, but by different pathways, so results with one do not transfer to the other.",
+        },
+        "name": "Do CJC-1295 and ipamorelin act on the same receptor?",
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The DAC form carries a linker that binds serum albumin, extending the reported half-life from roughly half an hour to several days. The form without DAC, often called modified GRF 1-29, is cleared quickly and produces a brief stimulus. Protocols and labels should always state which form was used.",
+        },
+        "name": "What is the difference between CJC-1295 with DAC and without DAC?",
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In the original rat and swine pharmacology, ipamorelin released growth hormone with potency similar to GHRP-6 but did not raise ACTH or cortisol, even at doses far above those needed for the growth hormone effect. That cleaner profile makes it useful when stress-axis co-release would confound a result.",
+        },
+        "name": "Why is ipamorelin described as a selective growth hormone secretagogue?",
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GHRH receptor and ghrelin receptor signalling are complementary, and published endocrine work reports that combining the two inputs gives a larger response than either alone. A sound design uses four arms: vehicle, each compound alone and the combination, so the contribution of each pathway can be separated.",
+        },
+        "name": "Why do laboratories study the two compounds together?",
+      },
+    ],
+  },
+]
+`;
+
 exports[`Article JSON-LD snapshots > /resources/complete-uk-peptide-guide-2025 1`] = `
 [
   {
@@ -496,6 +598,108 @@ exports[`Article JSON-LD snapshots > /resources/ghk-cu-copper-peptide-research 1
 ]
 `;
 
+exports[`Article JSON-LD snapshots > /resources/ghk-cu-vs-bpc-157 1`] = `
+[
+  {
+    "@context": "https://schema.org",
+    "@id": "https://phlabs.co.uk/resources/ghk-cu-vs-bpc-157#article",
+    "@type": "Article",
+    "author": {
+      "@type": "Organization",
+      "name": "PH Labs UK",
+      "url": "https://phlabs.co.uk",
+    },
+    "datePublished": "2026-12-20",
+    "description": "GHK-Cu vs BPC-157 compared: copper tripeptide vs pentadecapeptide, signalling pathways, preclinical data and handling. Laboratory research use only.",
+    "headline": "GHK-Cu vs BPC-157: Comparative Research Guide (2026)",
+    "image": [
+      "https://phlabs.co.uk/og-image.jpg",
+    ],
+    "inLanguage": "en-GB",
+    "isAccessibleForFree": true,
+    "mainEntityOfPage": {
+      "@id": "https://phlabs.co.uk/resources/ghk-cu-vs-bpc-157",
+      "@type": "WebPage",
+    },
+    "publisher": {
+      "@type": "Organization",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://phlabs.co.uk/og-image.jpg",
+      },
+      "name": "PH Labs UK",
+      "url": "https://phlabs.co.uk",
+    },
+    "timeRequired": "PT13M",
+    "url": "https://phlabs.co.uk/resources/ghk-cu-vs-bpc-157",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "item": "https://phlabs.co.uk",
+        "name": "Home",
+        "position": 1,
+      },
+      {
+        "@type": "ListItem",
+        "item": "https://phlabs.co.uk/resources",
+        "name": "Resources",
+        "position": 2,
+      },
+      {
+        "@type": "ListItem",
+        "item": "https://phlabs.co.uk/resources/ghk-cu-vs-bpc-157",
+        "name": "GHK-Cu vs BPC-157: Comparative Research Guide (2026)",
+        "position": 3,
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@id": "https://phlabs.co.uk/resources/ghk-cu-vs-bpc-157#faq",
+    "@type": "FAQPage",
+    "inLanguage": "en-GB",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GHK-Cu is a three-residue copper-binding tripeptide studied mainly for extracellular matrix output and gene-expression effects in fibroblast and skin models. BPC-157 is a synthetic fifteen-residue peptide studied mainly for vascular, nitric oxide and cell-migration signalling. Both appear in tissue-remodelling research, but they act through different pathways.",
+        },
+        "name": "What is the main difference between GHK-Cu and BPC-157?",
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The copper complex is the studied form, and copper is a cofactor for enzymes such as lysyl oxidase. Culture media also contain copper, and chelators such as EDTA can strip it from the peptide. A copper-only control helps separate an effect of the metal from an effect of the peptide.",
+        },
+        "name": "Why does copper matter in GHK-Cu experiments?",
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The two literatures use different models, laboratories and assays, so any claim that one is stronger is an inference rather than a finding. A four-arm design with vehicle, each compound alone and the combination is the defensible way to compare them in a single model.",
+        },
+        "name": "Do any controlled studies compare GHK-Cu and BPC-157 directly?",
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Keep unopened lyophilised vials sealed, dry and protected from light, at minus 20°C for long-term storage. Once reconstituted with bacteriostatic water, hold solutions at 2 to 8°C and use them within about two weeks. Never freeze reconstituted solutions, and log the batch number with every experiment.",
+        },
+        "name": "How should the two compounds be stored?",
+      },
+    ],
+  },
+]
+`;
+
 exports[`Article JSON-LD snapshots > /resources/glow-blend-skin-peptide-research 1`] = `
 [
   {
@@ -778,6 +982,108 @@ exports[`Article JSON-LD snapshots > /resources/ipamorelin-ghrp-research 1`] = `
         "item": "https://phlabs.co.uk/resources/ipamorelin-ghrp-research",
         "name": "GHRP-2 vs Ipamorelin: A Comparative Research Guide",
         "position": 3,
+      },
+    ],
+  },
+]
+`;
+
+exports[`Article JSON-LD snapshots > /resources/ipamorelin-vs-tesamorelin 1`] = `
+[
+  {
+    "@context": "https://schema.org",
+    "@id": "https://phlabs.co.uk/resources/ipamorelin-vs-tesamorelin#article",
+    "@type": "Article",
+    "author": {
+      "@type": "Organization",
+      "name": "PH Labs UK",
+      "url": "https://phlabs.co.uk",
+    },
+    "datePublished": "2026-12-20",
+    "description": "Ipamorelin vs tesamorelin compared: GHS-R1a agonist vs stabilised GHRH(1-44) analogue, pharmacology and published data. Laboratory research use only.",
+    "headline": "Ipamorelin vs Tesamorelin: Comparative Research Guide (2026)",
+    "image": [
+      "https://phlabs.co.uk/og-image.jpg",
+    ],
+    "inLanguage": "en-GB",
+    "isAccessibleForFree": true,
+    "mainEntityOfPage": {
+      "@id": "https://phlabs.co.uk/resources/ipamorelin-vs-tesamorelin",
+      "@type": "WebPage",
+    },
+    "publisher": {
+      "@type": "Organization",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://phlabs.co.uk/og-image.jpg",
+      },
+      "name": "PH Labs UK",
+      "url": "https://phlabs.co.uk",
+    },
+    "timeRequired": "PT13M",
+    "url": "https://phlabs.co.uk/resources/ipamorelin-vs-tesamorelin",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "item": "https://phlabs.co.uk",
+        "name": "Home",
+        "position": 1,
+      },
+      {
+        "@type": "ListItem",
+        "item": "https://phlabs.co.uk/resources",
+        "name": "Resources",
+        "position": 2,
+      },
+      {
+        "@type": "ListItem",
+        "item": "https://phlabs.co.uk/resources/ipamorelin-vs-tesamorelin",
+        "name": "Ipamorelin vs Tesamorelin: Comparative Research Guide (2026)",
+        "position": 3,
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@id": "https://phlabs.co.uk/resources/ipamorelin-vs-tesamorelin#faq",
+    "@type": "FAQPage",
+    "inLanguage": "en-GB",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ipamorelin is a five-residue synthetic peptide of about 0.71 kDa that mimics ghrelin. Tesamorelin is a 44-residue analogue of full-length growth hormone-releasing hormone of about 5.1 kDa, protected from enzymatic cleavage by an N-terminal trans-3-hexenoyl group. They also act at different receptors.",
+        },
+        "name": "What is the main structural difference between ipamorelin and tesamorelin?",
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tesamorelin has the larger and longer human literature, including placebo-controlled studies of 26 and 52 weeks. Ipamorelin is described mainly in preclinical work and pharmacokinetic modelling in human volunteers. No controlled study compares them directly, so cross-paper comparisons of potency or duration remain inferences.",
+        },
+        "name": "Which of the two has the larger body of published human data?",
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "By molarity. Tesamorelin is roughly seven times heavier than ipamorelin, so equal weights would give very different numbers of molecules. Matching on molar concentration is the fair basis for comparing potency, and each compound should also be tested alone before any combined arm is interpreted.",
+        },
+        "name": "Should concentrations be matched by weight or by molarity?",
+      },
+      {
+        "@type": "Question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Published human studies used a specific manufactured product in a defined study population. Research-grade peptide is a separate material supplied for laboratory use only, so its identity and purity must be established from its own batch Certificate of Analysis, not inferred from published trial results.",
+        },
+        "name": "Is research-grade tesamorelin the same as the licensed product?",
       },
     ],
   },

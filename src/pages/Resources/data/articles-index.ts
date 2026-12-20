@@ -54,4 +54,7 @@ export const ARTICLE_INDEX: ArticleIndexEntry[] = [
   { slug: 'peptide-categories-uk-research', title: 'Peptide Categories in UK Laboratory Research: 7 Classes Studied in Modern Labs', publishDate: '2026-06-28', readTime: 12 },
   { slug: 'peptide-reconstitution-guide', title: 'Peptide Reconstitution Guide for UK Laboratories: Bacteriostatic Water Protocol', publishDate: '2026-07-05', readTime: 10 },
   { slug: 'wolverine-stack-bpc-157-tb-500', title: 'The “Wolverine Stack”: BPC-157 + TB-500 Preclinical Research Guide', publishDate: '2026-12-17', readTime: 7 },
+  { slug: 'cjc-1295-vs-ipamorelin', title: 'CJC-1295 vs Ipamorelin: Comparative Research Guide (2026)', publishDate: '2026-12-20', readTime: 13 },
+  { slug: 'ipamorelin-vs-tesamorelin', title: 'Ipamorelin vs Tesamorelin: Comparative Research Guide (2026)', publishDate: '2026-12-20', readTime: 13 },
+  { slug: 'ghk-cu-vs-bpc-157', title: 'GHK-Cu vs BPC-157: Comparative Research Guide (2026)', publishDate: '2026-12-20', readTime: 13 },
 ];
