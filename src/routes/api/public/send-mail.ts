@@ -297,8 +297,9 @@ export const Route = createFileRoute("/api/public/send-mail")({
               let callerUid: string | null = null;
               if (input.idToken) {
                 try {
-                  const { verifyFirebaseIdToken } = await import("@/lib/server/firebase-auth-admin");
-                  callerUid = (await verifyFirebaseIdToken(input.idToken)).uid;
+                  // Live check: a deactivated or signed-out account is not the owner.
+                  const { verifyLiveFirebaseIdToken } = await import("@/lib/server/firebase-auth-admin");
+                  callerUid = (await verifyLiveFirebaseIdToken(input.idToken)).uid;
                 } catch {
                   callerUid = null;
                 }

@@ -35,6 +35,12 @@ const wr = (name, expectation, path, method, token, role, enforce) => ({
   ...(method === 'create' ? {} : { resource: { data: { name: 'x' } } }),
   functionMocks: mocks(role, enforce),
 });
+const mk = (name, expectation, data) => ({
+  name, expectation,
+  request: { auth: { uid: 'u1', token: { auth_time: AT } }, path: `${db}/customers/u1`, method: 'create', time: NOW,
+    resource: { data } },
+  functionMocks: mocks({}, true),
+});
 const ADMIN = { isAdmin: true }, STAFF = { staffRole: 'orders' }, CUST = {};
 const good = { agu: { [String(AT)]: nowMs + 3600000 } };
 const cases = [
@@ -79,6 +85,11 @@ const cases = [
   wr('admin, enforcement off, can change a product', 'ALLOW', 'products/p1', 'update', {}, ADMIN, null),
   wr('customer with a forged-looking claim cannot change a product', 'DENY', 'products/p1', 'update', good, CUST, true),
   upd('customer cannot mark own order paid', 'DENY', CUST, { userId: 'u1', status: 'pending' }),
+  // New profiles start with zero spend and zero referral totals.
+  mk('customer creates own profile with zero totals', 'ALLOW', { email: 'a@b.co', totalSpend: 0, referralBalance: 0, referralCount: 0, referralRewardClaimed: false, referredBy: 'ABC123' }),
+  mk('customer cannot sign up with spend already recorded', 'DENY', { email: 'a@b.co', totalSpend: 500, referredBy: 'ABC123' }),
+  mk('customer cannot sign up with referral balance', 'DENY', { email: 'a@b.co', referralBalance: 50 }),
+  mk('customer cannot sign up with the reward already claimed', 'DENY', { email: 'a@b.co', referralRewardClaimed: true }),
 ];
 const res = await fetch(`https://firebaserules.googleapis.com/v1/projects/${sa.project_id}:test`, {
   method: 'POST', headers: { Authorization: `Bearer ${access_token}`, 'Content-Type': 'application/json' },

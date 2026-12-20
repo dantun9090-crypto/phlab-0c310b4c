@@ -18,6 +18,7 @@
  *
  * POST returns a per-order summary { checked, delivered[], skipped[], errors[] }.
  */
+import { processReferralRewardAdmin } from "@/lib/server/mark-delivered.server";
 import { orderContactEmail } from "@/lib/order-email";
 import { createFileRoute } from "@tanstack/react-router";
 import {
@@ -28,11 +29,8 @@ import {
 } from "@/lib/server/firestore-admin";
 import { requireFirebaseAdmin } from "@/lib/server/firebase-auth-admin";
 import { buildOrderStatusEmail } from "@/templates/orderStatusEmail";
-import { buildReferralRewardEmail } from "@/templates/referralRewardEmail";
 
 const WORKER_URL = "https://royal-mail-order.dantun9090.workers.dev";
-const REWARD_THRESHOLD_GBP = 50;
-const REWARD_AMOUNT_GBP = 5;
 
 interface OrderRow {
   id: string;
@@ -120,55 +118,6 @@ async function sendStatusEmail(order: OrderRow, orderId: string): Promise<void> 
   });
 }
 
-/** Mirror of client processReferralReward (delivered trigger). */
-async function processReferralRewardAdmin(buyerUid: string): Promise<void> {
-  try {
-    const buyer = await getDocAdmin("customers", buyerUid);
-    if (!buyer) return;
-    const hasReferrer = typeof buyer.referredBy === "string" && buyer.referredBy.length > 0;
-    const alreadyClaimed = buyer.referralRewardClaimed === true;
-    const thresholdMet = Number(buyer.totalSpend || 0) >= REWARD_THRESHOLD_GBP;
-    if (!hasReferrer || alreadyClaimed || !thresholdMet) return;
-
-    await updateDocAdmin("customers", buyerUid, { referralRewardClaimed: true });
-
-    const referrers = await listDocsAdmin("customers", {
-      where: { field: "referralCode", value: buyer.referredBy as string },
-      limit: 1,
-    }).catch(() => []);
-    const referrer = referrers[0] as ({ id: string } & Record<string, unknown>) | undefined;
-    if (!referrer) return;
-
-    const newBalance = Number(referrer.referralBalance || 0) + REWARD_AMOUNT_GBP;
-    const newCount = Number(referrer.referralCount || 0) + 1;
-    await updateDocAdmin("customers", referrer.id, {
-      referralBalance: newBalance,
-      referralCount: newCount,
-    });
-
-    const referrerEmail = typeof referrer.email === "string" ? referrer.email : null;
-    if (referrerEmail) {
-      const firstName =
-        (typeof referrer.displayName === "string" && referrer.displayName.split(" ")[0]) || "there";
-      const html = buildReferralRewardEmail({
-        firstName,
-        newReferralBalance: newBalance,
-        referralCount: newCount,
-      });
-      await addDocAdmin("mail", {
-        to: referrerEmail,
-        message: {
-          subject: `You earned £${REWARD_AMOUNT_GBP} — someone you referred just made their first purchase!`,
-          html,
-          text: `You earned £${REWARD_AMOUNT_GBP} — referral reward`,
-        },
-        createdAt: new Date(),
-      });
-    }
-  } catch (err) {
-    console.error("[royal-mail-deliveries] referral reward failed:", err);
-  }
-}
 
 export const Route = createFileRoute("/api/admin/royal-mail-deliveries")({
   server: {

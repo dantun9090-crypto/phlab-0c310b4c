@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { pickAdClickId } from "../src/routes/api/public/hooks/offline-conversions";
+import { csvCell, pickAdClickId } from "../src/routes/api/public/hooks/offline-conversions";
 
 const W = "wbraid_ABCdef1234567";
 const G = "gbraid_ABCdef1234567";
@@ -19,5 +19,16 @@ describe("pickAdClickId", () => {
     expect(pickAdClickId({})).toBe("");
     expect(pickAdClickId(undefined)).toBe("");
     expect(pickAdClickId({ gclid: "bad id!" })).toBe("");
+  });
+});
+
+describe("conversion export cells", () => {
+  it("rejects a click id a spreadsheet would read as a formula", () => {
+    expect(pickAdClickId({ gclid: "-A1-A1-A1-A1" })).toBe("");
+  });
+  it("neutralises formula-leading cells", () => {
+    expect(csvCell("-A1-A1")).toBe("'-A1-A1");
+    expect(csvCell("=1+1")).toBe("'=1+1");
+    expect(csvCell("Cj0KCQabc")).toBe("Cj0KCQabc");
   });
 });

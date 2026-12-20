@@ -159,7 +159,20 @@ export async function verifyLiveFirebaseIdToken(idToken: string): Promise<Verifi
   const user = await verifyFirebaseIdToken(idToken);
   const { sessionState } = await import("./session-revocation.server");
   if ((await sessionState(user.uid, idToken)) === "revoked") throw new Error("session_revoked");
+  // The shop's own switch is read on every call, with no cache: an account an
+  // admin deactivated (customers/{uid}.isActive === false) is refused at once.
+  if (await isCustomerDeactivated(user.uid)) throw new Error("session_revoked");
   return user;
+}
+
+/** True when an admin has deactivated this customer. A failed read counts as not deactivated. */
+async function isCustomerDeactivated(uid: string): Promise<boolean> {
+  try {
+    const customer = await getDocAdmin("customers", uid);
+    return customer?.isActive === false;
+  } catch {
+    return false;
+  }
 }
 
 export interface AdminGuardOptions {

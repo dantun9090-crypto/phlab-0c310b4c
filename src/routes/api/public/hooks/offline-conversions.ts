@@ -48,7 +48,9 @@ import { NO_STORE_HEADERS } from "@/lib/no-store-headers";
 const CONVERSION_NAME =
   (process.env.ADS_IMPORT_CONVERSION_NAME || "").trim() || "Purchase (offline import)";
 const LOOKBACK_MS = 90 * 24 * 60 * 60_000;
-const CLICK_ID_RE = /^[A-Za-z0-9_.\-~]{10,500}$/;
+// Must start with a letter or digit: real click ids do, and a leading "-"
+// would be read as a formula by a spreadsheet opening the export.
+const CLICK_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_.\-~]{9,499}$/;
 
 /** First valid ad click id in order gclid → gbraid → wbraid, or "" if none. */
 export function pickAdClickId(clickIds: unknown): string {
@@ -166,8 +168,10 @@ function formatAdsTime(d: Date): string {
   return `${get("month")}/${get("day")}/${get("year")} ${get("hour")}:${get("minute")}:${get("second")} ${get("dayPeriod")} ${offset}`;
 }
 
-function csvCell(value: string): string {
-  return /[",\n\r]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+export function csvCell(value: string): string {
+  // Neutralise anything a spreadsheet would run as a formula.
+  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 
 /** Shared CSV builder — also used by the .csv-suffixed alias route

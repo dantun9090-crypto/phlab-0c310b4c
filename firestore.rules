@@ -69,7 +69,15 @@ service cloud.firestore {
                     && !('isAdmin' in request.resource.data)
                     && !('role'    in request.resource.data)
                     && !('isVip'   in request.resource.data)
-                    && !('staffRole' in request.resource.data);
+                    && !('staffRole' in request.resource.data)
+                    // Spend and referral totals start at zero and are only ever
+                    // raised by the server, so nobody can sign up "pre-spent".
+                    && request.resource.data.get('totalSpend', 0) == 0
+                    && request.resource.data.get('totalOrders', 0) == 0
+                    && request.resource.data.get('loyaltyCredits', 0) == 0
+                    && request.resource.data.get('referralBalance', 0) == 0
+                    && request.resource.data.get('referralCount', 0) == 0
+                    && request.resource.data.get('referralRewardClaimed', false) == false;
       // Orders staff may flip ONLY isVip (boolean) on other customers' docs.
       allow update: if (isSelf(uid) && notTouchingPrivilegedFields()) || adminWrite()
                     || (staffWrite() && !isSelf(uid)
