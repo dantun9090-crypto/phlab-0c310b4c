@@ -60,6 +60,10 @@ export const NEVER_INDEX_EXACT = new Set<string>([
   "/request-catalog",
   "/sentry-test",
   "/watchdog-panel",
+  // 301-consolidated 2026-12-20 into /resources winners (legacy-redirects.ts) —
+  // routes kept so the edge can serve the redirect; never list in sitemap.
+  "/research/bpc-157-vs-tb-500",
+  "/research/ghk-cu-guide",
   "/landingad",          // Google Ads copy of /compound — served noindex,follow by design
 ]);
 

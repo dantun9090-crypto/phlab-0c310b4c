@@ -24,6 +24,14 @@ const RULES: RedirectRule[] = [
   { type: "exact", from: "/catalog", to: "/products" },
   { type: "exact", from: "/catalogue", to: "/products" },
 
+  // SEO consolidation 2026-12-20 (owner decision): fold duplicate-article
+  // URLs into their GSC winners — BPC and GHK-Cu clusters cannibalised
+  // impressions across 2-3 URLs each (GSC/Ahrefs exports 2026-12-20).
+  { type: "exact", from: "/resources/bpc-157-vs-tb-500", to: "/resources/bpc-157-vs-tb-500-comparison" },
+  { type: "exact", from: "/research/bpc-157-vs-tb-500", to: "/resources/bpc-157-vs-tb-500-comparison" },
+  { type: "exact", from: "/resources/ghk-cu-research-guide", to: "/resources/ghk-cu-copper-peptide-research" },
+  { type: "exact", from: "/research/ghk-cu-guide", to: "/resources/ghk-cu-copper-peptide-research" },
+
   // Old blog / resources
   { type: "exact", from: "/blog", to: "/resources" },
   { type: "prefix", from: "/blog/", to: "/resources/" },

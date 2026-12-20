@@ -28,11 +28,10 @@ function buildStaticEntries(): SitemapEntry[] {
     { path: "/research/retatrutide-uk", changefreq: "weekly", priority: "0.9" },
     { path: "/research/retatrutide-comprehensive-guide", changefreq: "weekly", priority: "0.9" },
     { path: "/research/bpc-157-uk", changefreq: "weekly", priority: "0.9" },
-    { path: "/research/bpc-157-vs-tb-500", changefreq: "weekly", priority: "0.9" },
     { path: "/research/bpc-157-tb-500-synergy", changefreq: "weekly", priority: "0.9" },
+    // 2026-12-20: /research/bpc-157-vs-tb-500 + /research/ghk-cu-guide removed — 301 consolidation into /resources winners (legacy-redirects.ts).
     { path: "/research/tirzepatide-vs-retatrutide", changefreq: "weekly", priority: "0.9" },
     { path: "/research/cjc-1295-ipamorelin-synergy", changefreq: "weekly", priority: "0.9" },
-    { path: "/research/ghk-cu-guide", changefreq: "weekly", priority: "0.9" },
     { path: "/research/pt-141-uk", changefreq: "weekly", priority: "0.9" },
 
     { path: "/resources/peptide-categories-uk-research", changefreq: "monthly", priority: "0.6" },

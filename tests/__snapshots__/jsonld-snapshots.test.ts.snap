@@ -62,68 +62,6 @@ exports[`Article JSON-LD snapshots > /resources/bpc-157-tissue-repair 1`] = `
 ]
 `;
 
-exports[`Article JSON-LD snapshots > /resources/bpc-157-vs-tb-500 1`] = `
-[
-  {
-    "@context": "https://schema.org",
-    "@id": "https://phlabs.co.uk/resources/bpc-157-vs-tb-500#article",
-    "@type": "Article",
-    "author": {
-      "@type": "Organization",
-      "name": "PH Labs UK",
-      "url": "https://phlabs.co.uk",
-    },
-    "datePublished": "2026-06-08",
-    "description": "Bpc 157 Vs Tb 500: resource notes and references from PH Labs UK.",
-    "headline": "BPC-157 vs TB-500: Mechanisms, Pathways and Research Comparison",
-    "image": [
-      "https://phlabs.co.uk/og-image.jpg",
-    ],
-    "inLanguage": "en-GB",
-    "isAccessibleForFree": true,
-    "mainEntityOfPage": {
-      "@id": "https://phlabs.co.uk/resources/bpc-157-vs-tb-500",
-      "@type": "WebPage",
-    },
-    "publisher": {
-      "@type": "Organization",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://phlabs.co.uk/og-image.jpg",
-      },
-      "name": "PH Labs UK",
-      "url": "https://phlabs.co.uk",
-    },
-    "timeRequired": "PT12M",
-    "url": "https://phlabs.co.uk/resources/bpc-157-vs-tb-500",
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "item": "https://phlabs.co.uk",
-        "name": "Home",
-        "position": 1,
-      },
-      {
-        "@type": "ListItem",
-        "item": "https://phlabs.co.uk/resources",
-        "name": "Resources",
-        "position": 2,
-      },
-      {
-        "@type": "ListItem",
-        "item": "https://phlabs.co.uk/resources/bpc-157-vs-tb-500",
-        "name": "BPC-157 vs TB-500: Mechanisms, Pathways and Research Comparison",
-        "position": 3,
-      },
-    ],
-  },
-]
-`;
-
 exports[`Article JSON-LD snapshots > /resources/bpc-157-vs-tb-500-comparison 1`] = `
 [
   {
@@ -551,68 +489,6 @@ exports[`Article JSON-LD snapshots > /resources/ghk-cu-copper-peptide-research 1
         "@type": "ListItem",
         "item": "https://phlabs.co.uk/resources/ghk-cu-copper-peptide-research",
         "name": "GHK-Cu: The Copper Tripeptide at the Intersection of Wound Healing, Gene Regulation, and Anti-Ageing Biology",
-        "position": 3,
-      },
-    ],
-  },
-]
-`;
-
-exports[`Article JSON-LD snapshots > /resources/ghk-cu-research-guide 1`] = `
-[
-  {
-    "@context": "https://schema.org",
-    "@id": "https://phlabs.co.uk/resources/ghk-cu-research-guide#article",
-    "@type": "Article",
-    "author": {
-      "@type": "Organization",
-      "name": "PH Labs UK",
-      "url": "https://phlabs.co.uk",
-    },
-    "datePublished": "2026-05-12",
-    "description": "Ghk Cu Research Guide: resource notes and references from PH Labs UK.",
-    "headline": "GHK-Cu Peptide: A Technical Research Guide for UK Laboratories",
-    "image": [
-      "https://phlabs.co.uk/og-image.jpg",
-    ],
-    "inLanguage": "en-GB",
-    "isAccessibleForFree": true,
-    "mainEntityOfPage": {
-      "@id": "https://phlabs.co.uk/resources/ghk-cu-research-guide",
-      "@type": "WebPage",
-    },
-    "publisher": {
-      "@type": "Organization",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://phlabs.co.uk/og-image.jpg",
-      },
-      "name": "PH Labs UK",
-      "url": "https://phlabs.co.uk",
-    },
-    "timeRequired": "PT8M",
-    "url": "https://phlabs.co.uk/resources/ghk-cu-research-guide",
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "item": "https://phlabs.co.uk",
-        "name": "Home",
-        "position": 1,
-      },
-      {
-        "@type": "ListItem",
-        "item": "https://phlabs.co.uk/resources",
-        "name": "Resources",
-        "position": 2,
-      },
-      {
-        "@type": "ListItem",
-        "item": "https://phlabs.co.uk/resources/ghk-cu-research-guide",
-        "name": "GHK-Cu Peptide: A Technical Research Guide for UK Laboratories",
         "position": 3,
       },
     ],
