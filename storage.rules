@@ -16,9 +16,16 @@ service firebase.storage {
     // Admin uploads and deletions also need the second unlock (the same
     // session-bound grant firestore.rules checks), so a stolen admin sign-in
     // that never passed /admin-unlock cannot replace shop files.
+    // Same off-switch as firestore.rules: while adminSecurity/gate is missing
+    // or enforce=false, the unlock is NOT required (pre-gate behaviour).
+    function adminGateEnforced() {
+      return firestore.exists(/databases/(default)/documents/adminSecurity/gate)
+        && firestore.get(/databases/(default)/documents/adminSecurity/gate).data.get('enforce', false) == true;
+    }
     function adminWrite() {
       return isAdmin()
-        && request.auth.token.get('agu', {}).get(string(request.auth.token.auth_time), 0) > request.time.toMillis();
+        && (!adminGateEnforced()
+            || request.auth.token.get('agu', {}).get(string(request.auth.token.auth_time), 0) > request.time.toMillis());
     }
 
     function isImage()    { return request.resource.contentType.matches('image/.*'); }
