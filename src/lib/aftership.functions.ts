@@ -7,6 +7,7 @@
  * - bulkRegisterTrackers: registers every shipped order that has a tracking
  *   number but no AfterShip tracker yet.
  */
+import { orderContactEmail } from "./order-email";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireFirebaseOrdersAccess as requireFirebaseAdmin } from "./server/firebase-auth-admin";
@@ -33,9 +34,7 @@ export const registerTracker = createServerFn({ method: "POST" })
     const { getDocAdmin, updateDocAdmin } = await import("./server/firestore-admin");
     const order = await getDocAdmin("orders", data.orderId);
     if (!order) return { ok: false, error: "order_not_found" };
-    const orderEmail = [order["userEmail"], order["customerEmail"], order["email"]].find(
-      (v): v is string => typeof v === "string" && v.includes("@"),
-    );
+    const orderEmail = orderContactEmail(order);
     const res = await registerAftershipTracking({
       trackingNumber: data.trackingNumber.trim(),
       ...(data.slug ? { slug: data.slug } : {}),
@@ -118,7 +117,7 @@ export const bulkRegisterTrackers = createServerFn({ method: "POST" })
         trackingNumber: tracking,
         ...(data.slug ? { slug: data.slug } : {}),
         orderId: o.id,
-        email: typeof o.userEmail === "string" ? o.userEmail : undefined,
+        email: orderContactEmail(o as Record<string, unknown>),
         postcode,
         title: `PH Labs order ${o.id}`,
       });

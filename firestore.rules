@@ -41,6 +41,15 @@ service cloud.firestore {
       return !adminGateEnforced()
         || request.auth.token.get('agu', {}).get(string(request.auth.token.auth_time), 0) > request.time.toMillis();
     }
+    // Admin and packing-staff CHANGES also need the second unlock, so a stolen
+    // sign-in that never passed /admin-unlock cannot alter products, prices,
+    // coupons, settings, orders or customers — not only cannot read them.
+    function adminWrite() {
+      return isAdmin() && adminUnlocked();
+    }
+    function staffWrite() {
+      return isOrdersStaff() && adminUnlocked();
+    }
     // Prevent users from elevating their own privileges.
     function notTouchingPrivilegedFields() {
       return !request.resource.data.diff(resource.data).affectedKeys().hasAny([
@@ -62,11 +71,11 @@ service cloud.firestore {
                     && !('isVip'   in request.resource.data)
                     && !('staffRole' in request.resource.data);
       // Orders staff may flip ONLY isVip (boolean) on other customers' docs.
-      allow update: if (isSelf(uid) && notTouchingPrivilegedFields()) || isAdmin()
-                    || (isOrdersStaff() && !isSelf(uid)
+      allow update: if (isSelf(uid) && notTouchingPrivilegedFields()) || adminWrite()
+                    || (staffWrite() && !isSelf(uid)
                         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isVip'])
                         && request.resource.data.isVip is bool);
-      allow delete: if isAdmin();
+      allow delete: if adminWrite();
     }
 
     // ---------- orders ----------
@@ -92,7 +101,7 @@ service cloud.firestore {
     // Packing staff may update customers' orders but never an order they
     // placed themselves, so nobody can mark their own purchase as paid.
     function staffUpdatingOthersOrder() {
-      return isOrdersStaff() && resource.data.get('userId', '') != request.auth.uid;
+      return staffWrite() && resource.data.get('userId', '') != request.auth.uid;
     }
     function ownerNoteOnlyUpdate() {
       // Owner may only touch `customerNote` (and a timestamp) — nothing else.
@@ -105,15 +114,15 @@ service cloud.firestore {
     match /orders/{orderId} {
       allow create: if false; // server-only — see createOrder server fn
       allow read:   if ((isAdmin() || isOrdersStaff()) && adminUnlocked()) || (isOrderOwner() && ownerNotDeactivated());
-      allow update: if isAdmin() || staffUpdatingOthersOrder() || (isOrderOwner() && ownerNotDeactivated() && ownerNoteOnlyUpdate());
-      allow delete: if isAdmin();
+      allow update: if adminWrite() || staffUpdatingOthersOrder() || (isOrderOwner() && ownerNotDeactivated() && ownerNoteOnlyUpdate());
+      allow delete: if adminWrite();
 
       // Payment audit trail — admin panel PaymentTimeline reads via client SDK;
       // server writes bypass rules via service account, but the admin
       // "Force Reconciliation" control also appends here client-side.
       match /paymentTimeline/{eventId} {
         allow read:   if (isAdmin() || isOrdersStaff()) && adminUnlocked();
-        allow create: if isAdmin();
+        allow create: if adminWrite();
         allow update, delete: if false;
       }
     }
@@ -123,8 +132,8 @@ service cloud.firestore {
     // Admin panel "Force Reconciliation" enqueues client-side.
     match /retryQueue/{apiPaymentId} {
       allow read:   if isAdmin();
-      allow create, update: if isAdmin();
-      allow delete: if isAdmin();
+      allow create, update: if adminWrite();
+      allow delete: if adminWrite();
     }
 
 
@@ -168,7 +177,7 @@ service cloud.firestore {
                         || (request.resource.data.productName is string
                             && request.resource.data.productName.size() <= 200))
                     && request.resource.data.createdAt is timestamp;
-      allow update, delete: if isAdmin();
+      allow update, delete: if adminWrite();
     }
 
     // ---------- email subscribers (newsletter) ----------
@@ -192,7 +201,7 @@ service cloud.firestore {
                     && (!('timestamp' in request.resource.data)
                         || (request.resource.data.timestamp is string
                             && request.resource.data.timestamp.size() < 64));
-      allow read, update, delete: if isAdmin();
+      allow read: if isAdmin(); allow update, delete: if adminWrite();
     }
 
     // GDPR Data Subject Requests (DSR) — anyone can create with a locked
@@ -208,45 +217,45 @@ service cloud.firestore {
                     && request.resource.data.status == 'pending'
                     && request.resource.data.source is string
                     && (!('details' in request.resource.data) || (request.resource.data.details is string && request.resource.data.details.size() < 4000));
-      allow read, update, delete: if isAdmin();
+      allow read: if isAdmin(); allow update, delete: if adminWrite();
     }
 
     // ---------- public-read, admin-write collections ----------
-    match /products/{id}        { allow read: if true; allow write: if isAdmin(); }
-    match /product_stock/{id}   { allow read: if true; allow write: if isAdmin(); }
+    match /products/{id}        { allow read: if true; allow write: if adminWrite(); }
+    match /product_stock/{id}   { allow read: if true; allow write: if adminWrite(); }
     // VIP-only products. Not publicly readable — only VIP customers or admins.
     // Missing customer doc → exists() false → clean deny.
     match /product_stock_vip/{id} {
       allow read: if isAdmin() || (isSignedIn()
         && exists(/databases/$(database)/documents/customers/$(request.auth.uid))
         && get(/databases/$(database)/documents/customers/$(request.auth.uid)).data.get('isVip', false) == true);
-      allow write: if isAdmin();
+      allow write: if adminWrite();
     }
-    match /inventory/{id}       { allow read: if true; allow write: if isAdmin(); }
-    match /adverts/{id}         { allow read: if true; allow write: if isAdmin(); }
-    match /settings/{id}        { allow read: if true; allow write: if isAdmin(); }
-    match /siteSettings/{id}    { allow read: if true; allow write: if isAdmin(); }
-    match /site_config/{id}     { allow read: if true; allow write: if isAdmin(); }
-    match /banners/{id}         { allow read: if true; allow write: if isAdmin(); }
-    match /landingPage/{id}     { allow read: if true; allow write: if isAdmin(); }
-    match /landingPages/{id}    { allow read: if true; allow write: if isAdmin(); }
-    match /themes/{id}          { allow read: if true; allow write: if isAdmin(); }
-    match /policies/{id}        { allow read: if true; allow write: if isAdmin(); }
-    match /articles/{id}        { allow read: if true; allow write: if isAdmin(); }
-    match /featuredProducts/{id}{ allow read: if true; allow write: if isAdmin(); }
-    match /newsletter_config/{id}{ allow read: if true; allow write: if isAdmin(); }
+    match /inventory/{id}       { allow read: if true; allow write: if adminWrite(); }
+    match /adverts/{id}         { allow read: if true; allow write: if adminWrite(); }
+    match /settings/{id}        { allow read: if true; allow write: if adminWrite(); }
+    match /siteSettings/{id}    { allow read: if true; allow write: if adminWrite(); }
+    match /site_config/{id}     { allow read: if true; allow write: if adminWrite(); }
+    match /banners/{id}         { allow read: if true; allow write: if adminWrite(); }
+    match /landingPage/{id}     { allow read: if true; allow write: if adminWrite(); }
+    match /landingPages/{id}    { allow read: if true; allow write: if adminWrite(); }
+    match /themes/{id}          { allow read: if true; allow write: if adminWrite(); }
+    match /policies/{id}        { allow read: if true; allow write: if adminWrite(); }
+    match /articles/{id}        { allow read: if true; allow write: if adminWrite(); }
+    match /featuredProducts/{id}{ allow read: if true; allow write: if adminWrite(); }
+    match /newsletter_config/{id}{ allow read: if true; allow write: if adminWrite(); }
 
     // ---------- admin-only collections ----------
-    match /coupons/{id}         { allow read: if isAdmin(); allow write: if isAdmin(); }
-    match /promoCodes/{id}      { allow read: if isAdmin(); allow write: if isAdmin(); }
-    match /ipWhitelist/{id}     { allow read: if isAdmin(); allow write: if isAdmin(); }
+    match /coupons/{id}         { allow read: if isAdmin(); allow write: if adminWrite(); }
+    match /promoCodes/{id}      { allow read: if isAdmin(); allow write: if adminWrite(); }
+    match /ipWhitelist/{id}     { allow read: if isAdmin(); allow write: if adminWrite(); }
     match /mail/{id} {
       // Trigger Email extension target.
       // Guest emails (contact form, newsletter, guest checkout) are written
       // by the /api/public/send-mail server route using a service-account
       // credential (which bypasses rules). Client writes are restricted to
       // admins so an attacker cannot use this collection as an open relay.
-      allow create: if (isAdmin() || isOrdersStaff())
+      allow create: if (adminWrite() || staffWrite())
                     && request.resource.data.to is string
                     && request.resource.data.to.size() > 3
                     && request.resource.data.to.size() < 320
@@ -256,7 +265,7 @@ service cloud.firestore {
                     && request.resource.data.message.subject.size() < 200
                     && request.resource.data.message.html is string
                     && request.resource.data.message.html.size() < 200000;
-      allow read, update, delete: if isAdmin();
+      allow read: if isAdmin(); allow update, delete: if adminWrite();
     }
 
     // ---------- contact form enquiries (public create, admin read) ----------
@@ -284,15 +293,15 @@ service cloud.firestore {
                     && request.resource.data.createdAt == request.time;
       allow update, delete: if false;
     }
-    match /invoices/{id}        { allow read: if isAdmin() && adminUnlocked(); allow write: if isAdmin(); }
-    match /backups/{id}         { allow read: if isAdmin(); allow write: if isAdmin(); }
-    match /emailMarketing/{id}  { allow read: if isAdmin(); allow write: if isAdmin(); }
-    match /emailQueue/{id}      { allow read: if isAdmin(); allow write: if isAdmin(); }
+    match /invoices/{id}        { allow read: if isAdmin() && adminUnlocked(); allow write: if adminWrite(); }
+    match /backups/{id}         { allow read: if isAdmin(); allow write: if adminWrite(); }
+    match /emailMarketing/{id}  { allow read: if isAdmin(); allow write: if adminWrite(); }
+    match /emailQueue/{id}      { allow read: if isAdmin(); allow write: if adminWrite(); }
     match /health_checks/{id}   { allow read: if isAdmin(); allow write: if false; }
     match /health_alerts/{id}   {
       allow read: if isAdmin();
       allow create, delete: if false;
-      allow update: if isAdmin()
+      allow update: if adminWrite()
         && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['notified', 'acknowledgedAt', 'acknowledgedBy'])
         && request.resource.data.notified == true;
@@ -305,8 +314,8 @@ service cloud.firestore {
     // accounts (firebase-admin) bypass rules entirely for back-fills.
     match /auditLogs/{id} {
       allow read:   if isAdmin();
-      allow create: if (isAdmin()
-                        || (isOrdersStaff() && request.resource.data.action == 'customer.vip.toggle'))
+      allow create: if (adminWrite()
+                        || (staffWrite() && request.resource.data.action == 'customer.vip.toggle'))
                     && request.resource.data.adminUid == request.auth.uid
                     && request.resource.data.action is string
                     && request.resource.data.action.size() > 0
@@ -322,7 +331,7 @@ service cloud.firestore {
     // append; only admins can read. Past entries are immutable.
     match /toastAuditLogs/{id} {
       allow read:   if isAdmin();
-      allow create: if isAdmin()
+      allow create: if adminWrite()
                     && request.resource.data.kind in ['signup','visitor']
                     && request.resource.data.outcome is string
                     && request.resource.data.outcome.size() < 64
@@ -347,7 +356,7 @@ service cloud.firestore {
     match /admin_alerts/{id} {
       allow read: if isAdmin();
       allow create, delete: if false;
-      allow update: if isAdmin()
+      allow update: if adminWrite()
         && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['acknowledged', 'acknowledgedAt', 'acknowledgedBy'])
         && request.resource.data.acknowledged == true;
@@ -536,7 +545,7 @@ service cloud.firestore {
       // ids, and client writes made the gate trivially spoofable. The
       // browser talks to the endpoint instead; see
       // src/routes/api/public/login-lockout.ts.
-      allow read, delete: if isAdmin();
+      allow read: if isAdmin(); allow delete: if adminWrite();
       allow create, update: if false;
     }
 
@@ -626,7 +635,7 @@ service cloud.firestore {
     // a server round-trip; write is admin-only via server functions.
     match /payment_gateways/{id} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if adminWrite();
     }
 
     // ---------- payment webhook events (admin-read diagnostic log) ----------
@@ -658,7 +667,7 @@ service cloud.firestore {
                     && request.resource.data.url.size() < 2048
                     && request.resource.data.createdAt == request.time;
       allow update: if false;
-      allow delete: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow delete: if adminWrite() || (isSignedIn() && resource.data.uid == request.auth.uid);
     }
 
 
@@ -731,7 +740,7 @@ service cloud.firestore {
     }
 
     // ---------- admin theme templates (custom, admin-only) ----------
-    match /themeTemplates/{id} { allow read: if isAdmin(); allow write: if isAdmin(); }
+    match /themeTemplates/{id} { allow read: if isAdmin(); allow write: if adminWrite(); }
 
     // ---------- default deny ----------
 

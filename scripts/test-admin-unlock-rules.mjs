@@ -21,12 +21,19 @@ const tc = (name, expectation, path, token, role, enforce, resource = { userId: 
   resource: { data: resource },
   functionMocks: mocks(role, enforce),
 });
-const upd = (name, expectation, role, resource) => ({
+const upd = (name, expectation, role, resource, token = { agu: { [String(AT)]: nowMs + 3600000 } }) => ({
   name, expectation,
-  request: { auth: { uid: 'u1', token: { auth_time: AT } }, path: `${db}/orders/o1`, method: 'update', time: NOW,
+  request: { auth: { uid: 'u1', token: { auth_time: AT, ...token } }, path: `${db}/orders/o1`, method: 'update', time: NOW,
     resource: { data: { ...resource, status: 'paid' } } },
   resource: { data: resource },
   functionMocks: mocks(role, true),
+});
+const wr = (name, expectation, path, method, token, role, enforce) => ({
+  name, expectation,
+  request: { auth: { uid: 'u1', token: { auth_time: AT, ...token } }, path: `${db}/${path}`, method, time: NOW,
+    ...(method === 'delete' ? {} : { resource: { data: { name: 'x' } } }) },
+  ...(method === 'create' ? {} : { resource: { data: { name: 'x' } } }),
+  functionMocks: mocks(role, enforce),
 });
 const ADMIN = { isAdmin: true }, STAFF = { staffRole: 'orders' }, CUST = {};
 const good = { agu: { [String(AT)]: nowMs + 3600000 } };
@@ -58,6 +65,19 @@ const cases = [
   upd('staff can update a customer order', 'ALLOW', STAFF, { userId: 'other', status: 'pending' }),
   upd('staff can update a guest order (no userId)', 'ALLOW', STAFF, { status: 'pending' }),
   upd('admin can update any order', 'ALLOW', ADMIN, { userId: 'u1', status: 'pending' }),
+  // Changes need the second unlock too, not only reads.
+  upd('admin without unlock cannot update an order', 'DENY', ADMIN, { userId: 'other', status: 'pending' }, {}),
+  upd('staff without unlock cannot update an order', 'DENY', STAFF, { userId: 'other', status: 'pending' }, {}),
+  wr('admin without unlock cannot change a product', 'DENY', 'products/p1', 'update', {}, ADMIN, true),
+  wr('admin with unlock can change a product', 'ALLOW', 'products/p1', 'update', good, ADMIN, true),
+  wr('admin without unlock cannot create a coupon', 'DENY', 'coupons/c1', 'create', {}, ADMIN, true),
+  wr('admin with unlock can create a coupon', 'ALLOW', 'coupons/c1', 'create', good, ADMIN, true),
+  wr('admin without unlock cannot change settings', 'DENY', 'settings/s1', 'update', {}, ADMIN, true),
+  wr('admin without unlock cannot delete stock', 'DENY', 'product_stock/s1', 'delete', {}, ADMIN, true),
+  wr('admin without unlock cannot delete a customer', 'DENY', 'customers/u2', 'delete', {}, ADMIN, true),
+  wr('admin with unlock can delete a customer', 'ALLOW', 'customers/u2', 'delete', good, ADMIN, true),
+  wr('admin, enforcement off, can change a product', 'ALLOW', 'products/p1', 'update', {}, ADMIN, null),
+  wr('customer with a forged-looking claim cannot change a product', 'DENY', 'products/p1', 'update', good, CUST, true),
   upd('customer cannot mark own order paid', 'DENY', CUST, { userId: 'u1', status: 'pending' }),
 ];
 const res = await fetch(`https://firebaserules.googleapis.com/v1/projects/${sa.project_id}:test`, {
