@@ -139,6 +139,9 @@ function isLikelyIndexable(path: string): boolean {
   if (/^\/(install|landing\/phlabs|request-catalog|privacy-requests|search|sentry-test)$/.test(path)) return false;
   // Google Ads landing copy of /compound — served with noindex,follow on purpose.
   if (path === "/landingad") return false;
+  // 301-consolidated 2026-12-20 into /resources winners (NEVER_INDEX_EXACT) —
+  // route kept so the edge can serve the redirect; intentionally unindexed.
+  if (path === "/research/bpc-157-vs-tb-500" || path === "/research/ghk-cu-guide") return false;
   // Internal e2e harnesses — Disallow'ed in robots.txt, never indexed.
   if (path.startsWith("/e2e/")) return false;
   // Wallid redirect aliases → canonical /checkout/* routes; not indexable.
