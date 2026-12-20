@@ -162,7 +162,7 @@ export default function CacheRecacheTab() {
   const runScopedPurge = async () => {
     const labels: Record<typeof scope, string> = {
       all: 'the ENTIRE Cloudflare cache (HTML + assets)',
-      html: 'top HTML routes only (sitemap-derived, up to 30)',
+      html: 'every HTML page in the sitemap (assets untouched)',
       assets: 'asset cache (Pro plan: falls back to purge_everything)',
     };
     if (!confirm(`Purge ${labels[scope]} for phlabs.co.uk?`)) return;

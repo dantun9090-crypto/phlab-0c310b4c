@@ -736,9 +736,10 @@ export const Route = createFileRoute("/api/public/hooks/reconcile-payments")({
         //   gaClientPurchaseAt — /api/payments/status handed the tracking
         //     payload to a verified owner, or the success page acked it.
         //   gaMpPurchaseAt     — this sweep already sent the MP event.
-        // Only paymentProvider==="wallid" orders qualify (bank_transfer
-        // orders fire client-side at checkout time by design).
+        // Pay by Bank and card orders qualify (GA_MP_BACKFILL_PROVIDERS);
+        // bank_transfer orders fire client-side at checkout time by design.
         try {
+          const { needsGaPurchaseBackfill } = await import("@/lib/server/ga-measurement");
           const mpCutoff = new Date(Date.now() - 2 * 60 * 60_000);
           const mpHorizon = new Date(Date.now() - 72 * 60 * 60_000);
           const candidates = await listDocsAdmin("orders", {
@@ -759,11 +760,7 @@ export const Route = createFileRoute("/api/public/hooks/reconcile-payments")({
           ]);
           const eligible = candidates.filter((order) => {
             if (!PAID_STATUSES.has(String(order.status ?? "").toLowerCase())) return false;
-            const prov = String((order as { paymentProvider?: unknown }).paymentProvider ?? "").toLowerCase();
-            if (prov !== "wallid" && prov !== "peptidepay") return false;
-            if ((order as { gaClientPurchaseAt?: unknown }).gaClientPurchaseAt) return false;
-            if ((order as { gaMpPurchaseAt?: unknown }).gaMpPurchaseAt) return false;
-            return true;
+            return needsGaPurchaseBackfill(order as Record<string, unknown>);
           });
           console.info(
             `[reconcile] GA4 MP backfill: scanned=${candidates.length} eligible=${eligible.length} secretSet=${Boolean(process.env.GA4_MP_API_SECRET)}`,

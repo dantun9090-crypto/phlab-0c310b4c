@@ -32,6 +32,27 @@ import { merchantItemId } from "@/lib/merchant-item-id";
 const DEFAULT_MEASUREMENT_ID = "G-5HM4YT7HDW";
 const MP_ENDPOINT = "https://www.google-analytics.com/mp/collect";
 
+/**
+ * Payment providers whose paid orders get a server-side purchase when the
+ * browser never confirmed one. Card (BrokkrPay) and Pay by Bank (Wallid)
+ * both send the buyer to an external page they may never return from.
+ * bank_transfer is excluded: it fires client-side at checkout by design.
+ */
+export const GA_MP_BACKFILL_PROVIDERS: ReadonlySet<string> = new Set([
+  "wallid",
+  "peptidepay",
+  "brokkrpay",
+]);
+
+/** True when a paid order still needs the server-side purchase event. */
+export function needsGaPurchaseBackfill(order: Record<string, unknown>): boolean {
+  const provider = String(order["paymentProvider"] ?? "").toLowerCase();
+  if (!GA_MP_BACKFILL_PROVIDERS.has(provider)) return false;
+  if (order["gaClientPurchaseAt"]) return false;
+  if (order["gaMpPurchaseAt"]) return false;
+  return true;
+}
+
 function num(v: unknown): number {
   const n = typeof v === "string" ? parseFloat(v) : Number(v);
   return Number.isFinite(n) ? n : 0;
@@ -56,7 +77,7 @@ export async function sendGa4MpPurchase(
     : [];
   const items = rawItems.map((it) => ({
     item_id: merchantItemId(it.id ?? it.productId ?? it.sku ?? it.slug ?? ""),
-    item_name: String(it.name ?? it.title ?? "Item"),
+    item_name: String(it.name ?? it.productName ?? it.title ?? "Item"),
     ...(it.variantName || it.variant
       ? { item_variant: String(it.variantName ?? it.variant) }
       : {}),

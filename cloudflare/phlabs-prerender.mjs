@@ -1226,13 +1226,17 @@ export default {
               // x-phl-build-probe forces a cache bypass (see above) — without
               // it this request HITs the same cached entry and always reads
               // back the stale bid, so eviction could never trigger.
+              // cache:"no-store" — NOT cf.cacheTtl:0. A zero TTL still stores
+              // the origin shell and replays it while revalidating, so the
+              // probe read back the previous build and never evicted
+              // (2026-12-20: 105 of 116 pages stayed on old builds).
               const probe = await fetch(new Request(url.toString(), {
                 method: "GET",
                 headers: {
                   "User-Agent": "phlabs-worker/build-id-check",
                   "x-phl-build-probe": "1",
                 },
-              }), { cf: { cacheTtl: 0, cacheEverything: false } });
+              }), { cache: "no-store" });
               if (!probe || !probe.ok) return;
               let liveBid =
                 probe.headers.get("x-build-id") ||

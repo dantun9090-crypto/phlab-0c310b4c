@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { getDocAdmin, addDocAdmin, updateDocAdmin } from '@/lib/server/firestore-admin';
 import { enforceRateLimit } from '@/lib/rate-limit';
+import { buildPurgeUrlList, chunkUrls } from '@/lib/purge-urls';
 
 /**
  * Public, unauthenticated endpoint that auto-fires Cloudflare cache purge +
@@ -80,36 +81,25 @@ async function logPostPublishStep(
 }
 
 
-// Scoped-purge URL discovery. Mirrors src/lib/cache-admin.functions.ts
-// scope='html' (top HTML routes from sitemap, ≤30) and appends the Google
-// Merchant feeds. NEVER purge_everything — hashed /assets/* are immutable
-// and must survive every deploy, otherwise open sessions 404 on chunk load.
+// Scoped-purge URL discovery: EVERY public HTML page (sitemap + fixed pages)
+// plus the Google Merchant feeds. The phlabs-prerender Worker stores each
+// page at the edge, so a partial list leaves the rest on the previous build.
+// NEVER purge_everything — hashed /assets/* are immutable and must survive
+// every deploy, otherwise open sessions 404 on chunk load.
 async function collectScopedPurgeUrls(): Promise<string[]> {
   const feeds = [
     `${ORIGIN}/google-merchant-feed.xml`,
     `${ORIGIN}/google-merchant-feed-free.xml`,
   ];
-  const seenHosts = /^https:\/\/(www\.)?phlabs\.co\.uk\//;
-  let htmlUrls: string[] = [];
+  let xml = '';
   try {
     const res = await fetch(`${ORIGIN}/sitemap.xml`, {
       headers: { Accept: 'application/xml' },
       signal: AbortSignal.timeout(10_000),
     });
-    if (res.ok) {
-      const xml = await res.text();
-      htmlUrls = Array.from(new Set(
-        Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g))
-          .map((m) => m[1].trim())
-          .filter((u) => seenHosts.test(u))
-          .filter((u) => !/\.(xml|txt|json|js|css|png|jpg|jpeg|webp|avif|svg|ico|woff2?|pdf)$/i.test(u)),
-      )).slice(0, 30 - feeds.length);
-    }
-  } catch { /* ignore */ }
-  // Always include the homepage and /products even if sitemap fetch failed.
-  const fallback = [`${ORIGIN}/`, `${ORIGIN}/products`];
-  const merged = Array.from(new Set([...htmlUrls, ...fallback, ...feeds]));
-  return merged.slice(0, 30);
+    if (res.ok) xml = await res.text();
+  } catch { /* fixed pages + feeds are still purged */ }
+  return buildPurgeUrlList(xml, ORIGIN, feeds);
 }
 
 async function purgeEverything(buildId: string): Promise<{ ok: boolean; status: number; body?: string; error?: string; durationMs: number }> {
@@ -120,35 +110,50 @@ async function purgeEverything(buildId: string): Promise<{ ok: boolean; status: 
     return { ok: false, status: 0, error: 'CLOUDFLARE_API_TOKEN missing', durationMs: 0 };
   }
   const files = await collectScopedPurgeUrls();
-  await logPostPublishStep(buildId, 'cf.purge.start', { zoneId: CF_ZONE_ID, scope: 'html+feeds', fileCount: files.length });
-  try {
-    const res = await fetch(
-      `https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache`,
-      {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-        // Scoped purge — NEVER purge_everything. Hashed /assets/* are
-        // immutable and must survive every deploy.
-        body: JSON.stringify({ files }),
-        signal: AbortSignal.timeout(15_000),
-      },
-    );
-    const body = await res.text().catch(() => '');
-    const durationMs = Date.now() - started;
-    await logPostPublishStep(buildId, 'cf.purge.done', {
-      status: res.status,
-      ok: res.ok,
-      durationMs,
-      fileCount: files.length,
-      bodyPreview: body.slice(0, 300),
-    });
-    return { ok: res.ok, status: res.status, body: body.slice(0, 2000), durationMs };
-  } catch (e) {
-    const error = e instanceof Error ? e.message : String(e);
-    const durationMs = Date.now() - started;
-    await logPostPublishStep(buildId, 'cf.purge.done', { status: 0, ok: false, error, durationMs });
-    return { ok: false, status: 0, error, durationMs };
+  const batches = chunkUrls(files);
+  await logPostPublishStep(buildId, 'cf.purge.start', { zoneId: CF_ZONE_ID, scope: 'html+feeds', fileCount: files.length, batches: batches.length });
+  let ok = true;
+  let status = 0;
+  let body = '';
+  let error: string | undefined;
+  // Scoped purge — NEVER purge_everything. One request per 30 URLs
+  // (Cloudflare's per-request limit); a failed batch does not stop the rest.
+  for (const batch of batches) {
+    try {
+      const res = await fetch(
+        `https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache`,
+        {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ files: batch }),
+          signal: AbortSignal.timeout(15_000),
+        },
+      );
+      body = await res.text().catch(() => '');
+      if (res.ok) {
+        if (ok) status = res.status;
+      } else {
+        ok = false;
+        status = res.status;
+        error = `HTTP ${res.status}`;
+      }
+    } catch (e) {
+      ok = false;
+      status = 0;
+      error = e instanceof Error ? e.message : String(e);
+    }
   }
+  const durationMs = Date.now() - started;
+  await logPostPublishStep(buildId, 'cf.purge.done', {
+    status,
+    ok,
+    durationMs,
+    fileCount: files.length,
+    batches: batches.length,
+    ...(error ? { error } : {}),
+    bodyPreview: body.slice(0, 300),
+  });
+  return { ok, status, body: body.slice(0, 2000), ...(error ? { error } : {}), durationMs };
 }
 
 async function forceRefreshWorkerCache(buildId: string): Promise<{ ok: boolean; status: number; error?: string; durationMs: number }> {

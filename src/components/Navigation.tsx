@@ -31,7 +31,7 @@ interface NavLink {
 const CATEGORY_DISPLAY: Record<string, { label: string; badge: string; color: string }> = {
   'tissue-repair':       { label: 'Tissue Repair',    badge: 'Recovery',   color: '#10b981' },
   'metabolic-signaling': { label: 'GLP-1 / Metabolic', badge: 'Metabolic',  color: '#3b82f6' },
-  'cellular-aging':      { label: 'Longevity',         badge: 'Anti-Aging', color: '#f59e0b' },
+  'cellular-aging':      { label: 'Longevity',         badge: 'Cellular',   color: '#f59e0b' },
   'neurological':        { label: 'Nootropic',         badge: 'Cognitive',  color: '#a855f7' },
   'melanin':             { label: 'Melanocortin',      badge: 'Melanin',    color: '#ec4899' },
   'blends':              { label: 'Blends',            badge: 'Combo',      color: '#06b6d4' },

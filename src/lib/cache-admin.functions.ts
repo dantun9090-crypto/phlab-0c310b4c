@@ -6,13 +6,14 @@ import {
   listDocsAdmin,
 } from './server/firestore-admin';
 import { sendTelegramAlert } from './server/telegram-alert';
+import { PURGE_BATCH_SIZE, chunkUrls } from './purge-urls';
 
 /**
  * Admin cache operations:
  *   - purgeCloudflareCache: scoped Cloudflare purge with history log,
  *     post-purge smoke test, and Telegram alert on failure/timeout.
  *       scope='all'    → purge_everything
- *       scope='html'   → purge top HTML routes (sitemap-derived, ≤30 files)
+ *       scope='html'   → purge every HTML route in the sitemap (30 files per request)
  *       scope='assets' → purge_everything + recommends Enterprise prefix
  *                        purge for true asset-only scoping (Pro plan limit)
  *       scope='files'  → caller-supplied URL list (≤30, phlabs.co.uk hosts)
@@ -175,6 +176,7 @@ export const purgeCloudflareCache = createServerFn({ method: 'POST' })
     // Build CF API body based on scope.
     let body: string;
     let fileCount = 0;
+    let extraBatches: string[][] = [];
     let scopeNote = '';
     if (data.scope === 'all' || data.scope === 'assets') {
       // Cloudflare Pro plan: no prefix/host purge. Assets and 'all' both fall
@@ -185,7 +187,7 @@ export const purgeCloudflareCache = createServerFn({ method: 'POST' })
           ' (note: Pro plan has no prefix purge — falling back to purge_everything)';
       }
     } else if (data.scope === 'html') {
-      const urls = await getSitemapHtmlRoutes(30);
+      const urls = await getSitemapHtmlRoutes(1000);
       if (urls.length === 0) {
         const out = {
           ok: false as const,
@@ -209,7 +211,8 @@ export const purgeCloudflareCache = createServerFn({ method: 'POST' })
         });
         return out;
       }
-      body = JSON.stringify({ files: urls });
+      body = JSON.stringify({ files: urls.slice(0, PURGE_BATCH_SIZE) });
+      extraBatches = chunkUrls(urls.slice(PURGE_BATCH_SIZE));
       fileCount = urls.length;
     } else {
       // files
@@ -263,6 +266,27 @@ export const purgeCloudflareCache = createServerFn({ method: 'POST' })
       ok = res.ok;
       response = (await res.text()).slice(0, 600);
       if (!ok) error = `HTTP ${status}: ${response}`;
+      // Remaining pages, 30 per request (Cloudflare's per-request limit).
+      for (const batch of extraBatches) {
+        if (!ok) break;
+        const more = await fetch(
+          `https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache`,
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ files: batch }),
+            signal: AbortSignal.timeout(PURGE_TIMEOUT_MS),
+          },
+        );
+        if (!more.ok) {
+          ok = false;
+          status = more.status;
+          error = `HTTP ${more.status}: ${(await more.text()).slice(0, 300)}`;
+        }
+      }
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
       if (error.toLowerCase().includes('timeout') || error.toLowerCase().includes('aborted')) {
