@@ -62,8 +62,6 @@ exports[`Article JSON-LD snapshots > /resources/bpc-157-tissue-repair 1`] = `
 ]
 `;
 
-exports[`Article JSON-LD snapshots > /resources/bpc-157-vs-tb-500 1`] = `[]`;
-
 exports[`Article JSON-LD snapshots > /resources/bpc-157-vs-tb-500-comparison 1`] = `
 [
   {
@@ -497,8 +495,6 @@ exports[`Article JSON-LD snapshots > /resources/ghk-cu-copper-peptide-research 1
   },
 ]
 `;
-
-exports[`Article JSON-LD snapshots > /resources/ghk-cu-research-guide 1`] = `[]`;
 
 exports[`Article JSON-LD snapshots > /resources/glow-blend-skin-peptide-research 1`] = `
 [
