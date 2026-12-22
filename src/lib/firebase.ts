@@ -861,7 +861,7 @@ const shouldUseRedirect = (): boolean => {
 };
 
 // Upsert customer profile after Google sign-in (used by popup + redirect flow).
-const upsertGoogleCustomer = async (user: FirebaseUser) => {
+const upsertGoogleCustomer = async (user: FirebaseUser, options: { logSuccess?: boolean } = {}) => {
   // CRITICAL: this runs AFTER Firebase Auth has already signed the user in.
   // Any throw here bubbles out of `signInWithGoogle` and causes the Login
   // page's catch block to run — which then skips navigate(redirectTarget),
@@ -922,7 +922,12 @@ const upsertGoogleCustomer = async (user: FirebaseUser) => {
   } catch (e) {
     console.warn('[google] upsertGoogleCustomer non-fatal error', e);
   }
-  logAuthEvent({ type: 'google_success', email: user.email ?? null, uid: user.uid });
+  // The page-load session check below reuses this upsert for every signed-in
+  // visitor; only a real Google sign-in is recorded, so the Auth Events list
+  // is not flooded with entries that hide genuine failures.
+  if (options.logSuccess !== false) {
+    logAuthEvent({ type: 'google_success', email: user.email ?? null, uid: user.uid });
+  }
 };
 
 export const signInWithGoogle = async () => {
@@ -960,10 +965,15 @@ export const signInWithGoogle = async () => {
 
 // Handle the redirect result on app load. Call once from app bootstrap.
 export const completeGoogleRedirect = async (): Promise<FirebaseUser | null> => {
+  // Some browsers refuse storage access outright (blocked cookies, in-app
+  // views); that is not a failed Google sign-in.
+  let pending: string | null = null;
   try {
-    const pending = typeof sessionStorage !== 'undefined'
+    pending = typeof sessionStorage !== 'undefined'
       ? sessionStorage.getItem('phlabs_google_redirect_pending')
       : null;
+  } catch { /* storage blocked */ }
+  try {
     const result = await getRedirectResult(auth);
     if (result?.user) {
       try { sessionStorage.removeItem('phlabs_google_redirect_pending'); } catch {}
@@ -973,7 +983,7 @@ export const completeGoogleRedirect = async (): Promise<FirebaseUser | null> => 
     try { await auth.authStateReady(); } catch { /* ignore */ }
     if (auth.currentUser && !auth.currentUser.isAnonymous) {
       try { sessionStorage.removeItem('phlabs_google_redirect_pending'); } catch {}
-      await upsertGoogleCustomer(auth.currentUser);
+      await upsertGoogleCustomer(auth.currentUser, { logSuccess: Boolean(pending) });
       return auth.currentUser;
     }
     if (pending) {
