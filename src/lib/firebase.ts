@@ -42,6 +42,7 @@ import {
   inMemoryPersistence,
   User as FirebaseUser,
 } from 'firebase/auth';
+import { indexedDbUsable, isAuthStorageError, markIndexedDbBroken } from '@/lib/auth-storage-error';
 import { checkLockout, recordFailure, clearFailures, formatRemaining } from '@/lib/login-lockout';
 import { getStorage, ref as storageRef, uploadBytesResumable as _uploadBytesResumable, uploadBytes as _uploadBytes, getDownloadURL, deleteObject, listAll as _listAll, getMetadata as _getMetadata } from 'firebase/storage';
 
@@ -623,6 +624,30 @@ export class LockoutError extends Error {
   }
 }
 
+/**
+ * Re-run a sign-in after the device's preferred session storage failed.
+ * Tries the web-storage backend matching the "Keep me signed in" choice, then
+ * in-memory (session lasts until the tab is closed). Throws the last error
+ * when every backend fails.
+ */
+export async function retrySignInOnFallbackStorage<T>(signIn: () => Promise<T>): Promise<T> {
+  let remembered = true;
+  try {
+    if (window.localStorage.getItem('php_auth_remember') === '0') remembered = false;
+  } catch { /* storage blocked → assume remembered */ }
+  const fallbacks = [remembered ? browserLocalPersistence : browserSessionPersistence, inMemoryPersistence];
+  let lastErr: unknown;
+  for (const persistence of fallbacks) {
+    try {
+      await setPersistence(auth, persistence);
+      return await signIn();
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr;
+}
+
 export const loginUser = async (email: string, password: string) => {
   const cleanEmail = normaliseAuthEmail(email);
 
@@ -637,20 +662,18 @@ export const loginUser = async (email: string, password: string) => {
   try {
     userCredential = await signInWithEmailAndPassword(auth, cleanEmail, password);
   } catch (err: any) {
-    // Device storage failure (full disk / private mode / corrupted IndexedDB).
-    // Firebase Auth cannot persist the session, so it aborts sign-in.
-    // Retry once with in-memory persistence so the user can still log in
-    // (session lasts until the tab is closed).
-    const msg = String(err?.message || '');
-    const isStorageErr =
-      err?.code === 'auth/web-storage-unsupported' ||
-      err?.code === 'auth/internal-error' ||
-      err?.name === 'QuotaExceededError' ||
-      /indexedDB|IndexedDB|full disk|QuotaExceeded|backing store/i.test(msg);
-    if (isStorageErr) {
+    // Device storage failure (full disk / private mode / corrupted or hung
+    // IndexedDB). The password was accepted; only saving the session on this
+    // device failed. Retry on the next storage backend so the user can still
+    // log in: localStorage/sessionStorage first (survives the page reloads the
+    // admin unlock needs), in-memory as the last resort.
+    if (isAuthStorageError(err)) {
+      // Skip IndexedDB on this device from now on (next page load included).
+      markIndexedDbBroken();
       try {
-        await setPersistence(auth, inMemoryPersistence);
-        userCredential = await signInWithEmailAndPassword(auth, cleanEmail, password);
+        userCredential = await retrySignInOnFallbackStorage(() =>
+          signInWithEmailAndPassword(auth, cleanEmail, password),
+        );
       } catch (retryErr: any) {
         logAuthFailure('login_failure', retryErr, { email: cleanEmail });
         throw retryErr;
@@ -730,7 +753,10 @@ export const setAuthPersistence = async (remember: boolean) => {
       // eviction under storage pressure), fall back to localStorage. Matches
       // the boot-time shim in src/lib/firebase-auth.ts so we don't switch
       // storage backends mid-flow and lose the session.
+      // Only pick IndexedDB when it answers: once selected, a hung database
+      // cannot be swapped out and every sign-in fails with DB_TIMEOUT.
       try {
+        if (!(await indexedDbUsable())) throw new Error('indexeddb-unusable');
         await setPersistence(auth, indexedDBLocalPersistence);
       } catch {
         await setPersistence(auth, browserLocalPersistence);
@@ -758,9 +784,9 @@ export const setAuthPersistence = async (remember: boolean) => {
  *  2. Call signOut() — Firebase removes its own auth record from whichever
  *     backend is currently active.
  *  3. Belt-and-braces: wipe leftover `firebase:authUser:*` / `firebase:host:*`
- *     entries from localStorage AND sessionStorage, and drop the Firebase
- *     IndexedDB store (`firebaseLocalStorageDb`). Prevents a stale token in
+ *     entries from localStorage AND sessionStorage. Prevents a stale token in
  *     an unused backend from silently re-hydrating on the next page load.
+ *     (The IndexedDB store is left in place — see step 3 in the body.)
  *  4. Reset persistence back to the default (indexedDB) so subsequent
  *     `signInWithEmailAndPassword` / `signInWithPopup` calls made BEFORE
  *     `setAuthPersistence` runs don't inherit the previous session's mode.
@@ -798,17 +824,17 @@ export const logoutUser = async () => {
     sweep(window.localStorage);
     sweep(window.sessionStorage);
 
-    // 3. Drop Firebase's IndexedDB auth store to catch anything signOut left.
-    try {
-      if (typeof indexedDB !== 'undefined' && typeof indexedDB.deleteDatabase === 'function') {
-        indexedDB.deleteDatabase('firebaseLocalStorageDb');
-      }
-    } catch { /* ignore */ }
+    // 3. Firebase's IndexedDB auth store (`firebaseLocalStorageDb`) is NOT
+    //    deleted here: signOut() already removed the session record from it,
+    //    and a delete issued while this tab still holds the database open
+    //    stays pending and blocks that store for every tab on the site until
+    //    this tab is closed — the next sign-in then fails with DB_TIMEOUT.
   }
 
   // 4. Reset persistence pointer to the default so the next sign-in doesn't
   //    inherit the previous session's backend before setAuthPersistence runs.
   try {
+    if (!(await indexedDbUsable())) throw new Error('indexeddb-unusable');
     await setPersistence(auth, indexedDBLocalPersistence);
   } catch {
     try { await setPersistence(auth, browserLocalPersistence); } catch { /* ignore */ }

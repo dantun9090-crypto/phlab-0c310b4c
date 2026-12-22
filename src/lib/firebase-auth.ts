@@ -17,6 +17,8 @@ import {
 } from 'firebase/auth';
 import type { User as FirebaseUser } from 'firebase/auth';
 
+import { indexedDbUsable } from '@/lib/auth-storage-error';
+
 const firebaseConfig = {
   apiKey: 'AIzaSyB5sWYCTkzeFFup0mqyg3PzCIzjP2oGJdM',
   // Custom auth domain — phlabs.co.uk jest proxy'owane przez Cloudflare
@@ -57,8 +59,11 @@ if (typeof window !== 'undefined') {
     if (window.localStorage.getItem(REMEMBER_KEY) === '0') remembered = false;
   } catch { /* storage blocked → assume remembered */ }
 
+  // IndexedDB is only chosen when it answers — see indexedDbUsable().
   const applyPersistent = () =>
-    setPersistence(auth, indexedDBLocalPersistence).catch(() =>
+    indexedDbUsable().then((usable) =>
+      usable ? setPersistence(auth, indexedDBLocalPersistence) : Promise.reject(new Error('indexeddb-unusable')),
+    ).catch(() =>
       setPersistence(auth, browserLocalPersistence).catch(() =>
         setPersistence(auth, inMemoryPersistence).catch((e) => {
           console.warn('[auth] all persistence backends failed:', e);
