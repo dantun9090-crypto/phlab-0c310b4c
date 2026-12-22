@@ -16,6 +16,8 @@ import {
   WINDOW_MS,
   emailKey,
   evaluate,
+  lockoutKey,
+  mayClearLockout,
   nextFailure,
 } from '@/lib/server/login-lockout-core';
 
@@ -100,5 +102,23 @@ describe('nextFailure', () => {
     const { state, patch } = nextFailure(doc, T0);
     expect(patch).toBeNull();
     expect(state.failures).toBe(2);
+  });
+});
+
+describe('lockoutKey', () => {
+  it('keeps a separate counter per network for the same address', () => {
+    expect(lockoutKey('a@x.com', 'aaaa1111')).not.toBe(lockoutKey('a@x.com', 'bbbb2222'));
+    expect(lockoutKey(' A@X.com ', 'aaaa1111')).toBe(lockoutKey('a@x.com', 'AAAA1111'));
+  });
+});
+
+describe('mayClearLockout', () => {
+  it('lets a completed sign-in reset its own address only', () => {
+    expect(mayClearLockout('John@Gmail.com', 'john@gmail.com')).toBe(true);
+    expect(mayClearLockout('victim@gmail.com', 'attacker@gmail.com')).toBe(false);
+  });
+  it('refuses a reset without a sign-in', () => {
+    expect(mayClearLockout('john@gmail.com', null)).toBe(false);
+    expect(mayClearLockout('john@gmail.com', undefined)).toBe(false);
   });
 });

@@ -7,10 +7,13 @@
  * failed open. The browser now talks only to this route; the route owns
  * the counter via the service account (rules deny client access entirely).
  *
- * Abuse posture: pre-auth by nature, so no session is possible. Origin
- * allowlist + per-IP rate limit + per-email minimum failure interval +
- * no lock extension while locked keep scripted tampering expensive, and a
- * lock can never exceed COOLDOWN_MS. Firebase Auth's native throttling
+ * Abuse posture: "check" and "fail" are pre-auth by nature. The counter is
+ * kept per email address AND per network, so failures posted from elsewhere
+ * never lock the real owner out. "clear" needs the ID token of a completed
+ * sign-in for that same address, so only the owner can reset a counter.
+ * Origin allowlist + per-IP rate limit + minimum failure interval + no lock
+ * extension while locked keep scripted tampering expensive, and a lock can
+ * never exceed COOLDOWN_MS. Firebase Auth's native throttling
  * remains the authoritative brute-force protection underneath this gate.
  */
 import { createFileRoute } from "@tanstack/react-router";
@@ -18,8 +21,9 @@ import { z } from "zod";
 
 import { getDocAdmin, updateDocAdmin } from "@/lib/server/firestore-admin";
 import {
-  emailKey,
   evaluate,
+  lockoutKey,
+  mayClearLockout,
   nextFailure,
   type LockoutDocShape,
 } from "@/lib/server/login-lockout-core";
@@ -74,7 +78,15 @@ function rateLimited(ip: string): boolean {
 const Body = z.object({
   action: z.enum(["check", "fail", "clear"]),
   email: z.email().max(320),
+  /** Required for "clear": proof of a completed sign-in for this address. */
+  idToken: z.string().min(10).max(4096).optional(),
 });
+
+/** Short one-way tag for the caller's network; the address itself is never stored. */
+async function networkTag(ip: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`phl-lockout:${ip}`));
+  return Array.from(new Uint8Array(digest).slice(0, 8), (b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 function json(body: unknown, status = 200, origin: string | null = null): Response {
   return new Response(JSON.stringify(body), {
@@ -143,9 +155,25 @@ export const Route = createFileRoute("/api/public/login-lockout")({
           return json({ error: "invalid_body" }, 400, origin);
         }
 
-        const { action, email } = parsed.data;
-        const id = emailKey(email);
+        const { action, email, idToken } = parsed.data;
+        const id = lockoutKey(email, await networkTag(ip));
         const nowMs = Date.now();
+
+        if (action === "clear") {
+          // Only a completed sign-in for this very address may reset it.
+          let signedInEmail: string | null = null;
+          try {
+            if (idToken) {
+              const { verifyFirebaseIdToken } = await import("@/lib/server/firebase-auth-admin");
+              signedInEmail = (await verifyFirebaseIdToken(idToken)).email;
+            }
+          } catch {
+            signedInEmail = null;
+          }
+          if (!mayClearLockout(email, signedInEmail)) {
+            return json({ error: "sign_in_required" }, 401, origin);
+          }
+        }
 
         try {
           const existing = await getDocAdmin(COLLECTION, id);

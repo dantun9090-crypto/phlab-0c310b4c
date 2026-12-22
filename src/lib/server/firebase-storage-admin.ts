@@ -415,3 +415,46 @@ export async function uploadEmailBrandingImageAdmin(input: UploadEmailBrandingIm
     size: bytes.byteLength,
   };
 }
+/** Storage folder holding one customer's uploaded lab reports. */
+export function labReportsPrefix(uid: string): string {
+  if (!/^[A-Za-z0-9_-]{3,128}$/.test(uid)) throw new Error("invalid_uid");
+  return `users/${uid}/lab_reports/`;
+}
+
+/**
+ * Cancels every download link issued for a customer's uploaded lab reports.
+ * The files stay; links handed out earlier stop working at once. Returns how
+ * many files were handled.
+ */
+export async function revokeLabReportLinksAdmin(uid: string): Promise<number> {
+  const prefix = labReportsPrefix(uid);
+  const acct = getServiceAccount();
+  const token = await getAccessToken();
+  const bucket = encodeURIComponent(`${acct.project_id}.firebasestorage.app`);
+  const base = `https://storage.googleapis.com/storage/v1/b/${bucket}/o`;
+  let revoked = 0;
+  let pageToken = "";
+  for (let page = 0; page < 10; page++) {
+    const listUrl = `${base}?prefix=${encodeURIComponent(prefix)}&fields=items(name,contentType),nextPageToken&maxResults=200${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
+    const listRes = await fetch(listUrl, { headers: { authorization: `Bearer ${token}` } });
+    if (!listRes.ok) throw new Error(`lab report list failed: ${listRes.status}`);
+    const data = (await listRes.json()) as { items?: Array<{ name?: string; contentType?: string }>; nextPageToken?: string };
+    for (const item of data.items ?? []) {
+      if (!item.name || !item.name.startsWith(prefix)) continue;
+      // Rewriting the file onto itself replaces its metadata, which drops the
+      // download token; the service account's storage scope allows a rewrite
+      // but not a metadata-only patch.
+      const objectPath = encodeURIComponent(item.name);
+      const res = await fetch(`${base}/${objectPath}/rewriteTo/b/${bucket}/o/${objectPath}`, {
+        method: "POST",
+        headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+        body: JSON.stringify({ contentType: item.contentType || "application/pdf", metadata: { linkRevoked: "true" } }),
+      });
+      if (!res.ok) throw new Error(`lab report link revoke failed: ${res.status}`);
+      revoked++;
+    }
+    if (!data.nextPageToken) break;
+    pageToken = data.nextPageToken;
+  }
+  return revoked;
+}

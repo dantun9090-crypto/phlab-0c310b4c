@@ -21,12 +21,12 @@ export interface LockoutState {
 
 const OPEN: LockoutState = { locked: false, remainingMs: 0, failures: 0 };
 
-async function callEndpoint(action: 'check' | 'fail' | 'clear', email: string): Promise<LockoutState> {
+async function callEndpoint(action: 'check' | 'fail' | 'clear', email: string, idToken?: string): Promise<LockoutState> {
   try {
     const res = await fetch('/api/public/login-lockout', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ action, email }),
+      body: JSON.stringify({ action, email, ...(idToken ? { idToken } : {}) }),
     });
     if (!res.ok) return OPEN;
     const d = (await res.json()) as Partial<LockoutState>;
@@ -48,8 +48,9 @@ export function recordFailure(email: string): Promise<LockoutState> {
   return callEndpoint('fail', email);
 }
 
-export async function clearFailures(email: string): Promise<void> {
-  await callEndpoint('clear', email);
+/** Resets the counter after a completed sign-in; the server requires that sign-in's ID token. */
+export async function clearFailures(email: string, idToken: string): Promise<void> {
+  await callEndpoint('clear', email, idToken);
 }
 
 export function formatRemaining(ms: number): string {

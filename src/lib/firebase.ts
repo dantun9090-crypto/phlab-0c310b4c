@@ -711,7 +711,9 @@ export const loginUser = async (email: string, password: string) => {
   }
 
   // Successful login — clear failure counter
-  await clearFailures(cleanEmail);
+  try {
+    await clearFailures(cleanEmail, await userCredential.user.getIdToken());
+  } catch { /* the counter expires on its own */ }
 
   try {
     const customerRef = doc(db, 'customers', userCredential.user.uid);

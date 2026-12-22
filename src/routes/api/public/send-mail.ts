@@ -224,12 +224,15 @@ export const Route = createFileRoute("/api/public/send-mail")({
               // arbitrary fake code to any address.
               const upper = input.discountCode.toUpperCase();
               const coupon = await findDocByFieldAdmin("coupons", "code", upper);
+              // An unknown, inactive or expired code answers exactly like a
+              // sent offer, so this public endpoint cannot be used to find out
+              // which discount codes are live.
               if (!coupon || coupon.isActive !== true) {
-                return json({ error: "invalid_discount_code" }, 400);
+                return json({ ok: true });
               }
               const expiry = coupon.expiryDate;
               if (typeof expiry === "string" && new Date(expiry) < new Date()) {
-                return json({ error: "discount_code_expired" }, 400);
+                return json({ ok: true });
               }
               // Recipient must have just signed up via the protocol-library
               // form, and each address receives this offer at most once —

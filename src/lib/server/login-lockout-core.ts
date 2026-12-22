@@ -32,6 +32,22 @@ export function emailKey(email: string): string {
   return 'email_' + email.trim().toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 200);
 }
 
+/**
+ * Counter id for one email address as seen from one network. Failures sent
+ * from somewhere else land in a different counter, so a stranger cannot lock
+ * (or unlock) an account for its real owner by posting that owner's address.
+ */
+export function lockoutKey(email: string, networkTag: string): string {
+  const tag = networkTag.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 32) || 'unknown';
+  return `${emailKey(email)}_n_${tag}`;
+}
+
+/** A sign-in may reset the counter only for the address it signed in as. */
+export function mayClearLockout(requestEmail: string, signedInEmail: string | null | undefined): boolean {
+  if (!signedInEmail) return false;
+  return requestEmail.trim().toLowerCase() === signedInEmail.trim().toLowerCase();
+}
+
 export function evaluate(doc: LockoutDocShape | null, nowMs: number): LockoutState {
   if (!doc) return { locked: false, remainingMs: 0, failures: 0 };
   const lockedUntil = doc.lockedUntilMs ?? 0;

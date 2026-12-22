@@ -459,6 +459,12 @@ export default function AccountPage() {
       );
       const snap = await getDocs(q);
       const rows: SavedReport[] = snap.docs.map(d => ({ id: d.id, ...(d.data() as any) }));
+      // A stored link is blank after the shop cancelled it; the signed-in
+      // owner gets a fresh one for this visit.
+      await Promise.all(rows.map(async (row) => {
+        if (row.url || !row.storagePath) return;
+        try { row.url = await getDownloadURL(storageRef(storage, row.storagePath)); } catch { /* stays blank */ }
+      }));
       setSavedReports(rows);
     } catch (e) {
       console.error('[account] failed to load lab reports', e);
