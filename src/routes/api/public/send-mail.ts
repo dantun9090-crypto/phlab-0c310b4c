@@ -373,6 +373,8 @@ export const Route = createFileRoute("/api/public/send-mail")({
               };
               if (order.shippingMethod === "next_day_12" && typeof order.expectedDeliveryDate === "string" && isUkOrder) {
                 deliveryMessage = `Your order qualifies for <strong>Next Day delivery by 12 PM</strong>. Expected delivery: <strong>${fmtDate(order.expectedDeliveryDate)}</strong> before 12:00 PM.`;
+              } else if (order.shippingMethod === "special_1pm" && typeof order.expectedDeliveryDate === "string" && isUkOrder) {
+                deliveryMessage = `Your order ships via <strong>Royal Mail Special Delivery Guaranteed by 1pm</strong>. Expected delivery: <strong>${fmtDate(order.expectedDeliveryDate)}</strong> before 1:00 PM.`;
               } else if (isUkOrder && typeof order.expectedDeliveryFrom === "string" && typeof order.expectedDeliveryTo === "string") {
                 deliveryMessage = `Your order will be dispatched within 1–3 business days. Expected delivery: <strong>${fmtDate(order.expectedDeliveryFrom)} – ${fmtDate(order.expectedDeliveryTo)}</strong>.`;
               } else if (!isUkOrder) {

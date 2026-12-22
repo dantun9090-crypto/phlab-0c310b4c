@@ -11,6 +11,7 @@ export const SHIPPING_CONFIG = {
   cutoffHour: 11,
   cutoffMinute: 30,
   nextDayPrice: 7.99,
+  specialDeliveryPrice: 9.85,
   standardPrice: 3.20,
   freeThreshold: 50,
   // Flat tracked-mail postage to EU delivery countries we currently ship to
@@ -129,6 +130,11 @@ export function getStandardDeliveryWindow(now: Date = new Date()): { from: strin
   let to = from;
   for (let i = 0; i < 2; i++) to = nextWorkingDay(to);
   return { from: toLondonDateKey(from), to: toLondonDateKey(to) };
+}
+
+/** Next UK working day (YYYY-MM-DD, Europe/London) after `now` — Special Delivery stamp. */
+export function getNextWorkingDayKey(now: Date = new Date()): string {
+  return toLondonDateKey(nextWorkingDay(now));
 }
 
 /** Cut-off Date instant (today 11:30 Europe/London) — used to stamp orders. */

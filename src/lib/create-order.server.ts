@@ -22,11 +22,13 @@ import {
   checkNextDayEligibility,
   getStandardDeliveryWindow,
   getCutoffInstant,
+  getNextWorkingDayKey,
 } from './shipping/next-day';
 
 const SHIPPING_OPTIONS = {
   standard:    { id: 'standard',    label: 'Standard 1–3 Day Delivery', price: SHIPPING_CONFIG.standardPrice },
   next_day_12: { id: 'next_day_12', label: 'Next Day by 12 PM',         price: SHIPPING_CONFIG.nextDayPrice },
+  special_1pm: { id: 'special_1pm', label: 'Royal Mail Special Delivery Guaranteed by 1pm', price: SHIPPING_CONFIG.specialDeliveryPrice },
 } as const;
 
 const FREE_SHIPPING_THRESHOLD = SHIPPING_CONFIG.freeThreshold;
@@ -113,7 +115,7 @@ const adClickIdsSchema = z.object({
 export const createOrderInputSchema = z.object({
   items: z.array(itemSchema).min(1).max(50),
   customer: customerSchema,
-  shippingMethod: z.enum(['standard', 'next_day_12']),
+  shippingMethod: z.enum(['standard', 'next_day_12', 'special_1pm']),
   paymentMethod: z.enum(['bank_transfer', 'pay_by_bank', 'wallid', 'peptidepay', 'brokkrpay', 'nowpayments', 'tide']),
   ageVerified: z.literal(true),
   termsAccepted: z.literal(true),
@@ -194,6 +196,12 @@ export async function runCreateOrder(input: CreateOrderInput): Promise<CreateOrd
     }
   }
 
+  // Royal Mail Special Delivery Guaranteed by 1pm is a UK domestic service.
+  const isSpecialDelivery = input.shippingMethod === 'special_1pm';
+  if (isSpecialDelivery && input.customer.country !== 'United Kingdom') {
+    throw new Error('Royal Mail Special Delivery Guaranteed by 1pm is only available for UK delivery addresses.');
+  }
+
   // EU international dispatch (Germany, Poland) is a flat £20 tracked-mail
   // rate, waived on orders ≥ £200. Mirrors the "Delivery EU" policy in GMC.
   const isEuInternational =
@@ -223,11 +231,11 @@ export async function runCreateOrder(input: CreateOrderInput): Promise<CreateOrd
   // Derive authoritative shipping + total. Never trust any client total.
   // Next-day shipping is ALWAYS paid (not eligible for free thresholds or coupons).
   // UK standard: free ≥ £50. EU standard (DE/PL): free ≥ £200.
-  const isFreeUkShipping = !isNextDay && !isEuInternational && validation.subtotal >= FREE_SHIPPING_THRESHOLD;
+  const isFreeUkShipping = !isNextDay && !isSpecialDelivery && !isEuInternational && validation.subtotal >= FREE_SHIPPING_THRESHOLD;
   const isFreeEuShipping = !isNextDay && isEuInternational && validation.subtotal >= SHIPPING_CONFIG.internationalFreeThreshold;
   const isFreeShipping = isFreeUkShipping || isFreeEuShipping;
   const baseCost = isFreeShipping ? 0 : baseShipping;
-  const shippingDisc = (isNextDay || isEuInternational) ? 0 : validation.shippingDiscount;
+  const shippingDisc = (isNextDay || isSpecialDelivery || isEuInternational) ? 0 : validation.shippingDiscount;
   const shippingCost = +Math.max(0, baseCost - shippingDisc).toFixed(2);
 
   // Tiered bundle discount (2 units −5%, 3+ units −10%), computed from the
@@ -342,7 +350,9 @@ export async function runCreateOrder(input: CreateOrderInput): Promise<CreateOrd
 
   const shippingLabel = isNextDay
     ? SHIPPING_OPTIONS.next_day_12.label
-    : isEuInternational
+    : isSpecialDelivery
+      ? SHIPPING_OPTIONS.special_1pm.label
+      : isEuInternational
       ? (isFreeEuShipping ? 'Free EU Tracked Delivery (order over £200)' : 'EU Tracked Delivery (Germany / Poland)')
       : (isFreeUkShipping ? 'Free Delivery (order over £50)' : SHIPPING_OPTIONS.standard.label);
 
@@ -361,6 +371,9 @@ export async function runCreateOrder(input: CreateOrderInput): Promise<CreateOrd
   if (isNextDay && eligibility.qualifies && eligibility.expectedDeliveryDate) {
     // Guarded above: next_day_12 is UK-only, so this only fires for UK.
     expectedDeliveryDate = eligibility.expectedDeliveryDate;
+  } else if (isSpecialDelivery) {
+    // UK-only (guarded above): Royal Mail guarantees the next working day by 1pm.
+    expectedDeliveryDate = getNextWorkingDayKey(nowAtOrder);
   } else if (isUkAddress) {
     const window = getStandardDeliveryWindow(nowAtOrder);
     expectedDeliveryFrom = window.from;

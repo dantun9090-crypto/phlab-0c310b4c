@@ -64,7 +64,7 @@ interface CheckoutForm {
   ageVerified: boolean;
   createAccount: boolean;
   password: string;
-  shippingMethod: 'standard' | 'next_day_12' | '';
+  shippingMethod: 'standard' | 'next_day_12' | 'special_1pm' | '';
   customerNote: string;
 }
 
@@ -74,12 +74,13 @@ import { joinAddressLine, validateUkAddressLine, hasHouseNumber, HAS_HOUSE_NUMBE
 import { suggestEmailTypo } from '@/lib/email-typo';
 
 
-type ShippingOptionId = 'standard' | 'next_day_12';
+type ShippingOptionId = 'standard' | 'next_day_12' | 'special_1pm';
 interface ShippingOption { id: ShippingOptionId; label: string; desc: string; price: number; }
 
 const SHIPPING_OPTIONS_ALL: ShippingOption[] = [
   { id: 'standard',     label: 'Standard 1–3 Day Delivery', desc: 'Dispatched within 1–3 working days', price: SHIPPING_CONFIG.standardPrice },
   { id: 'next_day_12',  label: 'Next Day by 12 PM',         desc: 'Order before 11:30 AM Mon–Fri',      price: SHIPPING_CONFIG.nextDayPrice },
+  { id: 'special_1pm', label: 'Special Delivery Guaranteed by 1pm', desc: 'Royal Mail — next working day by 1 PM', price: SHIPPING_CONFIG.specialDeliveryPrice },
 ];
 
 const FREE_SHIPPING_THRESHOLD = SHIPPING_CONFIG.freeThreshold;
@@ -721,9 +722,9 @@ export default function CheckoutPage() {
   const isUkAddress = form.country === 'United Kingdom';
   const nextDayAvailable = isUkAddress && nextDayEligibility.qualifies;
   // Hide Next Day entirely when ineligible — never show a disabled placeholder.
-  const visibleShippingOptions = nextDayAvailable
-    ? SHIPPING_OPTIONS_ALL
-    : SHIPPING_OPTIONS_ALL.filter(o => o.id !== 'next_day_12');
+  // Special Delivery is a Royal Mail UK-domestic service — hidden for non-UK.
+  const visibleShippingOptions = SHIPPING_OPTIONS_ALL.filter(o =>
+    (o.id !== 'next_day_12' || nextDayAvailable) && (o.id !== 'special_1pm' || isUkAddress));
   // Default to Standard ONLY when the order qualifies for free standard
   // shipping (UK ≥ £50, or EU ≥ £200). Otherwise the user must explicitly choose.
   useEffect(() => {
@@ -736,7 +737,12 @@ export default function CheckoutPage() {
     if (form.shippingMethod === 'next_day_12' && !nextDayAvailable) {
       setForm(prev => ({ ...prev, shippingMethod: isFreeShipping ? 'standard' : '' }));
     }
-  }, [isFreeShipping, nextDayAvailable, form.shippingMethod]);
+    // Special Delivery is UK-only — clear it when the address leaves the UK
+    // mid-session so the user re-picks.
+    if (form.shippingMethod === 'special_1pm' && !isUkAddress) {
+      setForm(prev => ({ ...prev, shippingMethod: isFreeShipping ? 'standard' : '' }));
+    }
+  }, [isFreeShipping, nextDayAvailable, isUkAddress, form.shippingMethod]);
 
   const selectedShippingOpt = form.shippingMethod
     ? visibleShippingOptions.find(o => o.id === form.shippingMethod)
