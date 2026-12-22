@@ -228,7 +228,9 @@ export async function requireFirebaseOrdersAccess(
 ): Promise<VerifiedUser> {
   const user = await verifyFirebaseIdToken(idToken);
   const doc = await getDocAdmin("customers", user.uid);
-  if (!doc || (doc.isAdmin !== true && doc.staffRole !== "orders")) {
+  // A deactivated packing account loses the role at once, token or not.
+  const activeStaff = doc?.staffRole === "orders" && doc.isActive !== false;
+  if (!doc || (doc.isAdmin !== true && !activeStaff)) {
     throw new Error("not_admin");
   }
   if (!opts.allowLocked) await assertAdminUnlocked(idToken);

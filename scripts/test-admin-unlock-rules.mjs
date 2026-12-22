@@ -41,6 +41,13 @@ const mk = (name, expectation, data) => ({
     resource: { data } },
   functionMocks: mocks({}, true),
 });
+const self = (name, expectation, before, after) => ({
+  name, expectation,
+  request: { auth: { uid: 'u1', token: { auth_time: AT } }, path: `${db}/customers/u1`, method: 'update', time: NOW,
+    resource: { data: after } },
+  resource: { data: before },
+  functionMocks: mocks(before, true),
+});
 const ADMIN = { isAdmin: true }, STAFF = { staffRole: 'orders' }, CUST = {};
 const good = { agu: { [String(AT)]: nowMs + 3600000 } };
 const cases = [
@@ -89,6 +96,20 @@ const cases = [
   mk('customer creates own profile with zero totals', 'ALLOW', { email: 'a@b.co', totalSpend: 0, referralBalance: 0, referralCount: 0, referralRewardClaimed: false, referredBy: 'ABC123' }),
   mk('customer cannot sign up with spend already recorded', 'DENY', { email: 'a@b.co', totalSpend: 500, referredBy: 'ABC123' }),
   mk('customer cannot sign up with referral balance', 'DENY', { email: 'a@b.co', referralBalance: 50 }),
+  // Coupons need the second unlock to be read, not only to be changed.
+  tc('admin coupons, enforced, no claim', 'DENY', 'coupons/c1', {}, ADMIN, true),
+  tc('admin coupons, enforced, grant', 'ALLOW', 'coupons/c1', good, ADMIN, true),
+  tc('admin promo codes, enforced, no claim', 'DENY', 'promoCodes/c1', {}, ADMIN, true),
+  // Deactivated packing staff lose the role at once.
+  tc('deactivated staff cannot read customers', 'DENY', 'customers/u2', good, { staffRole: 'orders', isActive: false }, true),
+  tc('deactivated staff cannot read orders', 'DENY', 'orders/o1', good, { staffRole: 'orders', isActive: false }, true),
+  tc('active staff reads customers', 'ALLOW', 'customers/u2', good, { staffRole: 'orders', isActive: true }, true),
+  upd('deactivated staff cannot update an order', 'DENY', { staffRole: 'orders', isActive: false }, { userId: 'other', status: 'pending' }),
+  // A customer cannot switch their own account back on.
+  self('deactivated customer cannot reactivate themselves', 'DENY', { email: 'a@b.co', isActive: false }, { email: 'a@b.co', isActive: true }),
+  self('customer cannot add isActive to own profile', 'DENY', { email: 'a@b.co' }, { email: 'a@b.co', isActive: true }),
+  self('customer can still edit own name', 'ALLOW', { email: 'a@b.co', isActive: true }, { email: 'a@b.co', isActive: true, name: 'New' }),
+  mk('customer cannot sign up already deactivated', 'DENY', { email: 'a@b.co', isActive: false }),
   mk('customer cannot sign up with the reward already claimed', 'DENY', { email: 'a@b.co', referralRewardClaimed: true }),
 ];
 const res = await fetch(`https://firebaserules.googleapis.com/v1/projects/${sa.project_id}:test`, {

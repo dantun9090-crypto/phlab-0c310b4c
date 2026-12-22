@@ -20,10 +20,13 @@ service cloud.firestore {
     }
     // Packing staff: customers/{uid}.staffRole == 'orders'. Server-set only.
     // May read/update orders (no delete) and send order emails. Read customers list and toggle isVip only. Nothing else.
+    // A deactivated account (isActive == false) loses the staff role at once,
+    // even while its sign-in token is still valid.
     function isOrdersStaff() {
       return isSignedIn()
         && exists(/databases/$(database)/documents/customers/$(request.auth.uid))
-        && get(/databases/$(database)/documents/customers/$(request.auth.uid)).data.staffRole == 'orders';
+        && get(/databases/$(database)/documents/customers/$(request.auth.uid)).data.staffRole == 'orders'
+        && get(/databases/$(database)/documents/customers/$(request.auth.uid)).data.get('isActive', true) != false;
     }
     // Admin second unlock (server-enforced).
     // /admin-unlock sets an HttpOnly cookie; POST /api/admin/unlock-session
@@ -54,6 +57,8 @@ service cloud.firestore {
     function notTouchingPrivilegedFields() {
       return !request.resource.data.diff(resource.data).affectedKeys().hasAny([
         'isAdmin', 'role', 'isVip', 'staffRole',
+        // Only the shop deactivates or reactivates an account.
+        'isActive',
         // Referral / spend fields are server-derived — never self-writable.
         'referredBy', 'totalSpend', 'referralBalance', 'referralCount',
         'referralRewardClaimed', 'referralCode'
@@ -70,6 +75,7 @@ service cloud.firestore {
                     && !('role'    in request.resource.data)
                     && !('isVip'   in request.resource.data)
                     && !('staffRole' in request.resource.data)
+                    && request.resource.data.get('isActive', true) != false
                     // Spend and referral totals start at zero and are only ever
                     // raised by the server, so nobody can sign up "pre-spent".
                     && request.resource.data.get('totalSpend', 0) == 0
@@ -254,8 +260,8 @@ service cloud.firestore {
     match /newsletter_config/{id}{ allow read: if true; allow write: if adminWrite(); }
 
     // ---------- admin-only collections ----------
-    match /coupons/{id}         { allow read: if isAdmin(); allow write: if adminWrite(); }
-    match /promoCodes/{id}      { allow read: if isAdmin(); allow write: if adminWrite(); }
+    match /coupons/{id}         { allow read: if isAdmin() && adminUnlocked(); allow write: if adminWrite(); }
+    match /promoCodes/{id}      { allow read: if isAdmin() && adminUnlocked(); allow write: if adminWrite(); }
     match /ipWhitelist/{id}     { allow read: if isAdmin(); allow write: if adminWrite(); }
     match /mail/{id} {
       // Trigger Email extension target.

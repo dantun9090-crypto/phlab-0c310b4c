@@ -93,20 +93,31 @@ export async function getIdentityAccessToken(): Promise<string> {
 }
 
 /**
- * A readable temporary password: `Lab-4821-Peptide` style. Uses crypto
- * randomness, avoids ambiguous characters, and is long enough to satisfy the
- * project password policy comfortably.
+ * A readable temporary password: `Lab-K7QM-3XWD-9RTH-V2NC` style. The word is
+ * only a label; the strength comes from 16 characters drawn uniformly from a
+ * 32-symbol alphabet with crypto randomness (80 bits), so it cannot be guessed
+ * through the sign-in form. Ambiguous characters (0/O, 1/I) are left out, and
+ * a digit is always present so it meets the project password policy.
  */
-const WORDS_A = ["Lab", "Assay", "Bench", "Vial", "Buffer", "Batch", "Flask", "Purity"];
-const WORDS_B = ["Peptide", "Sample", "Protocol", "Reagent", "Fraction", "Column", "Solvent"];
+const PASSWORD_WORDS = ["Lab", "Assay", "Bench", "Vial", "Buffer", "Batch", "Flask", "Purity"];
+const PASSWORD_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+export const TEMP_PASSWORD_RANDOM_CHARS = 16;
 
 export function generateReadablePassword(): string {
-  const bytes = new Uint8Array(4);
-  crypto.getRandomValues(bytes);
-  const a = WORDS_A[bytes[0] % WORDS_A.length];
-  const b = WORDS_B[bytes[1] % WORDS_B.length];
-  const digits = String(((bytes[2] << 8) | bytes[3]) % 9000 + 1000);
-  return `${a}-${digits}-${b}`;
+  for (;;) {
+    const bytes = new Uint8Array(TEMP_PASSWORD_RANDOM_CHARS + 1);
+    crypto.getRandomValues(bytes);
+    // 256 is a multiple of both 32 and 8, so `%` introduces no bias.
+    const word = PASSWORD_WORDS[bytes[0] % PASSWORD_WORDS.length];
+    const groups: string[] = [];
+    for (let i = 0; i < TEMP_PASSWORD_RANDOM_CHARS; i += 4) {
+      let group = "";
+      for (let j = 0; j < 4; j++) group += PASSWORD_ALPHABET[bytes[1 + i + j] % PASSWORD_ALPHABET.length];
+      groups.push(group);
+    }
+    const password = `${word}-${groups.join("-")}`;
+    if (/\d/.test(password)) return password;
+  }
 }
 
 /**
