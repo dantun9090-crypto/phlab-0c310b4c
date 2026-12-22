@@ -78,11 +78,6 @@ const RULES: RedirectRule[] = [
   { type: "exact", from: "/products/tirzepatide-synthetic-peptide-analytical-standard-99-hplc-cas-2023788-19-2-for-research-use-only-ruo", to: "/products/tirzepatide-research-peptide" },
 
   // Retatrutide
-  // TEMPORARY 2026-12-17 (owner request, REVERT ~2026-12-19): stale GMC offer
-  // still points at the old VIP slug; send it to the live public page so the
-  // re-crawl clears "product page unavailable". Pair-change with the lifted
-  // DELISTED_PRODUCT_PATHS entry in cloudflare/phlabs-prerender.mjs.
-  { type: "exact", from: "/products/r3tatrutid3", to: "/products/retatrutide-research-peptide" },
   { type: "exact", from: "/products/retatrutide", to: "/products/retatrutide-research-peptide" },
   { type: "exact", from: "/products/retatrutide-laboratory-research-reference-compound", to: "/products/retatrutide-research-peptide" },
   { type: "exact", from: "/products/retatrutide-synthetic-peptide-analytical-standard-99-hplc-cas-2381089-83-2-for-research-use-only-ruo", to: "/products/retatrutide-research-peptide" },
