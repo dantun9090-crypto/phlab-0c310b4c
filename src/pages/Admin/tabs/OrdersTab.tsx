@@ -1832,6 +1832,7 @@ export default function OrdersTab() {
 
       (statusFilter === 'fena_paid' && isFenaAutoPaid(o)) ||
       (statusFilter === 'next_day_12' && (o as any).shippingMethod === 'next_day_12') ||
+      (statusFilter === 'special_1pm' && (o as any).shippingMethod === 'special_1pm') ||
       (statusFilter === 'next_day_missed' && (o as any).nextDayMissedCutoff === true);
     return matchSearch && matchStatus;
   }).sort((a, b) => orderTimeMs(b) - orderTimeMs(a)),
@@ -1843,7 +1844,7 @@ export default function OrdersTab() {
     const c = {
       new: 0, unpaid: 0, failed_payment: 0, all: orders.length,
       pending: 0, paid: 0, processing: 0, shipped: 0, delivered: 0,
-      cancelled: 0, fena_paid: 0, next_day_12: 0, next_day_missed: 0,
+      cancelled: 0, fena_paid: 0, next_day_12: 0, next_day_missed: 0, special_1pm: 0,
     };
     for (const o of orders) {
       if (isNewOrder(o)) c.new++;
@@ -1857,6 +1858,7 @@ export default function OrdersTab() {
       if (o.status === 'cancelled') c.cancelled++;
       if (isFenaAutoPaid(o)) c.fena_paid++;
       if ((o as any).shippingMethod === 'next_day_12') c.next_day_12++;
+      if ((o as any).shippingMethod === 'special_1pm') c.special_1pm++;
       if ((o as any).nextDayMissedCutoff === true) c.next_day_missed++;
     }
     return c;
@@ -2193,13 +2195,14 @@ export default function OrdersTab() {
 
       {/* Status filter tabs */}
       <div className="flex gap-2 flex-wrap">
-        {(['new', 'unpaid', 'failed_payment', 'all', 'pending', 'paid', 'processing', 'shipped', 'delivered', 'cancelled', 'fena_paid', 'next_day_12', 'next_day_missed'] as const).map(s => {
+        {(['new', 'unpaid', 'failed_payment', 'all', 'pending', 'paid', 'processing', 'shipped', 'delivered', 'cancelled', 'fena_paid', 'next_day_12', 'special_1pm', 'next_day_missed'] as const).map(s => {
           const labelMap: Record<string, string> = {
             new: '🆕 New Orders',
             unpaid: '💷 Unpaid',
             failed_payment: '❌ Failed Payment',
             fena_paid: '✅ Fena Auto-Paid',
             next_day_12: '🚀 Next Day by 12',
+            special_1pm: '📮 Special Delivery 1pm',
             next_day_missed: '⚠️ Next Day Missed',
           };
 
@@ -2208,6 +2211,7 @@ export default function OrdersTab() {
           const isFena = s === 'fena_paid';
           const isNextDay = s === 'next_day_12' || s === 'new';
           const isMissed = s === 'next_day_missed';
+          const isSpecial = s === 'special_1pm';
           const isFailed = s === 'failed_payment';
 
           return (
@@ -2219,11 +2223,13 @@ export default function OrdersTab() {
                   ? (isFena ? 'bg-green-600 border-green-500 text-white'
                     : isFailed ? 'bg-red-600 border-red-500 text-white'
                     : isNextDay ? 'bg-emerald-600 border-emerald-500 text-white'
+                    : isSpecial ? 'bg-emerald-600 border-emerald-500 text-white'
                     : isMissed ? 'bg-amber-600 border-amber-500 text-white'
                     : 'bg-blue-600 border-blue-500 text-white')
                   : (isFena ? 'bg-green-500/10 border-green-500/30 text-green-300 hover:text-green-200'
                     : isFailed ? 'bg-red-500/10 border-red-500/30 text-red-300 hover:text-red-200'
                     : isNextDay ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:text-emerald-200'
+                    : isSpecial ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:text-emerald-200'
                     : isMissed ? 'bg-amber-500/10 border-amber-500/30 text-amber-300 hover:text-amber-200'
                     : 'bg-[#0d1f35] border-white/[0.08] text-[#9cb8d9] hover:text-white')
 
