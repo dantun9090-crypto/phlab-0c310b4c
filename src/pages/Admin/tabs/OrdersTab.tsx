@@ -2728,6 +2728,7 @@ export default function OrdersTab() {
                       {(() => {
                         const sel: any = selected;
                         const isND = sel.shippingMethod === 'next_day_12';
+                        const isSD = sel.shippingMethod === 'special_1pm';
                         const created = sel.createdAt?.toDate?.() || sel.createdAt;
                         const createdStr = created ? new Date(created).toLocaleString('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit' }) : '';
                         if (isND) {
@@ -2742,6 +2743,16 @@ export default function OrdersTab() {
                               )}
                               {sel.nextDayMissedCutoff && (
                                 <p className="text-amber-300 text-xs font-semibold">⚠️ Selected Next Day but missed cut-off — fulfil as standard</p>
+                              )}
+                            </div>
+                          );
+                        }
+                        if (isSD) {
+                          return (
+                            <div className="mt-2 space-y-0.5">
+                              <p className="text-emerald-300 text-xs font-semibold">📮 Royal Mail Special Delivery Guaranteed by 1pm</p>
+                              {sel.expectedDeliveryDate && (
+                                <p className="text-[#8caad4] text-xs">Expected delivery: {sel.expectedDeliveryDate} by 1:00 PM</p>
                               )}
                             </div>
                           );
