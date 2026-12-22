@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isAuthStorageError } from './auth-storage-error';
+import { isAuthStorageError, isWrongPasswordError } from './auth-storage-error';
 
 describe('isAuthStorageError', () => {
   it('treats a hung IndexedDB (DB_TIMEOUT) as a device storage failure', () => {
@@ -31,5 +31,16 @@ describe('isBrokenMarkLive', () => {
     const { isBrokenMarkLive } = await import('./auth-storage-error');
     expect(isBrokenMarkLive(null, NOW)).toBe(false);
     expect(isBrokenMarkLive('abc', NOW)).toBe(false);
+  });
+});
+
+describe('isWrongPasswordError', () => {
+  it('recognises a wrong current password in both Firebase spellings', () => {
+    expect(isWrongPasswordError({ code: 'auth/invalid-credential' })).toBe(true);
+    expect(isWrongPasswordError({ code: 'auth/wrong-password' })).toBe(true);
+  });
+  it('does not blame the password for other failures', () => {
+    expect(isWrongPasswordError({ code: 'auth/network-request-failed' })).toBe(false);
+    expect(isWrongPasswordError(new Error('DB_TIMEOUT'))).toBe(false);
   });
 });

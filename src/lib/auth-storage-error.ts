@@ -99,3 +99,16 @@ export function indexedDbUsable(timeoutMs = 1500): Promise<boolean> {
       .catch(() => probe('phl_auth_probe'));
   });
 }
+
+/**
+ * True when Firebase refused a typed password. Current Firebase reports
+ * `auth/invalid-credential`; older projects reported `auth/wrong-password`.
+ */
+export function isWrongPasswordError(err: unknown): boolean {
+  const code = (err as { code?: unknown } | null)?.code;
+  return (
+    code === 'auth/wrong-password' ||
+    code === 'auth/invalid-credential' ||
+    code === 'auth/invalid-login-credentials'
+  );
+}

@@ -600,10 +600,10 @@ button,a{appearance:none;border:0;border-radius:8px;background:#10b981;color:#03
       if(!('indexedDB' in window)) return;
       if(indexedDB.databases){
         var dbs=await indexedDB.databases();
-        await Promise.all((dbs||[]).map(function(db){ return db&&db.name ? deleteDb(db.name) : Promise.resolve(); }));
+        await Promise.all((dbs||[]).map(function(db){ return db&&db.name&&db.name!=='firebaseLocalStorageDb' ? deleteDb(db.name) : Promise.resolve(); }));
         return;
       }
-      await Promise.all(['firebaseLocalStorageDb','firestore/[DEFAULT]/prohealthpeptides-a0808/main','firestore/[DEFAULT]/phlabs.co.uk/main','phlabs','workbox-expiration'].map(deleteDb));
+      await Promise.all(['firestore/[DEFAULT]/prohealthpeptides-a0808/main','firestore/[DEFAULT]/phlabs.co.uk/main','phlabs','workbox-expiration'].map(deleteDb));
     }catch(e){}
   }
   async function clearStorage(){

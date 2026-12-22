@@ -562,9 +562,23 @@ export const registerUser = async (
   try {
     userCredential = await createUserWithEmailAndPassword(auth, cleanEmail, password);
   } catch (err) {
-    
-    logAuthFailure('register_failure', err, { email: cleanEmail });
-    throw err;
+    // Device storage failure: the account was created, only saving the session
+    // on this device failed. Sign in on the next storage backend instead of
+    // showing an error — a second attempt would say "email already in use".
+    if (isAuthStorageError(err)) {
+      markIndexedDbBroken();
+      try {
+        userCredential = await retrySignInOnFallbackStorage(() =>
+          signInWithEmailAndPassword(auth, cleanEmail, password),
+        );
+      } catch {
+        logAuthFailure('register_failure', err, { email: cleanEmail });
+        throw err;
+      }
+    } else {
+      logAuthFailure('register_failure', err, { email: cleanEmail });
+      throw err;
+    }
   }
 
   const user = userCredential.user;
@@ -956,6 +970,8 @@ export const signInWithGoogle = async () => {
       await signInWithRedirect(auth, googleProvider);
       return null as any;
     }
+    // Skip the unresponsive device storage on the next attempt.
+    if (isAuthStorageError(err)) markIndexedDbBroken();
     logAuthFailure('google_failure', err);
     throw err;
   }

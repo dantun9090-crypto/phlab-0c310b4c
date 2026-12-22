@@ -88,6 +88,7 @@ function buildInvoiceOptions(order: any, reference: string): InvoiceDocumentOpti
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { toDateSafe } from '@/lib/to-date';
+import { isWrongPasswordError } from '@/lib/auth-storage-error';
 
 interface UserProfile {
   firstName: string;
@@ -618,7 +619,7 @@ export default function AccountPage() {
       setCurrentPassword(''); setNewPassword(''); setConfirmPassword('');
       setChangingPassword(false);
     } catch (e: any) {
-      setPasswordError(e.code === 'auth/wrong-password' ? 'Current password is incorrect' : 'Failed to update password. Please try again.');
+      setPasswordError(isWrongPasswordError(e) ? 'Current password is incorrect' : 'Failed to update password. Please try again.');
     } finally {
       setSavingPassword(false);
     }
@@ -649,7 +650,7 @@ export default function AccountPage() {
       await deleteUser(user);
       navigate('/');
     } catch (e: any) {
-      setDeleteError(e.code === 'auth/wrong-password' ? 'Incorrect password' : 'Failed to delete account. Please try again.');
+      setDeleteError(isWrongPasswordError(e) ? 'Incorrect password' : 'Failed to delete account. Please try again.');
     } finally {
       setDeleting(false);
     }
