@@ -1126,3 +1126,98 @@ html.light .phl-glass-card::after {
    via a zero-specificity inline rule until this stylesheet has loaded, so its
    hero paints once, already at its final size (mobile LCP). */
 [data-phl-boot-keep] { visibility: visible; }
+
+/* Homepage-only research storefront palette; shared navigation is unchanged. */
+.phl-home {
+  --research-ink: oklch(0.16 0.028 260);
+  --research-surface: oklch(0.21 0.034 260);
+  --research-text: oklch(0.97 0.008 255);
+  --research-muted: oklch(0.73 0.035 255);
+  --research-accent: oklch(0.78 0.16 165);
+  --research-cyan: oklch(0.78 0.12 210);
+  --research-line: oklch(0.38 0.035 260);
+}
+.phl-research-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  color: var(--research-text); background: var(--research-ink);
+  background-image: radial-gradient(ellipse at 82% 45%, color-mix(in oklch, var(--research-accent) 9%, transparent), transparent 55%);
+  padding: 100px 32px 0;
+}
+.phl-hero-grid { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .22; background-image: linear-gradient(color-mix(in oklch, var(--research-line) 50%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--research-line) 50%, transparent) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(90deg, transparent 20%, black); }
+.phl-hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.12fr 1fr; gap: 64px; align-items: center; padding-bottom: 70px; }
+.phl-hero-copy { min-width: 0; }
+.phl-hero-eyebrow { display: flex; align-items: center; gap: 10px; color: var(--research-muted); font-size: 10px; font-weight: 700; letter-spacing: .19em; margin-bottom: 27px; }
+.phl-hero-eyebrow > span { width: 6px; height: 6px; border-radius: 50%; background: var(--research-accent); box-shadow: 0 0 14px var(--research-accent); }
+.phl-hero-copy h1 { color: var(--research-text); font-size: clamp(42px, 5.15vw, 70px); font-weight: 600; line-height: 1.06; letter-spacing: -.055em; margin: 0 0 24px; }
+.phl-hero-copy h1 > span { color: var(--research-accent); }
+.phl-hero-typing { display: flex; gap: 10px; align-items: center; height: 32px; color: var(--research-accent); font-size: 16px; font-weight: 500; margin-bottom: 20px; }
+.phl-hero-typing > span[aria-hidden] { min-width: 225px; }
+.phl-type-cursor { opacity: .65; margin-left: 3px; }
+.phl-hero-typing button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 1px solid var(--research-line); border-radius: 50%; color: var(--research-muted); cursor: pointer; }
+.phl-hero-subline { max-width: 440px; color: var(--research-muted); font-size: 15px; line-height: 1.9; margin-bottom: 28px; }
+.phl-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.phl-home-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 14px 22px; border-radius: 8px; font-size: 13px; font-weight: 700; transition: transform .2s, box-shadow .2s; }
+.phl-home-button:hover { transform: translateY(-2px); }
+.phl-home-button-primary { background: var(--research-accent); color: var(--research-ink); box-shadow: 0 8px 28px color-mix(in oklch, var(--research-accent) 12%, transparent); }
+.phl-home-button-secondary { color: var(--research-text); border: 1px solid var(--research-line); background: color-mix(in oklch, var(--research-surface) 65%, transparent); }
+.phl-hero-proof { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 25px; color: var(--research-muted); font-size: 10px; }
+.phl-hero-proof span { display: inline-flex; gap: 5px; align-items: center; }
+.phl-hero-proof svg { color: var(--research-accent); }
+.phl-hero-compliance { color: var(--research-muted); font-size: 10px; margin-top: 18px; }
+.phl-hero-visual { min-width: 0; position: relative; padding: 22px; border: 1px solid color-mix(in oklch, var(--research-line) 60%, transparent); border-radius: 18px; background: linear-gradient(145deg, color-mix(in oklch, var(--research-surface) 65%, transparent), transparent); }
+.phl-visual-label { display: flex; align-items: center; gap: 9px; color: var(--research-muted); font-size: 10px; letter-spacing: .17em; }
+.phl-visual-label svg { color: var(--research-accent); }
+.phl-molecule-scene { position: relative; height: 325px; overflow: hidden; perspective: 800px; }
+.phl-orbit { position: absolute; width: 280px; height: 280px; left: 50%; top: 50%; margin: -140px; border: 1px solid color-mix(in oklch, var(--research-accent) 18%, transparent); border-radius: 50%; }
+.phl-orbit-one { transform: rotateX(62deg) rotateZ(-28deg); }
+.phl-orbit-two { transform: rotateY(58deg) rotateZ(38deg); }
+.phl-orbit-three { width: 310px; height: 310px; margin: -155px; border-style: dashed; opacity: .4; }
+.phl-molecule { position: absolute; top: 50%; left: 50%; width: 280px; height: 250px; margin: -125px -140px; transform: rotate(-12deg); animation: phl-molecule-float 10s ease-in-out infinite; }
+.phl-atom { position: absolute; width: 35px; height: 35px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, var(--research-text), var(--research-accent) 24%, color-mix(in oklch, var(--research-accent) 30%, var(--research-ink)) 80%); box-shadow: 0 0 30px color-mix(in oklch, var(--research-accent) 18%, transparent), inset -4px -5px 10px color-mix(in oklch, var(--research-ink) 60%, transparent); }
+.phl-atom-core { width: 58px; height: 58px; left: 112px; top: 98px; }
+.phl-atom-one { left: 30px; top: 37px; }.phl-atom-two { left: 180px; top: 12px; }.phl-atom-three { left: 232px; top: 95px; }.phl-atom-four { left: 195px; top: 196px; }.phl-atom-five { left: 70px; top: 201px; }.phl-atom-six { left: 5px; top: 145px; background: radial-gradient(circle at 30% 25%, var(--research-text), var(--research-cyan) 30%, var(--research-ink)); }
+.phl-bond { position: absolute; height: 8px; width: 104px; top: 124px; left: 135px; transform-origin: 0 50%; border-radius: 10px; background: linear-gradient(180deg, color-mix(in oklch, var(--research-accent) 65%, var(--research-text)), color-mix(in oklch, var(--research-accent) 25%, var(--research-ink))); }
+.phl-bond-one { transform: rotate(-142deg); width: 117px; }.phl-bond-two { transform: rotate(-62deg); width: 108px; }.phl-bond-three { transform: rotate(-8deg); width: 115px; }.phl-bond-four { transform: rotate(46deg); width: 110px; }.phl-bond-five { transform: rotate(120deg); }.phl-bond-six { transform: rotate(165deg); width: 120px; }
+.phl-scene-coordinate { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-size: 8px; letter-spacing: .2em; color: var(--research-muted); opacity: .65; }
+.phl-purity-card { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 16px; align-items: center; padding: 20px; border: 1px solid color-mix(in oklch, var(--research-accent) 25%, transparent); border-radius: 12px; background: var(--research-surface); box-shadow: 0 16px 35px color-mix(in oklch, var(--research-ink) 70%, transparent); }
+.phl-purity-icon { padding: 12px; border-radius: 12px; background: color-mix(in oklch, var(--research-accent) 10%, transparent); color: var(--research-accent); }
+.phl-purity-caption { display: block; font-size: 9px; letter-spacing: .15em; color: var(--research-muted); margin-bottom: 5px; }
+.phl-purity-card strong { font-family: var(--font-display); font-size: 34px; font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.phl-purity-card strong span { font-family: inherit; font-size: 14px; letter-spacing: 0; color: var(--research-muted); font-weight: 400; }
+.phl-purity-card a { color: var(--research-accent); padding: 8px; }
+.phl-visual-footer { display: flex; justify-content: space-between; gap: 12px; font-size: 9px; color: var(--research-muted); padding-top: 17px; }
+.phl-visual-footer span { display: flex; gap: 5px; align-items: center; }
+.phl-visual-footer svg { color: var(--research-accent); }
+.phl-hero-bottom { max-width: 1200px; margin: 0 auto; border-top: 1px solid color-mix(in oklch, var(--research-line) 60%, transparent); padding: 19px 0; display: flex; justify-content: space-between; color: var(--research-muted); font-size: 9px; letter-spacing: .14em; }
+.phl-hero-bottom a { display: flex; align-items: center; gap: 8px; letter-spacing: 0; font-size: 11px; }
+.phl-research-hero a:focus-visible, .phl-research-hero button:focus-visible { outline: 2px solid var(--research-accent); outline-offset: 5px; }
+.phl-home #featured, .phl-home #lab-quality, .phl-home #research-areas, .phl-home #how-it-works, .phl-home #faq, .phl-home #protocol-library, .phl-home #cta { border-top: 1px solid color-mix(in oklch, var(--research-line) 30%, transparent); }
+.phl-home #featured .group { border-radius: 12px; }
+.phl-home #trust-bar { padding: 7px 0; }
+.phl-research-hero[data-motion="paused"] .phl-molecule { animation-play-state: paused; }
+@keyframes phl-molecule-float { 0%,100% { transform: translateY(0) rotate(-12deg); } 50% { transform: translateY(-12px) rotate(6deg); } }
+@media (max-width: 1023px) {
+  .phl-research-hero { padding: 56px 24px 0; }
+  .phl-hero-inner { gap: 30px; }
+  .phl-hero-copy h1 { font-size: 48px; }
+  .phl-hero-visual { padding: 16px; }
+  .phl-molecule-scene { height: 280px; }
+  .phl-visual-footer { flex-wrap: wrap; }
+}
+@media (max-width: 700px) {
+  .phl-research-hero { padding: 44px 22px 0; }
+  .phl-hero-inner { grid-template-columns: minmax(0,1fr); gap: 36px; padding-bottom: 30px; }
+  .phl-hero-copy h1 { font-size: clamp(39px, 10.7vw, 58px); }
+  .phl-hero-eyebrow { font-size: 8px; letter-spacing: .15em; margin-bottom: 23px; }
+  .phl-hero-typing { font-size: 14px; gap: 8px; }
+  .phl-hero-typing > span[aria-hidden] { min-width: 205px; }
+  .phl-hero-subline { font-size: 13px; line-height: 1.9; }
+  .phl-hero-actions { gap: 10px; }
+  .phl-home-button { padding: 13px 15px; font-size: 12px; gap: 8px; }
+  .phl-hero-proof { gap: 10px; font-size: 9px; }
+  .phl-molecule-scene { height: 235px; }
+  .phl-molecule { scale: .84; }
+  .phl-hero-bottom > span { max-width: 145px; line-height: 1.8; font-size: 8px; }
+  .phl-hero-bottom { align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) { .phl-molecule { animation: none; } .phl-home-button { transition: none; } }

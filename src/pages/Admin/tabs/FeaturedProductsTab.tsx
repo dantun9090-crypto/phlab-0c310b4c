@@ -137,7 +137,7 @@ export function FeaturedProductsTab() {
             Featured Products
           </h2>
           <p className="text-[#9cb8d9] text-sm mt-1">
-            Choose up to 6 products to show in the "Most Popular" section on the homepage.
+            Choose up to 6 products for the homepage’s Featured Compounds section.
           </p>
         </div>
         <button
@@ -153,6 +153,11 @@ export function FeaturedProductsTab() {
           {saving ? 'Saving...' : saved ? 'Saved!' : 'Save Changes'}
         </button>
       </div>
+
+      <p className="text-muted-foreground text-sm">
+        The homepage opens with Research-Grade Peptides, HPLC-Verified and links to the catalogue and /verify.
+        Featured products, promotional banners and adverts still use your existing settings.
+      </p>
 
       {error && (
         <div className="flex items-center gap-2 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm">

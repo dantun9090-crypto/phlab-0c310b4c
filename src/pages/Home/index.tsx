@@ -4,14 +4,12 @@ const NewsletterPopup = lazy(() => import('@/components/NewsletterPopup'));
 import SmartBanner from '@/components/SmartBanner';
 import { useSSRBanner } from '@/legacy/SSRDataContext';
 import { useMarketingRevalidate } from '@/hooks/useMarketingRevalidate';
-import HeroMoleculeCanvas from '@/components/HeroMoleculeCanvas';
+import ResearchHomeHero from '@/components/ResearchHomeHero';
 // Below-fold: batch COA lookup sits near the footer — never on the first
 // screen, so it is code-split out of the entry bundle.
 const CoALookup = lazy(() => import('@/components/CoALookup'));
-import { useMagneticHover } from '@/hooks/useMagneticHover';
 
 import { Link } from 'react-router-dom';
-const AnimatedBackground = lazy(() => import('@/components/AnimatedBackground').then(m => ({ default: m.AnimatedBackground })));
 import HomeSeoIndex from '@/components/HomeSeoIndex';
 // MarketingAdvertSlot is lazy — it renders in two slots (hero + mid), both
 // non-critical for LCP. Off the initial critical chunk on the home route.
@@ -136,30 +134,6 @@ const CATEGORY_MAP: Record<string, { label: string; color: string }> = {
   'pt-141': { label: 'Melanocortin', color: '#ec4899' },
 };
 
-/**
- * Primary hero CTA — magnetic hover on pointer:fine devices, no-op on
- * touch or reduced-motion. Isolated so the hook attaches to a stable
- * ref without touching the surrounding layout.
- */
-function MagneticBrowseCTA() {
-  const ref = useMagneticHover<HTMLAnchorElement>(0.22);
-  return (
-    <Link
-      ref={ref}
-      to="/products"
-      aria-label="Browse Catalogue"
-      className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-bold text-sm text-white"
-      style={{
-        background: 'linear-gradient(135deg, #0ea572 0%, #10b981 50%, #06b6d4 100%)',
-        boxShadow: '0 12px 32px -12px rgba(16,185,129,0.55)',
-      }}
-    >
-      Browse Catalogue
-      <ArrowRight className="w-4 h-4" />
-    </Link>
-  );
-}
-
 // ── Component ─────────────────────────────────────────────────────────────────
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -188,7 +162,6 @@ export default function HomePage() {
     try { return localStorage.getItem('php_promo_banner_state') === '1'; } catch { return false; }
   });
   const [siteSettings, setSiteSettings] = useState<Record<string, string>>({});
-  const [showHeroEffects, setShowHeroEffects] = useState(false);
   const [reserveHeroAdvert, setReserveHeroAdvert] = useState<boolean>(false);
   // CLS: adverts start unresolved — the hero slot reserves its final height
   // until the first live fetch settles (success or failure), so a cold
@@ -278,28 +251,6 @@ export default function HomePage() {
     }
 
     return () => { cancelled = true; };
-  }, []);
-
-  useEffect(() => {
-    let timer = 0;
-    let idle = 0;
-    const start = () => {
-      if (typeof requestIdleCallback !== 'undefined') {
-        idle = requestIdleCallback(() => setShowHeroEffects(true), { timeout: 3500 });
-      } else {
-        timer = window.setTimeout(() => setShowHeroEffects(true), 2500);
-      }
-    };
-    if (document.readyState === 'complete') {
-      timer = window.setTimeout(start, 1200);
-    } else {
-      window.addEventListener('load', start, { once: true });
-    }
-    return () => {
-      window.removeEventListener('load', start);
-      if (timer) window.clearTimeout(timer);
-      if (idle && typeof cancelIdleCallback !== 'undefined') cancelIdleCallback(idle);
-    };
   }, []);
 
   // Refetch helpers — also invoked by useMarketingRevalidate when the admin
@@ -533,8 +484,36 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen shadow-none overflow-x-hidden" style={{ background: '#030a14', color: '#e4f0ff', ['--phl-page-bg' as any]: '#030a14' }}>
+    <div className="phl-home min-h-screen shadow-none overflow-x-hidden" style={{ background: '#030a14', color: '#e4f0ff', ['--phl-page-bg' as any]: '#030a14' }}>
       <SmartBanner />
+
+
+
+
+      {/* ════════════════════════════════
+          HERO
+      ════════════════════════════════ */}
+      <ResearchHomeHero />
+
+      {/* ════════════════════════════════
+          TRUST BAR
+      ════════════════════════════════ */}
+      <section id="trust-bar" aria-labelledby="trust-bar-heading" style={{ background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+        <h2 id="trust-bar-heading" className="sr-only">Quality and delivery guarantees</h2>
+        <div className="container mx-auto px-6 py-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+            {trustBadges.map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="flex items-center gap-2.5">
+                <Icon style={{ width: 16, height: 16, color: '#10b981', flexShrink: 0 }} />
+                <div>
+                  <span style={{ color: '#c8dff5', fontSize: '0.78rem', fontWeight: 700 }}>{title}</span>
+                  <span style={{ color: '#7a98b8', fontSize: '0.72rem' }} className="ml-1.5">{desc}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
 
 
@@ -668,215 +647,6 @@ export default function HomePage() {
         )}
       </div>}
 
-
-
-
-      {/* ════════════════════════════════
-          HERO
-      ════════════════════════════════ */}
-      <section
-        id="hero"
-        className="relative overflow-hidden"
-        style={{
-          background: 'radial-gradient(ellipse 120% 80% at 60% 40%, #061428 0%, #030a14 60%)',
-          minHeight: 'min(85svh, 780px)',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          paddingTop: 'calc(var(--nav-h, 72px) + var(--rg-banner-h, 0px) + 3rem)',
-          paddingBottom: '4rem',
-        }}
-      >
-        {showHeroEffects && <Suspense fallback={null}><AnimatedBackground variant="blue" /></Suspense>}
-
-        {/* Molecule field — canvas 2D, initialises after window load,
-            pauses when hidden, disabled under prefers-reduced-motion.
-            Renders behind hero content (z-index:1); hero text uses z-10. */}
-        <HeroMoleculeCanvas density={40} />
-
-        {/* Radial glow accent — pointer-events off, composited layer after LCP */}
-        <div className="absolute pointer-events-none" style={{
-          top: '10%', right: '-5%', width: '55%', height: '70%',
-          background: 'radial-gradient(ellipse at center, rgba(16,185,129,0.07) 0%, transparent 65%)',
-          contain: 'strict',
-        }} />
-        <div className="absolute pointer-events-none" style={{
-          bottom: '0%', left: '-10%', width: '50%', height: '60%',
-          background: 'radial-gradient(ellipse at center, rgba(59,130,246,0.05) 0%, transparent 65%)',
-          contain: 'strict',
-        }} />
-
-        {/* Bottom fade */}
-        <div className="absolute inset-x-0 bottom-0 h-48 pointer-events-none"
-          style={{ background: 'linear-gradient(to bottom, transparent, #030a14)' }} />
-
-        <div className="container mx-auto px-4 sm:px-6 relative z-10 min-w-0">
-          <div className="grid lg:grid-cols-2 gap-16 items-center min-w-0">
-
-            {/* Left — Copy — no fade animation here so H1 paints immediately (LCP) */}
-            <div className="space-y-8 min-w-0">
-              {/* Eyebrow */}
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2 px-3 py-1 rounded-full" style={{
-                  background: 'rgba(16,185,129,0.1)',
-                  border: '1px solid rgba(16,185,129,0.25)',
-                }}>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span style={{ color: '#4ade80', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-                    UK Laboratory Reagent Supplier · Research Use Only
-                  </span>
-                </div>
-              </div>
-
-              {/* H1 */}
-              <div>
-                <h1 className="font-display" style={{
-                  fontSize: 'clamp(1.75rem, 7.5vw, 4.2rem)',
-                  fontWeight: 900,
-                  lineHeight: 1.04,
-                  letterSpacing: '-0.015em',
-                  color: '#f0f8ff',
-                  maxWidth: '100%',
-                  overflowWrap: 'break-word',
-                }}>
-                  <span style={{ display: 'block', textWrap: 'balance' }}>Research Peptides UK</span>
-                  <span className="phl-gradient-text" style={{ display: 'block' }}>Third-Party Tested</span>
-                  <span style={{ display: 'block', color: '#c9d8f0', fontWeight: 400, fontSize: '0.72em', overflowWrap: 'break-word' }}>UK Stock · ≥99% HPLC · CoA Per Batch</span>
-                </h1>
-              </div>
-
-              {/* Sub-copy */}
-              <p style={{ fontSize: '1.05rem', lineHeight: 1.75, color: '#9cb8d9', maxWidth: '480px' }}>
-                PH Labs supplies tested research peptides and analytical-grade laboratory reagents to qualified UK researchers — including BPC-157, TB-500, GHK-Cu and bacteriostatic water, held in UK stock. Every batch is HPLC and mass-spectrometry verified with a Certificate of Analysis. <strong style={{ color: '#f0a0a0' }}>Research Use Only — Not For Human Consumption.</strong>
-              </p>
-
-
-              {/* Trust micro-badges */}
-              <div className="flex flex-wrap gap-3">
-                {['≥99% HPLC Verified', 'CoA Every Batch', 'Free UK Shipping £50+', '1–3 Day Dispatch'].map(b => (
-                  <span key={b} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold"
-                    style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: '#8db4d8' }}>
-                    <CheckCircle2 style={{ width: 12, height: 12, color: '#10b981', flexShrink: 0 }} />
-                    {b}
-                  </span>
-                ))}
-              </div>
-
-
-              {/* CTAs */}
-              <div className="flex flex-wrap gap-4">
-                <MagneticBrowseCTA />
-                <Link to="/lab-reports"
-                  aria-label="Lab reports and CoA"
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-sm"
-                  style={{
-                    background: 'rgba(255,255,255,0.04)',
-                    border: '1px solid rgba(255,255,255,0.12)',
-                    color: '#a8c8e8',
-                    transition: 'background .2s ease, color .2s ease',
-                  }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.08)'; (e.currentTarget as HTMLElement).style.color = '#e4f0ff'; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)'; (e.currentTarget as HTMLElement).style.color = '#a8c8e8'; }}
-                >
-                  <FileCheck className="w-4 h-4" />
-                  Lab Reports
-                </Link>
-              </div>
-            </div>
-
-            {/* Right — Stats card panel */}
-            <div className="hidden lg:block animate-fade-in" style={{ animationDelay: '0.2s' }}>
-              <div className="relative">
-                {/* Main card */}
-                <div className="rounded-2xl p-8 xl:p-10 space-y-6 xl:space-y-7" style={{
-                  background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(255,255,255,0.07)',
-                }}>
-                  {/* Header */}
-                  <div className="flex items-center justify-between pb-5" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                    <div>
-                      <div className="text-xs font-bold tracking-widest uppercase mb-1" style={{ color: '#4ade80' }}>Batch QC Dashboard</div>
-                      <div className="font-semibold" style={{ color: '#c8dff5', fontSize: '0.95rem' }}>Latest analytical results</div>
-                    </div>
-                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full" style={{ background: 'rgba(16,185,129,0.12)', border: '1px solid rgba(16,185,129,0.2)' }}>
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      <span style={{ color: '#4ade80', fontSize: '0.65rem', fontWeight: 700 }}>LIVE</span>
-                    </div>
-                  </div>
-
-                  {/* Purity row */}
-                  <div className="space-y-3">
-                    {products
-                      .filter(p => p.isActive !== false && p.stock > 0)
-                      .slice(0, 5)
-                      .map(p => {
-                        const lower = p.name.toLowerCase();
-                        const catEntry = Object.entries(CATEGORY_MAP).find(([key]) => lower.includes(key));
-                        const color = catEntry?.[1].color ?? '#3b82f6';
-                        const purityRaw = p.purity ?? '99%';
-                        const purityNum = parseFloat(purityRaw.replace(/[^0-9.]/g, '')) || 99;
-                        return (
-                          <div key={p.id} className="flex items-center gap-4">
-                            <span title={p.name} style={{ color: '#8db4d8', fontSize: '0.8rem', width: '112px', flexShrink: 0 }} className="truncate">{p.name.replace(/\s+Research\s+Peptide$/i, '')}</span>
-                            <div className="flex-1 h-1.5 rounded-full" style={{ background: 'rgba(255,255,255,0.06)' }}>
-                              <div className="h-full rounded-full" style={{ width: `${Math.min(purityNum, 100)}%`, background: color, opacity: 0.85 }} />
-                            </div>
-                            <span style={{ color: '#c8dff5', fontSize: '0.8rem', fontWeight: 700, width: '44px', textAlign: 'right' }}>{purityNum}%</span>
-                          </div>
-                        );
-                      })}
-                  </div>
-
-                  {/* Footer stat row */}
-                  <div className="grid grid-cols-3 gap-4 pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-                    {[
-                      { val: `${products.filter(p => p.isActive !== false && p.stock > 0).length || '14'}+`, label: 'Compounds' },
-                      { val: '≥99%', label: 'Min Purity' },
-                      { val: '100%', label: 'CoA Rate' },
-                    ].map(({ val, label }) => (
-                      <div key={label} className="text-center">
-                        <div style={{ color: '#10b981', fontSize: '1.2rem', fontWeight: 800, lineHeight: 1 }}>{val}</div>
-                        <div style={{ color: '#5a7ea8', fontSize: '0.7rem', marginTop: '4px' }}>{label}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Floating badge */}
-                <div className="absolute -bottom-4 -left-4 px-4 py-2.5 rounded-xl" style={{
-                  background: 'rgba(3,10,20,0.95)',
-                  border: '1px solid rgba(16,185,129,0.25)',
-                }}>
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck style={{ width: 16, height: 16, color: '#10b981' }} />
-                    <span style={{ color: '#c8dff5', fontSize: '0.75rem', fontWeight: 600 }}>UK Compliant · MHRA Aware</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════
-          TRUST BAR
-      ════════════════════════════════ */}
-      <section id="trust-bar" aria-labelledby="trust-bar-heading" style={{ background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-        <h2 id="trust-bar-heading" className="sr-only">Quality and delivery guarantees</h2>
-        <div className="container mx-auto px-6 py-4">
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-            {trustBadges.map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="flex items-center gap-2.5">
-                <Icon style={{ width: 16, height: 16, color: '#10b981', flexShrink: 0 }} />
-                <div>
-                  <span style={{ color: '#c8dff5', fontSize: '0.78rem', fontWeight: 700 }}>{title}</span>
-                  <span style={{ color: '#7a98b8', fontSize: '0.72rem' }} className="ml-1.5">{desc}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
 
 
