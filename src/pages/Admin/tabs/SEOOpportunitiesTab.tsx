@@ -296,6 +296,7 @@ export default function SEOOpportunitiesTab() {
           <li>Product descriptions keep &quot;Not for Human Consumption&quot; word for word; the text filter no longer rewrites it (five products were corrected).</li>
           <li>GLOW guide rewritten for the three peptides in the product (GHK-Cu, BPC-157, TB-500); blend guides now link to the blend products.</li>
           <li>Guides, product notes and research pages reworded to laboratory language; the word &quot;health&quot; removed from customer-facing text.</li>
+          <li>robots.txt now also hides the VIP store (/vip, /vip-store) from search engines, matching the other private pages.</li>
         </ul>
       </div>
 

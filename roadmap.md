@@ -16,4 +16,5 @@
 - [x] Tests: seo:check, structured data (62), sitemap (21), compliance scan, full suite (900).
 - [x] Product text: mandatory statement restored on five products and protected in the text filter; GLOW guide aligned with the three-peptide product.
 - [x] Laboratory wording pass across guides, product notes and research pages; "health" removed from customer-facing text. 903 tests, compliance scan, SEO check pass.
-- [ ] Waiting on owner: publish; AI search crawlers are blocked in robots.txt and at the server (needs an explicit yes); bank-safe invoice labels items "Health Supplement".
+- [x] Full re-audit 23 Dec (live, preview, Semrush UK, Search Console, database, Cloudflare, deploy checks): robots.txt now hides /vip and /vip-store; 903 tests pass.
+- [ ] Waiting on owner: publish; three open security warnings (packer can mark paid, address lookup open to anyone, lockout status visible on shared network); AI search crawlers are blocked in robots.txt and at the server (needs an explicit yes); bank-safe invoice labels items "Health Supplement".
