@@ -2868,8 +2868,8 @@ export default function CheckoutPage() {
                     )}
                     <div className="flex justify-between text-gray-400">
                       <span>Shipping</span>
-                      <span className={isFreeShipping ? 'text-emerald-400' : 'text-white'}>
-                        {isFreeShipping ? 'FREE' : `£${shippingCost.toFixed(2)}`}
+                      <span className={shippingCost === 0 ? 'text-emerald-400' : 'text-white'}>
+                        {shippingCost === 0 ? 'FREE' : `£${shippingCost.toFixed(2)}`}
                       </span>
                     </div>
                     {showFreeGift && selectedGift && (
