@@ -293,6 +293,9 @@ export default function SEOOpportunitiesTab() {
           <li>Four over-long guide titles and descriptions shortened to fit Google&apos;s limits (60 / 160 characters).</li>
           <li>PT-141 product page now uses its tuned title (the entry was keyed to an old address).</li>
           <li>Link-preview image is served from phlabs.co.uk on every page.</li>
+          <li>Product descriptions keep &quot;Not for Human Consumption&quot; word for word; the text filter no longer rewrites it (five products were corrected).</li>
+          <li>GLOW guide rewritten for the three peptides in the product (GHK-Cu, BPC-157, TB-500); blend guides now link to the blend products.</li>
+          <li>Guides, product notes and research pages reworded to laboratory language; the word &quot;health&quot; removed from customer-facing text.</li>
         </ul>
       </div>
 

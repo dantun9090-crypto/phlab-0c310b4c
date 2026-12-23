@@ -91,7 +91,7 @@ export function validateReview(input: ReviewSubmission): ReviewValidation {
     const first = compliance.violations[0];
     return {
       ok: false,
-      message: `Reviews cannot contain medical or health claims${first ? ` — please remove "${first.match}"` : ''}.`,
+      message: `Reviews cannot contain medical claims${first ? ` — please remove "${first.match}"` : ''}.`,
     };
   }
   return { ok: true, message: '' };

@@ -50,8 +50,22 @@ export interface ComplianceResult {
   violations: { match: string; reason: string }[];
 }
 
+/**
+ * Negated regulatory statements ("Not for Human Consumption", "not a
+ * medicinal product, not a dietary supplement") are mandatory compliance
+ * copy, not claims. They are excluded from the scan and left untouched by
+ * the laboratory sanitiser.
+ */
+export const NEGATED_STATEMENT_RE =
+  /\bnot\s+(?:for|a|an|intended\s+for|approved\s+for|suitable\s+for)\b[^.;,\n]*/gi;
+
+/** Removes negated regulatory statements so only positive wording is scanned. */
+export function stripNegatedStatements(text: string): string {
+  return text.replace(NEGATED_STATEMENT_RE, ' ');
+}
+
 export function validateContent(text: string | null | undefined): ComplianceResult {
-  const value = (text ?? '').toString();
+  const value = stripNegatedStatements((text ?? '').toString());
   if (!value.trim()) return { valid: true, violations: [] };
   const violations: { match: string; reason: string }[] = [];
   for (const { pattern, reason } of FORBIDDEN_CLAIMS) {

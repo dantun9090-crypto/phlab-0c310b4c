@@ -166,7 +166,7 @@ function BpcTbSynergyPage() {
             How UK laboratories study BPC-157 and TB-500 together in combined
             tissue-repair panels. BPC-157 drives angiogenesis via the VEGFR2 / NO
             axis; TB-500 drives cell migration via G-actin sequestration. Together
-            they cover the two dominant preclinical readouts in wound-healing research.
+            they cover the two dominant preclinical readouts in wound-closure research.
           </p>
           <p className="mt-3 text-sm font-semibold uppercase tracking-wide text-amber-400">
             For Research Use Only. Not for Human Consumption.

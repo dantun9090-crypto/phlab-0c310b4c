@@ -174,7 +174,7 @@ function RetatrutideComprehensiveGuidePage() {
             <div><dt className="text-xs uppercase text-slate-500">Non-canonical residues</dt><dd>Aib @ pos 2, α-methyl-Lys @ pos 13</dd></div>
           </dl>
           <p className="mt-4 text-slate-300">
-            Retatrutide was disclosed by Coskun et al. in <em>Nature Metabolism</em> (2022) as the first structurally balanced synthetic triagonist of the GLP-1, GIP, and glucagon receptors. Every design choice — the Aib at position 2, the α-methyl-Lys at position 13, and the γGlu-C20 fatty-diacid pendant — is aimed at DPP-4 resistance, albumin binding, and preservation of glucagon-receptor efficacy that native GLP-1-family peptides lose during optimisation.
+            Retatrutide was disclosed by Coskun et al. in <em>Nature Metabolism</em> (2022) as the first structurally balanced synthetic triagonist of the GLP-1, GIP, and glucagon receptors. Every design choice — the Aib at position 2, the α-methyl-Lys at position 13, and the γGlu-C20 fatty-diacid pendant — is aimed at DPP-4 resistance, albumin binding, and preservation of glucagon-receptor agonist activity that native GLP-1-family peptides lose during optimisation.
           </p>
         </section>
 
@@ -185,8 +185,8 @@ function RetatrutideComprehensiveGuidePage() {
           </p>
           <ul className="mt-3 list-disc space-y-2 pl-6 text-slate-300">
             <li><strong className="text-slate-100">GLP-1R</strong> — expressed on pancreatic β-cells, enteroendocrine L-cells, and CNS nuclei. cAMP/PKA/EPAC2 signalling is the canonical incretin arm studied in in-vitro insulin-secretion models (INS-1 832/3, MIN6).</li>
-            <li><strong className="text-slate-100">GIPR</strong> — expressed on β-cells, adipocytes, and osteoclasts. In-vitro cAMP accumulation in transfected CHO-K1 lines is the primary readout; adipocyte lipolysis and β-cell insulin secretion are the mechanistic endpoints of interest.</li>
-            <li><strong className="text-slate-100">GCGR</strong> — expressed on hepatocytes. cAMP-driven glycogenolysis, gluconeogenesis, and — critically for the retatrutide research programme — hepatic lipid oxidation and lipolysis in cultured hepatocytes.</li>
+            <li><strong className="text-slate-100">GIPR</strong> — expressed on β-cells, adipose cells, and osteoclasts. In-vitro cAMP accumulation in transfected CHO-K1 lines is the primary readout; adipose-cell lipid mobilisation and β-cell insulin secretion are the mechanistic endpoints of interest.</li>
+            <li><strong className="text-slate-100">GCGR</strong> — expressed on hepatocytes. cAMP-driven glycogenolysis, gluconeogenesis, and — critically for the retatrutide research programme — hepatic lipid oxidation and lipid mobilisation in cultured hepatocytes.</li>
           </ul>
           <p className="mt-3 text-slate-300">
             Because the three receptors are engaged by the same molecule with similar EC50, retatrutide behaves as a "balanced" triagonist rather than a biased one — meaning in mechanistic in-vitro panels the observed phenotype is the summed cAMP response across whichever receptors are expressed in the model system. Antagonist-deconvolution experiments (see §3) are the standard technique for isolating individual receptor contributions.
@@ -263,7 +263,7 @@ function RetatrutideComprehensiveGuidePage() {
                 <tr><td className="p-3">DPP-4 protection</td><td className="p-3">Aib @ pos 2, α-methyl-Lys @ pos 13</td><td className="p-3">Aib @ pos 2</td></tr>
                 <tr><td className="p-3">Reported potency (cAMP, nM)</td><td className="p-3">≈ 0.05–0.30 at all three receptors</td><td className="p-3">≈ 0.03 GIPR, ≈ 0.6 GLP-1R, no GCGR activity</td></tr>
                 <tr><td className="p-3">Plasma half-life (rodent PK)</td><td className="p-3">≈ 6 days</td><td className="p-3">≈ 5 days</td></tr>
-                <tr><td className="p-3">Distinguishing in-vitro assay</td><td className="p-3">GCGR cAMP + hepatocyte lipolysis</td><td className="p-3">GIP-biased β-arrestin recruitment</td></tr>
+                <tr><td className="p-3">Distinguishing in-vitro assay</td><td className="p-3">GCGR cAMP + hepatocyte lipid mobilisation</td><td className="p-3">GIP-biased β-arrestin recruitment</td></tr>
               </tbody>
             </table>
           </div>

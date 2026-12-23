@@ -52,7 +52,7 @@ const ARTICLE_MAP: Record<string, { slug: string; title: string; excerpt: string
   tirzepatide: {
     slug: 'tirzepatide-dual-agonist-research',
     title: 'Tirzepatide: Dual GIP/GLP-1 Receptor Agonism',
-    excerpt: 'FDA-approved dual incretin agonist achieving −20.9% body weight reduction at 72 weeks in SURMOUNT-1. Detailed receptor pharmacology, Phase 3 trial data, and hepatic research relevance.',
+    excerpt: 'Dual incretin agonist achieving −20.9% body weight reduction at 72 weeks in SURMOUNT-1. Detailed receptor pharmacology, Phase 3 trial data, and hepatic research relevance.',
   },
   semaglutide: {
     slug: 'retatrutide-vs-tirzepatide-vs-semaglutide',
@@ -66,7 +66,7 @@ const ARTICLE_MAP: Record<string, { slug: string; title: string; excerpt: string
   },
   kpv: {
     slug: 'kpv-tripeptide-anti-inflammatory-research',
-    title: 'KPV Tripeptide: Alpha-MSH-Derived Anti-Inflammatory Research',
+    title: 'KPV Tripeptide: Alpha-MSH-Derived Cytokine-Modulating Research',
     excerpt: 'C-terminal α-MSH fragment that suppresses NF-κB via MC1R/MC3R agonism. Colitis model data, epithelial barrier protection, and CNS microglial studies reviewed.',
   },
   'mots-c': {
@@ -92,12 +92,12 @@ const ARTICLE_MAP: Record<string, { slug: string; title: string; excerpt: string
   'pt-141': {
     slug: 'pt-141-bremelanotide-melanocortin-research',
     title: 'PT-141 (Bremelanotide): MC4R Pharmacology and CNS Arousal Research',
-    excerpt: 'FDA-approved cyclic melanocortin agonist (MC3R/MC4R). Hypothalamic PVN/LHA circuit mechanisms, Phase 3 RECONNECT trial data, and receptor pharmacology assays.',
+    excerpt: 'Cyclic melanocortin agonist (MC3R/MC4R). Hypothalamic PVN/LHA circuit mechanisms, Phase 3 RECONNECT trial data, and receptor pharmacology assays.',
   },
   bremelanotide: {
     slug: 'pt-141-bremelanotide-melanocortin-research',
     title: 'PT-141 (Bremelanotide): MC4R Pharmacology and CNS Arousal Research',
-    excerpt: 'FDA-approved cyclic melanocortin agonist (MC3R/MC4R). Hypothalamic PVN/LHA circuit mechanisms, Phase 3 RECONNECT trial data, and receptor pharmacology assays.',
+    excerpt: 'Cyclic melanocortin agonist (MC3R/MC4R). Hypothalamic PVN/LHA circuit mechanisms, Phase 3 RECONNECT trial data, and receptor pharmacology assays.',
   },
   selank: {
     slug: 'selank-anxiolytic-nootropic-peptide',
@@ -107,12 +107,12 @@ const ARTICLE_MAP: Record<string, { slug: string; title: string; excerpt: string
   'tb-500': {
     slug: 'tb-500-thymosin-beta-4-research',
     title: 'Thymosin Beta-4 (TB-500): Actin Sequestration and Tissue Repair',
-    excerpt: 'G-actin sequestering peptide promoting cell migration, angiogenesis, and inflammation resolution. Wound healing and cardiac protection research.',
+    excerpt: 'G-actin sequestering peptide promoting cell migration, angiogenesis, and inflammation resolution. Scratch-closure and cardiac-model research.',
   },
   thymosin: {
     slug: 'tb-500-thymosin-beta-4-research',
     title: 'Thymosin Beta-4 (TB-500): Actin Sequestration and Tissue Repair',
-    excerpt: 'G-actin sequestering peptide promoting cell migration, angiogenesis, and inflammation resolution. Wound healing and cardiac protection research.',
+    excerpt: 'G-actin sequestering peptide promoting cell migration, angiogenesis, and inflammation resolution. Scratch-closure and cardiac-model research.',
   },
   follistatin: {
     slug: 'follistatin-344-myostatin-inhibition-research',
@@ -122,12 +122,12 @@ const ARTICLE_MAP: Record<string, { slug: string; title: string; excerpt: string
   'ghk-cu': {
     slug: 'ghk-cu-copper-peptide-research',
     title: 'GHK-Cu: Copper Peptide Biology and Skin Research',
-    excerpt: 'Tripeptide-copper complex that upregulates collagen synthesis, SOD activity, and angiogenesis. Skin remodelling, wound healing, and anti-ageing biology reviewed.',
+    excerpt: 'Tripeptide-copper complex that upregulates collagen synthesis, SOD activity, and angiogenesis. Matrix remodelling, scratch-closure and cellular-senescence assays reviewed.',
   },
   'copper peptide': {
     slug: 'ghk-cu-copper-peptide-research',
     title: 'GHK-Cu: Copper Peptide Biology and Skin Research',
-    excerpt: 'Tripeptide-copper complex that upregulates collagen synthesis, SOD activity, and angiogenesis. Skin remodelling, wound healing, and anti-ageing biology reviewed.',
+    excerpt: 'Tripeptide-copper complex that upregulates collagen synthesis, SOD activity, and angiogenesis. Matrix remodelling, scratch-closure and cellular-senescence assays reviewed.',
   },
   melanotan: {
     slug: 'melanotan-2-melanocortin-research',
@@ -157,7 +157,7 @@ const ARTICLE_MAP: Record<string, { slug: string; title: string; excerpt: string
   ipamorelin: {
     slug: 'ipamorelin-ghrp-6-ghs-r1a',
     title: 'Ipamorelin: Selective GHS-R1a Agonism and Growth Hormone Research',
-    excerpt: 'Selective ghrelin receptor agonist with minimal cortisol and prolactin side effects. Pulsatile GH secretion data and lean mass research.',
+    excerpt: 'Selective ghrelin receptor agonist with minimal cortisol and prolactin off-target effects. Pulsatile GH secretion data and lean mass research.',
   },
   ghrp: {
     slug: 'ipamorelin-ghrp-6-ghs-r1a',
@@ -166,13 +166,13 @@ const ARTICLE_MAP: Record<string, { slug: string; title: string; excerpt: string
   },
   'glow blend': {
     slug: 'glow-blend-skin-peptide-research',
-    title: 'GLOW Blend: Multi-Peptide Complex for Skin Biology Research',
-    excerpt: 'Five-component skin research formulation combining GHK-Cu, Epithalon, BPC-157, Thymosin Beta-4, and Melanotan II. Targets collagen remodelling, telomerase activation, angiogenesis, keratinocyte migration, and melanogenesis in parallel.',
+    title: 'GLOW Blend: GHK-Cu, BPC-157 and TB-500 Reference Blend Guide',
+    excerpt: 'Three-peptide reference blend of GHK-Cu, BPC-157 and TB-500: constituent identity, published in-vitro findings, RP-HPLC and mass-spectrometry verification, and storage.',
   },
   'klow blend': {
     slug: 'klow-blend-cognitive-research',
-    title: 'KLOW Blend: Neuropeptide Complex for Cognitive and Neuroprotection Research',
-    excerpt: 'Five-component cognitive research formulation combining Selank, Semax, Dihexa, NAD+, and Epithalon. Targets BDNF signalling, synaptic spine density, HPA-axis regulation, mitochondrial energetics, and neuronal longevity.',
+    title: 'KLOW Blend: BPC-157, TB-500, GHK-Cu and KPV Reference Blend Guide',
+    excerpt: 'Four-peptide reference blend of BPC-157, TB-500, GHK-Cu and KPV: constituent mechanisms studied in cell-culture and preclinical models, and the rationale for combined-peptide assay designs.',
   },
 };
 

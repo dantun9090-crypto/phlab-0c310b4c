@@ -21,6 +21,8 @@
  *  - Output always passes `validateContent()` from peptide-compliance.
  */
 
+import { NEGATED_STATEMENT_RE } from './peptide-compliance';
+
 interface Rule { pattern: RegExp; replacement: string; }
 
 const RULES: Rule[] = [
@@ -35,7 +37,12 @@ const RULES: Rule[] = [
   { pattern: /\bfor (human|personal|self|home) use\b/gi, replacement: 'for in-vitro research use only' },
   { pattern: /\bsafe (for|to)\b/gi, replacement: 'characterised in vitro for' },
 
-  // Health / cosmetic claims
+  // Wellness wording — not laboratory language
+  { pattern: /\b(gut|skin|metabolic|cellular|joint|hair|brain|bone) health\b/gi, replacement: '$1 biology' },
+  { pattern: /\b(health benefits?|wellness|wellbeing|well-being)\b/gi, replacement: 'in-vitro endpoints' },
+  { pattern: /\bhealthy\b/gi, replacement: 'control' },
+
+  // Cosmetic claims
   { pattern: /\bweight loss( efficacy)?\b/gi, replacement: 'metabolic endpoint evaluation' },
   { pattern: /\banti[- ]?aging\b/gi, replacement: 'cellular senescence endpoint' },
   { pattern: /\bmuscle growth\b/gi, replacement: 'myogenic endpoint evaluation' },
@@ -71,10 +78,18 @@ const RULES: Rule[] = [
  */
 export function sanitizeLab(text: string | null | undefined): string {
   if (!text) return (text ?? '') as string;
-  let out = String(text);
+  // Mandatory negated statements ("Not for Human Consumption", "not a
+  // dietary supplement") must survive word-for-word: park them, rewrite the
+  // rest, then put them back.
+  const kept: string[] = [];
+  let out = String(text).replace(NEGATED_STATEMENT_RE, (m) => {
+    kept.push(m);
+    return `\u0000${kept.length - 1}\u0000`;
+  });
   for (const { pattern, replacement } of RULES) {
     out = out.replace(pattern, replacement);
   }
+  out = out.replace(/\u0000(\d+)\u0000/g, (_m, i) => kept[Number(i)] ?? '');
   // Collapse double spaces produced by replacements
   out = out.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,;:])/g, '$1');
   return out;

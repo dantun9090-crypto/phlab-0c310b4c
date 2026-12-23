@@ -301,7 +301,7 @@ exports[`Article JSON-LD snapshots > /resources/complete-uk-peptide-guide-2025 1
     },
     "datePublished": "2026-05-03",
     "description": "The complete UK guide to research peptides in 2026: sourcing, HPLC purity verification, storage, compliance and the most-studied compounds. CoA per batch.",
-    "headline": "Complete UK Research Peptide Guide 2025: BPC-157, TB-500, Semaglutide & GLP-1 Agonists for Laboratory Use",
+    "headline": "Complete UK Research Peptide Guide 2026: BPC-157, TB-500, Semaglutide & GLP-1 Agonists for Laboratory Use",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
     ],
@@ -342,7 +342,7 @@ exports[`Article JSON-LD snapshots > /resources/complete-uk-peptide-guide-2025 1
       {
         "@type": "ListItem",
         "item": "https://phlabs.co.uk/resources/complete-uk-peptide-guide-2025",
-        "name": "Complete UK Research Peptide Guide 2025: BPC-157, TB-500, Semaglutide & GLP-1 Agonists for Laboratory Use",
+        "name": "Complete UK Research Peptide Guide 2026: BPC-157, TB-500, Semaglutide & GLP-1 Agonists for Laboratory Use",
         "position": 3,
       },
     ],
@@ -549,7 +549,7 @@ exports[`Article JSON-LD snapshots > /resources/ghk-cu-copper-peptide-research 1
     },
     "datePublished": "2026-03-28",
     "description": "GHK-Cu copper tripeptide explained: structure, copper binding, gene-expression and collagen findings from published laboratory studies. Research use only.",
-    "headline": "GHK-Cu: The Copper Tripeptide at the Intersection of Wound Healing, Gene Regulation, and Anti-Ageing Biology",
+    "headline": "GHK-Cu: The Copper Tripeptide at the Intersection of Wound-Closure, Gene Regulation, and Cellular-Senescence…",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
     ],
@@ -590,7 +590,7 @@ exports[`Article JSON-LD snapshots > /resources/ghk-cu-copper-peptide-research 1
       {
         "@type": "ListItem",
         "item": "https://phlabs.co.uk/resources/ghk-cu-copper-peptide-research",
-        "name": "GHK-Cu: The Copper Tripeptide at the Intersection of Wound Healing, Gene Regulation, and Anti-Ageing Biology",
+        "name": "GHK-Cu: The Copper Tripeptide at the Intersection of Wound-Closure, Gene Regulation, and Cellular-Senescence Biology",
         "position": 3,
       },
     ],
@@ -713,7 +713,7 @@ exports[`Article JSON-LD snapshots > /resources/glow-blend-skin-peptide-research
     },
     "datePublished": "2026-04-05",
     "description": "GLOW peptide blend research guide: the constituent peptides, their molecular targets and published laboratory findings. For research use only.",
-    "headline": "GLOW Blend: A Multi-Peptide Complex for Skin Biology and Photoprotection Research",
+    "headline": "GLOW Blend: GHK-Cu, BPC-157 and TB-500 — Three-Peptide Reference Blend Research Guide",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
     ],
@@ -732,7 +732,7 @@ exports[`Article JSON-LD snapshots > /resources/glow-blend-skin-peptide-research
       "name": "PH Labs UK",
       "url": "https://phlabs.co.uk",
     },
-    "timeRequired": "PT16M",
+    "timeRequired": "PT8M",
     "url": "https://phlabs.co.uk/resources/glow-blend-skin-peptide-research",
   },
   {
@@ -754,7 +754,7 @@ exports[`Article JSON-LD snapshots > /resources/glow-blend-skin-peptide-research
       {
         "@type": "ListItem",
         "item": "https://phlabs.co.uk/resources/glow-blend-skin-peptide-research",
-        "name": "GLOW Blend: A Multi-Peptide Complex for Skin Biology and Photoprotection Research",
+        "name": "GLOW Blend: GHK-Cu, BPC-157 and TB-500 — Three-Peptide Reference Blend Research Guide",
         "position": 3,
       },
     ],
@@ -1165,7 +1165,7 @@ exports[`Article JSON-LD snapshots > /resources/kpv-tripeptide-anti-inflammatory
     },
     "datePublished": "2026-03-28",
     "description": "KPV (Lys-Pro-Val), the C-terminal α-MSH tripeptide: melanocortin signalling, NF-κB pathway data and preclinical models. Laboratory research use only.",
-    "headline": "KPV Tripeptide: Alpha-MSH-Derived Anti-Inflammatory Signalling in Preclinical Research",
+    "headline": "KPV Tripeptide: Alpha-MSH-Derived Cytokine-Modulating Signalling in Preclinical Research",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
     ],
@@ -1206,7 +1206,7 @@ exports[`Article JSON-LD snapshots > /resources/kpv-tripeptide-anti-inflammatory
       {
         "@type": "ListItem",
         "item": "https://phlabs.co.uk/resources/kpv-tripeptide-anti-inflammatory-research",
-        "name": "KPV Tripeptide: Alpha-MSH-Derived Anti-Inflammatory Signalling in Preclinical Research",
+        "name": "KPV Tripeptide: Alpha-MSH-Derived Cytokine-Modulating Signalling in Preclinical Research",
         "position": 3,
       },
     ],
@@ -2156,7 +2156,7 @@ exports[`Article JSON-LD snapshots > /resources/tb-500-thymosin-beta-4 1`] = `
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-02-08",
-    "description": "TB-500 / Thymosin Beta-4 UK research guide: actin sequestration, cardiac repair and wound-healing data, plus FAQ. For research use only.",
+    "description": "TB-500 / Thymosin Beta-4 UK research guide: actin sequestration, cardiac repair and wound-closure data, plus FAQ. For research use only.",
     "headline": "TB-500 and Thymosin Beta-4: Actin Sequestration and Tissue Regeneration Research",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",

@@ -83,7 +83,7 @@ export default function ReviewForm({ productId = null, productName = null, class
       <h3 className="text-sm font-semibold text-white">Write a review</h3>
       <p className="mt-1 text-[11px] text-slate-500">
         Please describe your experience with our service and product quality only. Reviews containing
-        medical or health claims cannot be published.
+        medical claims cannot be published.
       </p>
 
       <div className="mt-4 flex items-center gap-1.5" role="radiogroup" aria-label="Rating">

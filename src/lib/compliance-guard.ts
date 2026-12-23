@@ -37,6 +37,6 @@ export function checkComplianceAndLog(
 
   return {
     ok: false,
-    message: `Blocked: forbidden medical/health claim in ${field} — ${summary}`,
+    message: `Blocked: forbidden medical claim in ${field} — ${summary}`,
   };
 }

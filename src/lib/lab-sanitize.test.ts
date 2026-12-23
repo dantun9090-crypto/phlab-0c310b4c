@@ -24,6 +24,23 @@ describe('sanitizeLab', () => {
     });
   }
 
+  it('keeps the mandatory statement word for word', () => {
+    const text =
+      'For Research Use Only. Not for Human Consumption.\n\nNot a medicinal product, not a dietary supplement, not a cosmetic. Not for diagnostic or therapeutic purposes.';
+    expect(sanitizeLab(text)).toBe(text);
+    expect(validateContent(text).valid).toBe(true);
+  });
+
+  it('still rewrites a positive claim next to the mandatory statement', () => {
+    const out = sanitizeLab('Not for Human Consumption. This supplement treats gut health.');
+    expect(out).toContain('Not for Human Consumption.');
+    expect(out).not.toMatch(/supplement|treats|health/i);
+  });
+
+  it('still flags positive human-use wording', () => {
+    expect(validateContent('Suitable for human consumption.').valid).toBe(false);
+  });
+
   it('returns empty for null/empty', () => {
     expect(sanitizeLab(null)).toBe('');
     expect(sanitizeLab(undefined)).toBe('');

@@ -94,7 +94,7 @@ const GLP_COMPOUNDS: CompoundRow[] = [
     name: 'Tirzepatide',
     type: 'Dual Agonist',
     targets: 'GLP-1R + GIPR',
-    mechanism: 'Insulin secretion ↑ · Appetite ↓ · Adipose lipolysis ↑',
+    mechanism: 'Insulin secretion ↑ · Appetite ↓ · Adipose lipid mobilisation ↑',
     halfLife: '~5 days',
     route: 'SC weekly',
     primaryEffect: 'Weight reduction (up to −20.9% at 72 wks)',
@@ -124,7 +124,7 @@ const PEPTIDE_COMPOUNDS = [
     category: 'Tissue Repair',
     mechanism: 'Angiogenesis ↑ (VEGFR-2) · Growth hormone receptor upregulation · Nitric oxide modulation',
     models: 'Rodent tendon, ligament, muscle, gut mucosa models',
-    keyFinding: 'Accelerated tendon-to-bone healing in transection models; gastroprotective in acetic acid ulcer models',
+    keyFinding: 'Tendon-to-bone repair readouts in transection models; gastroprotective in acetic acid ulcer models',
     slug: 'bpc-157-tissue-repair',
     productSlug: 'bpc-157',
     icon: Shield,
@@ -135,7 +135,7 @@ const PEPTIDE_COMPOUNDS = [
     category: 'Anti-Inflammatory',
     mechanism: 'MC1R/MC3R agonism → cAMP ↑ → NF-κB p65 translocation ↓ → TNF-α, IL-1β, IL-6 ↓',
     models: 'DSS and TNBS colitis rodent models, LPS-stimulated macrophage cultures',
-    keyFinding: 'Reduced colonic MPO activity and mucosal cytokine levels in DSS colitis; nano-encapsulated form showed superior efficacy',
+    keyFinding: 'Reduced colonic MPO activity and mucosal cytokine levels in DSS colitis; nano-encapsulated form showed a larger effect',
     slug: 'kpv-tripeptide-anti-inflammatory-research',
     productSlug: 'kpv',
     icon: Shield,
@@ -168,7 +168,7 @@ const PEPTIDE_COMPOUNDS = [
     category: 'Melanocortin CNS',
     mechanism: 'MC3R/MC4R agonism in hypothalamic PVN/LHA circuits → central arousal pathway activation',
     models: 'Rodent proceptive behaviour models; NHP studies; Phase 3 RECONNECT trials',
-    keyFinding: 'FDA-approved (HSDD); MC4R-dependent central mechanism confirmed by receptor knockout studies',
+    keyFinding: 'MC4R-dependent central mechanism confirmed by receptor knockout studies',
     slug: 'pt-141-bremelanotide-melanocortin-research',
     productSlug: 'pt-141',
     icon: Brain,
@@ -198,7 +198,7 @@ const NAD_COMPOUNDS = [
     role: 'Salvage precursor',
     source: 'Dietary / exogenous supplement',
     pathway: 'Converted to NMN via NRK1/2, then to NAD+',
-    ageDecline: 'Multiple clinical trials show raised blood NAD+ in humans',
+    ageDecline: 'Multiple human trials show raised blood NAD+ in humans',
     slug: 'nad-nicotinamide-adenine-dinucleotide-research',
   },
 ];
@@ -338,10 +338,10 @@ export default function Research() {
       }
       el.setAttribute('content', content);
     };
-    const metaDesc = 'Peptide research database: GLP-1 agonists, tissue repair, nootropics. Mechanisms, receptor targets, clinical data. Laboratory use only.';
+    const metaDesc = 'Peptide research database: GLP-1 agonists, tissue repair, nootropics. Mechanisms, receptor targets, published data. Laboratory use only.';
     setMeta('description', metaDesc);
     setMeta('keywords', 'peptide research database, GLP-1 research peptides, BPC-157 mechanism, Retatrutide receptor, lab tested research peptides UK');
-    setMeta('og:title', 'Peptide Research Database | Mechanisms & Clinical Data | PH Labs', true);
+    setMeta('og:title', 'Peptide Research Database | Mechanisms & Published Data | PH Labs', true);
     setMeta('og:description', metaDesc, true);
     setMeta('og:url', 'https://phlabs.co.uk/research', true);
     const canonical = document.querySelector('link[rel="canonical"]');
@@ -557,7 +557,7 @@ export default function Research() {
               <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-white/[0.06]">
-                    {['Compound', 'GLP-1R', 'GIPR', 'GCGR', 'Half-life', 'Route', 'Max Weight Loss'].map(h => (
+                    {['Compound', 'GLP-1R', 'GIPR', 'GCGR', 'Half-life', 'Route', 'Max Body-Weight Change'].map(h => (
                       <th key={h} className="px-4 py-3 text-left text-white/70 font-semibold uppercase tracking-wider whitespace-nowrap">{h}</th>
                     ))}
                   </tr>
@@ -679,7 +679,7 @@ export default function Research() {
           {/* Sirtuin overview cards */}
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
             {[
-              { sirt: 'SIRT1', location: 'Nucleus/Cytoplasm', substrates: 'PGC-1α, FOXO1, NF-κB, p53', effect: 'Mitochondrial biogenesis, stress resistance, anti-inflammatory' },
+              { sirt: 'SIRT1', location: 'Nucleus/Cytoplasm', substrates: 'PGC-1α, FOXO1, NF-κB, p53', effect: 'Mitochondrial biogenesis, stress resistance, cytokine-modulating' },
               { sirt: 'SIRT3', location: 'Mitochondria', substrates: 'SDH, IDH2, MnSOD, ATP synthase', effect: 'TCA cycle activation, ROS reduction, OXPHOS efficiency' },
               { sirt: 'SIRT6', location: 'Nucleus', substrates: 'H3K9Ac, H3K56Ac, PARP1', effect: 'Genomic stability, telomere maintenance, DNA repair' },
             ].map((s, idx) => (

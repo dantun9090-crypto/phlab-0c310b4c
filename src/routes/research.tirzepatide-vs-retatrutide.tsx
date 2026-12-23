@@ -241,7 +241,7 @@ function TirzepatideVsRetatrutidePage() {
           <p className="mt-3 text-slate-300">
             The retained GCGR activity is what distinguishes retatrutide from tirzepatide in mechanistic
             in-vitro experiments. In primary hepatocyte cultures and HepG2 cell lines, the glucagon-receptor
-            component drives distinct lipid-metabolism endpoints that are absent in tirzepatide-treated controls.
+            component drives distinct lipid-metabolism endpoints that are absent in tirzepatide-exposed controls.
             This makes retatrutide the reference compound of choice for triple-receptor incretin panels and for
             research into hepatic lipid handling via GCGR signalling.
           </p>

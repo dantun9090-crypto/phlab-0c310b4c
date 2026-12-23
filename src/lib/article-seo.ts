@@ -20,7 +20,7 @@ export const ARTICLE_SEO: Record<string, ArticleSeo> = {
   "tb-500-thymosin-beta-4": {
     title: "TB-500 (Thymosin Beta-4) UK Research Guide | PH Labs",
     description:
-      "TB-500 / Thymosin Beta-4 UK research guide: actin sequestration, cardiac repair and wound-healing data, plus FAQ. For research use only.",
+      "TB-500 / Thymosin Beta-4 UK research guide: actin sequestration, cardiac repair and wound-closure data, plus FAQ. For research use only.",
   },
   "peptide-reconstitution-guide": {
     title: "Peptide Reconstitution Guide UK | PH Labs",

@@ -14,4 +14,6 @@
 
 - [x] Own search titles/descriptions for 25 guides, category pages, storage guide and hubs; PT-141 title fixed; link-preview image on own domain.
 - [x] Tests: seo:check, structured data (62), sitemap (21), compliance scan, full suite (900).
-- [ ] Waiting on owner: publish; product text for MOTS-c and Melanotan-II ("Not for in-vitro use"); GLOW guide lists five peptides, product lists three; AI search crawlers blocked in robots.txt.
+- [x] Product text: mandatory statement restored on five products and protected in the text filter; GLOW guide aligned with the three-peptide product.
+- [x] Laboratory wording pass across guides, product notes and research pages; "health" removed from customer-facing text. 903 tests, compliance scan, SEO check pass.
+- [ ] Waiting on owner: publish; AI search crawlers are blocked in robots.txt and at the server (needs an explicit yes); bank-safe invoice labels items "Health Supplement".

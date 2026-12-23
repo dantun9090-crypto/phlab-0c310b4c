@@ -19,7 +19,7 @@ const DESCRIPTION =
 const FAQS: Array<{ q: string; a: string }> = [
   {
     q: "What is the core mechanistic difference between BPC-157 and TB-500?",
-    a: "BPC-157 (Body Protection Compound, gastric pentadecapeptide) drives in-vitro angiogenesis through VEGFR2 → Akt → eNOS signalling and nitric-oxide release. TB-500 (a synthetic Thymosin Beta-4 fragment containing the LKKTETQ actin-binding motif) drives cell migration primarily through G-actin sequestration and cytoskeletal remodelling. The two act on orthogonal arms of the wound-healing cascade in preclinical models.",
+    a: "BPC-157 (Body Protection Compound, gastric pentadecapeptide) drives in-vitro angiogenesis through VEGFR2 → Akt → eNOS signalling and nitric-oxide release. TB-500 (a synthetic Thymosin Beta-4 fragment containing the LKKTETQ actin-binding motif) drives cell migration primarily through G-actin sequestration and cytoskeletal remodelling. The two act on orthogonal arms of the wound-closure cascade in preclinical models.",
   },
   {
     q: "Which compound is the better reference for angiogenesis assays?",
@@ -239,7 +239,7 @@ function Bpc157VsTb500Page() {
             actin-polymerisation-dependent effects.
           </p>
           <p className="mt-3 text-slate-300">
-            Downstream, TB-500 also produces angiogenic and anti-inflammatory
+            Downstream, TB-500 also produces angiogenic and cytokine-modulating
             outputs in preclinical models, but these are typically interpreted as
             secondary consequences of cytoskeletal reorganisation rather than
             direct VEGFR2 receptor engagement.

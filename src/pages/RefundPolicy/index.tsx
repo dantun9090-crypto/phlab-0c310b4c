@@ -41,7 +41,7 @@ export default function RefundPolicy() {
       itemDefectReturnFees: 'https://schema.org/FreeReturn',
       itemDefectReturnLabelSource: 'https://schema.org/ReturnLabelInBox',
       refundProcessingTime: 'P3D',
-      description: 'Returns accepted within 14 days for sealed, unopened items in new condition. Under UK Consumer Contracts Regulations 2013 Regulation 28(3), sterile research peptides supplied in tamper-evident sealed vials are exempt from the 14-day right to cancel once the seal is broken (health-protection and hygiene exemption). Defective, damaged, or mis-shipped items remain fully returnable at PH Labs\u2019 cost. Return postage is free of charge for all authorised returns (prepaid label to download and print). Exchanges accepted. Refunds processed within 3 business days of receipt.',
+      description: 'Returns accepted within 14 days for sealed, unopened items in new condition. Under UK Consumer Contracts Regulations 2013 Regulation 28(3), sterile research peptides supplied in tamper-evident sealed vials are exempt from the 14-day right to cancel once the seal is broken (hygiene exemption). Defective, damaged, or mis-shipped items remain fully returnable at PH Labs\u2019 cost. Return postage is free of charge for all authorised returns (prepaid label to download and print). Exchanges accepted. Refunds processed within 3 business days of receipt.',
     };
     const el = document.createElement('script');
     el.type = 'application/ld+json';
@@ -145,7 +145,7 @@ export default function RefundPolicy() {
                 </ul>
                 <div className="rounded-lg p-3 text-xs" style={{ background: 'rgba(245,158,11,0.05)', border: '1px solid rgba(245,158,11,0.2)' }}>
                   <p className="text-amber-300/90 leading-relaxed">
-                    <strong>Statutory exceptions (CCR 2013 Reg. 28):</strong> the right to cancel does not apply to sealed research compounds that have been unsealed after delivery and are not suitable for return for health-protection or hygiene reasons, or to goods which by their nature become inseparably mixed with other items after delivery.
+                    <strong>Statutory exceptions (CCR 2013 Reg. 28):</strong> the right to cancel does not apply to sealed research compounds that have been unsealed after delivery and are not suitable for return for hygiene reasons, or to goods which by their nature become inseparably mixed with other items after delivery.
                   </p>
                 </div>
               </div>
@@ -161,7 +161,7 @@ export default function RefundPolicy() {
               <div className="flex-1 min-w-0">
                 <h2 className="text-[#f0f6ff] font-bold text-lg mb-3">Sealed-Goods Hygiene Exemption (CCR 2013 Reg. 28(3))</h2>
                 <p className="text-[#9cb8d9] text-sm leading-relaxed mb-3">
-                  Every research compound is supplied in a <strong className="text-[#c8daf0]">single-use, sterile vial fitted with a tamper-evident closure</strong>. Because sterility cannot be re-established once the seal is broken, opened vials are excluded from the 14-day right to cancel under UK Consumer Contracts Regulations 2013 Regulation 28(3) — the same health-protection and hygiene exemption applied to sealed cosmetics, supplements, and sterile laboratory consumables.
+                  Every research compound is supplied in a <strong className="text-[#c8daf0]">single-use, sterile vial fitted with a tamper-evident closure</strong>. Because sterility cannot be re-established once the seal is broken, opened vials are excluded from the 14-day right to cancel under UK Consumer Contracts Regulations 2013 Regulation 28(3) — the same hygiene exemption applied to sealed cosmetics, supplements, and sterile laboratory consumables.
                 </p>
                 <ul className="space-y-2 text-sm text-[#8caad4] mb-3">
                   <li className="flex gap-2"><span className="text-amber-400">•</span><span><strong className="text-[#c8daf0]">Sealed &amp; unopened vial:</strong> full refund within the 14-day cooling-off period. Return postage is free of charge.</span></li>

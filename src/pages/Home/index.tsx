@@ -80,7 +80,7 @@ const benefits = [
   },
   {
     icon: RefreshCw,
-    label: 'Longevity & Anti-Ageing Studies',
+    label: 'Cellular Senescence Studies',
     title: 'MOTS-c & NAD+',
     desc: 'Compounds investigated in mitochondrial function, cellular energy metabolism, and epigenetic longevity pathways.',
     tag: 'Longevity',
