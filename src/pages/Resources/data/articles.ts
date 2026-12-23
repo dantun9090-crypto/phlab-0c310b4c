@@ -114,8 +114,8 @@ The compound is currently progressing through Phase 3 evaluation (TRIUMPH progra
   {
     slug: 'hplc-testing-explained',
     title: 'HPLC Testing Explained: How Peptide Purity Is Verified',
-    seoTitle: "HPLC Testing Explained: How to Read Peptide Purity Reports (2026)",
-    seoDescription: "What HPLC purity % really means: reversed-phase at 214 nm, peak area, LC-MS confirmation — plus a line-by-line walkthrough of a real batch CoA so you can verify any peptide report.",
+    seoTitle: "HPLC Testing Explained: Reading Peptide Purity Reports",
+    seoDescription: "What HPLC testing shows: reversed-phase at 214 nm, peak area and LC-MS confirmation, plus a line-by-line walkthrough of a real batch CoA.",
 
     subtitle: 'Understanding reversed-phase HPLC, analytical method development, and how chromatographic data validates research-grade peptide quality',
     category: 'Analytical Chemistry',
@@ -473,8 +473,8 @@ Cardiovascular outcome data are available only for semaglutide (SUSTAIN-6, SELEC
   {
     slug: 'ipamorelin-ghrp-research',
     title: 'GHRP-2 vs Ipamorelin: A Comparative Research Guide',
-    seoTitle: 'Ipamorelin & GHRPs: GH Secretagogue Research Explained | PH Labs',
-    seoDescription: 'How ipamorelin and GHRP-class peptides signal through GHS-R, what receptor selectivity means for study design, and key differences researchers compare.',
+    seoTitle: 'GHRP-2 vs Ipamorelin vs GHRP-6: Research Guide | PH Labs',
+    seoDescription: 'GHRP-2 vs ipamorelin vs GHRP-6: how each signals through GHS-R, what receptor selectivity means for study design and the key differences compared.',
     subtitle: 'A mechanistic review of ghrelin receptor agonists, comparing ipamorelin, GHRP-2, GHRP-6, and hexarelin across selectivity, pulsatility, and in-vivo GH release data',
     category: 'Endocrine Research',
     readTime: 11,
@@ -1855,8 +1855,8 @@ For in vitro combination studies, the recommended substrate is primary human der
   {
     slug: 'bpc-157-vs-tb-500-comparison',
     title: 'BPC-157 vs TB-500: Which Peptide for Tissue Repair Research? Complete UK Comparison 2025',
-    seoTitle: "BPC-157 vs TB-500: Comparative Research Guide (2026) | PH Labs",
-    seoDescription: "BPC-157 vs TB-500 compared: mechanisms, half-life, research applications and key differences side by side. HPLC-verified 99%+ purity, CoA per batch, UK stock. For laboratory research use only.",
+    seoTitle: "BPC-157 vs TB-500: Research Comparison (2026) | PH Labs",
+    seoDescription: "BPC-157 vs TB-500 (BPC 157 and TB500) compared: mechanisms, half-life and research applications side by side. For laboratory research use only.",
     subtitle: 'Head-to-head comparison of BPC-157 (Body Protection Compound) and TB-500 (Thymosin Beta-4) for in vitro and preclinical tissue repair models — mechanisms, research applications, and laboratory protocols',
     category: 'Research Guides',
     readTime: 9,
@@ -1992,8 +1992,8 @@ For in vitro combination studies, the recommended substrate is primary human der
   {
     slug: 'research-peptides-uk',
     title: 'Research Peptides UK: The 2026 Sourcing Guide for British Laboratories',
-    seoTitle: "Research Peptides UK: Sourcing, Purity & Compliance Guide (2026) | PH Labs",
-    seoDescription: "UK guide to research peptides: how to assess purity (HPLC, LC-MS, CoA), storage, legality for laboratory research and what third-party testing actually proves. Updated 2026.",
+    seoTitle: "Research Peptides UK: Sourcing & Purity Guide 2026 | PH Labs",
+    seoDescription: "Research peptides UK guide: how to assess purity (HPLC, LC-MS, CoA), storage, legality for laboratory research and what third-party testing proves.",
     subtitle: 'Where to buy HPLC-verified research peptides in the UK, what purity to insist on, and which compounds are driving the most active British research programmes',
     category: 'UK Sourcing',
     readTime: 12,

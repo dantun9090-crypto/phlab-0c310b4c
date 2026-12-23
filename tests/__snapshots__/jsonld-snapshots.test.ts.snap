@@ -12,7 +12,7 @@ exports[`Article JSON-LD snapshots > /resources/bpc-157-tissue-repair 1`] = `
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-02-20",
-    "description": "Bpc 157 Tissue Repair: resource notes and references from PH Labs UK.",
+    "description": "BPC-157 tissue-repair research review: angiogenesis, tendon and gastrointestinal models, plus reported limitations. Laboratory-grade compounds from PH Labs.",
     "headline": "BPC-157 Research and Human Studies: Tissue Repair Mechanisms",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -74,7 +74,7 @@ exports[`Article JSON-LD snapshots > /resources/bpc-157-vs-tb-500-comparison 1`]
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-05-03",
-    "description": "BPC-157 vs TB-500 compared: mechanisms, half-life, research applications and key differences side by side. HPLC-verified 99%+ purity, CoA per batch, UK stock.…",
+    "description": "BPC-157 vs TB-500 (BPC 157 and TB500) compared: mechanisms, half-life and research applications side by side. For laboratory research use only.",
     "headline": "BPC-157 vs TB-500: Which Peptide for Tissue Repair Research? Complete UK Comparison 2025",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -136,7 +136,7 @@ exports[`Article JSON-LD snapshots > /resources/cjc-1295-mod-grf-ghrh-research 1
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-04-09",
-    "description": "Cjc 1295 Mod Grf Ghrh Research: resource notes and references from PH Labs UK.",
+    "description": "CJC-1295 and MOD GRF(1-29) compared: GHRH-receptor pharmacology, half-life differences and GH pulse data from published studies. Research use only.",
     "headline": "CJC-1295 and MOD GRF(1-29): GHRH Analogue Research for GH Pulse Amplification",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -362,7 +362,7 @@ exports[`Article JSON-LD snapshots > /resources/epithalon-telomere-epigenetic-re
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-04-07",
-    "description": "Epithalon Telomere Epigenetic Research: resource notes and references from PH Labs UK.",
+    "description": "Epithalon (Ala-Glu-Asp-Gly) in preclinical research: telomerase activation, telomere length and epigenetic histone marks. Laboratory research use only.",
     "headline": "Epithalon: Telomerase Activation, Epigenetic Remodelling, and Longevity Research",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -424,7 +424,7 @@ exports[`Article JSON-LD snapshots > /resources/epithalon-telomere-research 1`] 
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-01-15",
-    "description": "Epithalon Telomere Research: resource notes and references from PH Labs UK.",
+    "description": "Epithalon (Epitalon) tetrapeptide in cell-culture and rodent models: telomerase activity, pineal signalling and study limitations. Research use only.",
     "headline": "Epithalon (Epitalon): Telomerase Activation and Cellular Ageing Research",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -486,7 +486,7 @@ exports[`Article JSON-LD snapshots > /resources/follistatin-344-myostatin-inhibi
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-04-10",
-    "description": "Follistatin 344 Myostatin Inhibition Research: resource notes and references from PH Labs UK.",
+    "description": "Follistatin-344 explained: how it binds myostatin and activin A, TGF-beta superfamily signalling and cell and animal model findings. Research use only.",
     "headline": "Follistatin-344: Myostatin Inhibition, Muscle Hypertrophy Research, and TGF-beta Superfamily Antagonism",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -548,7 +548,7 @@ exports[`Article JSON-LD snapshots > /resources/ghk-cu-copper-peptide-research 1
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-03-28",
-    "description": "Ghk Cu Copper Peptide Research: resource notes and references from PH Labs UK.",
+    "description": "GHK-Cu copper tripeptide explained: structure, copper binding, gene-expression and collagen findings from published laboratory studies. Research use only.",
     "headline": "GHK-Cu: The Copper Tripeptide at the Intersection of Wound Healing, Gene Regulation, and Anti-Ageing Biology",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -712,7 +712,7 @@ exports[`Article JSON-LD snapshots > /resources/glow-blend-skin-peptide-research
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-04-05",
-    "description": "Glow Blend Skin Peptide Research: resource notes and references from PH Labs UK.",
+    "description": "GLOW peptide blend research guide: the constituent peptides, their molecular targets and published laboratory findings. For research use only.",
     "headline": "GLOW Blend: A Multi-Peptide Complex for Skin Biology and Photoprotection Research",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -836,7 +836,7 @@ exports[`Article JSON-LD snapshots > /resources/hplc-testing-explained 1`] = `
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-03-05",
-    "description": "What HPLC purity % really means: reversed-phase at 214 nm, peak area, LC-MS confirmation — plus a line-by-line walkthrough of a real batch CoA so you can…",
+    "description": "What HPLC testing shows: reversed-phase at 214 nm, peak area and LC-MS confirmation, plus a line-by-line walkthrough of a real batch CoA.",
     "headline": "HPLC Testing Explained: How Peptide Purity Is Verified",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -938,7 +938,7 @@ exports[`Article JSON-LD snapshots > /resources/ipamorelin-ghrp-research 1`] = `
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-01-30",
-    "description": "How ipamorelin and GHRP-class peptides signal through GHS-R, what receptor selectivity means for study design, and key differences researchers compare.",
+    "description": "GHRP-2 vs ipamorelin vs GHRP-6: how each signals through GHS-R, what receptor selectivity means for study design and the key differences compared.",
     "headline": "GHRP-2 vs Ipamorelin: A Comparative Research Guide",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1102,7 +1102,7 @@ exports[`Article JSON-LD snapshots > /resources/klow-blend-cognitive-research 1`
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-04-06",
-    "description": "Klow Blend Cognitive Research: resource notes and references from PH Labs UK.",
+    "description": "KLOW peptide blend explained: what BPC-157, TB-500, GHK-Cu and KPV each contribute in preclinical models. For laboratory research use only.",
     "headline": "KLOW Blend: BPC-157, TB-500, GHK-Cu & KPV — A Multi-Peptide Recovery and Repair Research Complex",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1164,7 +1164,7 @@ exports[`Article JSON-LD snapshots > /resources/kpv-tripeptide-anti-inflammatory
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-03-28",
-    "description": "Kpv Tripeptide Anti Inflammatory Research: resource notes and references from PH Labs UK.",
+    "description": "KPV (Lys-Pro-Val), the C-terminal α-MSH tripeptide: melanocortin signalling, NF-κB pathway data and preclinical models. Laboratory research use only.",
     "headline": "KPV Tripeptide: Alpha-MSH-Derived Anti-Inflammatory Signalling in Preclinical Research",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1226,7 +1226,7 @@ exports[`Article JSON-LD snapshots > /resources/mass-spectrometry-peptide-identi
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-04-10",
-    "description": "Mass Spectrometry Peptide Identity Verification: resource notes and references from PH Labs UK.",
+    "description": "How mass spectrometry confirms peptide identity: ESI-MS vs MALDI-TOF, reading a mass spectrum and what counts as an acceptable match on a CoA.",
     "headline": "Mass Spectrometry for Peptide Identity Verification: ESI-MS, MALDI-TOF, and How to Read a Mass Spec Report",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1288,7 +1288,7 @@ exports[`Article JSON-LD snapshots > /resources/melanotan-2-melanocortin-researc
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-02-14",
-    "description": "Melanotan 2 Melanocortin Research: resource notes and references from PH Labs UK.",
+    "description": "Melanotan II (MT-II), a cyclic α-MSH analogue: MC1R–MC5R agonism, receptor pharmacology and preclinical findings. Laboratory research use only.",
     "headline": "Melanotan II and Melanocortin Receptor Research",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1350,7 +1350,7 @@ exports[`Article JSON-LD snapshots > /resources/mots-c-mitochondrial-derived-pep
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-04-01",
-    "description": "Mots C Mitochondrial Derived Peptide: resource notes and references from PH Labs UK.",
+    "description": "What is MOTS-c? A 16-amino-acid mitochondrial-derived peptide: AMPK activation and metabolic signalling in preclinical models. Research use only.",
     "headline": "MOTS-C: The Mitochondrial-Derived Peptide Regulating Metabolic Homeostasis and Exercise Adaptation",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1412,7 +1412,7 @@ exports[`Article JSON-LD snapshots > /resources/nad-nicotinamide-adenine-dinucle
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-04-03",
-    "description": "Nad Nicotinamide Adenine Dinucleotide Research: resource notes and references from PH Labs UK.",
+    "description": "NAD+ explained for researchers: its role in cellular energy metabolism, DNA repair and sirtuin signalling, with key published findings. Research use only.",
     "headline": "NAD+: Cellular Energy Currency, Sirtuin Activation, and the Biochemistry of Ageing",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1474,7 +1474,7 @@ exports[`Article JSON-LD snapshots > /resources/peptide-categories-uk-research 1
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-06-28",
-    "description": "Peptide Categories Uk Research: resource notes and references from PH Labs UK.",
+    "description": "The seven peptide classes studied in UK laboratories, from growth-hormone secretagogues to mitochondrial-derived peptides, with examples of each.",
     "headline": "Peptide Categories in UK Laboratory Research: 7 Classes Studied in Modern Labs",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1536,7 +1536,7 @@ exports[`Article JSON-LD snapshots > /resources/peptide-reconstitution-guide 1`]
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-07-05",
-    "description": "Peptide Reconstitution Guide: resource notes and references from PH Labs UK.",
+    "description": "Technical protocol for reconstituting lyophilised research peptides: bacteriostatic water volumes, sterile technique, storage. Research use only.",
     "headline": "Peptide Reconstitution Guide for UK Laboratories: Bacteriostatic Water Protocol",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1660,7 +1660,7 @@ exports[`Article JSON-LD snapshots > /resources/peptide-storage-lyophilisation-s
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-04-02",
-    "description": "Peptide Storage Lyophilisation Science: resource notes and references from PH Labs UK.",
+    "description": "The chemistry behind peptide stability: lyophilisation, excipients, storage temperatures and reconstitution practice for research laboratories.",
     "headline": "Peptide Storage Science: Lyophilisation, Reconstitution, and Stability Maximisation",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1784,7 +1784,7 @@ exports[`Article JSON-LD snapshots > /resources/pt-141-bremelanotide-melanocorti
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-04-05",
-    "description": "Pt 141 Bremelanotide Melanocortin Research: resource notes and references from PH Labs UK.",
+    "description": "PT-141 (bremelanotide), a cyclic melanocortin agonist: MC3R/MC4R pharmacology and central pathway research summarised. Laboratory research use only.",
     "headline": "PT-141 (Bremelanotide): Melanocortin Receptor Pharmacology and Central Arousal Pathway Research",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1846,7 +1846,7 @@ exports[`Article JSON-LD snapshots > /resources/research-peptides-uk 1`] = `
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-05-24",
-    "description": "UK guide to research peptides: how to assess purity (HPLC, LC-MS, CoA), storage, legality for laboratory research and what third-party testing actually…",
+    "description": "Research peptides UK guide: how to assess purity (HPLC, LC-MS, CoA), storage, legality for laboratory research and what third-party testing proves.",
     "headline": "Research Peptides UK: The 2026 Sourcing Guide for British Laboratories",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1908,7 +1908,7 @@ exports[`Article JSON-LD snapshots > /resources/retatrutide-research-guide 1`] =
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-06-16",
-    "description": "Retatrutide Research Guide: resource notes and references from PH Labs UK.",
+    "description": "Retatrutide (LY3437943) analytical profile for UK laboratories: 39-residue triagonist structure, research history, handling and assay notes.",
     "headline": "Retatrutide Research Peptide: An Analytical Profile for UK Laboratories",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -1970,7 +1970,7 @@ exports[`Article JSON-LD snapshots > /resources/retatrutide-vs-tirzepatide-vs-se
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-03-28",
-    "description": "Retatrutide Vs Tirzepatide Vs Semaglutide: resource notes and references from PH Labs UK.",
+    "description": "Retatrutide, tirzepatide and semaglutide compared for researchers: receptor targets, molecular structure and published study data. Research use only.",
     "headline": "Retatrutide vs Tirzepatide vs Semaglutide: A Research Comparison",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -2094,7 +2094,7 @@ exports[`Article JSON-LD snapshots > /resources/semax-cognitive-neuroprotective-
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-04-08",
-    "description": "Semax Cognitive Neuroprotective Research: resource notes and references from PH Labs UK.",
+    "description": "Semax, a synthetic ACTH(4-10) analogue: BDNF and NGF signalling, ischaemia models and memory findings in rodent studies. Laboratory research use only.",
     "headline": "Semax: ACTH-Derived Neuropeptide Research in Cognition, BDNF Signalling, and Neuroprotection",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -2156,7 +2156,7 @@ exports[`Article JSON-LD snapshots > /resources/tb-500-thymosin-beta-4 1`] = `
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-02-08",
-    "description": "Tb 500 Thymosin Beta 4: resource notes and references from PH Labs UK.",
+    "description": "TB-500 / Thymosin Beta-4 UK research guide: actin sequestration, cardiac repair and wound-healing data, plus FAQ. For research use only.",
     "headline": "TB-500 and Thymosin Beta-4: Actin Sequestration and Tissue Regeneration Research",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -2218,7 +2218,7 @@ exports[`Article JSON-LD snapshots > /resources/tb-500-thymosin-beta-4-research 
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-03-20",
-    "description": "Tb 500 Thymosin Beta 4 Research: resource notes and references from PH Labs UK.",
+    "description": "How thymosin beta-4 and its TB-500 fragment sequester actin and influence cell motility and angiogenesis in preclinical models. Research use only.",
     "headline": "TB-500 and Thymosin Beta-4: Actin Sequestration and Tissue Remodelling Research",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -2280,7 +2280,7 @@ exports[`Article JSON-LD snapshots > /resources/tirzepatide-dual-agonist-researc
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-03-22",
-    "description": "Tirzepatide Dual Agonist Research: resource notes and references from PH Labs UK.",
+    "description": "Tirzepatide for researchers: dual GIP and GLP-1 receptor agonism, molecular design and published study data. For laboratory research use only.",
     "headline": "Tirzepatide: Dual GIP/GLP-1 Receptor Agonism and Its Role in Metabolic Research",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -2342,7 +2342,7 @@ exports[`Article JSON-LD snapshots > /resources/tirzepatide-vs-retatrutide-mecha
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-06-25",
-    "description": "Tirzepatide Vs Retatrutide Mechanism: resource notes and references from PH Labs UK.",
+    "description": "Tirzepatide vs retatrutide compared: dual vs triple receptor agonism, in-vitro potency profiles and preclinical readouts. Laboratory research use only.",
     "headline": "Tirzepatide vs Retatrutide: Dual vs Triple Receptor Agonism in Research Models",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
@@ -2404,7 +2404,7 @@ exports[`Article JSON-LD snapshots > /resources/what-are-peptides 1`] = `
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-06-24",
-    "description": "What Are Peptides: resource notes and references from PH Labs UK.",
+    "description": "What peptides are at a molecular level, how they are synthesised, why stability and storage matter, and how UK laboratories use them in research.",
     "headline": "What Are Peptides? A Comprehensive Guide for UK Researchers",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",

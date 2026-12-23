@@ -17,6 +17,7 @@ export const Route = createFileRoute("/downloads/")({
           "Download PH Labs research resources: the peptide research catalogue and the protocol library reference PDF.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://phlabs.co.uk/downloads" },
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://phlabs.co.uk/downloads" }],

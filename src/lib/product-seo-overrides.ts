@@ -369,3 +369,8 @@ export const PRODUCT_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {
     ],
   },
 };
+
+// The live PT-141 product slug is "pt-141-research"; the tuned entry was keyed
+// only by the older "pt-141-research-peptide" slug, so the page fell back to
+// the long catalogue title. Both slugs now share one entry.
+PRODUCT_SEO_OVERRIDES["pt-141-research"] = PRODUCT_SEO_OVERRIDES["pt-141-research-peptide"];

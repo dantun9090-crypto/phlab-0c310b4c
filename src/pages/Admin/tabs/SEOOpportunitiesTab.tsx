@@ -282,6 +282,20 @@ export default function SEOOpportunitiesTab() {
         </>
       )}
 
+      {/* Applied SEO changes — read-only record so the admin sees what is configured in code. */}
+      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <h3 className="text-sm font-semibold text-white uppercase tracking-wider">Applied SEO changes — 23 Dec 2026</h3>
+        <p className="mt-1 text-xs text-slate-400">Source: Semrush (UK) and Google Search Console, 23 Nov – 20 Dec 2026.</p>
+        <ul className="mt-3 space-y-2 text-sm text-slate-300 list-disc pl-5">
+          <li>25 Resources guides now have their own search title and description (previously an automatic, cut-off title).</li>
+          <li>Category pages have their own titles and descriptions, no longer identical to the product page titles.</li>
+          <li>Storage guide, Resources hub and Research library retitled to match the searches they already appear for.</li>
+          <li>Four over-long guide titles and descriptions shortened to fit Google&apos;s limits (60 / 160 characters).</li>
+          <li>PT-141 product page now uses its tuned title (the entry was keyed to an old address).</li>
+          <li>Link-preview image is served from phlabs.co.uk on every page.</li>
+        </ul>
+      </div>
+
       {!report && !loading && (
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-8 text-center text-slate-400">
           Pick a market, optionally add competitor domains, then run a gap analysis. Each run uses ~{1 + Math.max(competitors.length, 3)} Semrush units.

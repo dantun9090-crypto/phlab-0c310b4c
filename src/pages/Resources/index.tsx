@@ -86,7 +86,7 @@ export default function Resources() {
 
   // SEO: title + meta description + canonical + Article schema
   useEffect(() => {
-    document.title = 'Research Hub | PH Labs UK';
+    document.title = 'Peptide Research Guides & Lab Resources | PH Labs UK';
     const setMeta = (name: string, content: string, prop = false) => {
       const sel = prop ? `meta[property="${name}"]` : `meta[name="${name}"]`;
       let el = document.querySelector(sel) as HTMLMetaElement | null;
@@ -97,7 +97,7 @@ export default function Resources() {
       }
       el.setAttribute('content', content);
     };
-    const metaDesc = 'Peptide research articles: HPLC testing, BPC-157, Tirzepatide, TB-500, NAD+. Laboratory guides for UK researchers. PH Labs UK.';
+    const metaDesc = 'Peptide research guides for UK laboratories: compound profiles, HPLC and CoA explainers, storage and reconstitution protocols. Research use only.';
     setMeta('description', metaDesc);
     setMeta('keywords', 'peptide research articles, HPLC testing peptides, BPC-157 research, Retatrutide study, research peptides UK science');
     setMeta('og:title', 'Peptide Research Hub | Lab Guides & Science Articles | PH Labs', true);

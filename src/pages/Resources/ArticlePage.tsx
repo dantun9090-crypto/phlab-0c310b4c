@@ -6,6 +6,7 @@ import { getArticle, getRelatedArticles, type Section, type TableData } from './
 import { MolecularBackground } from '@/components/MolecularBackground';
 import { filterLinkableProducts } from '@/lib/product-link-availability';
 import { getAeoFaqs } from '@/lib/aeo-faqs';
+import { ARTICLE_SEO } from '@/lib/article-seo';
 
 // Maps article slug → relevant product slugs to link to
 const ARTICLE_PRODUCT_MAP: Record<string, Array<{ name: string; slug: string; tagline: string }>> = {
@@ -281,8 +282,11 @@ export default function ArticlePage() {
     if (!article) return;
     const articleUrl = `https://phlabs.co.uk/resources/${article.slug}`;
     // Prefer per-article SEO override; otherwise truncate the H1 title.
-    if (article.seoTitle) {
-      document.title = article.seoTitle;
+    const sharedSeo = ARTICLE_SEO[article.slug];
+    const seoTitle = article.seoTitle ?? sharedSeo?.title;
+    const seoDescription = article.seoDescription ?? sharedSeo?.description;
+    if (seoTitle) {
+      document.title = seoTitle;
     } else {
       const shortTitle = article.title.length > 38 ? article.title.slice(0, 36).trimEnd() + '…' : article.title;
       document.title = `${shortTitle} | PH Labs`;
@@ -301,8 +305,8 @@ export default function ArticlePage() {
 
     // Meta description: prefer override, else derive from excerpt.
     let metaDesc: string;
-    if (article.seoDescription) {
-      metaDesc = article.seoDescription;
+    if (seoDescription) {
+      metaDesc = seoDescription;
     } else {
       metaDesc = article.excerpt;
       const suffix = ' | PH Labs UK';

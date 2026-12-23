@@ -6,6 +6,9 @@
  * pulling in the TanStack/React route runtime.
  */
 
+import { ARTICLE_SEO } from "./article-seo";
+import { CATEGORY_SEO } from "./category-seo";
+
 export const SEO_LIMITS = {
   /** Max <title> length before search engines truncate. */
   titleMax: 60,
@@ -102,13 +105,9 @@ export function metaForPath(splat: string): PageMeta {
   const first = segments[0] ?? "";
   const last = segments[segments.length - 1] ?? "";
 
-  if (path === "products/category/metabolic-signaling") {
-    return {
-      title: "GLP-1 Research Peptides UK — Metabolic Signaling | PH Labs",
-      description: "GLP-1 and metabolic-signaling research peptides: HPLC-verified 99%+ purity, CoA per batch, UK dispatch. For laboratory research use only.",
-      ogType: "website",
-      exact: true,
-    };
+  if (segments[0] === "products" && segments[1] === "category" && segments.length === 3) {
+    const cat = CATEGORY_SEO[last];
+    if (cat) return { title: cat.title, description: cat.description, ogType: "website", exact: true };
   }
 
   if (first === "products" && segments.length > 1) {
@@ -127,23 +126,23 @@ export function metaForPath(splat: string): PageMeta {
   // in search (low CTR despite impressions).
   const articleMetaOverrides: Record<string, PageMeta> = {
     "research-peptides-uk": {
-      title: "Research Peptides UK: Sourcing, Purity & Compliance Guide (2026) | PH Labs",
+      title: "Research Peptides UK: Sourcing & Purity Guide 2026 | PH Labs",
       description:
-        "UK guide to research peptides: how to assess purity (HPLC, LC-MS, CoA), storage, legality for laboratory research and what third-party testing actually proves. Updated 2026.",
+        "Research peptides UK guide: how to assess purity (HPLC, LC-MS, CoA), storage, legality for laboratory research and what third-party testing proves.",
       ogType: "article",
       exact: true,
     },
     "bpc-157-vs-tb-500-comparison": {
-      title: "BPC-157 vs TB-500: Comparative Research Guide (2026) | PH Labs",
+      title: "BPC-157 vs TB-500: Research Comparison (2026) | PH Labs",
       description:
-        "BPC-157 vs TB-500 compared: mechanisms, half-life, research applications and key differences side by side. HPLC-verified 99%+ purity, CoA per batch, UK stock. For laboratory research use only.",
+        "BPC-157 vs TB-500 (BPC 157 and TB500) compared: mechanisms, half-life and research applications side by side. For laboratory research use only.",
       ogType: "article",
       exact: true,
     },
     "hplc-testing-explained": {
-      title: "HPLC Testing Explained: How to Read Peptide Purity Reports (2026)",
+      title: "HPLC Testing Explained: Reading Peptide Purity Reports",
       description:
-        "What HPLC purity % really means: reversed-phase at 214 nm, peak area, LC-MS confirmation — plus a line-by-line walkthrough of a real batch CoA so you can verify any peptide report.",
+        "What HPLC testing shows: reversed-phase at 214 nm, peak area and LC-MS confirmation, plus a line-by-line walkthrough of a real batch CoA.",
       ogType: "article",
       exact: true,
     },
@@ -183,9 +182,9 @@ export function metaForPath(splat: string): PageMeta {
       exact: true,
     },
     "ipamorelin-ghrp-research": {
-      title: "Ipamorelin & GHRPs: GH Secretagogue Research Explained | PH Labs",
+      title: "GHRP-2 vs Ipamorelin vs GHRP-6: Research Guide | PH Labs",
       description:
-        "How ipamorelin and GHRP-class peptides signal through GHS-R, what receptor selectivity means for study design, and key differences researchers compare.",
+        "GHRP-2 vs ipamorelin vs GHRP-6: how each signals through GHS-R, what receptor selectivity means for study design and the key differences compared.",
       ogType: "article",
       exact: true,
     },
@@ -229,6 +228,8 @@ export function metaForPath(splat: string): PageMeta {
   if ((first === "research" || first === "resources") && segments.length > 1) {
     const override = articleMetaOverrides[last];
     if (override) return override;
+    const shared = first === "resources" ? ARTICLE_SEO[last] : undefined;
+    if (shared) return { title: shared.title, description: shared.description, ogType: "article", exact: true };
     const name = titleize(last);
     const parent = first === "research" ? "Research" : "Resource";
     return {
@@ -249,13 +250,13 @@ export function metaForPath(splat: string): PageMeta {
       ogType: "website",
     },
     research: {
-      title: `Research Library | ${SITE_NAME}`,
-      description: `Research notes, protocols, and reference material for peptides supplied by ${SITE_NAME}.`,
+      title: `Peptide Research Library: Reference Hubs | ${SITE_NAME}`,
+      description: "Research reference hubs for BPC-157, retatrutide, GHK-Cu, PT-141 and more: structure, QC data, storage and citations. Laboratory research use only.",
       ogType: "website",
     },
     resources: {
-      title: `Resources | ${SITE_NAME}`,
-      description: `Guides, FAQs, and reference material for research peptide users.`,
+      title: `Peptide Research Guides & Lab Resources | ${SITE_NAME}`,
+      description: "Peptide research guides for UK laboratories: compound profiles, HPLC and CoA explainers, storage and reconstitution protocols. Research use only.",
       ogType: "website",
     },
     "lab-reports": {
@@ -269,8 +270,8 @@ export function metaForPath(splat: string): PageMeta {
       ogType: "website",
     },
     "storage-guide": {
-      title: "How to Store Peptides: Fridge Temps & Shelf Life (2026)",
-      description: "Lyophilised vs reconstituted shelf-life table, exact fridge & freezer temperatures, and the 5 mistakes that destroy a vial. Free UK lab guide.",
+      title: "Peptide Storage: How Long Do Peptides Last in the Fridge?",
+      description: "Lyophilised peptides keep 12–24 months at −20°C and 3–6 months at 2–8°C; reconstituted, 7–14 days in the fridge. Full UK lab storage guide.",
       ogType: "article",
       exact: true,
     },

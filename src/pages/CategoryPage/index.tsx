@@ -8,6 +8,7 @@ import { isVipProduct } from '@/lib/vip-visibility';
 import { ProductCard } from '@/components/ProductCard';
 import { dispatchAddToCart } from '@/components/Layout';
 import { useSEO } from '@/hooks/useSEO';
+import { CATEGORY_SEO } from '@/lib/category-seo';
 import { AnimatedBackground } from '@/components/AnimatedBackground';
 import { safeJsonLd } from '@/lib/safe-json-ld';
 
@@ -213,11 +214,11 @@ export default function CategoryPage() {
 
   // SEO
   useSEO(`category-${slug}`, {
-    title: config?.seoTitle ?? 'Research Peptides UK | PH Labs',
-    metaDescription: config?.seoDescription ?? '',
+    title: (slug && CATEGORY_SEO[slug]?.title) || config?.seoTitle || 'Research Peptides UK | PH Labs',
+    metaDescription: (slug && CATEGORY_SEO[slug]?.description) || config?.seoDescription || '',
     metaKeywords: config?.seoKeywords ?? '',
     canonical: `https://phlabs.co.uk/products/category/${slug}`,
-    ogImage: 'https://cdn.wegic.ai/assets/onepage/agent/images/1779306071783_0.jpg',
+    ogImage: 'https://phlabs.co.uk/og-image.jpg',
   });
 
   // Subscribe to products filtered by category (or explicit slug list)

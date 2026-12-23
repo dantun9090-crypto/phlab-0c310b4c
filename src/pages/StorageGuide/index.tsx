@@ -8,7 +8,7 @@ const STORAGE_FAQS = getAeoFaqs('storage-guide');
 
 export default function StorageGuide() {
   useEffect(() => {
-    document.title = "How to Store Peptides: Fridge Temps & Shelf Life (2026)";
+    document.title = "Peptide Storage: How Long Do Peptides Last in the Fridge?";
     const setMeta = (name: string, content: string, prop = false) => {
       const sel = prop ? `meta[property="${name}"]` : `meta[name="${name}"]`;
       let el = document.querySelector(sel) as HTMLMetaElement | null;
@@ -19,10 +19,10 @@ export default function StorageGuide() {
       }
       el.setAttribute('content', content);
     };
-    const metaDesc = "How to store research peptides: lyophilised vs reconstituted shelf life, fridge and freezer temps, bacteriostatic water handling and safe transport.";
+    const metaDesc = "Lyophilised peptides keep 12–24 months at −20°C and 3–6 months at 2–8°C; reconstituted, 7–14 days in the fridge. Full UK lab storage guide.";
     setMeta('description', metaDesc);
     setMeta('keywords', 'peptide storage guide UK, how to store research peptides, peptide reconstitution, BPC-157 storage, TB-500 storage, GLP-1 peptide storage, peptide shelf life, lyophilised peptide handling');
-    setMeta('og:title', "How to Store Peptides: Fridge Temps & Shelf Life (2026)", true);
+    setMeta('og:title', "Peptide Storage: How Long Do Peptides Last in the Fridge?", true);
     setMeta('og:description', metaDesc, true);
     setMeta('og:url', 'https://phlabs.co.uk/storage-guide', true);
     const canonical = document.querySelector('link[rel="canonical"]');
