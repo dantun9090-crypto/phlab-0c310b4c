@@ -8,9 +8,11 @@
  *                    for that account is revoked.
  *
  * Security: caller must present a Firebase ID token belonging to an
- * `isAdmin` customer. Admin accounts cannot have their password set by
- * another admin through this route (use the normal reset flow) to limit
- * lateral privilege takeover. Passwords are never written to logs or to
+ * `isAdmin` customer that also holds the admin second unlock. Admin and
+ * packing-staff accounts cannot have their password set by another admin
+ * through this route (use the emailed link) to limit privilege takeover, and
+ * the account owner is always emailed a notice when a password is set, so a
+ * change they did not ask for never goes unnoticed. Passwords are never written to logs or to
  * Firestore — only the fact that the action happened.
  */
 import { createFileRoute } from "@tanstack/react-router";
@@ -23,6 +25,8 @@ import {
   sendPasswordResetLink,
   setAuthUserPassword,
 } from "@/lib/server/firebase-auth-password";
+import { enqueueMailOnce } from "@/lib/server/enqueue-mail";
+import { buildPasswordSetNotice, canAdminSetPassword } from "@/lib/server/password-set-notice";
 
 const BodySchema = z.object({
   idToken: z.string().min(10).max(4096),
@@ -70,9 +74,8 @@ export const Route = createFileRoute("/api/admin/customer-password")({
         if (!customer) return json({ error: "not_found" }, 404);
 
         const email = typeof customer.email === "string" ? customer.email.toLowerCase() : "";
-        const isTargetAdmin = customer.isAdmin === true || customer.role === "admin";
 
-        if (body.mode === "set" && isTargetAdmin && admin.uid !== body.uid) {
+        if (body.mode === "set" && !canAdminSetPassword(customer, admin.uid, body.uid)) {
           return json({ error: "cannot_set_admin_password" }, 400);
         }
 
@@ -99,6 +102,22 @@ export const Route = createFileRoute("/api/admin/customer-password")({
           const generated = !body.password;
           await setAuthUserPassword(body.uid, password);
 
+          // Tell the account owner. A failed notice must not hide the change:
+          // it is recorded in the audit entry and shown to the admin.
+          const nowIso = new Date().toISOString();
+          let customerNotified = false;
+          if (email) {
+            try {
+              await enqueueMailOnce(
+                `password-set:${body.uid}:${Date.now()}`,
+                buildPasswordSetNotice(email, nowIso),
+              );
+              customerNotified = true;
+            } catch {
+              console.error("[customer-password] notice failed", { uid: body.uid });
+            }
+          }
+
           await addDocAdmin("auditLogs", {
             adminUid: admin.uid,
             adminEmail: admin.email ?? null,
@@ -106,7 +125,7 @@ export const Route = createFileRoute("/api/admin/customer-password")({
             target: `customers/${body.uid}`,
             before: null,
             // Never store or echo the password value into the audit trail.
-            after: { generated, sessionsRevoked: true },
+            after: { generated, sessionsRevoked: true, customerNotified },
             meta: { reason: body.reason ?? null, source: "admin.customers" },
             timestamp: new Date().toISOString(),
           });
@@ -118,6 +137,7 @@ export const Route = createFileRoute("/api/admin/customer-password")({
             // Returned once so the admin can pass it to the customer.
             password,
             sessionsRevoked: true,
+            customerNotified,
           });
         } catch (err) {
           const msg = (err as Error).message;

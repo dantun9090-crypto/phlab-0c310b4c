@@ -260,7 +260,7 @@ export default function CustomersTab({ readOnly = false, canToggleVip = !readOnl
       setPwResult(
         pwMode === 'reset-link'
           ? `Reset email sent to ${target.email}. The link expires after 1 hour.`
-          : `New password: ${data.password}\nAll their existing sessions were signed out. Share this once and ask them to change it in Account → Security.`,
+          : `New password: ${data.password}\nAll their existing sessions were signed out. Share this once and ask them to change it in Account → Security.\n${data.customerNotified ? 'The customer was emailed a notice that support changed their password.' : 'The notice email could not be sent — tell the customer yourself.'}`,
       );
       if (pwMode === 'set') setPwValue('');
     } catch (err: any) {
@@ -272,7 +272,7 @@ export default function CustomersTab({ readOnly = false, canToggleVip = !readOnl
         no_email: 'This customer has no email address on file.',
         auth_user_not_found: 'No sign-in account exists for this customer.',
         weak_password: 'Password too weak — use at least 6 characters.',
-        cannot_set_admin_password: 'Cannot set another admin’s password — send a reset link instead.',
+        cannot_set_admin_password: 'Cannot set an admin or staff password — send a reset link instead.',
         reset_link_failed: 'Firebase refused to send the reset email — try again.',
         password_update_failed: 'Password update failed — try again.',
       };
