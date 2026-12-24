@@ -759,6 +759,11 @@ export default function CheckoutPage() {
       : selectedShippingOpt.price;
   const couponFreeShipping = appliedCoupon?.type === 'free_shipping' && selectedShippingOpt?.id === 'standard' && !isEuInternational;
   const shippingCost = couponFreeShipping ? 0 : baseShipping;
+  // "FREE" only once a delivery method is chosen — an unpicked method is not free.
+  const shippingPending = !selectedShippingOpt;
+  const shippingLabel = shippingPending
+    ? 'Select delivery'
+    : shippingCost === 0 ? 'FREE' : `£${shippingCost.toFixed(2)}`;
   const originalTotal = subtotal + baseShipping;
   const total = Math.max(0, subtotal - discount + shippingCost).toFixed(2);
   const hasDiscount = discount > 0 || couponFreeShipping;
@@ -2536,8 +2541,8 @@ export default function CheckoutPage() {
                       </div>
                       <div className="flex justify-between text-gray-400">
                         <span>Shipping</span>
-                        <span className={shippingCost === 0 ? 'text-emerald-400' : 'text-white'}>
-                          {shippingCost === 0 ? 'FREE' : `£${shippingCost.toFixed(2)}`}
+                        <span className={shippingPending ? 'text-gray-400' : shippingCost === 0 ? 'text-emerald-400' : 'text-white'}>
+                          {shippingLabel}
                         </span>
                       </div>
                       {showFreeGift && (
@@ -2868,8 +2873,8 @@ export default function CheckoutPage() {
                     )}
                     <div className="flex justify-between text-gray-400">
                       <span>Shipping</span>
-                      <span className={shippingCost === 0 ? 'text-emerald-400' : 'text-white'}>
-                        {shippingCost === 0 ? 'FREE' : `£${shippingCost.toFixed(2)}`}
+                      <span className={shippingPending ? 'text-gray-400' : shippingCost === 0 ? 'text-emerald-400' : 'text-white'}>
+                        {shippingLabel}
                       </span>
                     </div>
                     {showFreeGift && selectedGift && (

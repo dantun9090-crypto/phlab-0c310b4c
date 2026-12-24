@@ -51,13 +51,27 @@ export interface ComplianceResult {
 }
 
 /**
+ * Words a negated regulatory statement may contain after its opening
+ * ("Not for …", "not a …"). The exemption ends at the first word outside
+ * this list, so a claim later in the same clause is still scanned.
+ */
+const NEGATED_STATEMENT_WORDS =
+  '(?:humans?|veterinary|animals?|personal|direct|consumption|use|self-administration|administration|' +
+  'application|purposes?|products?|medicinal|medical|pharmaceutical|dietary|food|supplements?|cosmetics?|' +
+  'diagnostic|therapeutic|clinical|medicines?|drugs?|prescription|injection|into|approved|any|non-research|' +
+  'or|the|an?|for)';
+
+/**
  * Negated regulatory statements ("Not for Human Consumption", "not a
  * medicinal product, not a dietary supplement") are mandatory compliance
  * copy, not claims. They are excluded from the scan and left untouched by
- * the laboratory sanitiser.
+ * the laboratory sanitiser. Only the statement itself is matched — never
+ * the rest of the sentence.
  */
-export const NEGATED_STATEMENT_RE =
-  /\bnot\s+(?:for|a|an|intended\s+for|approved\s+for|suitable\s+for)\b[^.;,\n]*/gi;
+export const NEGATED_STATEMENT_RE = new RegExp(
+  `\\bnot\\s+(?:for|an?|intended\\s+for|approved\\s+for|suitable\\s+for)(?:\\s+${NEGATED_STATEMENT_WORDS}(?![\\w-])){1,8}`,
+  'gi',
+);
 
 /** Removes negated regulatory statements so only positive wording is scanned. */
 export function stripNegatedStatements(text: string): string {

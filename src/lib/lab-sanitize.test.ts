@@ -37,6 +37,19 @@ describe('sanitizeLab', () => {
     expect(out).not.toMatch(/supplement|treats|health/i);
   });
 
+  it('blocks a claim that follows "not a" / "not for" in the same sentence', () => {
+    expect(validateContent('Not a single problem and it heals tendon injuries').valid).toBe(false);
+    expect(validateContent('Not for nothing this cures everything').valid).toBe(false);
+    expect(validateContent('Not a medicine or drug but it treats cancer').valid).toBe(false);
+    expect(validateContent('Not for human consumption and great for weight loss').valid).toBe(false);
+  });
+
+  it('rewrites a claim that follows a negated statement without punctuation', () => {
+    const out = sanitizeLab('Not for Human Consumption and it heals wounds');
+    expect(out).toContain('Not for Human Consumption');
+    expect(out).not.toMatch(/heals/i);
+  });
+
   it('still flags positive human-use wording', () => {
     expect(validateContent('Suitable for human consumption.').valid).toBe(false);
   });
