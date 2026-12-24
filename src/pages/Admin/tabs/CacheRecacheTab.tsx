@@ -263,6 +263,7 @@ export default function CacheRecacheTab() {
           <code className="text-emerald-400">/sitemap.xml</code>. Every Lovable Publish auto-fires
           a full Cloudflare purge + Prerender desktop/mobile recache on first visitor request
           (build-id compared server-side via <code className="text-emerald-400">/api/public/post-publish-check</code>).
+          Only the shop's own server can start that refresh; a visitor calling the address gets the status and changes nothing.
           Origin HTML is now always served with <code>no-store</code> so stale shells cannot stick after a publish.
           The TTL control is retained for the separate prerender/cache Worker only.
           Private routes, service workers, recovery URLs, and 404 HTML stay no-store regardless of the setting.

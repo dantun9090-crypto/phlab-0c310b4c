@@ -19,3 +19,4 @@
 - [x] Full re-audit 23 Dec (live, preview, Semrush UK, Search Console, database, Cloudflare, deploy checks): robots.txt now hides /vip and /vip-store; 903 tests pass.
 - [ ] Waiting on owner: publish; three open security warnings (packer can mark paid, address lookup open to anyone, lockout status visible on shared network); AI search crawlers are blocked in robots.txt and at the server (needs an explicit yes); bank-safe invoice labels items "Health Supplement".
 - [x] Security batch 7 (2026-12-24): orders subtract stock and cancellations return it; lockout counter bound to the browser; protocol-library email needs the sign-up reference. Waiting on publish.
+- [x] Security batch 8 (2026-12-24): after-publish page refresh can only be started by the shop server; visitors get status only. Waiting on publish.

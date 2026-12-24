@@ -3,10 +3,19 @@ import { getDocAdmin, addDocAdmin, updateDocAdmin } from '@/lib/server/firestore
 import { maskIpForLog } from '@/lib/worker-log';
 import { enforceRateLimit } from '@/lib/rate-limit';
 import { buildPurgeUrlList, chunkUrls } from '@/lib/purge-urls';
+import { POST_PUBLISH_TRIGGER_HEADER, isPostPublishTriggerAuthorized } from '@/lib/post-publish-token';
 
 /**
- * Public, unauthenticated endpoint that auto-fires Cloudflare cache purge +
- * Prerender.io recache exactly once per Lovable Publish.
+ * Auto-fires Cloudflare cache purge + Prerender.io recache exactly once per
+ * Lovable Publish.
+ *
+ * Who may do what:
+ *   - Anyone may ask (browsers do, during stale-file recovery). An anonymous
+ *     call only READS the build state and reports it — it never writes
+ *     `_meta/build_state` and never starts a purge.
+ *   - Only the site's own server (the trigger in src/server.ts) carries the
+ *     per-build proof from src/lib/post-publish-token.ts; that call alone
+ *     claims the build and runs the invalidation.
  *
  * Mechanism:
  *   - vite.config.ts injects a unique __BUILD_ID__ at build time (new value
@@ -55,6 +64,7 @@ const NON_PERSISTED_STAGES = new Set([
   'build_state.read',
   'build_state.compare',
   'handler.noop_already_invalidated',
+  'handler.pending_unauthorized',
 ]);
 
 async function logPostPublishStep(
@@ -463,7 +473,6 @@ const settledBuildIds = new Set<string>();
 // collapsed into the single `unknown` IP bucket and 429'd each other after 30
 // hits/min. Give them their own generous bucket, keyed separately from real
 // visitor traffic.
-const INTERNAL_UA = /phlabs-(ssr-post-publish|post-publish-(probe|force-refresh))/i;
 
 async function runCheck(request: Request): Promise<Response> {
         const requestUrl = new URL(request.url);
@@ -491,7 +500,13 @@ async function runCheck(request: Request): Promise<Response> {
 
         // Per-IP rate limit — endpoint is public and triggers Firestore reads
         // on every call. Matches the pattern used by other /api/public/* routes.
-        const isInternal = INTERNAL_UA.test(request.headers.get('user-agent') || '');
+        // The larger bucket is for the server's own trigger only, proven by
+        // the per-build token — a user-agent string is not proof of anything.
+        const isInternal = await isPostPublishTriggerAuthorized(
+          request.headers.get(POST_PUBLISH_TRIGGER_HEADER),
+          process.env['CRON_SECRET'],
+          buildIdNow,
+        );
         const limited = await enforceRateLimit(
           request,
           isInternal
@@ -550,6 +565,20 @@ async function runCheck(request: Request): Promise<Response> {
           return Response.json({ ok: true, changed: false, invalidated: true, buildId: currentBuildId });
         }
 
+
+        // Everything below changes state (build record, edge cache, prerender
+        // cache). Only the server's own trigger may go further; any other
+        // caller is told the refresh is still pending and nothing is touched.
+        if (!isInternal) {
+          await logPostPublishStep(currentBuildId, 'handler.pending_unauthorized');
+          return Response.json({
+            ok: true,
+            changed: false,
+            invalidated: false,
+            pending: true,
+            buildId: currentBuildId,
+          });
+        }
 
         if (stored !== currentBuildId) {
           // Atomically claim this build id BEFORE firing invalidation so two

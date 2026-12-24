@@ -4,6 +4,7 @@ import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { notifySsrError } from "./lib/ssr-alert";
 import { isGoneLegacyPath, resolveFinalRedirect } from "./lib/legacy-redirects";
+import { POST_PUBLISH_TRIGGER_HEADER, postPublishTriggerToken } from "./lib/post-publish-token";
 
 // Firestore quota alert writer used by src/lib/firestore-rest.ts (kept here so
 // that shared module never imports ./server/*).
@@ -50,26 +51,57 @@ let serverEntryPromise: Promise<ServerEntry> | undefined;
 // deploys; a single boolean/string gate can therefore suppress the next build's
 // trigger. A Set makes the guard explicitly per-build while still deduping
 // repeat requests inside the same isolate.
-const postPublishCheckedBuildIds = new Set<string>();
+// buildId -> earliest time (ms) this isolate may fire the trigger again;
+// Infinity once the refresh for that build is confirmed done.
+const postPublishNextAttempt = new Map<string, number>();
+const POST_PUBLISH_RETRY_MS = 30_000;
 function maybeTriggerPostPublish(request: Request, ctx: WorkerCtx): void {
   const url = new URL(request.url);
   if (url.hostname !== "phlabs.co.uk") return;
+  // Never re-trigger from the trigger's own subrequest.
+  if (request.headers.has(POST_PUBLISH_TRIGGER_HEADER)) return;
   const buildId = typeof __BUILD_ID__ === "string" ? __BUILD_ID__ : "dev";
-  if (postPublishCheckedBuildIds.has(buildId)) return;
-  postPublishCheckedBuildIds.add(buildId);
-  if (postPublishCheckedBuildIds.size > 12) {
-    const oldest = postPublishCheckedBuildIds.values().next().value;
-    if (oldest) postPublishCheckedBuildIds.delete(oldest);
+  const now = Date.now();
+  if ((postPublishNextAttempt.get(buildId) ?? 0) > now) return;
+  // Hold further attempts while this one is in flight (the refresh can take
+  // a while); the outcome below either settles it or schedules a retry.
+  postPublishNextAttempt.set(buildId, now + 5 * 60_000);
+  if (postPublishNextAttempt.size > 12) {
+    const oldest = postPublishNextAttempt.keys().next().value;
+    if (oldest && oldest !== buildId) postPublishNextAttempt.delete(oldest);
   }
+  const retryLater = () => postPublishNextAttempt.set(buildId, Date.now() + POST_PUBLISH_RETRY_MS);
   const origin = `${url.protocol}//${url.host}`;
-  const p = fetch(`${origin}/api/public/post-publish-check`, {
-    headers: { "user-agent": "phlabs-ssr-post-publish/1.0" },
-  })
+  const secret = typeof process !== "undefined" ? process.env?.["CRON_SECRET"] : undefined;
+  if (!secret) {
+    // Without the secret the endpoint refuses to refresh anything — say so
+    // loudly instead of failing silently.
+    log.error({ event: "post_publish_ssr_trigger_no_secret", buildId });
+    retryLater();
+    return;
+  }
+  // The endpoint only refreshes caches for a caller holding this per-build
+  // proof, so a visitor cannot start (or claim) a refresh by calling it.
+  const p = postPublishTriggerToken(secret, buildId)
+    .then((token) =>
+      fetch(`${origin}/api/public/post-publish-check`, {
+        headers: {
+          "user-agent": "phlabs-ssr-post-publish/1.0",
+          [POST_PUBLISH_TRIGGER_HEADER]: token,
+        },
+      }),
+    )
     .then(async (r) => {
       const body = await r.text().catch(() => "");
       log.info({ event: "post_publish_ssr_trigger", buildId, status: r.status, body: body.slice(0, 300) });
+      // Settled only when the endpoint confirms the refresh ran; anything
+      // else (rate limit, database hiccup, another isolate mid-refresh)
+      // is retried on a later request instead of being lost for good.
+      if (r.ok && /"invalidated":true/.test(body)) postPublishNextAttempt.set(buildId, Infinity);
+      else retryLater();
     })
     .catch((e) => {
+      retryLater();
       log.warn({
         event: "post_publish_ssr_trigger_failed",
         buildId,
