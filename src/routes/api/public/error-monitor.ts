@@ -16,6 +16,7 @@
  */
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
+import { maskIpForLog } from "@/lib/worker-log";
 
 import {
   addDocAdmin,
@@ -394,7 +395,7 @@ export const Route = createFileRoute("/api/public/error-monitor")({
           // 1) Persist the raw event (best-effort, capped via natural Firestore TTL/cleanup).
           await addDocAdmin("error_events", {
             ...ev,
-            ip,
+            ip: maskIpForLog(ip),
             createdAt: new Date(),
           });
 

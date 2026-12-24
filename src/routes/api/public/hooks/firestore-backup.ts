@@ -39,6 +39,7 @@ import {
 } from "@/lib/firestore-backup-auth";
 import { enforceRateLimit, getClientIp } from "@/lib/rate-limit";
 import { addDocAdmin } from "@/lib/server/firestore-admin";
+import { maskIpForLog } from "@/lib/worker-log";
 import { sendBackupAlert } from "@/lib/backup-alerts.server";
 
 const Body = z
@@ -85,7 +86,7 @@ async function writeAudit(
   try {
     await addDocAdmin("backup_audit_log", {
       endpoint: "firestore-backup",
-      ip: ctx.ip,
+      ip: maskIpForLog(ctx.ip),
       userAgent: ctx.userAgent,
       method: ctx.method,
       path: ctx.path,
@@ -115,7 +116,7 @@ async function noteFailureAndMaybeAlert(
     await addDocAdmin("securityEvents", {
       type: "firestore_backup_failure_spike",
       endpoint: "firestore-backup",
-      ip: ctx.ip,
+      ip: maskIpForLog(ctx.ip),
       userAgent: ctx.userAgent,
       recentFailureCount: count,
       windowMinutes: 15,
@@ -136,7 +137,7 @@ async function noteFailureAndMaybeAlert(
       severity: "critical",
       title: "Firestore backup failure spike",
       summary: `${count} failures in the last 15 minutes on /api/public/hooks/firestore-backup.`,
-      ip: ctx.ip,
+      ip: maskIpForLog(ctx.ip),
       userAgent: ctx.userAgent,
       count,
       windowMinutes: 15,
@@ -168,7 +169,7 @@ async function alertNow(
       severity: "critical",
       title,
       summary,
-      ip: ctx.ip,
+      ip: maskIpForLog(ctx.ip),
       userAgent: ctx.userAgent,
       reason,
     });
@@ -254,7 +255,7 @@ export const Route = createFileRoute("/api/public/hooks/firestore-backup")({
               await addDocAdmin("securityEvents", {
                 type: "firestore_backup_ip_lockout",
                 endpoint: "firestore-backup",
-                ip: ctx.ip,
+                ip: maskIpForLog(ctx.ip),
                 userAgent: ctx.userAgent,
                 recentBadAuth: lock.recentBadAuth,
                 lockoutMinutes: Math.round(BACKUP_LOCKOUT_CONFIG.LOCKOUT_MS / 60_000),
@@ -267,8 +268,8 @@ export const Route = createFileRoute("/api/public/hooks/firestore-backup")({
                 type: "firestore_backup_ip_lockout",
                 severity: "critical",
                 title: "Firestore backup IP lockout",
-                summary: `IP ${ctx.ip} exceeded ${BACKUP_LOCKOUT_CONFIG.BAD_AUTH_THRESHOLD} bad-auth attempts and is locked for ${Math.round(BACKUP_LOCKOUT_CONFIG.LOCKOUT_MS / 60_000)} minutes.`,
-                ip: ctx.ip,
+                summary: `IP ${maskIpForLog(ctx.ip)} exceeded ${BACKUP_LOCKOUT_CONFIG.BAD_AUTH_THRESHOLD} bad-auth attempts and is locked for ${Math.round(BACKUP_LOCKOUT_CONFIG.LOCKOUT_MS / 60_000)} minutes.`,
+                ip: maskIpForLog(ctx.ip),
                 userAgent: ctx.userAgent,
                 count: lock.recentBadAuth,
                 windowMinutes: Math.round(BACKUP_LOCKOUT_CONFIG.BAD_AUTH_WINDOW_MS / 60_000),

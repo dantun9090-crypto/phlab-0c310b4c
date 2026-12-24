@@ -29,6 +29,7 @@ import { enqueueFenaUpdateRetry } from "@/lib/fena-retry-queue.server";
 
 import { paymentConfirmedEmail } from "@/templates/paymentConfirmedEmail";
 import { verifyHmacSignature } from "@/lib/webhook-signature";
+import { maskIpForLog } from "@/lib/worker-log";
 
 interface FenaWebhookBody {
   eventScope?: string;
@@ -101,7 +102,7 @@ export const Route = createFileRoute("/api/public/hooks/fena")({
         if (!sigOk) {
           await logEvent("warn", "invalid signature", {
             hasHeader: Boolean(sigHeader),
-            ip: request.headers.get("cf-connecting-ip") ?? null,
+            ip: maskIpForLog(request.headers.get("cf-connecting-ip")),
           });
           return new Response("Invalid signature", { status: 401 });
         }

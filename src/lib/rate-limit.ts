@@ -13,6 +13,7 @@
  * X-Forwarded-For).
  */
 import { addDocAdmin } from "@/lib/server/firestore-admin";
+import { maskIpForLog } from "@/lib/worker-log";
 
 interface Bucket {
   count: number;
@@ -149,7 +150,7 @@ export async function logRateLimitBlocked(opts: {
     await addDocAdmin("securityEvents", {
       type,
       endpoint: opts.endpoint,
-      ip: opts.ip,
+      ip: maskIpForLog(opts.ip),
       userAgent: opts.userAgent ?? null,
       retryAfter: opts.retryAfterSec,
       dedupeWindowMinutes: 60,

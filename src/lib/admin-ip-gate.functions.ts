@@ -19,7 +19,7 @@
  */
 import { createServerFn } from '@tanstack/react-start';
 import { getRequest } from '@tanstack/react-start/server';
-import { log } from './worker-log';
+import { log, maskIpForLog } from './worker-log';
 
 
 const FIREBASE_PROJECT_ID = 'prohealthpeptides-a0808';
@@ -82,8 +82,8 @@ export const checkAdminIpAllowed = createServerFn({ method: 'GET' }).handler(
         event: 'admin_ip_gate.decision',
         allowed: result.allowed,
         enforced: result.enforced,
-        ip: result.ip,
-        matchedEntry,
+        ip: maskIpForLog(result.ip),
+        matchedEntry: matchedEntry && !matchedEntry.includes('/') ? maskIpForLog(matchedEntry) : matchedEntry,
         reason: result.reason,
         ms: Date.now() - started,
       });

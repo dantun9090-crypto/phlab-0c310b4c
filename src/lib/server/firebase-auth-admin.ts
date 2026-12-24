@@ -166,7 +166,7 @@ export async function verifyLiveFirebaseIdToken(idToken: string): Promise<Verifi
 }
 
 /** True when an admin has deactivated this customer. A failed read counts as not deactivated. */
-async function isCustomerDeactivated(uid: string): Promise<boolean> {
+export async function isCustomerDeactivated(uid: string): Promise<boolean> {
   try {
     const customer = await getDocAdmin("customers", uid);
     return customer?.isActive === false;

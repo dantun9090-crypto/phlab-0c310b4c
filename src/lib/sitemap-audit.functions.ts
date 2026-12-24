@@ -97,8 +97,8 @@ async function logUnauthorized(ctx: UnauthorizedContext): Promise<void> {
   }
   console.warn(
     "[sitemap-audit] UNAUTHORIZED",
-    // The email and full IP stay out of the log stream; the admin-only
-    // sitemap_audit_log record below keeps them for follow-up.
+    // The email stays out of the log stream; the admin-only
+    // sitemap_audit_log record below keeps it. The IP is masked in both.
     JSON.stringify({
       reason: ctx.reason,
       uid: ctx.uid ?? null,
@@ -116,7 +116,7 @@ async function logUnauthorized(ctx: UnauthorizedContext): Promise<void> {
       uid: ctx.uid ?? null,
       email: ctx.email ?? null,
       idTokenPresent: ctx.idTokenPresent,
-      ip,
+      ip: maskIpForLog(ip),
       ua,
       timestamp: new Date(),
     });

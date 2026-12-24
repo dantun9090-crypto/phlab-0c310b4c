@@ -17,7 +17,8 @@ vi.mock('./server/firestore-admin', () => ({
   findDocByFieldAdmin: vi.fn(),
 }));
 vi.mock('./server/firebase-auth-admin', () => ({
-  verifyFirebaseIdToken: vi.fn(),
+  verifyLiveFirebaseIdToken: vi.fn(),
+  isCustomerDeactivated: vi.fn(),
 }));
 
 import {
@@ -32,13 +33,14 @@ import {
   addDocAdmin,
   findDocByFieldAdmin,
 } from './server/firestore-admin';
-import { verifyFirebaseIdToken } from './server/firebase-auth-admin';
+import { verifyLiveFirebaseIdToken, isCustomerDeactivated } from './server/firebase-auth-admin';
 
 const mockGet = getDocAdmin as unknown as ReturnType<typeof vi.fn>;
 const mockUpdate = updateDocAdmin as unknown as ReturnType<typeof vi.fn>;
 const mockAdd = addDocAdmin as unknown as ReturnType<typeof vi.fn>;
 const mockFind = findDocByFieldAdmin as unknown as ReturnType<typeof vi.fn>;
-const mockVerify = verifyFirebaseIdToken as unknown as ReturnType<typeof vi.fn>;
+const mockVerify = verifyLiveFirebaseIdToken as unknown as ReturnType<typeof vi.fn>;
+const mockDeactivated = isCustomerDeactivated as unknown as ReturnType<typeof vi.fn>;
 
 const ORDER_ID = 'PHP-ABC123';
 const OWNER_UID = 'uid-owner-1';
@@ -73,6 +75,8 @@ beforeEach(() => {
   mockAdd.mockReset();
   mockFind.mockReset();
   mockVerify.mockReset();
+  mockDeactivated.mockReset();
+  mockDeactivated.mockResolvedValue(false);
   mockUpdate.mockResolvedValue(undefined);
   mockAdd.mockResolvedValue(undefined);
   mockFind.mockResolvedValue(null);
@@ -233,6 +237,18 @@ describe('runSkipSurvey — ownership enforcement', () => {
     const res = await runSkipSurvey({ orderId: ORDER_ID, idToken: 'valid' });
     expect(res.ok).toBe(true);
     expect(mockUpdate).toHaveBeenCalled();
+  });
+});
+
+describe('deactivated account', () => {
+  it('refuses the survey on an order whose owner was deactivated, even with the order link token', async () => {
+    mockGet.mockResolvedValue(makeOrder());
+    mockDeactivated.mockResolvedValue(true);
+    await expect(
+      runSkipSurvey({ orderId: ORDER_ID, idToken: null, paymentToken: VALID_PAYMENT_TOKEN }),
+    ).rejects.toThrow('Order not found');
+    expect(mockUpdate).not.toHaveBeenCalled();
+    expect(mockDeactivated).toHaveBeenCalledWith(OWNER_UID);
   });
 });
 

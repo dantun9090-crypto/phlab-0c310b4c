@@ -14,7 +14,7 @@
  */
 import { createFileRoute } from "@tanstack/react-router";
 
-import { log, extractClientIp, truncate } from "@/lib/worker-log";
+import { log, extractClientIp, maskIpForLog, truncate } from "@/lib/worker-log";
 import { enforceRateLimit } from "@/lib/rate-limit";
 
 
@@ -100,7 +100,8 @@ export const Route = createFileRoute("/api/public/csp-report")({
         });
         if (limited) return limited;
 
-        const ip = extractClientIp(request);
+        // Only the masked address reaches the log stream.
+        const ip = maskIpForLog(extractClientIp(request));
         const ua = truncate(request.headers.get("user-agent"));
         const ct = (request.headers.get("content-type") ?? "").toLowerCase();
 

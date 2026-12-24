@@ -108,6 +108,7 @@ const cases = [
   // A customer cannot switch their own account back on.
   self('deactivated customer cannot reactivate themselves', 'DENY', { email: 'a@b.co', isActive: false }, { email: 'a@b.co', isActive: true }),
   self('customer cannot add isActive to own profile', 'DENY', { email: 'a@b.co' }, { email: 'a@b.co', isActive: true }),
+  self('deactivated customer cannot edit own name', 'DENY', { email: 'a@b.co', isActive: false }, { email: 'a@b.co', isActive: false, name: 'New' }),
   self('customer can still edit own name', 'ALLOW', { email: 'a@b.co', isActive: true }, { email: 'a@b.co', isActive: true, name: 'New' }),
   mk('customer cannot sign up already deactivated', 'DENY', { email: 'a@b.co', isActive: false }),
   mk('customer cannot sign up with the reward already claimed', 'DENY', { email: 'a@b.co', referralRewardClaimed: true }),

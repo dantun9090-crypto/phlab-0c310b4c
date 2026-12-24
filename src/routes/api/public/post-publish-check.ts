@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { getDocAdmin, addDocAdmin, updateDocAdmin } from '@/lib/server/firestore-admin';
+import { maskIpForLog } from '@/lib/worker-log';
 import { enforceRateLimit } from '@/lib/rate-limit';
 import { buildPurgeUrlList, chunkUrls } from '@/lib/purge-urls';
 
@@ -505,7 +506,9 @@ async function runCheck(request: Request): Promise<Response> {
         if (limited) return limited;
         const currentBuildId = buildIdNow;
 
-        const clientIp = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || null;
+        const clientIp = maskIpForLog(
+          request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || null,
+        );
         await logPostPublishStep(currentBuildId, 'handler.start', {
           workerBuildId: currentBuildId,
           cfRay: request.headers.get('cf-ray') || null,

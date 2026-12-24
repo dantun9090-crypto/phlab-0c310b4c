@@ -21,7 +21,7 @@ import {
   findDocByFieldAdmin,
   addDocAdmin,
 } from "./server/firestore-admin";
-import { verifyFirebaseIdToken } from "./server/firebase-auth-admin";
+import { isCustomerDeactivated, verifyLiveFirebaseIdToken } from "./server/firebase-auth-admin";
 
 export const SURVEY_SOURCES = [
   "google_search",
@@ -105,7 +105,8 @@ async function loadOwnedOrder(
   let userUid: string | null = null;
   if (idToken) {
     try {
-      const user = await verifyFirebaseIdToken(idToken);
+      // Refuses a cancelled sign-in and an account the shop deactivated.
+      const user = await verifyLiveFirebaseIdToken(idToken);
       userUid = user.uid;
     } catch {
       userUid = null;
@@ -122,6 +123,10 @@ async function loadOwnedOrder(
     : false;
 
   if (!ownsByUid && !ownsByToken) {
+    throw new Error("Order not found");
+  }
+  // A deactivated account cannot act on its orders through the order link either.
+  if (ownerUid !== null && (await isCustomerDeactivated(ownerUid))) {
     throw new Error("Order not found");
   }
   return order;

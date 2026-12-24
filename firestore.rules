@@ -85,7 +85,8 @@ service cloud.firestore {
                     && request.resource.data.get('referralCount', 0) == 0
                     && request.resource.data.get('referralRewardClaimed', false) == false;
       // Orders staff may flip ONLY isVip (boolean) on other customers' docs.
-      allow update: if (isSelf(uid) && notTouchingPrivilegedFields()) || adminWrite()
+      // A deactivated account cannot edit its own profile.
+      allow update: if (isSelf(uid) && resource.data.get('isActive', true) != false && notTouchingPrivilegedFields()) || adminWrite()
                     || (staffWrite() && !isSelf(uid)
                         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isVip'])
                         && request.resource.data.isVip is bool);
