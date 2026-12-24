@@ -495,22 +495,43 @@ export async function runCreateOrder(input: CreateOrderInput): Promise<CreateOrd
   // Server-side stock decrement. Runs AFTER the order is written so an
   // accounting trail exists. Best-effort per item — a stock-update failure
   // does NOT fail the order (admins can reconcile via /admin/inventory).
+  // Uses the ids resolved by validation (legacy `<id>-<variant>` cart lines
+  // included), so the units leave the same record the stock check read.
+  const reservedItems: Array<{ productId: string; variantId: string | null; quantity: number }> = [];
   const touchedProducts = await Promise.all(
-    input.items.map(async (item) => {
+    validation.items.map(async (item) => {
       try {
         // Atomic read-write transaction — two simultaneous orders for the
         // same variant can no longer lose a decrement (was: plain
         // read-modify-write with a lost-update race).
-        return await adjustProductStockAdmin(item.productId, {
+        const result = await adjustProductStockAdmin(item.productId, {
           variantId: item.variantId ?? null,
           quantity: item.quantity,
         });
+        if (result?.adjusted) {
+          reservedItems.push({
+            productId: item.productId,
+            variantId: item.variantId ?? null,
+            quantity: item.quantity,
+          });
+        }
+        return result;
       } catch {
         // Swallow — order is already placed, manual reconciliation possible.
         return null;
       }
     }),
   );
+
+  // Record exactly what was taken, so a later cancellation hands back those
+  // units and nothing else (see src/lib/server/order-stock.server.ts).
+  if (reservedItems.length > 0) {
+    try {
+      await updateDocAdmin('orders', orderId, { stockState: 'reserved', stockReservedItems: reservedItems });
+    } catch {
+      // Order stands; the units simply stay deducted until an admin corrects them.
+    }
+  }
 
   // A purchase changes stock-visible product HTML. Purge the affected pages
   // immediately, but never fail/hold the order for slow upstream cache APIs.

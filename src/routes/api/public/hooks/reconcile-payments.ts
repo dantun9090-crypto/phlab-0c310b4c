@@ -27,6 +27,10 @@
  *      gaClientPurchaseAt / gaMpPurchaseAt. Requires GA4_MP_API_SECRET.
  *      See lib/server/ga-measurement.ts.
  *
+ *   4. Stock settle — orders that reserved stock when placed and were
+ *      later cancelled get their units returned, exactly once.
+ *      See lib/server/order-stock.server.ts.
+ *
  * Idempotent by construction: same api_payment_id keys the retryQueue row
  * and the Supabase `wallid_webhook_events.event_id` UNIQUE index still
  * dedups any Wallid re-deliveries that arrive alongside.
@@ -779,7 +783,16 @@ export const Route = createFileRoute("/api/public/hooks/reconcile-payments")({
           console.warn("[reconcile] GA4 MP backfill failed:", e instanceof Error ? e.message : e);
         }
 
-        return json({ ok: true, ...results });
+        // ---- 4) Return the stock of cancelled orders -------------------
+        let stock: { released: number; consumed: number } | null = null;
+        try {
+          const { settleReservedStock } = await import("@/lib/server/order-stock.server");
+          stock = await settleReservedStock();
+        } catch (e) {
+          console.warn("[reconcile] stock settle failed:", e instanceof Error ? e.message : e);
+        }
+
+        return json({ ok: true, ...results, stock });
       },
     },
   },

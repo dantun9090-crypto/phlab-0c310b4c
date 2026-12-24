@@ -14,6 +14,7 @@ import {
   MAX_FAILURES,
   MIN_FAILURE_INTERVAL_MS,
   WINDOW_MS,
+  deviceIdFromCookie,
   emailKey,
   evaluate,
   lockoutKey,
@@ -120,5 +121,22 @@ describe('mayClearLockout', () => {
   it('refuses a reset without a sign-in', () => {
     expect(mayClearLockout('john@gmail.com', null)).toBe(false);
     expect(mayClearLockout('john@gmail.com', undefined)).toBe(false);
+  });
+});
+
+describe('deviceIdFromCookie', () => {
+  const ID = 'a'.repeat(32);
+  it('reads this browser\'s id among other cookies', () => {
+    expect(deviceIdFromCookie(`theme=dark; phl_ld=${ID}; x=1`)).toBe(ID);
+  });
+  it('gives no id to a browser without the cookie, so it starts from an empty counter', () => {
+    expect(deviceIdFromCookie(null)).toBeNull();
+    expect(deviceIdFromCookie('theme=dark')).toBeNull();
+  });
+  it('rejects a malformed id', () => {
+    expect(deviceIdFromCookie('phl_ld=../../etc')).toBeNull();
+  });
+  it('keeps two browsers on one network in separate counters', () => {
+    expect(lockoutKey('a@b.co', 'net1' + 'dev1')).not.toBe(lockoutKey('a@b.co', 'net1' + 'dev2'));
   });
 });

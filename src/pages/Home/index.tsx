@@ -447,7 +447,7 @@ export default function HomePage() {
 
     // ── Critical writes: subscriber + email (with retry) ──
     try {
-      await withRetry('subscriber-create', () => addDoc(collection(db, 'emailSubscribers'), {
+      const subscriberRef = await withRetry('subscriber-create', () => addDoc(collection(db, 'emailSubscribers'), {
         email,
         source: 'homepage_protocol_library',
         discountCode,
@@ -461,6 +461,7 @@ export default function HomePage() {
           email,
           discountCode,
           pdfUrl,
+          subscriberId: subscriberRef.id,
         });
       } catch (mailErr) {
         console.warn('Mail enqueue failed (non-fatal, code still shown):', mailErr);

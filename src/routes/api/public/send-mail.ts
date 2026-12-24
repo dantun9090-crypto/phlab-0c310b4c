@@ -121,6 +121,9 @@ const ProtocolInput = z.object({
     .max(40)
     .regex(/^[A-Z0-9_-]+$/i),
   pdfUrl: trustedPdfUrl,
+  // Private reference of the sign-up the browser has just created. Without it
+  // nothing is looked up, so a typed address alone cannot reach the list.
+  subscriberId: z.string().regex(/^[A-Za-z0-9]{16,64}$/).optional(),
 });
 
 const OrderInput = z.object({
@@ -238,11 +241,19 @@ export const Route = createFileRoute("/api/public/send-mail")({
               // form, and each address receives this offer at most once —
               // stops the endpoint being used to email arbitrary inboxes.
               const recipient = input.email.toLowerCase();
-              const subscriber = await findDocByFieldAdmin("emailSubscribers", "email", input.email)
-                ?? (recipient !== input.email ? await findDocByFieldAdmin("emailSubscribers", "email", recipient) : null);
-              // Every outcome below answers the same way, so the reply never
-              // reveals whether an address is on the list.
-              if (!subscriber || subscriber.source !== "homepage_protocol_library") {
+              // The caller must hold the private reference of its own fresh
+              // sign-up. The list is never searched by address, so this
+              // endpoint cannot be pointed at a subscriber someone else chose.
+              // Every outcome below answers the same way.
+              if (!input.subscriberId) {
+                return json({ ok: true });
+              }
+              const subscriber = await getDocAdmin("emailSubscribers", input.subscriberId);
+              if (
+                !subscriber ||
+                subscriber.source !== "homepage_protocol_library" ||
+                String(subscriber.email ?? "").toLowerCase() !== recipient
+              ) {
                 return json({ ok: true });
               }
               // Only a fresh sign-up (last 15 min) may trigger the offer, so an

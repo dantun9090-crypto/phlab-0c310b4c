@@ -8,8 +8,10 @@
  * the counter via the service account (rules deny client access entirely).
  *
  * Abuse posture: "check" and "fail" are pre-auth by nature. The counter is
- * kept per email address AND per network, so failures posted from elsewhere
- * never lock the real owner out. "clear" needs the ID token of a completed
+ * kept per email address, per network AND per browser (a private HttpOnly
+ * cookie), so failures posted from elsewhere never lock the real owner out
+ * and nobody else — not even on the same network — can read that browser's
+ * lockout state. "clear" needs the ID token of a completed
  * sign-in for that same address, so only the owner can reset a counter.
  * Origin allowlist + per-IP rate limit + minimum failure interval + no lock
  * extension while locked keep scripted tampering expensive, and a lock can
@@ -21,6 +23,8 @@ import { z } from "zod";
 
 import { getDocAdmin, updateDocAdmin } from "@/lib/server/firestore-admin";
 import {
+  DEVICE_COOKIE,
+  deviceIdFromCookie,
   evaluate,
   lockoutKey,
   mayClearLockout,
@@ -82,21 +86,26 @@ const Body = z.object({
   idToken: z.string().min(10).max(4096).optional(),
 });
 
-/** Short one-way tag for the caller's network; the address itself is never stored. */
-async function networkTag(ip: string): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`phl-lockout:${ip}`));
+/** Short one-way tag for the caller's network and browser; neither is stored. */
+async function networkTag(ip: string, deviceId: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`phl-lockout:${ip}:${deviceId}`));
   return Array.from(new Uint8Array(digest).slice(0, 8), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-function json(body: unknown, status = 200, origin: string | null = null): Response {
+function json(body: unknown, status = 200, origin: string | null = null, setCookie?: string): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       "content-type": "application/json",
       "cache-control": "no-store",
       ...corsHeaders(origin),
+      ...(setCookie ? { "set-cookie": setCookie } : {}),
     },
   });
+}
+
+function newDeviceId(): string {
+  return crypto.randomUUID().replace(/-/g, "");
 }
 
 function tsToMs(v: unknown): number | null {
@@ -156,7 +165,14 @@ export const Route = createFileRoute("/api/public/login-lockout")({
         }
 
         const { action, email, idToken } = parsed.data;
-        const id = lockoutKey(email, await networkTag(ip));
+        // A browser without the cookie gets a fresh id, so it starts from an
+        // empty counter and learns nothing about anyone else's.
+        const knownDevice = deviceIdFromCookie(request.headers.get("cookie"));
+        const deviceId = knownDevice ?? newDeviceId();
+        const setCookie = knownDevice
+          ? undefined
+          : `${DEVICE_COOKIE}=${deviceId}; Path=/api/public/login-lockout; Max-Age=31536000; HttpOnly; Secure; SameSite=Strict`;
+        const id = lockoutKey(email, await networkTag(ip, deviceId));
         const nowMs = Date.now();
 
         if (action === "clear") {
@@ -171,7 +187,7 @@ export const Route = createFileRoute("/api/public/login-lockout")({
             signedInEmail = null;
           }
           if (!mayClearLockout(email, signedInEmail)) {
-            return json({ error: "sign_in_required" }, 401, origin);
+            return json({ error: "sign_in_required" }, 401, origin, setCookie);
           }
         }
 
@@ -180,7 +196,7 @@ export const Route = createFileRoute("/api/public/login-lockout")({
           const shape = toShape(existing);
 
           if (action === "check") {
-            return json(evaluate(shape, nowMs), 200, origin);
+            return json(evaluate(shape, nowMs), 200, origin, setCookie);
           }
 
           if (action === "clear") {
@@ -191,7 +207,7 @@ export const Route = createFileRoute("/api/public/login-lockout")({
                 updatedAt: new Date(nowMs),
               });
             }
-            return json({ locked: false, remainingMs: 0, failures: 0 }, 200, origin);
+            return json({ locked: false, remainingMs: 0, failures: 0 }, 200, origin, setCookie);
           }
 
           // action === "fail"
@@ -201,7 +217,7 @@ export const Route = createFileRoute("/api/public/login-lockout")({
             if (!existing) patch.createdAt = new Date(nowMs);
             await updateDocAdmin(COLLECTION, id, patch);
           }
-          return json(state, 200, origin);
+          return json(state, 200, origin, setCookie);
         } catch (err) {
           console.error("login-lockout: firestore error", err);
           return json({ error: "lockout_unavailable" }, 503, origin);

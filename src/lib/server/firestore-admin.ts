@@ -600,7 +600,7 @@ interface StockAdjustResult {
 async function adjustProductStockOnce(
   productId: string,
   opts: { variantId: string | null; quantity: number },
-  collection = 'products',
+  collection = 'product_stock',
 ): Promise<StockAdjustResult | null | 'aborted'> {
   const acct = getServiceAccount();
   const token = await getAccessToken();
@@ -656,7 +656,17 @@ async function adjustProductStockOnce(
         ? { ...v, stock: Math.max(0, Number(v?.stock ?? 0) - opts.quantity) }
         : v,
     );
+    // No such variant on the product — leave every number untouched.
+    if (!variants.some((v) => v?.id === opts.variantId)) {
+      await rollback();
+      return meta;
+    }
     updates = { variants };
+    // The product-level number mirrors the variants (same as the Inventory
+    // tab), so listings and low-stock alerts follow the real count.
+    if (typeof doc.stock === 'number' && variants.every((v) => typeof v?.stock === 'number')) {
+      updates.stock = variants.reduce((sum, v) => sum + Number(v.stock), 0);
+    }
   } else if (typeof doc.stock === 'number') {
     updates = { stock: Math.max(0, doc.stock - opts.quantity) };
   }
@@ -693,8 +703,10 @@ async function adjustProductStockOnce(
 }
 
 /**
- * Atomically decrement product stock inside a Firestore read-write
- * transaction (begin → read → commit), retrying on contention. Two
+ * Atomically decrement product stock (collection `product_stock`, the one
+ * the shop and cart validation read) inside a Firestore read-write
+ * transaction (begin → read → commit), retrying on contention. A negative
+ * quantity returns units, used when a cancelled order releases its stock. Two
  * simultaneous orders for the same variant can no longer lose a decrement
  * (previously a plain read-modify-write with a lost-update race).
  *

@@ -5,6 +5,7 @@
  * Firebase Admin helpers under `src/lib/server/`.
  */
 import { z } from 'zod';
+import { availableUnits, overAllocatedKeys, stockKey, type StockLine } from './stock-check';
 import { verifyFirebaseIdToken } from './server/firebase-auth-admin';
 import { findDocByFieldAdmin, getDocAdmin } from './server/firestore-admin';
 
@@ -174,6 +175,8 @@ export async function runValidateCart(data: ValidateInput): Promise<ValidateCart
 
   const isVipCaller = await callerIsVip(data.idToken ?? null);
 
+  const stockLines: StockLine[] = [];
+
   await Promise.all(
     data.items.map(async (line) => {
       let productId = line.productId;
@@ -280,6 +283,7 @@ export async function runValidateCart(data: ValidateInput): Promise<ValidateCart
 
       let unitPrice = NaN;
       let variantName: string | null = null;
+      let variantStock: unknown;
       const variants = decode(fields.variants) as Array<Record<string, unknown>> | undefined;
 
       if (variantId && Array.isArray(variants)) {
@@ -287,6 +291,7 @@ export async function runValidateCart(data: ValidateInput): Promise<ValidateCart
         if (match) {
           unitPrice = parsePrice(match.price);
           variantName = typeof match.name === 'string' ? match.name : null;
+          variantStock = match.stock;
         }
       }
       if (!Number.isFinite(unitPrice)) {
@@ -298,17 +303,14 @@ export async function runValidateCart(data: ValidateInput): Promise<ValidateCart
         return;
       }
 
-      let inStock = true;
-      const stockNum = decode(fields.stock);
-      const inStockFlag = decode(fields.inStock);
-      if (typeof stockNum === 'number') {
-        inStock = stockNum >= line.quantity;
-      } else if (typeof inStockFlag === 'boolean') {
-        inStock = inStockFlag;
-      }
-      if (!inStock) {
-        errors.push(`"${productName}" is out of stock or has insufficient quantity`);
-      }
+      // Stock is judged after every row is resolved (below), so the same
+      // item split over several rows is added up before it is compared.
+      stockLines.push({
+        productId,
+        variantId,
+        quantity: line.quantity,
+        available: availableUnits(variantStock, decode(fields.stock), decode(fields.inStock)),
+      });
 
       const lineTotal = +(unitPrice * line.quantity).toFixed(2);
       validated.push({
@@ -319,10 +321,21 @@ export async function runValidateCart(data: ValidateInput): Promise<ValidateCart
         quantity: line.quantity,
         unitPrice: +unitPrice.toFixed(2),
         lineTotal,
-        inStock,
+        inStock: true,
       });
     }),
   );
+
+  const overAllocated = overAllocatedKeys(stockLines);
+  const reported = new Set<string>();
+  for (const v of validated) {
+    const key = stockKey(v.productId, v.variantId);
+    if (!overAllocated.has(key)) continue;
+    v.inStock = false;
+    if (reported.has(key)) continue;
+    reported.add(key);
+    errors.push(`"${v.productName}" is out of stock or has insufficient quantity`);
+  }
 
   const subtotal = +validated.reduce((s, l) => s + l.lineTotal, 0).toFixed(2);
 

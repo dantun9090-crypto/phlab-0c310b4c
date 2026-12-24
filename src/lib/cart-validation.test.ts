@@ -342,3 +342,43 @@ describe('validateCartPrices — minimal fetch calls', () => {
     expect(productStockCalls()).toHaveLength(3);
   });
 });
+
+describe('validateCartPrices — stock across rows', () => {
+  const STOCKED = fsDoc({
+    name: 'Tirzepatide Research Peptide',
+    price: 50,
+    stock: 60,
+    variants: [
+      { id: 'v1', name: '5mg vial', price: 50, stock: 43 },
+      { id: 'v2', name: '10mg vial', price: 80, stock: 5 },
+    ],
+  });
+  const mock = () =>
+    installFetchMock((url) =>
+      url.endsWith('/product_stock/tirz')
+        ? new Response(JSON.stringify(STOCKED), { status: 200 })
+        : new Response('Not Found', { status: 404 }),
+    );
+
+  it('rejects the same variant split over rows that together exceed its stock', async () => {
+    mock();
+    const res = await runValidateCart({
+      items: [
+        { productId: 'tirz', variantId: 'v2', quantity: 3 },
+        { productId: 'tirz', variantId: 'v2', quantity: 3 },
+      ],
+    });
+    expect(res.ok).toBe(false);
+    expect(res.errors.filter((e) => e.includes('out of stock'))).toHaveLength(1);
+  });
+
+  it('checks the selected variant\'s own stock, not the product total', async () => {
+    mock();
+    const over = await runValidateCart({ items: [{ productId: 'tirz', variantId: 'v2', quantity: 6 }] });
+    expect(over.ok).toBe(false);
+    mock();
+    const fits = await runValidateCart({ items: [{ productId: 'tirz', variantId: 'v2', quantity: 5 }] });
+    expect(fits.ok).toBe(true);
+    expect(fits.items[0].inStock).toBe(true);
+  });
+});

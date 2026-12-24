@@ -354,6 +354,9 @@ export default function InventoryTab() {
           <p className="text-emerald-400/80 text-[11px] mt-1">
             ⚡ Auto cache: every add / update / delete triggers a Cloudflare purge + Prerender.io recache for /products and the affected product URL.
           </p>
+          <p className="text-emerald-400/80 text-[11px] mt-1">
+            📦 Auto stock: every placed order subtracts its units from the variant; a cancelled order returns them within about 5 minutes. Enter the real count after each stocktake.
+          </p>
 
         </div>
         <div className="flex gap-2 flex-wrap">

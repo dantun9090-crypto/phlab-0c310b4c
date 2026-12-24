@@ -42,6 +42,25 @@ export function lockoutKey(email: string, networkTag: string): string {
   return `${emailKey(email)}_n_${tag}`;
 }
 
+export const DEVICE_COOKIE = 'phl_ld';
+
+/**
+ * This browser's private lockout id from the Cookie header, or null when it
+ * has none yet. The id is part of the counter key, so the lockout state of
+ * one browser cannot be read from another one on the same network.
+ */
+export function deviceIdFromCookie(cookieHeader: string | null | undefined): string | null {
+  if (!cookieHeader) return null;
+  for (const part of cookieHeader.split(';')) {
+    const eq = part.indexOf('=');
+    if (eq < 0) continue;
+    if (part.slice(0, eq).trim() !== DEVICE_COOKIE) continue;
+    const value = part.slice(eq + 1).trim();
+    return /^[a-f0-9]{32}$/.test(value) ? value : null;
+  }
+  return null;
+}
+
 /** A sign-in may reset the counter only for the address it signed in as. */
 export function mayClearLockout(requestEmail: string, signedInEmail: string | null | undefined): boolean {
   if (!signedInEmail) return false;

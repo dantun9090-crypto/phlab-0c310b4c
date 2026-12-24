@@ -16,6 +16,8 @@ export type SendMailInput =
       email: string;
       discountCode: string;
       pdfUrl: string;
+      /** Id of the sign-up record this browser has just created (proof of the request). */
+      subscriberId?: string;
     }
   | {
       template: "order-confirmation";
