@@ -21,6 +21,9 @@ const RULES: RedirectRule[] = [
   { type: "prefix", from: "/product/", to: "/products/" },
   { type: "prefix", from: "/store/", to: "/products/" },
   { type: "exact", from: "/store", to: "/products" },
+  // Dead GMC-safe slug deleted in Admin — reclaim inbound link equity
+  // (Ahrefs 2026-12-24: 13 referring pages → 404 for every UA).
+  { type: "exact", from: "/products/motphl", to: "/products/mots-c-research-peptide" },
   { type: "exact", from: "/catalog", to: "/products" },
   { type: "exact", from: "/catalogue", to: "/products" },
 
@@ -248,12 +251,29 @@ const RULES: RedirectRule[] = [
  * Returns a destination path (with leading slash) for a legacy URL,
  * or null if the path is not a known legacy URL.
  */
+/**
+ * Junk suffixes left by broken scrapers / email clients that copy the
+ * closing quote of an href attribute into the URL (…%22, …%22%3E).
+ * Ahrefs 404 report 2026-12-24: 7 product/category URLs × 4 referring
+ * pages each — real pages 404ing purely because of the suffix.
+ */
+const JUNK_SUFFIX_RE = /(?:%22|%3e|%3c|"|<|>)+$/i;
+
 export function resolveLegacyRedirect(pathname: string): string | null {
   // Normalise trailing slash (except root)
   const clean =
     pathname.length > 1 && pathname.endsWith("/")
       ? pathname.slice(0, -1)
       : pathname;
+
+  // Junk suffix → 301 to the clean path (one hop; resolveFinalRedirect
+  // chains any legacy rule that matches the stripped path afterwards).
+  const dejunkedRaw = clean.replace(JUNK_SUFFIX_RE, "");
+  const dejunked =
+    dejunkedRaw.length > 1 && dejunkedRaw.endsWith("/")
+      ? dejunkedRaw.slice(0, -1)
+      : dejunkedRaw;
+  if (dejunked !== clean && dejunked.length > 1) return dejunked;
 
   // Exact matches take priority over prefix matches so legacy product slugs
   // (e.g. /product/bacteriostatic-water-0-9-benzyl-alcohol-lab-diluent) map
