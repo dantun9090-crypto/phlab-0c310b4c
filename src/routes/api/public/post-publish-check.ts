@@ -4,6 +4,7 @@ import { maskIpForLog } from '@/lib/worker-log';
 import { enforceRateLimit } from '@/lib/rate-limit';
 import { buildPurgeUrlList, chunkUrls } from '@/lib/purge-urls';
 import { POST_PUBLISH_TRIGGER_HEADER, isPostPublishTriggerAuthorized } from '@/lib/post-publish-token';
+import { isInvalidationClaimed } from '@/lib/post-publish-claim';
 
 /**
  * Auto-fires Cloudflare cache purge + Prerender.io recache exactly once per
@@ -65,6 +66,7 @@ const NON_PERSISTED_STAGES = new Set([
   'build_state.compare',
   'handler.noop_already_invalidated',
   'handler.pending_unauthorized',
+  'handler.locked_claimed',
 ]);
 
 async function logPostPublishStep(
@@ -371,6 +373,20 @@ async function runInvalidation(buildId: string): Promise<{
   const started = Date.now();
   await logPostPublishStep(buildId, 'invalidation.start', { startedAt: new Date(started).toISOString() });
   const cf = await purgeEverything(buildId);
+  // The purge is the step visitors depend on. Record the build as refreshed
+  // as soon as it succeeds: when the rest of this run is cut short, a retry
+  // would purge the whole edge cache again (and again) for the same build.
+  if (cf.ok) {
+    await markInvalidationComplete(buildId, {
+      lastPurgeOk: true,
+      lastPurgeStatus: cf.status,
+      lastPurgeError: null,
+      lastPurgeDurationMs: cf.durationMs,
+      lastInvalidationPartial: true,
+    }).catch((e) => {
+      console.warn(JSON.stringify({ ts: new Date().toISOString(), kind: 'post_publish_step', buildId, stage: 'build_state.error', error: e instanceof Error ? e.message : String(e) }));
+    });
+  }
   const [worker, pr] = await Promise.all([forceRefreshWorkerCache(buildId), recachePrerender()]);
   await logPostPublishStep(buildId, 'prerender.recache.done', pr as unknown as Record<string, unknown>);
 
@@ -436,6 +452,7 @@ async function runInvalidation(buildId: string): Promise<{
       reason: r.reason ?? null,
     })),
     lastAuditOk: auditOk,
+    lastInvalidationPartial: false,
     lastInvalidationDurationMs: durationMs,
   }).catch((e) => {
     console.warn(JSON.stringify({ ts: new Date().toISOString(), kind: 'post_publish_step', buildId, stage: 'build_state.error', error: e instanceof Error ? e.message : String(e) }));
@@ -580,30 +597,34 @@ async function runCheck(request: Request): Promise<Response> {
           });
         }
 
-        if (stored !== currentBuildId) {
-          // Atomically claim this build id BEFORE firing invalidation so two
-          // concurrent first-requests can't both trigger.
-          try {
-            if (stored === null) {
-              await addDocAdmin(META_COLLECTION, { lastBuildId: currentBuildId, updatedAt: new Date().toISOString() }, META_DOC);
-            } else {
-              await updateDocAdmin(META_COLLECTION, META_DOC, {
-                lastBuildId: currentBuildId,
-                previousBuildId: stored,
-                updatedAt: new Date().toISOString(),
-              });
-            }
-            await logPostPublishStep(currentBuildId, 'build_state.claim', { previousBuildId: stored });
-          } catch (e) {
-            await logPostPublishStep(currentBuildId, 'build_state.claim.error', {
-              error: e instanceof Error ? e.message : String(e),
-            });
-            return Response.json({
-              ok: false,
-              error: 'firestore_write_failed',
-              buildId: currentBuildId,
-            });
+        // Another server instance is already refreshing this build.
+        if (isInvalidationClaimed(buildState, currentBuildId, Date.now())) {
+          await logPostPublishStep(currentBuildId, 'handler.locked_claimed');
+          return Response.json({ ok: true, locked: true, changed: false, buildId: currentBuildId });
+        }
+
+        // Claim this build BEFORE firing invalidation so other instances
+        // (including the ones this refresh wakes up) do not start their own.
+        try {
+          const nowIso = new Date().toISOString();
+          const claim = { invalidationClaimBuildId: currentBuildId, invalidationClaimedAt: nowIso, updatedAt: nowIso };
+          if (stored === null) {
+            await addDocAdmin(META_COLLECTION, { lastBuildId: currentBuildId, ...claim }, META_DOC);
+          } else if (stored !== currentBuildId) {
+            await updateDocAdmin(META_COLLECTION, META_DOC, { lastBuildId: currentBuildId, previousBuildId: stored, ...claim });
+          } else {
+            await updateDocAdmin(META_COLLECTION, META_DOC, claim);
           }
+          await logPostPublishStep(currentBuildId, 'build_state.claim', { previousBuildId: stored });
+        } catch (e) {
+          await logPostPublishStep(currentBuildId, 'build_state.claim.error', {
+            error: e instanceof Error ? e.message : String(e),
+          });
+          return Response.json({
+            ok: false,
+            error: 'firestore_write_failed',
+            buildId: currentBuildId,
+          });
         }
 
         const work = runInvalidation(currentBuildId).finally(() => {
