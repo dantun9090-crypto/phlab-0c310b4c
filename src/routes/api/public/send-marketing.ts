@@ -2,17 +2,23 @@
  * Admin-only marketing enqueue endpoint.
  *
  * Client (EmailMarketingTab) POSTs { idToken, subject, html, recipients:[{email,name?}] }.
- * We verify admin, then write each recipient into BOTH `mail` (Trigger Email
- * extension picks it up) and `emailQueue` (audit trail) via the service
- * account, bypassing security rules. This avoids the "Missing or insufficient
- * permissions" client-side failure entirely.
+ * We verify admin, drop anyone who unsubscribed (and, for the subscribers
+ * audience, anyone who never confirmed), add each recipient's own unsubscribe
+ * link, then queue the email in `marketingOutbox` (released within the hourly
+ * cap) and record it in `emailQueue` (audit trail).
  */
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { addDocAdmin, getDocAdmin, listDocsAdmin, updateDocAdmin } from "@/lib/server/firestore-admin";
 import { requireFirebaseAdmin } from "@/lib/server/firebase-auth-admin";
-import { queueMarketingMail, releaseMarketingBatch, MARKETING_HOURLY_CAP } from "@/lib/server/marketing-drip";
+import {
+  loadMarketingAudience,
+  queueMarketingMail,
+  releaseMarketingBatch,
+  MARKETING_HOURLY_CAP,
+} from "@/lib/server/marketing-drip";
+import { filterMarketingRecipients } from "@/lib/marketing-audience";
 import { wrapCampaignHtml, wrapCampaignText } from "@/lib/email-templates/wrap-campaign";
 import { DEFAULT_EMAIL_BRAND, withDefaults, type EmailBrandConfig } from "@/lib/email-templates/brand-config";
 
@@ -29,6 +35,8 @@ const SendBody = z.object({
   html: z.string().trim().min(1).max(200000),
   recipients: z.array(Recipient).min(1).max(1000),
   campaignId: z.string().max(120).optional(),
+  // Which list the admin picked; "subscribers" keeps confirmed sign-ups only.
+  audience: z.enum(["subscribers", "customers"]).optional(),
   // dryRun: only analyse placeholders + fallback usage, do NOT enqueue.
   dryRun: z.boolean().optional(),
   // strict: refuse to send when unknown placeholders remain unresolved.
@@ -157,11 +165,15 @@ async function enqueueMarketingMail(input: {
   html: string;
   text: string;
   campaignId: string;
+  unsubscribeUrl?: string;
 }) {
-  // Throttled: goes to marketingOutbox, released ≤90/hour by marketing-drip.
+  // Throttled: goes to marketingOutbox, released within MARKETING_HOURLY_CAP.
+  const headers = input.unsubscribeUrl
+    ? { "List-Unsubscribe": `<${input.unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }
+    : undefined;
   return queueMarketingMail(safeMailId(input.campaignId, input.to), {
     to: input.to,
-    message: { subject: input.subject, html: input.html, text: input.text },
+    message: { subject: input.subject, html: input.html, text: input.text, ...(headers ? { headers } : {}) },
     source: "admin:marketing",
     campaignId: input.campaignId,
   });
@@ -219,9 +231,14 @@ export const Route = createFileRoute("/api/public/send-marketing")({
           let enqueued = 0;
           let duplicates = 0;
           const failures: Array<{ email: string; error: string }> = [];
+          const optedOut = (await loadMarketingAudience()).suppressed;
 
           for (const row of rows) {
             const email = String(row.to);
+            if (optedOut.has(email.trim().toLowerCase())) {
+              await updateDocAdmin("emailQueue", row.id, { status: "unsubscribed" }).catch(() => undefined);
+              continue;
+            }
             const campaignId = String(row.campaignId || `requeue_${row.id}`);
             const { html, text } = normaliseHtml(String(row.body));
             try {
@@ -253,7 +270,13 @@ export const Route = createFileRoute("/api/public/send-marketing")({
           return json({ ok: true, requeued: enqueued, duplicates, matched: rows.length, failed: failures.length, failures: failures.slice(0, 10), sentNow: drip.released, waiting: drip.pending, hourlyCap: MARKETING_HOURLY_CAP });
         }
 
-        const { subject, html: rawHtml, recipients, dryRun, strict } = parsed.data;
+        const { subject, html: rawHtml, dryRun, strict, audience } = parsed.data;
+        // The server decides who may receive it — the browser's list is only a request.
+        const { allowed: recipients, skippedUnsubscribed, skippedUnconfirmed } = filterMarketingRecipients(
+          parsed.data.recipients,
+          await loadMarketingAudience(),
+          audience,
+        );
         const campaignId = parsed.data.campaignId || `campaign_${Date.now()}`;
         const { html, text } = normaliseHtml(rawHtml);
 
@@ -285,6 +308,8 @@ export const Route = createFileRoute("/api/public/send-marketing")({
             ? Math.round((fallbackFirstNameCount / recipients.length) * 100)
             : 0,
           fallbackEmailsSample,
+          skippedUnsubscribed,
+          skippedUnconfirmed,
         };
 
         if (dryRun) {
@@ -329,17 +354,21 @@ export const Route = createFileRoute("/api/public/send-marketing")({
             const personalSubject = personalise(subject, vars);
             const personalInnerHtml = personalise(html, vars);
             const personalInnerText = personalise(text, vars);
+            const { unsubscribeUrlFor } = await import("@/lib/server/newsletter-confirm.server");
+            const unsubscribeUrl = await unsubscribeUrlFor(r.email);
             // Wrap the user-authored body in the branded layout (header + logo +
             // card + footer) so every campaign matches the EmailBranding tab.
             const brandedHtml = wrapCampaignHtml({
               brand,
               subject: personalSubject,
               body: personalInnerHtml,
+              unsubscribeUrl,
             });
             const brandedText = wrapCampaignText({
               brand,
               subject: personalSubject,
               body: personalInnerText,
+              unsubscribeUrl,
             });
             const result = await enqueueMarketingMail({
               to: r.email,
@@ -347,6 +376,7 @@ export const Route = createFileRoute("/api/public/send-marketing")({
               html: brandedHtml,
               text: brandedText,
               campaignId,
+              unsubscribeUrl,
             });
             if (result.duplicate) duplicates++;
             else enqueued++;
@@ -377,6 +407,8 @@ export const Route = createFileRoute("/api/public/send-marketing")({
           campaignId,
           failures: failures.slice(0, 10),
           validation,
+          skippedUnsubscribed,
+          skippedUnconfirmed,
           sentNow: drip.released,
           waiting: drip.pending,
           hourlyCap: MARKETING_HOURLY_CAP,

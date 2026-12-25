@@ -1,7 +1,8 @@
 name: Marketing Email Drip
 
-# Every 10 minutes: releases queued campaign emails so total outgoing mail
-# stays under the mail host's 100/hour limit. Auth via CRON_SECRET.
+# Backup only: the reconcile-payments cron drains the campaign queue every
+# 2 minutes. GitHub runs this schedule hours apart, so it must not be the
+# only trigger. Auth via CRON_SECRET.
 
 on:
   schedule:

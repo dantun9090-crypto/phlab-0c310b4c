@@ -157,11 +157,39 @@ export async function unsubscribeByToken(token: string): Promise<TokenActionResu
   const { unsubscribeEmails } = await import("@/lib/klaviyo.server");
   await unsubscribeEmails([email]);
   const at = new Date().toISOString();
-  for (const row of await subscriberDocs(email)) {
+  const rows = await subscriberDocs(email);
+  for (const row of rows) {
     await updateDocAdmin("emailSubscribers", row.id, { status: "unsubscribed", klaviyoUnsubscribedAt: at }).catch(
       () => undefined,
     );
   }
+  // A customer who never joined the newsletter has no sign-up to mark: keep
+  // the opt-out on record so "all customers" campaigns skip the address too.
+  if (rows.length === 0) {
+    await addDocAdmin("emailSubscribers", {
+      email,
+      status: "unsubscribed",
+      source: "unsubscribe-link",
+      subscribedAt: at,
+      timestamp: at,
+      klaviyoUnsubscribedAt: at,
+    });
+  }
   await updateDocAdmin(UNSUBSCRIBE_COLLECTION, token, { lastUsedAt: new Date() }).catch(() => undefined);
   return "ok";
+}
+
+/**
+ * Unsubscribe link for a campaign email to `email`. One stable link per
+ * address (derived from a server secret), so repeated campaigns do not pile
+ * up token documents.
+ */
+export async function unsubscribeUrlFor(email: string): Promise<string> {
+  const clean = email.trim().toLowerCase();
+  const secret = process.env.CRON_SECRET || "";
+  const token = secret ? await sha256Hex(`newsletter-unsub|${clean}|${secret}`) : newToken();
+  if (!secret || !(await getDocAdmin(UNSUBSCRIBE_COLLECTION, token))) {
+    await addDocAdmin(UNSUBSCRIBE_COLLECTION, { email: clean, createdAt: new Date() }, token);
+  }
+  return `${SITE_ORIGIN}/api/public/newsletter-unsubscribe?t=${token}`;
 }

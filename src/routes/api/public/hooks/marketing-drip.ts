@@ -2,7 +2,9 @@
  * Releases queued marketing emails within the hourly sending cap.
  * URL: POST https://phlabs.co.uk/api/public/hooks/marketing-drip
  * Auth: `x-cron-secret: ${CRON_SECRET}` (constant-time compare).
- * Called every 10 minutes by .github/workflows/marketing-drip.yml. Idempotent.
+ * The queue is drained by the reconcile-payments cron (every 2 minutes);
+ * .github/workflows/marketing-drip.yml calls this as a backup only, because
+ * GitHub runs that schedule hours apart. Idempotent.
  */
 import { createFileRoute } from "@tanstack/react-router";
 import { NO_STORE_HEADERS } from "@/lib/no-store-headers";

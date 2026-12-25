@@ -27,6 +27,9 @@ interface Customer {
   marketingOptIn?: boolean;
 }
 
+/** Recipients queued per request when sending a campaign. */
+const SEND_CHUNK_SIZE = 100;
+
 const TEMPLATES = [
   {
     id: 'protocol-library',
@@ -503,31 +506,45 @@ export default function EmailMarketingTab() {
 
 
     try {
-      // Enqueue via server route (uses Firebase Admin SDK — bypasses
-      // client-side Firestore rules that previously failed with
-      // "Missing or insufficient permissions"). Writes to BOTH `mail`
-      // (Trigger Email extension sends) and `emailQueue` (audit trail).
+      // Queued by the server route, which drops unsubscribed addresses, adds
+      // each recipient's unsubscribe link and releases within the hourly cap.
       const idToken = await auth.currentUser?.getIdToken();
       if (!idToken) throw new Error('Not signed in as admin');
 
-      const res = await fetch('/api/public/send-marketing', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          idToken,
-          subject: subject.trim(),
-          html: body.trim(),
-          recipients: audienceRecipients.map(c => ({
-            email: c.email,
-            firstName: c.firstName || undefined,
-            lastName: c.lastName || undefined,
-            name: c.firstName ? `${c.firstName} ${c.lastName || ''}`.trim() : undefined,
-          })),
-        }),
-      });
-      const result = await res.json().catch(() => ({}));
-      if (!res.ok || !result.ok) {
-        throw new Error(result.error || result.detail || `HTTP ${res.status}`);
+      // Sent in parts of 100 under one campaign id, so a large list never
+      // exceeds what a single request can queue.
+      const campaignId = `campaign_${Date.now()}`;
+      const allRecipients = audienceRecipients.map(c => ({
+        email: c.email,
+        firstName: c.firstName || undefined,
+        lastName: c.lastName || undefined,
+        name: c.firstName ? `${c.firstName} ${c.lastName || ''}`.trim() : undefined,
+      }));
+      const result = { enqueued: 0, failed: 0, skipped: 0, sentNow: 0, waiting: 0, hourlyCap: 70 };
+      for (let i = 0; i < allRecipients.length; i += SEND_CHUNK_SIZE) {
+        const res = await fetch('/api/public/send-marketing', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            idToken,
+            subject: subject.trim(),
+            html: body.trim(),
+            campaignId,
+            audience,
+            recipients: allRecipients.slice(i, i + SEND_CHUNK_SIZE),
+          }),
+        });
+        const part = await res.json().catch(() => ({}));
+        if (!res.ok || !part.ok) {
+          const reason = part.error || part.detail || `HTTP ${res.status}`;
+          throw new Error(result.enqueued > 0 ? `${reason} — stopped after ${result.enqueued} of ${allRecipients.length} were queued` : reason);
+        }
+        result.enqueued += part.enqueued ?? 0;
+        result.failed += part.failed ?? 0;
+        result.skipped += (part.skippedUnsubscribed ?? 0) + (part.skippedUnconfirmed ?? 0);
+        result.sentNow += part.sentNow ?? 0;
+        result.waiting = part.waiting ?? 0;
+        result.hourlyCap = part.hourlyCap ?? result.hourlyCap;
       }
 
       const missingFirstName = audienceRecipients.filter(c => !(c.firstName || '').trim()).length;
@@ -538,15 +555,17 @@ export default function EmailMarketingTab() {
           subject: subject.trim(),
           audience,
           recipientCount: audienceRecipients.length,
-          enqueued: result.enqueued ?? 0,
-          failed: result.failed ?? 0,
+          enqueued: result.enqueued,
+          failed: result.failed,
+          skipped: result.skipped,
+          campaignId,
           fallbackFirstNameCount: missingFirstName,
         },
       });
 
       setMsg({
         type: 'success',
-        text: `Campaign queued for ${result.enqueued} recipient${result.enqueued === 1 ? '' : 's'}${result.failed ? ` (${result.failed} failed)` : ''}. ${result.sentNow ?? 0} sending now${result.waiting > 0 ? `, ${result.waiting} waiting — sent automatically at max ${result.hourlyCap ?? 90}/hour (about ${Math.ceil(result.waiting / (result.hourlyCap ?? 90))}h)` : ''}. ${missingFirstName} got the "there" fallback (no first name).`,
+        text: `Campaign queued for ${result.enqueued} recipient${result.enqueued === 1 ? '' : 's'}${result.failed ? ` (${result.failed} failed)` : ''}${result.skipped ? ` (${result.skipped} skipped: unsubscribed or not confirmed)` : ''}. ${result.sentNow} sending now${result.waiting > 0 ? `, ${result.waiting} waiting — sent automatically at max ${result.hourlyCap}/hour (about ${Math.ceil(result.waiting / result.hourlyCap)}h)` : ''}. ${missingFirstName} got the "there" fallback (no first name).`,
       });
       setTimeout(() => setMsg(null), 10000);
       loadHistory();

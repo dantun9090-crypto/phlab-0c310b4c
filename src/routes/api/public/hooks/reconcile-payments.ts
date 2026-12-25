@@ -792,7 +792,17 @@ export const Route = createFileRoute("/api/public/hooks/reconcile-payments")({
           console.warn("[reconcile] stock settle failed:", e instanceof Error ? e.message : e);
         }
 
-        return json({ ok: true, ...results, stock });
+        // ---- 5) Release waiting campaign emails within the hourly cap ---
+        let marketing: { released: number; pending: number } | null = null;
+        try {
+          const { releaseMarketingBatch } = await import("@/lib/server/marketing-drip");
+          const drip = await releaseMarketingBatch();
+          marketing = { released: drip.released, pending: drip.pending };
+        } catch (e) {
+          console.warn("[reconcile] marketing drip failed:", e instanceof Error ? e.message : e);
+        }
+
+        return json({ ok: true, ...results, stock, marketing });
       },
     },
   },

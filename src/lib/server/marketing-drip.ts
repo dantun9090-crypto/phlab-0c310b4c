@@ -2,7 +2,9 @@
  * Throttled marketing email delivery.
  *
  * The mail host (OrangeWebsite cPanel) rejects anything above 100 outgoing
- * messages per hour and bounces the excess back to info@phlabs.co.uk. Marketing
+ * messages per hour and bounces the excess back to info@phlabs.co.uk. That
+ * limit also covers order emails, forwarded copies and anything sent from the
+ * mailbox itself, so campaigns only use part of it. Marketing
  * campaigns therefore never write straight to `mail`; they land in
  * `marketingOutbox` and are released in batches so the total of ALL mail
  * (marketing + order emails) created in the last rolling hour stays under
@@ -15,9 +17,14 @@
  */
 import { addDocAdmin, listDocsAdmin, updateDocAdmin } from "./firestore-admin";
 import { enqueueMailOnce, type MailPayload } from "./enqueue-mail";
+import { buildMarketingAudience, type MarketingAudience, type SubscriberRow } from "../marketing-audience";
 
-/** Max emails (all kinds) allowed to enter `mail` per rolling hour. */
-export const MARKETING_HOURLY_CAP = 90;
+/**
+ * Max emails (all kinds) allowed to enter `mail` per rolling hour while a
+ * campaign is draining. 30 below the host limit: order emails are never
+ * delayed and have peaked at 20 in an hour.
+ */
+export const MARKETING_HOURLY_CAP = 70;
 export const OUTBOX_COLLECTION = "marketingOutbox";
 
 /**
@@ -49,23 +56,42 @@ export async function queueMarketingMail(
   }
 }
 
+/** Opt-outs and confirmed sign-ups, read from the stored newsletter list. */
+export async function loadMarketingAudience(): Promise<MarketingAudience> {
+  const rows = await listDocsAdmin("emailSubscribers", { limit: 10000, includeCreateTime: true });
+  return buildMarketingAudience(rows as SubscriberRow[]);
+}
+
 /** Move as many pending outbox emails into `mail` as the hourly cap allows. */
 export async function releaseMarketingBatch(): Promise<{ released: number; pending: number; sentLastHour: number }> {
+  const pendingRows = await listDocsAdmin(OUTBOX_COLLECTION, {
+    where: { field: "status", value: "pending" },
+    limit: 1000,
+  });
+  // Nothing waiting (the usual case for the 2-minute cron): no further reads.
+  if (pendingRows.length === 0) return { released: 0, pending: 0, sentLastHour: 0 };
   const since = new Date(Date.now() - 60 * 60 * 1000);
   const recent = await listDocsAdmin("mail", {
     rangeFilter: { field: "createdAt", gte: since },
     limit: 1000,
   });
-  const pendingRows = await listDocsAdmin(OUTBOX_COLLECTION, {
-    where: { field: "status", value: "pending" },
-    limit: 1000,
-  });
   const budget = releaseBudget(recent.length, pendingRows.length);
+  if (budget === 0) return { released: 0, pending: pendingRows.length, sentLastHour: recent.length };
+  // Someone may have unsubscribed while their email was waiting.
+  const { suppressed } = await loadMarketingAudience();
   let released = 0;
-  for (const row of pendingRows.slice(0, budget)) {
+  let dropped = 0;
+  for (const row of pendingRows) {
+    if (released >= budget) break;
     const message = row.message as MailPayload["message"] | undefined;
     if (typeof row.to !== "string" || !message) {
       await updateDocAdmin(OUTBOX_COLLECTION, row.id, { status: "invalid" }).catch(() => undefined);
+      dropped++;
+      continue;
+    }
+    if (suppressed.has(row.to.trim().toLowerCase())) {
+      await updateDocAdmin(OUTBOX_COLLECTION, row.id, { status: "unsubscribed" }).catch(() => undefined);
+      dropped++;
       continue;
     }
     try {
@@ -81,5 +107,5 @@ export async function releaseMarketingBatch(): Promise<{ released: number; pendi
       console.error("[marketing-drip] release failed", row.id, err);
     }
   }
-  return { released, pending: pendingRows.length - released, sentLastHour: recent.length + released };
+  return { released, pending: pendingRows.length - released - dropped, sentLastHour: recent.length + released };
 }

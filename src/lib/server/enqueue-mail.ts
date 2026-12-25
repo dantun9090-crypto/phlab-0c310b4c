@@ -18,7 +18,7 @@ import { addDocAdmin } from "./firestore-admin";
 
 export interface MailPayload {
   to: string;
-  message: { subject: string; html: string; text: string };
+  message: { subject: string; html: string; text: string; headers?: Record<string, string> };
   source?: string;
   campaignId?: string;
   cc?: string | string[];
