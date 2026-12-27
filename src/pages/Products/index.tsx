@@ -58,7 +58,7 @@ const SORT_OPTIONS = [
 // h1Display: visible on-page H1 only. `h1` stays the source of document.title — do not swap them.
 const CATEGORY_INTROS: Record<string, { h1: string; h1Display?: string; intro: string }> = {
   all: {
-    h1: 'Research Peptides UK | Full Catalogue',
+    h1: 'Buy Research Peptides UK | Catalogue',
     h1Display: 'Research Peptides UK — Third-Party Tested, UK Stock',
     intro: 'HPLC-tested, research-grade lyophilised peptides. Every batch analytically verified to ≥99% purity by reverse-phase HPLC and confirmed by mass spectrometry. Certificate of Analysis included. For laboratory research use only.',
   },

@@ -43,6 +43,14 @@ function buildStaticEntries(): SitemapEntry[] {
     { path: "/verify", changefreq: "daily", priority: "0.7" },
     { path: "/storage-guide", changefreq: "monthly", priority: "0.6" },
     { path: "/downloads", changefreq: "monthly", priority: "0.5" },
+    // Curated compound-category hubs (2026-12-27 SEO audit): distinct curated
+    // titles/intros, index+follow, self-canonical. Tirzepatide/Retatrutide
+    // hubs intentionally excluded — they live only for the clearance sale
+    // and leave with the post-sale revert.
+    { path: "/products/category/bpc-157", changefreq: "weekly", priority: "0.7" },
+    { path: "/products/category/tb-500", changefreq: "weekly", priority: "0.7" },
+    { path: "/products/category/ghk-cu", changefreq: "weekly", priority: "0.7" },
+    { path: "/products/category/bacteriostatic-water", changefreq: "weekly", priority: "0.7" },
   ];
 }
 
