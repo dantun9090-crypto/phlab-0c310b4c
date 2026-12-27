@@ -245,7 +245,7 @@ export function metaForPath(splat: string): PageMeta {
 
   const presets: Record<string, PageMeta> = {
     products: {
-      title: `Research Peptides — Full Catalogue | ${SITE_NAME}`,
+      title: `Buy Research Peptides UK | Catalogue | ${SITE_NAME}`,
       description: `Browse HPLC-verified research peptides from ${SITE_NAME}. Lab-tested purity, transparent COAs, fast UK dispatch.`,
       ogType: "website",
     },

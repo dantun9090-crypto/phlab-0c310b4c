@@ -97,6 +97,19 @@ export async function buildSitemapEntries(): Promise<SitemapEntry[]> {
       changefreq: "weekly" as const,
       priority: "0.7",
     }));
+    // Curated compound-category hubs (SEO audit 2026-12-27): served by the
+    // same dynamic /products/category/$slug route as the derived hubs above,
+    // but their slugs come from curated content rather than the Firestore
+    // category field, so the derivation loop never emits them. Verified live:
+    // 200, index+follow, self-canonical, curated titles/intros. Tirzepatide
+    // and Retatrutide hubs intentionally excluded — clearance-sale lifetime,
+    // they leave with the post-sale revert.
+    categoryEntries.push(
+      { path: "/products/category/bpc-157", changefreq: "weekly", priority: "0.7" },
+      { path: "/products/category/tb-500", changefreq: "weekly", priority: "0.7" },
+      { path: "/products/category/ghk-cu", changefreq: "weekly", priority: "0.7" },
+      { path: "/products/category/bacteriostatic-water", changefreq: "weekly", priority: "0.7" },
+    );
   } catch {
     productEntries = [];
     categoryEntries = [];
