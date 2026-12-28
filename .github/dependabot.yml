@@ -35,6 +35,13 @@ updates:
       # validated against @lovable.dev/vite-tanstack-config — see #898/#910.
       - dependency-name: "@tanstack/react-start"
         versions: [">=1.169.0"]
+      # Router 1.172+ belongs to the 1.17x train that diverged from the
+      # pinned react-start 1.168.61: 1.172 bumped @tanstack/router-core with
+      # an API the pinned start cannot satisfy, breaking the production build
+      # - proven on PR #1132 (closed). Stay on 1.171.x until the react-start
+      # migration above unblocks.
+      - dependency-name: "@tanstack/react-router"
+        versions: [">=1.172.0"]
       # @eslint/js 10.x wymaga peera eslint ^10, a repo trzyma eslint ^9 —
       # bun to toleruje, ale npm (job deploya regul Firebase) konczy sie
       # ERESOLVE. Zdjac blokade przy migracji eslint -> 10.
