@@ -206,7 +206,7 @@ const SCANNER_PATH_PREFIXES = [
   "/sitemap.txt",
   "//",            // double-slash prefix probes (//.bash_history, //redmine/*)
 
-  // 2026-08-03 error-monitor burst (25 events / 5 min) — framework & server
+  // 2026-08-03 error-monitor burst (25 events/5 min) — framework & server
   // config probes: JS bundler configs, Laravel storage, nginx/apache vhosts,
   // credential dumps. All 404 on this app; block at edge so they never reach
   // the origin error monitor or prerender.io.
@@ -1450,7 +1450,7 @@ export default {
       headers: passRes.headers,
     });
     out.headers.set("X-PHL-Via", "edge-html-miss;bot=0;warm=" + (wEligible ? "miss" : "skip") + ";origin=" + originMs + "ms;total=" + (Date.now() - startTime) + "ms");
-    out.headers.set("Server-Timing", `edge-html;desc="${wEligible ? "MISS" : "SKIP"}", origin;dur=${originMs}, worker;dur=${total}`);
+    out.headers.set("Server-Timing", `edge-html;desc="${wEligible ? "MISS" : "SKIP"}", origin;dur=${originMs}, worker;dur=${Date.now() - startTime}`);
     // Strip cf-cache-status on non-home HTML shells: we bypass CF cache on the
     // origin subrequest for these paths and force no-store, so any residual
     // cf-cache-status inherited from the subrequest is misleading and would
