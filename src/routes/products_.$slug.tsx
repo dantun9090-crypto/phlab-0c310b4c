@@ -13,12 +13,34 @@ import { DUAL_ENTRY_ALIASES, getDualEntryAliasInfo } from "@/lib/merchant-dual-e
 import { isFreeTokenShape, resolveFreeTokenToDocId } from "@/lib/merchant-free-tokens";
 import { PRODUCT_SEO_OVERRIDES } from "@/lib/product-seo-overrides";
 import { skuFor } from "@/lib/product-sku";
+import { cfImg, cfSrcSet } from "@/lib/cf-image";
 
 const OG_IMAGE_FALLBACK = `${SITE_URL}/og-image.jpg`;
 
 // A "slug-shaped" param is lowercase alnum+hyphens; anything else (uppercase,
 // underscores) is treated as a Firestore document ID.
 const SLUG_RE = /^[a-z0-9-]+$/;
+
+const UNIT_MAP: Record<string, { code: string; label: string }> = {
+  mg: { code: "MGM", label: "mg" },
+  mcg: { code: "MC", label: "mcg" },
+  µg: { code: "MC", label: "mcg" },
+  ug: { code: "MC", label: "mcg" },
+  g: { code: "GRM", label: "g" },
+  iu: { code: "IU", label: "IU" },
+  ml: { code: "MLT", label: "ml" },
+};
+
+function measureForName(name: string) {
+  const match = (name || "").match(/(\d+(?:\.\d+)?)\s*(mg|mcg|µg|ug|iu|g|ml)\b/i);
+  return match
+    ? { value: Number(match[1]), ...UNIT_MAP[match[2].toLowerCase()] }
+    : null;
+}
+
+function compactVariantName(name: string): string {
+  return name.trim().replace(/\s+/g, "").toLowerCase();
+}
 
 function knownProductIdForSlug(slug: string): string | null {
   return Object.entries(PRODUCT_ID_TO_SLUG).find(([, mappedSlug]) => mappedSlug === slug)?.[0] ?? null;
@@ -159,28 +181,14 @@ export const Route = createFileRoute("/products_/$slug")({
     const url = matchedByFreeToken
       ? `${SITE_URL}/products/${params.slug}`
       : `${SITE_URL}/products/${product?.slug ?? params.slug}`;
+    // Variant Offers must match the exact feed landing URL, including paid
+    // dual-entry aliases (Reta-PHL) and raw document IDs, not only canonical.
+    const landingUrl = `${SITE_URL}/products/${params.slug}`;
     const image = product?.imageUrl || OG_IMAGE_FALLBACK;
 
     // Parse a measurement (e.g. "10 mg", "5mg", "100 mcg", "2 IU", "30 ml")
     // from the product name so Google Merchant has a unit of measure.
-    const measureMatch = (name || "").match(
-      /(\d+(?:\.\d+)?)\s*(mg|mcg|µg|ug|iu|g|ml)\b/i,
-    );
-    const unitMap: Record<string, { code: string; label: string }> = {
-      mg: { code: "MGM", label: "mg" },
-      mcg: { code: "MC", label: "mcg" },
-      µg: { code: "MC", label: "mcg" },
-      ug: { code: "MC", label: "mcg" },
-      g: { code: "GRM", label: "g" },
-      iu: { code: "IU", label: "IU" },
-      ml: { code: "MLT", label: "ml" },
-    };
-    const measure = measureMatch
-      ? {
-          value: Number(measureMatch[1]),
-          ...unitMap[measureMatch[2].toLowerCase()],
-        }
-      : null;
+    const measure = measureForName(name);
 
     // Stable short SKU/MPN — matches the Google Merchant XML feeds so
     // Merchant Center's feed↔landing-page cross-check sees identical values.
@@ -360,6 +368,68 @@ export const Route = createFileRoute("/products_/$slug")({
       };
     }
 
+    // Multi-variant products: describe every sellable variant instead of
+    // returning only the cheapest/base Offer. Feed links such as
+    // ?variant=20mg can now be matched to an Offer with the same URL, price,
+    // stock and SKU. Single-variant products keep the original Product+Offer.
+    const variantInputs = (product?.variants ?? []).filter((v) => {
+      const variantName = (v.name || v.dosage || "").trim();
+      return variantName && typeof v.price === "number" && Number.isFinite(v.price) && v.price >= 0;
+    });
+    if (variantInputs.length > 1 && jsonLd.offers) {
+      const baseOffer = jsonLd.offers;
+      jsonLd["@type"] = "ProductGroup";
+      jsonLd["@id"] = `${url}#productgroup`;
+      jsonLd.productGroupID = stableSku;
+      jsonLd.variesBy = ["https://schema.org/size"];
+      delete jsonLd.offers;
+      jsonLd.hasVariant = variantInputs.map((variant) => {
+        const variantName = (variant.name || variant.dosage || "Standard").trim();
+        const compact = compactVariantName(variantName);
+        const variantUrl = `${landingUrl}?variant=${encodeURIComponent(compact)}`;
+        const variantSku = variant.sku?.trim() || `${stableSku}-${compact}`;
+        const variantMeasure = measureForName(variantName) || measure;
+        const variantInStock = product?.visibility === "out_of_stock"
+          ? false
+          : typeof variant.stock === "number"
+            ? variant.stock > 0
+            : typeof product?.stock === "number"
+              ? product.stock > 0
+              : true;
+        const variantImage = typeof variant.imageIndex === "number"
+          ? product?.additionalImages?.[variant.imageIndex] || image
+          : image;
+        return {
+          "@type": "Product",
+          "@id": `${variantUrl}#product`,
+          name: `${name} ${variantName}`,
+          description: baseDesc,
+          image: variantImage,
+          url: variantUrl,
+          sku: variantSku,
+          mpn: variantSku,
+          productGroupID: stableSku,
+          brand: { "@type": "Brand", name: "PH Labs", url: SITE_URL },
+          size: variantName,
+          offers: {
+            ...baseOffer,
+            url: variantUrl,
+            price: Number(variant.price).toFixed(2),
+            availability: variantInStock
+              ? "https://schema.org/InStock"
+              : "https://schema.org/OutOfStock",
+            eligibleQuantity: variantMeasure
+              ? {
+                  "@type": "QuantitativeValue",
+                  value: variantMeasure.value,
+                  unitCode: variantMeasure.code,
+                }
+              : undefined,
+          },
+        };
+      });
+    }
+
     return {
       meta: [
         { title },
@@ -377,9 +447,18 @@ export const Route = createFileRoute("/products_/$slug")({
       ],
       links: [
         { rel: "canonical", href: url },
-        // Preload the LCP product hero image so it paints in the first
-        // network round-trip — improves LCP ~300-600ms on cold loads.
-        ...(image ? [{ rel: "preload" as const, as: "image" as const, href: image, fetchpriority: "high" as const }] : []),
+        // Start the LCP image with the HTML response, using the exact same
+        // candidates as ProductDetail's <img>. Preloading the original
+        // Firestore URL instead caused a second, mismatched download while the
+        // visible responsive image still appeared only after hydration.
+        ...(image ? [{
+          rel: "preload" as const,
+          as: "image" as const,
+          href: cfImg(image, { width: 800, quality: 82 }) || image,
+          imageSrcSet: cfSrcSet(image, [400, 600, 800, 1200], { quality: 82 }),
+          imageSizes: "(max-width: 1024px) 100vw, 512px",
+          fetchPriority: "high" as const,
+        }] : []),
       ],
       scripts: [
         { type: "application/ld+json", children: JSON.stringify(jsonLd) },
@@ -450,7 +529,7 @@ function SeoProductBlock({ product, displayName }: { product: SeoProduct; displa
       {product.purity ? <p>Purity: {product.purity}</p> : null}
       <p>{product.description}</p>
       <p>
-        Category: {product.category}. Supplied by PH Labs UK.{" "}
+        Category: {product.category}. Supplied by PH Labs UK for laboratory and analytical research use only.{" "}
         <a href={url}>{url}</a>
       </p>
     </div>
