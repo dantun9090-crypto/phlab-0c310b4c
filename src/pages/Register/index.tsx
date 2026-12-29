@@ -169,11 +169,11 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-[#060f1e] py-12">
+    <div className="min-h-screen bg-[var(--sf-bg,#060f1e)] py-12">
       <div className="container mx-auto px-6">
         <div className="max-w-md mx-auto">
           {/* Back to shop link */}
-          <Link to="/products" className="inline-flex items-center gap-1.5 text-[#9cb8d9] hover:text-white text-sm mb-8 transition-colors group">
+          <Link to="/products" className="inline-flex items-center gap-1.5 text-[var(--sf-text2,#9cb8d9)] hover:text-white text-sm mb-8 transition-colors group">
             <svg className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/></svg>
             Back to shop
           </Link>
@@ -182,11 +182,11 @@ export default function Register() {
               <User className="w-8 h-8 text-white" />
             </div>
             <h1 className="text-3xl font-bold text-white mb-2">Create Account</h1>
-            <p className="text-[#9cb8d9]">Join PH Labs for exclusive benefits</p>
+            <p className="text-[var(--sf-text2,#9cb8d9)]">Join PH Labs for exclusive benefits</p>
           </div>
 
           {/* Form Card */}
-          <div className="bg-[#04101f]/70 border border-white/[0.08] rounded-2xl p-6 md:p-8">
+          <div className="bg-[var(--sf-bg,#04101f)]/70 border border-white/[0.08] rounded-2xl p-6 md:p-8">
 
             {/* Referral banner */}
             {referralCode && !success && (
@@ -213,7 +213,7 @@ export default function Register() {
                   <CheckCircle2 className="w-8 h-8 text-green-400" />
                 </div>
                 <h2 className="text-xl font-bold text-white mb-2">Account Created!</h2>
-                <p className="text-[#9cb8d9]">
+                <p className="text-[var(--sf-text2,#9cb8d9)]">
                   We've sent a verification link to <span className="text-white font-medium">{formData.email}</span>.
                   Please open it to confirm your email address.
                 </p>
@@ -229,7 +229,7 @@ export default function Register() {
                 {resendState === 'error' && (
                   <p className="mt-2 text-amber-400 text-xs">Could not resend just now — you can request a new link from your account page.</p>
                 )}
-                <p className="text-[#3a5a82] text-xs mt-4">Redirecting to your account...</p>
+                <p className="text-[var(--sf-subtle,#3a5a82)] text-xs mt-4">Redirecting to your account...</p>
               </div>
             ) : (
               <>
@@ -241,7 +241,7 @@ export default function Register() {
                   className="w-full flex items-center justify-center gap-3 py-2.5 bg-white hover:bg-gray-100 disabled:opacity-50 text-gray-900 rounded-lg text-sm font-medium transition-colors mb-5"
                 >
                   {googleLoading ? (
-                    <Loader2 className="w-4 h-4 animate-spin text-[#3a5a82]" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[var(--sf-subtle,#3a5a82)]" />
                   ) : (
                     <svg className="w-4 h-4" viewBox="0 0 24 24">
                       <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -255,7 +255,7 @@ export default function Register() {
 
                 <div className="flex items-center gap-3 mb-5">
                   <div className="flex-1 h-px bg-white/10" />
-                  <span className="text-[#3a5a82] text-xs">or sign up with email</span>
+                  <span className="text-[var(--sf-subtle,#3a5a82)] text-xs">or sign up with email</span>
                   <div className="flex-1 h-px bg-white/10" />
                 </div>
 
@@ -263,13 +263,13 @@ export default function Register() {
                 {/* Name Fields */}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="reg-firstName" className="block text-sm font-medium text-[#9cb8d9] mb-2">First Name</label>
+                    <label htmlFor="reg-firstName" className="block text-sm font-medium text-[var(--sf-text2,#9cb8d9)] mb-2">First Name</label>
                     <input
                       id="reg-firstName" name="given-name"
                       type="text"
                       value={formData.firstName}
                       onChange={(e) => setF({ firstName: e.target.value }, 'firstName')}
-                      style={{ background: '#0d1f38', border: '1px solid rgba(255,255,255,0.25)', color: '#fff', width: '100%', borderRadius: '10px', padding: '12px 16px', fontSize: '14px', outline: 'none', display: 'block', boxSizing: 'border-box' }}
+                      style={{ background: 'var(--sf-card, #0d1f38)', border: '1px solid var(--sf-line2, rgba(255,255,255,0.25))', color: 'var(--sf-text, #fff)', width: '100%', borderRadius: '10px', padding: '12px 16px', fontSize: '14px', outline: 'none', display: 'block', boxSizing: 'border-box' }}
                       placeholder="John"
                       autoComplete="given-name"
                       required
@@ -277,13 +277,13 @@ export default function Register() {
                     {fieldErrors.firstName && <p data-reg-error="true" className="mt-1.5 text-red-400 text-xs">{fieldErrors.firstName}</p>}
                   </div>
                   <div>
-                    <label htmlFor="reg-lastName" className="block text-sm font-medium text-[#9cb8d9] mb-2">Last Name</label>
+                    <label htmlFor="reg-lastName" className="block text-sm font-medium text-[var(--sf-text2,#9cb8d9)] mb-2">Last Name</label>
                     <input
                       id="reg-lastName" name="family-name"
                       type="text"
                       value={formData.lastName}
                       onChange={(e) => setF({ lastName: e.target.value }, 'lastName')}
-                      style={{ background: '#0d1f38', border: '1px solid rgba(255,255,255,0.25)', color: '#fff', width: '100%', borderRadius: '10px', padding: '12px 16px', fontSize: '14px', outline: 'none', display: 'block', boxSizing: 'border-box' }}
+                      style={{ background: 'var(--sf-card, #0d1f38)', border: '1px solid var(--sf-line2, rgba(255,255,255,0.25))', color: 'var(--sf-text, #fff)', width: '100%', borderRadius: '10px', padding: '12px 16px', fontSize: '14px', outline: 'none', display: 'block', boxSizing: 'border-box' }}
                       placeholder="Doe"
                       autoComplete="family-name"
                       required
@@ -294,15 +294,15 @@ export default function Register() {
 
                 {/* Email */}
                 <div>
-                  <label htmlFor="reg-email" className="block text-sm font-medium text-[#9cb8d9] mb-2">Email</label>
+                  <label htmlFor="reg-email" className="block text-sm font-medium text-[var(--sf-text2,#9cb8d9)] mb-2">Email</label>
                   <div className="relative">
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#3a5a82] pointer-events-none z-10" />
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--sf-subtle,#3a5a82)] pointer-events-none z-10" />
                     <input
                       id="reg-email" name="email"
                       type="email"
                       value={formData.email}
                       onChange={(e) => setF({ email: e.target.value }, 'email')}
-                      style={{ background: '#0d1f38', border: '1px solid rgba(255,255,255,0.25)', color: '#fff', width: '100%', borderRadius: '10px', padding: '12px 16px 12px 48px', fontSize: '14px', outline: 'none', display: 'block', boxSizing: 'border-box' }}
+                      style={{ background: 'var(--sf-card, #0d1f38)', border: '1px solid var(--sf-line2, rgba(255,255,255,0.25))', color: 'var(--sf-text, #fff)', width: '100%', borderRadius: '10px', padding: '12px 16px 12px 48px', fontSize: '14px', outline: 'none', display: 'block', boxSizing: 'border-box' }}
                       placeholder="john@example.com"
                       autoComplete="email"
                       required
@@ -313,15 +313,15 @@ export default function Register() {
 
                 {/* Password */}
                 <div>
-                  <label htmlFor="reg-password" className="block text-sm font-medium text-[#9cb8d9] mb-2">Password</label>
+                  <label htmlFor="reg-password" className="block text-sm font-medium text-[var(--sf-text2,#9cb8d9)] mb-2">Password</label>
                   <div className="relative">
-                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#3a5a82] pointer-events-none z-10" />
+                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--sf-subtle,#3a5a82)] pointer-events-none z-10" />
                     <input
                       id="reg-password" name="new-password"
                       type={showPassword ? 'text' : 'password'}
                       value={formData.password}
                       onChange={(e) => setF({ password: e.target.value }, 'password')}
-                      style={{ background: '#0d1f38', border: '1px solid rgba(255,255,255,0.25)', color: '#fff', width: '100%', borderRadius: '10px', padding: '12px 48px', fontSize: '14px', outline: 'none', display: 'block', boxSizing: 'border-box' }}
+                      style={{ background: 'var(--sf-card, #0d1f38)', border: '1px solid var(--sf-line2, rgba(255,255,255,0.25))', color: 'var(--sf-text, #fff)', width: '100%', borderRadius: '10px', padding: '12px 48px', fontSize: '14px', outline: 'none', display: 'block', boxSizing: 'border-box' }}
                       placeholder="Min. 6 characters"
                       autoComplete="new-password"
                       minLength={PASSWORD_RULES.minLength}
@@ -331,7 +331,7 @@ export default function Register() {
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#3a5a82] hover:text-white"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--sf-subtle,#3a5a82)] hover:text-white"
                     >
                       {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                     </button>
@@ -346,7 +346,7 @@ export default function Register() {
                             <div key={i} className={`h-1 flex-1 rounded-full ${i < p.score ? p.color : 'bg-white/10'}`} />
                           ))}
                         </div>
-                        <p className={`text-xs ${p.ok ? 'text-emerald-400' : 'text-[#9cb8d9]'}`}>
+                        <p className={`text-xs ${p.ok ? 'text-emerald-400' : 'text-[var(--sf-text2,#9cb8d9)]'}`}>
                           {p.label}{!p.ok && p.errors.length > 0 ? ` — needs: ${p.errors.join(', ')}` : ''}
                         </p>
                       </div>
@@ -356,15 +356,15 @@ export default function Register() {
 
                 {/* Confirm Password */}
                 <div>
-                  <label htmlFor="reg-confirmPassword" className="block text-sm font-medium text-[#9cb8d9] mb-2">Confirm Password</label>
+                  <label htmlFor="reg-confirmPassword" className="block text-sm font-medium text-[var(--sf-text2,#9cb8d9)] mb-2">Confirm Password</label>
                   <div className="relative">
-                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#3a5a82] pointer-events-none z-10" />
+                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--sf-subtle,#3a5a82)] pointer-events-none z-10" />
                     <input
                       id="reg-confirmPassword" name="confirm-password"
                       type={showConfirmPassword ? 'text' : 'password'}
                       value={formData.confirmPassword}
                       onChange={(e) => setF({ confirmPassword: e.target.value }, 'confirmPassword')}
-                      style={{ background: '#0d1f38', border: '1px solid rgba(255,255,255,0.25)', color: '#fff', width: '100%', borderRadius: '10px', padding: '12px 48px', fontSize: '14px', outline: 'none', display: 'block', boxSizing: 'border-box' }}
+                      style={{ background: 'var(--sf-card, #0d1f38)', border: '1px solid var(--sf-line2, rgba(255,255,255,0.25))', color: 'var(--sf-text, #fff)', width: '100%', borderRadius: '10px', padding: '12px 48px', fontSize: '14px', outline: 'none', display: 'block', boxSizing: 'border-box' }}
                       placeholder="Confirm your password"
                       autoComplete="new-password"
                       required
@@ -373,7 +373,7 @@ export default function Register() {
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                       aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#3a5a82] hover:text-white"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--sf-subtle,#3a5a82)] hover:text-white"
                     >
                       {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                     </button>
@@ -383,15 +383,15 @@ export default function Register() {
 
                 {/* Phone (optional) */}
                 <div>
-                  <label htmlFor="reg-phone" className="block text-sm font-medium text-[#9cb8d9] mb-2">Phone <span className="text-[#3a5a82] font-normal">(optional)</span></label>
+                  <label htmlFor="reg-phone" className="block text-sm font-medium text-[var(--sf-text2,#9cb8d9)] mb-2">Phone <span className="text-[var(--sf-subtle,#3a5a82)] font-normal">(optional)</span></label>
                   <div className="relative">
-                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#3a5a82] pointer-events-none z-10" />
+                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--sf-subtle,#3a5a82)] pointer-events-none z-10" />
                     <input
                       id="reg-phone" name="tel"
                       type="tel"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      style={{ background: '#0d1f38', border: '1px solid rgba(255,255,255,0.25)', color: '#fff', width: '100%', borderRadius: '10px', padding: '12px 16px 12px 48px', fontSize: '14px', outline: 'none', display: 'block', boxSizing: 'border-box' }}
+                      style={{ background: 'var(--sf-card, #0d1f38)', border: '1px solid var(--sf-line2, rgba(255,255,255,0.25))', color: 'var(--sf-text, #fff)', width: '100%', borderRadius: '10px', padding: '12px 16px 12px 48px', fontSize: '14px', outline: 'none', display: 'block', boxSizing: 'border-box' }}
                       placeholder="+44 7700 000000"
                       autoComplete="tel"
                     />
@@ -402,22 +402,22 @@ export default function Register() {
                     is the most accessible option for older customers: tap and
                     pick, no legal checkbox to decipher. */}
                 <div>
-                  <label htmlFor="reg-dob" className="block text-sm font-medium text-[#9cb8d9] mb-2">Date of birth</label>
+                  <label htmlFor="reg-dob" className="block text-sm font-medium text-[var(--sf-text2,#9cb8d9)] mb-2">Date of birth</label>
                   <div className="relative">
-                    <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#3a5a82] pointer-events-none z-10" />
+                    <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--sf-subtle,#3a5a82)] pointer-events-none z-10" />
                     <input
                       id="reg-dob" name="bday"
                       type="date"
                       required
                       value={formData.dateOfBirth}
                       onChange={(e) => setF({ dateOfBirth: e.target.value }, 'dateOfBirth')}
-                      style={{ background: '#0d1f38', border: '1px solid rgba(255,255,255,0.25)', color: '#fff', width: '100%', borderRadius: '10px', padding: '12px 16px 12px 48px', fontSize: '14px', outline: 'none', display: 'block', boxSizing: 'border-box', colorScheme: 'dark' }}
+                      style={{ background: 'var(--sf-card, #0d1f38)', border: '1px solid var(--sf-line2, rgba(255,255,255,0.25))', color: 'var(--sf-text, #fff)', width: '100%', borderRadius: '10px', padding: '12px 16px 12px 48px', fontSize: '14px', outline: 'none', display: 'block', boxSizing: 'border-box', colorScheme: 'dark' }}
                       autoComplete="bday"
                       max={new Date().toISOString().slice(0, 10)}
                     />
                   </div>
                     {fieldErrors.dateOfBirth && <p data-reg-error="true" className="mt-1.5 text-red-400 text-xs">{fieldErrors.dateOfBirth}</p>}
-                  <p className="text-xs text-[#3a5a82] mt-1.5">Required — we only use it to confirm you are 18 or older.</p>
+                  <p className="text-xs text-[var(--sf-subtle,#3a5a82)] mt-1.5">Required — we only use it to confirm you are 18 or older.</p>
                 </div>
 
                 {/* Terms & Conditions checkbox */}
@@ -432,7 +432,7 @@ export default function Register() {
                         id="reg-terms"
                       />
                       <div
-                        className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${formData.acceptedTerms ? 'bg-emerald-500 border-emerald-500' : 'bg-[#0d1f38] border-white/50 group-hover:border-white/70'}`}
+                        className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${formData.acceptedTerms ? 'bg-emerald-500 border-emerald-500' : 'bg-[var(--sf-card,#0d1f38)] border-white/50 group-hover:border-white/70'}`}
                       >
                         {formData.acceptedTerms && (
                           <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="2.5">
@@ -441,7 +441,7 @@ export default function Register() {
                         )}
                       </div>
                     </div>
-                    <span className="text-sm text-[#9cb8d9] leading-snug">
+                    <span className="text-sm text-[var(--sf-text2,#9cb8d9)] leading-snug">
                       I agree to the{' '}
                       <Link to="/terms-and-conditions" className="text-blue-400 hover:text-blue-300" target="_blank" rel="noopener">Terms & Conditions</Link>
                       {' '}and{' '}
@@ -453,7 +453,7 @@ export default function Register() {
                 </div>
 
                 {/* Remember me */}
-                <label className="flex items-center gap-2 text-[#9cb8d9] text-sm select-none cursor-pointer group">
+                <label className="flex items-center gap-2 text-[var(--sf-text2,#9cb8d9)] text-sm select-none cursor-pointer group">
                   <span className="relative flex h-4 w-4 shrink-0 items-center justify-center">
                     <input
                       type="checkbox"
@@ -461,7 +461,7 @@ export default function Register() {
                       onChange={e => setRememberMe(e.target.checked)}
                       className="sr-only"
                     />
-                    <span className={`flex h-4 w-4 items-center justify-center rounded border-2 transition-all ${rememberMe ? 'border-emerald-500 bg-emerald-500' : 'border-white/30 bg-[#0d1f38] group-hover:border-white/50'}`} aria-hidden="true">
+                    <span className={`flex h-4 w-4 items-center justify-center rounded border-2 transition-all ${rememberMe ? 'border-emerald-500 bg-emerald-500' : 'border-white/30 bg-[var(--sf-card,#0d1f38)] group-hover:border-white/50'}`} aria-hidden="true">
                       {rememberMe && (
                         <svg className="h-2.5 w-2.5 text-white" fill="none" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="2.5">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M2 6l3 3 5-5" />
@@ -495,7 +495,7 @@ export default function Register() {
             {/* Login Link */}
             {!success && (
               <div className="mt-6 text-center">
-                <p className="text-[#9cb8d9]">
+                <p className="text-[var(--sf-text2,#9cb8d9)]">
                   Already have an account?{' '}
                   <Link to="/account" className="text-blue-400 hover:text-blue-300 font-medium">
                     Sign in

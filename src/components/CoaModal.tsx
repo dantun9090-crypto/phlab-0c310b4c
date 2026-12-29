@@ -130,11 +130,11 @@ export function CoaModal({ open, onClose, pdfUrl, productName, filename, batch, 
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-5xl h-[92vh] bg-[#0b1a30] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+            className="relative w-full max-w-5xl h-[92vh] bg-[var(--sf-card,#0b1a30)] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-white/10 bg-[#0a1628] shrink-0">
+            <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-white/10 bg-[var(--sf-card,#0a1628)] shrink-0">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
                   <FileText className="w-4 h-4 text-blue-400" />
@@ -143,7 +143,7 @@ export function CoaModal({ open, onClose, pdfUrl, productName, filename, batch, 
                   <h2 id="coa-modal-title" className="text-sm sm:text-base font-bold text-white truncate">
                     Certificate of Analysis
                   </h2>
-                  <p className="text-[11px] sm:text-xs text-[#8aabcf] truncate">
+                  <p className="text-[11px] sm:text-xs text-[var(--sf-text2,#8aabcf)] truncate">
                     {productName}
                     {batch ? ` · Batch ${batch}` : ''}
                     {formattedDate ? ` · ${formattedDate}` : ''}
@@ -181,16 +181,16 @@ export function CoaModal({ open, onClose, pdfUrl, productName, filename, batch, 
             </div>
 
             {/* PDF viewer (pdf.js canvas — works on Chrome Android too) */}
-            <div className="relative flex-1 bg-[#1a1a2e] overflow-y-auto" data-pdf-viewer>
+            <div className="relative flex-1 bg-[var(--sf-card,#1a1a2e)] overflow-y-auto" data-pdf-viewer>
               <div ref={viewerRef} className="mx-auto max-w-[900px] p-3 sm:p-4 space-y-3" />
               {renderState === 'loading' && (
-                <div className="absolute inset-0 flex items-center justify-center gap-2 text-[#8aabcf] text-sm">
+                <div className="absolute inset-0 flex items-center justify-center gap-2 text-[var(--sf-text2,#8aabcf)] text-sm">
                   <Loader2 className="w-4 h-4 animate-spin" /> Rendering certificate…
                 </div>
               )}
               {renderState === 'error' && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-                  <p className="text-[#8aabcf] text-sm">The certificate could not be displayed here.</p>
+                  <p className="text-[var(--sf-text2,#8aabcf)] text-sm">The certificate could not be displayed here.</p>
                   <a
                     href={proxiedPdfUrl}
                     target="_blank"

@@ -183,7 +183,7 @@ export default function LabReports() {
       {/* ── Hero ── */}
       <section className="page-hero relative border-b border-white/[0.07] overflow-hidden hero-scanline">
         {/* Background layers */}
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-950/50 via-[#060f1e] to-[#060f1e]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-950/50 via-[var(--sf-bg,#060f1e)] to-[var(--sf-bg,#060f1e)]" />
         <div
           className="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full transition-all duration-1000"
           style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%)', opacity: heroVisible ? 1 : 0 }}
@@ -225,7 +225,7 @@ export default function LabReports() {
 
             {/* H1 */}
             <h1
-              className="text-4xl md:text-5xl font-bold text-[#f0f6ff] leading-tight mb-5"
+              className="text-4xl md:text-5xl font-bold text-[var(--sf-text,#f0f6ff)] leading-tight mb-5"
               style={{ opacity: heroVisible ? 1 : 0, transform: heroVisible ? 'translateY(0)' : 'translateY(20px)', transition: 'all 0.7s ease 200ms' }}
             >
               Lab Reports{' '}&{' '}
@@ -235,7 +235,7 @@ export default function LabReports() {
             </h1>
 
             <p
-              className="text-[#9cb8d9] text-lg leading-relaxed max-w-2xl mb-8"
+              className="text-[var(--sf-text2,#9cb8d9)] text-lg leading-relaxed max-w-2xl mb-8"
               style={{ opacity: heroVisible ? 1 : 0, transform: heroVisible ? 'translateY(0)' : 'translateY(20px)', transition: 'all 0.7s ease 350ms' }}
             >
               Every compound we supply undergoes independent analytical testing by HPLC and mass spectrometry before dispatch. Our commitment to full transparency means batch-specific data is available for every product we stock.
@@ -253,7 +253,7 @@ export default function LabReports() {
               ].map(({ icon: Icon, color, label }) => (
                 <div key={label} className="flex items-center gap-2">
                   <Icon className={`w-5 h-5 ${color}`} />
-                  <span className="text-[#8caad4] text-sm font-medium">{label}</span>
+                  <span className="text-[var(--sf-text2,#8caad4)] text-sm font-medium">{label}</span>
                 </div>
               ))}
             </div>
@@ -269,8 +269,8 @@ export default function LabReports() {
               <FlaskConical className="w-3.5 h-3.5" />
               Our Process
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-[#f0f6ff]">Testing Methodology</h2>
-            <p className="text-[#9cb8d9] mt-2 max-w-xl mx-auto text-sm">
+            <h2 className="text-2xl md:text-3xl font-bold text-[var(--sf-text,#f0f6ff)]">Testing Methodology</h2>
+            <p className="text-[var(--sf-text2,#9cb8d9)] mt-2 max-w-xl mx-auto text-sm">
               A rigorous four-step analytical workflow applied to every batch before release.
             </p>
           </FadeIn>
@@ -282,9 +282,9 @@ export default function LabReports() {
                   <div className={`w-10 h-10 rounded-xl border flex items-center justify-center mb-4 ${colorMap[step.color]}`}>
                     <step.icon className="w-5 h-5" />
                   </div>
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-[#3a5a82] mb-1">Step {i + 1}</div>
+                  <div className="text-[10px] font-bold uppercase tracking-widest text-[var(--sf-subtle,#3a5a82)] mb-1">Step {i + 1}</div>
                   <h3 className="text-white font-semibold mb-2">{step.title}</h3>
-                  <p className="text-[#9cb8d9] text-sm leading-relaxed">{step.desc}</p>
+                  <p className="text-[var(--sf-text2,#9cb8d9)] text-sm leading-relaxed">{step.desc}</p>
                 </div>
               </FadeIn>
             ))}
@@ -301,7 +301,7 @@ export default function LabReports() {
                 <BarChart3 className="w-3.5 h-3.5" />
                 Q1–Q2 2025 Batches
               </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-[#f0f6ff]">Current Batch Reports</h2>
+              <h2 className="text-2xl md:text-3xl font-bold text-[var(--sf-text,#f0f6ff)]">Current Batch Reports</h2>
             </div>
             <div className="flex items-center gap-2 bg-green-500/10 border border-green-500/20 rounded-xl px-4 py-2">
               <CheckCircle2 className="w-4 h-4 text-green-400 flex-shrink-0" />
@@ -318,11 +318,11 @@ export default function LabReports() {
                   {/* Card header */}
                   <div className="flex items-start justify-between gap-3 mb-5">
                     <div>
-                      <h3 className="text-[#f0f6ff] font-semibold text-base leading-snug mb-1">{report.compound}</h3>
+                      <h3 className="text-[var(--sf-text,#f0f6ff)] font-semibold text-base leading-snug mb-1">{report.compound}</h3>
                       <div className="flex items-center gap-2">
-                        <span className="text-[#3a5a82] text-xs font-mono">{report.batchRef}</span>
-                        <span className="text-[#3a5a82] text-xs">·</span>
-                        <span className="text-[#3a5a82] text-xs">{report.date}</span>
+                        <span className="text-[var(--sf-subtle,#3a5a82)] text-xs font-mono">{report.batchRef}</span>
+                        <span className="text-[var(--sf-subtle,#3a5a82)] text-xs">·</span>
+                        <span className="text-[var(--sf-subtle,#3a5a82)] text-xs">{report.date}</span>
                       </div>
                     </div>
                     <span className="flex-shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-green-500/10 border border-green-500/25 text-green-400 text-xs font-bold">
@@ -339,22 +339,22 @@ export default function LabReports() {
                       { label: 'Sequence', value: report.sequence },
                     ].map(({ label, value }) => (
                       <div key={label} className="flex items-start gap-2">
-                        <span className="text-[#3a5a82] text-[11px] font-semibold uppercase tracking-wider w-20 flex-shrink-0 pt-0.5">{label}</span>
-                        <span className="text-[#8caad4] text-xs font-mono leading-relaxed break-all">{value}</span>
+                        <span className="text-[var(--sf-subtle,#3a5a82)] text-[11px] font-semibold uppercase tracking-wider w-20 flex-shrink-0 pt-0.5">{label}</span>
+                        <span className="text-[var(--sf-text2,#8caad4)] text-xs font-mono leading-relaxed break-all">{value}</span>
                       </div>
                     ))}
                   </div>
 
                   {/* Notes */}
                   <div className="bg-blue-500/5 border border-blue-500/10 rounded-lg p-3 mb-5">
-                    <p className="text-[#9cb8d9] text-xs leading-relaxed italic">{report.notes}</p>
+                    <p className="text-[var(--sf-text2,#9cb8d9)] text-xs leading-relaxed italic">{report.notes}</p>
                   </div>
 
                   {/* Actions */}
                   <div className="flex gap-2">
                     <a
                       href={`mailto:info@phlabs.co.uk?subject=CoA Request — ${report.batchRef}`}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.07] hover:border-white/15 text-[#8caad4] hover:text-white rounded-xl text-xs font-semibold transition-all duration-200"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.07] hover:border-white/15 text-[var(--sf-text2,#8caad4)] hover:text-white rounded-xl text-xs font-semibold transition-all duration-200"
                     >
                       <Download className="w-3.5 h-3.5" />
                       Request CoA
@@ -381,14 +381,14 @@ export default function LabReports() {
 
             {/* CTA card */}
             <FadeIn>
-              <div className="relative overflow-hidden bg-gradient-to-br from-blue-900/25 to-[#060f1e] border border-blue-500/15 rounded-2xl p-8 md:p-10 text-center">
+              <div className="relative overflow-hidden bg-gradient-to-br from-blue-900/25 to-[var(--sf-bg,#060f1e)] border border-blue-500/15 rounded-2xl p-8 md:p-10 text-center">
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-600/5 via-transparent to-indigo-600/5 pointer-events-none" />
                 <div className="relative">
                   <div className="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mx-auto mb-5">
                     <Microscope className="w-7 h-7 text-blue-400" />
                   </div>
                   <h2 className="text-2xl font-bold text-white mb-3">Need a Full Certificate of Analysis?</h2>
-                  <p className="text-[#9cb8d9] mb-7 max-w-xl mx-auto">
+                  <p className="text-[var(--sf-text2,#9cb8d9)] mb-7 max-w-xl mx-auto">
                     Full batch CoA documentation — including chromatogram images, integration data, and MS spectra — is available for any product on request. Contact us with your order reference number.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -417,7 +417,7 @@ export default function LabReports() {
                   <ShieldCheck className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="text-amber-300 font-semibold text-sm mb-1">Research Use Only</p>
-                    <p className="text-[#9cb8d9] text-xs leading-relaxed">
+                    <p className="text-[var(--sf-text2,#9cb8d9)] text-xs leading-relaxed">
                       All compounds and associated analytical data are provided exclusively for in-vitro laboratory research purposes. These materials are not intended for diagnostic, therapeutic, or human consumption use. Analytical results relate to specific batch samples and do not constitute a guarantee of performance in research applications. PH Labs operates in full compliance with applicable UK regulatory frameworks governing the supply of research compounds.
                     </p>
                   </div>

@@ -242,7 +242,7 @@ function ExpandableRow({ p, isOpen, cls, Icon, onToggle }: ExpandableRowProps) {
     <div
       className="rounded-2xl border overflow-hidden transition-all duration-300"
       style={{
-        borderColor: isOpen ? 'rgba(96,165,250,0.2)' : 'rgba(255,255,255,0.07)',
+        borderColor: isOpen ? 'rgba(96,165,250,0.2)' : 'var(--sf-line, rgba(255,255,255,0.07))',
         background: isOpen ? 'linear-gradient(145deg, rgba(37,99,235,0.05), transparent)' : undefined,
       }}
     >
@@ -262,7 +262,7 @@ function ExpandableRow({ p, isOpen, cls, Icon, onToggle }: ExpandableRowProps) {
             <span className="text-white font-bold text-sm">{p.name}</span>
             <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/[0.06] ${cls.split(' ')[3]}`}>{p.category}</span>
           </div>
-          <p className="text-[#4a6a8c] text-xs mt-0.5 truncate">{p.mechanism}</p>
+          <p className="text-[var(--sf-subtle,#4a6a8c)] text-xs mt-0.5 truncate">{p.mechanism}</p>
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <Link
@@ -298,13 +298,13 @@ function ExpandableRow({ p, isOpen, cls, Icon, onToggle }: ExpandableRowProps) {
         >
           <div>
             <p className="text-[11px] font-semibold text-white/70 uppercase tracking-widest mb-2">Mechanism of Action</p>
-            <p className="text-[#8ab0d0] text-sm leading-relaxed">{p.mechanism}</p>
+            <p className="text-[var(--sf-text2,#8ab0d0)] text-sm leading-relaxed">{p.mechanism}</p>
           </div>
           <div>
             <p className="text-[11px] font-semibold text-white/70 uppercase tracking-widest mb-2">Research Models</p>
-            <p className="text-[#8ab0d0] text-sm leading-relaxed mb-3">{p.models}</p>
+            <p className="text-[var(--sf-text2,#8ab0d0)] text-sm leading-relaxed mb-3">{p.models}</p>
             <p className="text-[11px] font-semibold text-white/70 uppercase tracking-widest mb-2">Key Preclinical Finding</p>
-            <p className="text-[#8ab0d0] text-sm leading-relaxed">{p.keyFinding}</p>
+            <p className="text-[var(--sf-text2,#8ab0d0)] text-sm leading-relaxed">{p.keyFinding}</p>
           </div>
           <div className="md:col-span-2 flex flex-wrap gap-2 pt-1">
             <Link to={`/resources/${p.slug}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600/15 border border-blue-500/25 text-blue-400 text-xs font-semibold hover:bg-blue-600/25 transition-colors">
@@ -434,7 +434,7 @@ export default function Research() {
       <section className="page-hero relative border-b border-white/[0.07] overflow-hidden">
         {/* Animated background */}
         <React.Suspense fallback={null}><AnimatedBackground variant="blue" /></React.Suspense>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#030812] via-transparent to-[#030812] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[var(--sf-bg,#030812)] via-transparent to-[var(--sf-bg,#030812)] pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-6 py-24 text-center">
           <div
@@ -456,7 +456,7 @@ export default function Research() {
           </h1>
 
           <p
-            className="text-[#7a9ec2] text-lg max-w-3xl mx-auto leading-relaxed mb-8"
+            className="text-[var(--sf-muted,#7a9ec2)] text-lg max-w-3xl mx-auto leading-relaxed mb-8"
             style={{ animation: 'researchFadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.32s both' }}
           >
             A structured overview of retatrutide, MOTS-C, GHK-Cu, bacteriostatic water and related research compounds — receptor mechanisms, preclinical data and comparative profiles in one place. Research use only.
@@ -498,7 +498,7 @@ export default function Research() {
               </div>
               <h2 className="text-2xl font-bold text-white">GLP-1 / Incretin Axis: Receptor Comparison</h2>
             </div>
-            <p className="text-[#5a7a9c] text-sm max-w-2xl">
+            <p className="text-[var(--sf-muted,#5a7a9c)] text-sm max-w-2xl">
               Comparative pharmacological profiles of next-generation incretin-based research compounds, ranked by receptor activation breadth.
             </p>
           </div>
@@ -607,7 +607,7 @@ export default function Research() {
               </div>
               <h2 className="text-2xl font-bold text-white">Research Peptides: Mechanism &amp; Evidence</h2>
             </div>
-            <p className="text-[#5a7a9c] text-sm max-w-2xl">
+            <p className="text-[var(--sf-muted,#5a7a9c)] text-sm max-w-2xl">
               Mechanistic profiles and key preclinical findings for major research peptide categories.
             </p>
           </div>
@@ -643,7 +643,7 @@ export default function Research() {
               </div>
               <h2 className="text-2xl font-bold text-white">NAD+ Biology: Cofactor, Precursors &amp; Ageing</h2>
             </div>
-            <p className="text-[#5a7a9c] text-sm max-w-2xl">
+            <p className="text-[var(--sf-muted,#5a7a9c)] text-sm max-w-2xl">
               Comparative overview of NAD+ and its research-relevant precursor molecules — biosynthetic entry points and biological significance.
             </p>
           </div>
@@ -732,7 +732,7 @@ export default function Research() {
                   href={`https://doi.org/${study.doi}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex gap-4 p-4 rounded-2xl bg-[#0b1a30]/50 border border-white/[0.07] hover:border-blue-500/30 hover:bg-[#0d1f3c]/70 transition-all duration-200"
+                  className="group flex gap-4 p-4 rounded-2xl bg-[var(--sf-card,#0b1a30)]/50 border border-white/[0.07] hover:border-blue-500/30 hover:bg-[var(--sf-card,#0d1f3c)]/70 transition-all duration-200"
                 >
                   <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${cls} flex items-center justify-center shrink-0 text-xs font-black`}>
                     {study.year.toString().slice(2)}
@@ -759,7 +759,7 @@ export default function Research() {
         <FadeIn direction="up">
         <section className="rounded-3xl bg-gradient-to-br from-blue-600/10 via-indigo-600/[0.07] to-transparent border border-blue-500/20 p-8 md:p-12 text-center">
           <h2 className="text-2xl md:text-3xl font-black text-white mb-4">Explore Individual Compound Articles</h2>
-          <p className="text-[#6a90b8] max-w-xl mx-auto mb-8">
+          <p className="text-[var(--sf-muted,#6a90b8)] max-w-xl mx-auto mb-8">
             Each compound has a dedicated long-form article covering molecular biology, preclinical data, research protocols, and key literature — written to laboratory standard.
           </p>
           <div className="flex flex-wrap justify-center gap-3">

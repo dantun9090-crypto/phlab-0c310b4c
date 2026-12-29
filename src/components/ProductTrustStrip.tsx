@@ -36,12 +36,12 @@ export default function ProductTrustStrip({ className = '' }: ProductTrustStripP
           </a>
         )}
 
-        <span className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] px-3.5 text-[12px] font-semibold text-[#c8dff5]">
+        <span className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] px-3.5 text-[12px] font-semibold text-[var(--sf-text,#c8dff5)]">
           <Microscope className="h-4 w-4 text-emerald-400" aria-hidden="true" />
           ≥99% purity, third-party tested
         </span>
 
-        <span className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] px-3.5 text-[12px] font-semibold text-[#c8dff5]">
+        <span className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] px-3.5 text-[12px] font-semibold text-[var(--sf-text,#c8dff5)]">
           <Truck className="h-4 w-4 text-cyan-400" aria-hidden="true" />
           Dispatched same working day (order by 2pm)
         </span>

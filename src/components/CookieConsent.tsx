@@ -157,7 +157,7 @@ export function CookieConsent() {
       aria-modal="true"
       aria-label="Cookie consent"
     >
-      <div className="w-full sm:max-w-3xl bg-[#0b1a30]/95 backdrop-blur-md border border-white/[0.08] sm:rounded-2xl shadow-2xl shadow-black/60 overflow-hidden">
+      <div className="w-full sm:max-w-3xl bg-[var(--sf-card,#0b1a30)]/95 backdrop-blur-md border border-white/[0.08] sm:rounded-2xl shadow-2xl shadow-black/60 overflow-hidden">
 
         <div className="flex items-start gap-3 px-4 sm:px-5 pt-4 pb-3">
           {/* Friendly cookie mark */}
@@ -175,10 +175,10 @@ export function CookieConsent() {
             </svg>
           </span>
           <div className="flex-1 min-w-0">
-            <p className="text-[#f0f6ff] text-sm font-semibold leading-snug">
+            <p className="text-[var(--sf-text,#f0f6ff)] text-sm font-semibold leading-snug">
               We use cookies to make your experience smoother
             </p>
-            <p className="text-[#9cb8d9] text-xs mt-1 leading-relaxed">
+            <p className="text-[var(--sf-text2,#9cb8d9)] text-xs mt-1 leading-relaxed">
               Accept to unlock the best, most personalised version of the site. You can change your
               mind any time.{" "}
               <Link to="/privacy-policy" onClick={() => setVisible(false)} className="text-blue-300 underline hover:text-blue-200">
@@ -199,10 +199,10 @@ export function CookieConsent() {
               <ShieldCheck className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-[#f0f6ff] text-xs font-semibold">Essential Cookies</p>
+                  <p className="text-[var(--sf-text,#f0f6ff)] text-xs font-semibold">Essential Cookies</p>
                   <span className="text-green-400 text-[10px] font-medium bg-green-400/10 px-2 py-0.5 rounded-full whitespace-nowrap">Always Active</span>
                 </div>
-                <p className="text-[#9cb8d9] text-[11px] mt-1 leading-relaxed">
+                <p className="text-[var(--sf-text2,#9cb8d9)] text-[11px] mt-1 leading-relaxed">
                   Required for the site to function: cart, checkout, session. Cannot be disabled.
                 </p>
               </div>
@@ -212,7 +212,7 @@ export function CookieConsent() {
               <BarChart2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-[#f0f6ff] text-xs font-semibold">Analytics Cookies</p>
+                  <p className="text-[var(--sf-text,#f0f6ff)] text-xs font-semibold">Analytics Cookies</p>
                   <button
                     type="button"
                     role="switch"
@@ -225,7 +225,7 @@ export function CookieConsent() {
                     <span aria-hidden="true" className={"absolute top-1 left-1 w-4 h-4 bg-white rounded-full shadow transition-transform " + (analytics ? "translate-x-4" : "translate-x-0")} />
                   </button>
                 </div>
-                <p className="text-[#9cb8d9] text-[11px] mt-1 leading-relaxed">
+                <p className="text-[var(--sf-text2,#9cb8d9)] text-[11px] mt-1 leading-relaxed">
                   Helps us understand site usage. No personal data stored.
                 </p>
               </div>
@@ -235,7 +235,7 @@ export function CookieConsent() {
               <Cookie className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-[#f0f6ff] text-xs font-semibold">Marketing Cookies</p>
+                  <p className="text-[var(--sf-text,#f0f6ff)] text-xs font-semibold">Marketing Cookies</p>
                   <button
                     type="button"
                     role="switch"
@@ -248,7 +248,7 @@ export function CookieConsent() {
                     <span aria-hidden="true" className={"absolute top-1 left-1 w-4 h-4 bg-white rounded-full shadow transition-transform " + (marketing ? "translate-x-4" : "translate-x-0")} />
                   </button>
                 </div>
-                <p className="text-[#9cb8d9] text-[11px] mt-1 leading-relaxed">
+                <p className="text-[var(--sf-text2,#9cb8d9)] text-[11px] mt-1 leading-relaxed">
                   Used for personalised ads. We do not share data without consent.
                 </p>
               </div>
@@ -266,21 +266,21 @@ export function CookieConsent() {
           </button>
           <button
             onClick={rejectAll}
-            className="w-full sm:flex-1 min-h-[44px] px-4 text-[#9cb8d9] hover:text-[#f0f6ff] text-[13px] font-medium bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] rounded-xl transition-colors"
+            className="w-full sm:flex-1 min-h-[44px] px-4 text-[var(--sf-text2,#9cb8d9)] hover:text-[var(--sf-text,#f0f6ff)] text-[13px] font-medium bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] rounded-xl transition-colors"
           >
             Only necessary
           </button>
           {showDetails ? (
             <button
               onClick={acceptSelected}
-              className="w-full sm:w-auto min-h-[44px] px-4 text-[#9cb8d9] hover:text-[#f0f6ff] text-[13px] font-medium border border-white/[0.1] hover:border-white/[0.2] rounded-xl transition-colors"
+              className="w-full sm:w-auto min-h-[44px] px-4 text-[var(--sf-text2,#9cb8d9)] hover:text-[var(--sf-text,#f0f6ff)] text-[13px] font-medium border border-white/[0.1] hover:border-white/[0.2] rounded-xl transition-colors"
             >
               Save my choices
             </button>
           ) : (
             <button
               onClick={() => setShowDetails(true)}
-              className="w-full sm:w-auto min-h-[44px] px-3 text-[#7f9bbc] hover:text-[#f0f6ff] text-[13px] font-medium rounded-xl transition-colors"
+              className="w-full sm:w-auto min-h-[44px] px-3 text-[var(--sf-muted,#7f9bbc)] hover:text-[var(--sf-text,#f0f6ff)] text-[13px] font-medium rounded-xl transition-colors"
             >
               Customise
             </button>

@@ -82,7 +82,7 @@ export default function CoALookup() {
         className="rounded-2xl p-6 sm:p-8"
         style={{
           background:
-            'linear-gradient(135deg, rgba(6,20,40,0.92) 0%, rgba(3,10,20,0.98) 100%)',
+            'var(--sf-card, linear-gradient(135deg, rgba(6,20,40,0.92) 0%, rgba(3,10,20,0.98) 100%))',
           border: '1px solid rgba(16,185,129,0.18)',
           boxShadow: '0 20px 60px -20px rgba(16,185,129,0.15)',
         }}
@@ -95,17 +95,17 @@ export default function CoALookup() {
               border: '1px solid rgba(16,185,129,0.28)',
             }}
           >
-            <FileCheck className="w-5 h-5" style={{ color: '#4ade80' }} />
+            <FileCheck className="w-5 h-5" style={{ color: 'var(--sf-accent, #4ade80)' }} />
           </div>
           <div className="min-w-0">
             <h2
               id="coa-lookup-title"
               className="font-display text-xl sm:text-2xl font-bold"
-              style={{ color: '#f0f8ff', letterSpacing: '-0.01em' }}
+              style={{ color: 'var(--sf-text, #f0f8ff)', letterSpacing: '-0.01em' }}
             >
               Verify your batch
             </h2>
-            <p className="text-sm mt-1" style={{ color: '#9cb8d9' }}>
+            <p className="text-sm mt-1" style={{ color: 'var(--sf-text2, #9cb8d9)' }}>
               Enter the compound name printed on your vial to see the current HPLC
               purity and open its Certificate of Analysis.
             </p>
@@ -120,7 +120,7 @@ export default function CoALookup() {
           <div className="relative flex-1">
             <Search
               className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4"
-              style={{ color: '#5a80a6' }}
+              style={{ color: 'var(--sf-muted, #5a80a6)' }}
             />
             <input
               id="coa-lookup-input"
@@ -131,9 +131,9 @@ export default function CoALookup() {
               autoComplete="off"
               className="w-full pl-10 pr-3 py-3 rounded-xl text-sm"
               style={{
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.09)',
-                color: '#e4f0ff',
+                background: 'var(--sf-tint1, rgba(255,255,255,0.03))',
+                border: '1px solid var(--sf-line2, rgba(255,255,255,0.09))',
+                color: 'var(--sf-text, #e4f0ff)',
                 minHeight: 48,
               }}
             />
@@ -142,7 +142,7 @@ export default function CoALookup() {
             type="submit"
             className="px-5 py-3 rounded-xl font-bold text-sm text-white"
             style={{
-              background: 'linear-gradient(135deg, #059669 0%, #10b981 60%, #06b6d4 100%)',
+              background: 'var(--sf-primary-fill, linear-gradient(135deg, #059669 0%, #10b981 60%, #06b6d4 100%))',
               minHeight: 48,
             }}
           >
@@ -159,10 +159,10 @@ export default function CoALookup() {
             }}
           >
             <div className="min-w-0 flex-1">
-              <div className="text-[11px] font-bold tracking-widest uppercase" style={{ color: '#4ade80' }}>
+              <div className="text-[11px] font-bold tracking-widest uppercase" style={{ color: 'var(--sf-accent, #4ade80)' }}>
                 Match found
               </div>
-              <div className="mt-1 font-semibold text-base" style={{ color: '#e4f0ff' }}>
+              <div className="mt-1 font-semibold text-base" style={{ color: 'var(--sf-text, #e4f0ff)' }}>
                 {match.name}
               </div>
               <div className="mt-2">
@@ -183,7 +183,7 @@ export default function CoALookup() {
                 style={{
                   background: 'rgba(16,185,129,0.14)',
                   border: '1px solid rgba(16,185,129,0.35)',
-                  color: '#4ade80',
+                  color: 'var(--sf-accent, #4ade80)',
                 }}
               >
                 Open CoA PDF <ExternalLink className="w-4 h-4" />
@@ -193,9 +193,9 @@ export default function CoALookup() {
                 href={`/products/${match.slug}`}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-sm"
                 style={{
-                  background: 'rgba(255,255,255,0.05)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  color: '#a8c8e8',
+                  background: 'var(--sf-tint2, rgba(255,255,255,0.05))',
+                  border: '1px solid var(--sf-line2, rgba(255,255,255,0.12))',
+                  color: 'var(--sf-info, #a8c8e8)',
                 }}
               >
                 View product page <ExternalLink className="w-4 h-4" />
@@ -212,11 +212,11 @@ export default function CoALookup() {
               border: '1px solid rgba(251,146,60,0.25)',
             }}
           >
-            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: '#fb923c' }} />
-            <div className="text-sm" style={{ color: '#f3d5b5' }}>
+            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: 'var(--sf-warn, #fb923c)' }} />
+            <div className="text-sm" style={{ color: 'var(--sf-warn, #f3d5b5)' }}>
               We couldn&rsquo;t find that batch. Double-check the compound name on
               your vial, or{' '}
-              <a href="/contact" className="underline" style={{ color: '#fdba74' }}>
+              <a href="/contact" className="underline" style={{ color: 'var(--sf-warn, #fdba74)' }}>
                 contact support
               </a>{' '}
               and quote the lot number — we&rsquo;ll email the matching CoA.

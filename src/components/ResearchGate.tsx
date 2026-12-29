@@ -291,9 +291,9 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
             padding: '0 14px',
             gap: '10px',
             // Deep navy with a subtle green cast — matches the site's nav/card bg
-            background: 'linear-gradient(90deg, #060e1c 0%, #081812 45%, #060e1c 100%)',
+            background: 'var(--sf-bg, linear-gradient(90deg, #060e1c 0%, #081812 45%, #060e1c 100%))',
             borderBottom: '1px solid rgba(16,185,129,0.18)',
-            boxShadow: '0 2px 16px rgba(0,0,0,0.35)',
+            boxShadow: 'var(--sf-shadow, 0 2px 16px rgba(0,0,0,0.35))',
           }}
         >
           {/* Flask icon */}
@@ -314,7 +314,7 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
               flex: 1, minWidth: 0,
               fontSize: '10.5px', fontWeight: 600,
               letterSpacing: '0.06em', textTransform: 'uppercase',
-              color: 'rgba(134,217,188,0.72)',
+              color: 'var(--sf-accent, rgba(134,217,188,0.72))',
               whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
             }}
           >
@@ -326,7 +326,7 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
               flex: 1, minWidth: 0,
               fontSize: '10px', fontWeight: 600,
               letterSpacing: '0.05em', textTransform: 'uppercase',
-              color: 'rgba(134,217,188,0.72)',
+              color: 'var(--sf-accent, rgba(134,217,188,0.72))',
               whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
             }}
           >
@@ -343,7 +343,7 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
                   padding: '3px 12px',
                   fontSize: '10px', fontWeight: 700,
                   letterSpacing: '0.07em', textTransform: 'uppercase',
-                  color: '#34d399',
+                  color: 'var(--sf-accent, #34d399)',
                   background: 'rgba(16,185,129,0.1)',
                   border: '1px solid rgba(16,185,129,0.25)',
                   borderRadius: '4px',
@@ -354,12 +354,12 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
                 onMouseEnter={e => {
                   e.currentTarget.style.background = 'rgba(16,185,129,0.22)';
                   e.currentTarget.style.borderColor = 'rgba(16,185,129,0.45)';
-                  e.currentTarget.style.color = '#fff';
+                  e.currentTarget.style.color = 'var(--sf-text, #fff)';
                 }}
                 onMouseLeave={e => {
                   e.currentTarget.style.background = 'rgba(16,185,129,0.1)';
                   e.currentTarget.style.borderColor = 'rgba(16,185,129,0.25)';
-                  e.currentTarget.style.color = '#34d399';
+                  e.currentTarget.style.color = 'var(--sf-accent, #34d399)';
                 }}
                 onMouseDown={e => { e.currentTarget.style.background = 'rgba(16,185,129,0.3)'; }}
                 onMouseUp={e => { e.currentTarget.style.background = 'rgba(16,185,129,0.22)'; }}
@@ -376,19 +376,19 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
                 background: 'none',
                 border: '1px solid transparent',
                 borderRadius: '4px',
-                color: 'rgba(90,130,175,0.55)',
+                color: 'var(--sf-muted, rgba(90,130,175,0.55))',
                 cursor: 'pointer',
                 fontSize: '15px', lineHeight: 1,
                 transition: 'color 0.18s, border-color 0.18s, background 0.18s',
                 padding: 0,
               }}
               onMouseEnter={e => {
-                e.currentTarget.style.color = 'rgba(160,190,224,0.8)';
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
-                e.currentTarget.style.background = 'rgba(255,255,255,0.05)';
+                e.currentTarget.style.color = 'var(--sf-text2, rgba(160,190,224,0.8))';
+                e.currentTarget.style.borderColor = 'var(--sf-line2, rgba(255,255,255,0.1))';
+                e.currentTarget.style.background = 'var(--sf-tint2, rgba(255,255,255,0.05))';
               }}
               onMouseLeave={e => {
-                e.currentTarget.style.color = 'rgba(90,130,175,0.55)';
+                e.currentTarget.style.color = 'var(--sf-muted, rgba(90,130,175,0.55))';
                 e.currentTarget.style.borderColor = 'transparent';
                 e.currentTarget.style.background = 'none';
               }}
@@ -431,7 +431,7 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
             // Full-screen backdrop blur is expensive on Android Chrome/WebView
             // and delays first paint behind the compliance gate. Keep the same
             // dark overlay without forcing the GPU to blur the whole page.
-            background: 'rgba(3, 8, 18, 0.90)',
+            background: 'var(--sf-backdrop, rgba(3, 8, 18, 0.90))',
             backdropFilter: 'none',
             WebkitBackdropFilter: 'none',
           }}
@@ -446,12 +446,12 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
               width: '100%',
               maxWidth: '452px',
               margin: 'auto 0',
-              background: 'linear-gradient(162deg, #0c1c32 0%, #070f1d 100%)',
-              border: '1px solid rgba(255,255,255,0.07)',
+              background: 'var(--sf-bg, linear-gradient(162deg, #0c1c32 0%, #070f1d 100%))',
+              border: '1px solid var(--sf-line, rgba(255,255,255,0.07))',
               borderRadius: '20px',
               padding: 'clamp(22px,4.5vw,38px) clamp(20px,5vw,34px) clamp(20px,4vw,28px)',
               boxShadow: [
-                '0 40px 100px rgba(0,0,0,0.7)',
+                'var(--sf-shadow, 0 40px 100px rgba(0,0,0,0.7))',
                 '0 0 0 1px rgba(16,185,129,0.07) inset',
               ].join(', '),
             }}
@@ -480,7 +480,7 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
                 borderRadius: '30px',
                 fontSize: '9.5px', fontWeight: 700,
                 letterSpacing: '0.1em', textTransform: 'uppercase',
-                color: 'rgba(52,211,153,0.85)',
+                color: 'var(--sf-accent, rgba(52,211,153,0.85))',
               }}>
                 <svg aria-hidden="true" width="9" height="9" viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -493,8 +493,8 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
               <div style={{
                 width: '30px', height: '30px',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.07)',
+                background: 'var(--sf-tint1, rgba(255,255,255,0.03))',
+                border: '1px solid var(--sf-line, rgba(255,255,255,0.07))',
                 borderRadius: '8px',
               }}>
                 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none"
@@ -511,7 +511,7 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
               fontSize: 'clamp(18px, 4.5vw, 22px)',
               fontWeight: 800,
               letterSpacing: '0.01em',
-              color: '#e8f1ff',
+              color: 'var(--sf-text, #e8f1ff)',
               lineHeight: 1.2,
             }}>
               For Laboratory Research<br />Use Only
@@ -521,20 +521,20 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
             <p style={{
               margin: '0 0 20px',
               fontSize: '13.5px', lineHeight: 1.65,
-              color: 'rgba(155,185,220,0.82)',
+              color: 'var(--sf-text2, rgba(155,185,220,0.82))',
             }}>
               This store offers peptides exclusively for laboratory and scientific research purposes.
             </p>
 
             {/* Divider */}
-            <div style={{ height: '1px', background: 'rgba(255,255,255,0.06)', margin: '0 0 18px' }} />
+            <div style={{ height: '1px', background: 'var(--sf-tint2, rgba(255,255,255,0.06))', margin: '0 0 18px' }} />
 
             {/* Checklist label */}
             <p style={{
               margin: '0 0 13px',
               fontSize: '10.5px', fontWeight: 700,
               letterSpacing: '0.08em', textTransform: 'uppercase',
-              color: 'rgba(52,211,153,0.55)',
+              color: 'var(--sf-accent, rgba(52,211,153,0.55))',
             }}>
               By continuing you confirm that:
             </p>
@@ -558,9 +558,9 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
                     background: 'rgba(16,185,129,0.1)',
                     border: '1px solid rgba(16,185,129,0.25)',
                     borderRadius: '50%',
-                    fontSize: '8.5px', color: '#34d399', fontWeight: 900,
+                    fontSize: '8.5px', color: 'var(--sf-accent, #34d399)', fontWeight: 900,
                   }}>✓</span>
-                  <span style={{ fontSize: '13px', lineHeight: 1.55, color: 'rgba(155,185,220,0.82)' }}>
+                  <span style={{ fontSize: '13px', lineHeight: 1.55, color: 'var(--sf-text2, rgba(155,185,220,0.82))' }}>
                     {text}
                   </span>
                 </li>
@@ -581,19 +581,19 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
                 padding: '14px 24px',
                 fontSize: '12.5px', fontWeight: 800,
                 letterSpacing: '0.09em', textTransform: 'uppercase',
-                color: '#ffffff',
+                color: 'var(--sf-text, #ffffff)',
                 // Darkened emerald for WCAG AA (4.5:1+) with white text
                 background: btnActive
                   ? '#065f46'
                   : btnHover
-                    ? '#076b46'
-                    : '#076b46',
+                    ? 'var(--sf-primary-fill, #076b46)'
+                    : 'var(--sf-primary-fill, #076b46)',
                 border: '1px solid rgba(16,185,129,0.4)',
                 borderRadius: '10px',
                 cursor: 'pointer',
                 boxShadow: btnHover
-                  ? '0 6px 32px rgba(16,185,129,0.35), 0 2px 8px rgba(0,0,0,0.4)'
-                  : '0 3px 20px rgba(16,185,129,0.2), 0 2px 6px rgba(0,0,0,0.35)',
+                  ? 'var(--sf-shadow, 0 6px 32px rgba(16,185,129,0.35), 0 2px 8px rgba(0,0,0,0.4))'
+                  : 'var(--sf-shadow, 0 3px 20px rgba(16,185,129,0.2), 0 2px 6px rgba(0,0,0,0.35))',
                 transform: btnActive ? 'translateY(0) scale(0.988)' : btnHover ? 'translateY(-1px)' : 'none',
                 transition: 'background 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease',
               }}
@@ -609,13 +609,13 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
                 display: 'block', width: '100%',
                 marginTop: '12px', padding: '7px',
                 fontSize: '12px',
-                color: 'rgba(80,115,160,0.55)',
+                color: 'var(--sf-muted, rgba(80,115,160,0.55))',
                 background: 'none', border: 'none',
                 cursor: 'pointer', textAlign: 'center',
                 transition: 'color 0.18s ease',
               }}
-              onMouseEnter={e => (e.currentTarget.style.color = 'rgba(130,165,200,0.7)')}
-              onMouseLeave={e => (e.currentTarget.style.color = 'rgba(80,115,160,0.55)')}
+              onMouseEnter={e => (e.currentTarget.style.color = 'var(--sf-muted, rgba(130,165,200,0.7))')}
+              onMouseLeave={e => (e.currentTarget.style.color = 'var(--sf-muted, rgba(80,115,160,0.55))')}
             >
               I'm not interested
             </button>
@@ -624,9 +624,9 @@ export default function ResearchGate({ forceOpen = false }: { forceOpen?: boolea
             <p style={{
               margin: '15px 0 0',
               paddingTop: '13px',
-              borderTop: '1px solid rgba(255,255,255,0.06)',
+              borderTop: '1px solid var(--sf-line, rgba(255,255,255,0.06))',
               fontSize: '10.5px', lineHeight: 1.55,
-              color: 'rgba(70,105,150,0.6)',
+              color: 'var(--sf-subtle, rgba(70,105,150,0.6))',
               textAlign: 'center',
             }}>
               All products are for in vitro research use only. Not intended to diagnose, treat, cure, or prevent any disease.

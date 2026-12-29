@@ -142,7 +142,7 @@ export default function InstallAppButton({ onAfter }: { onAfter?: () => void }) 
         className="flex items-center gap-3 px-4 py-3.5 rounded-2xl font-semibold min-h-[52px] w-full transition-colors"
         style={{
           background: 'linear-gradient(135deg, rgba(16,185,129,0.18), rgba(16,185,129,0.08))',
-          color: '#6ee7b7',
+          color: 'var(--sf-accent, #6ee7b7)',
           border: '1px solid rgba(16,185,129,0.25)',
           WebkitTapHighlightColor: 'transparent',
         }}
@@ -156,9 +156,9 @@ export default function InstallAppButton({ onAfter }: { onAfter?: () => void }) 
           role="note"
           className="px-4 py-3 rounded-xl text-[13px] leading-relaxed"
           style={{
-            background: 'rgba(255,255,255,0.04)',
-            border: '1px solid rgba(255,255,255,0.08)',
-            color: '#cfe1f5',
+            background: 'var(--sf-tint2, rgba(255,255,255,0.04))',
+            border: '1px solid var(--sf-line, rgba(255,255,255,0.08))',
+            color: 'var(--sf-text, #cfe1f5)',
           }}
         >
           {hint}

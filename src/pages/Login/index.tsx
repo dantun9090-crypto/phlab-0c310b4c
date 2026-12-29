@@ -226,7 +226,7 @@ export default function Login() {
     : null;
 
   return (
-    <div className="min-h-screen bg-[#030812] flex">
+    <div className="min-h-screen bg-[var(--sf-bg,#030812)] flex">
       {/* Left panel — decorative */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden items-center justify-center">
         <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/25 via-gray-950 to-teal-900/20" />
@@ -253,7 +253,7 @@ export default function Login() {
             </svg>
           </div>
           <p className="text-3xl font-bold text-white mb-3">PH Labs</p>
-          <p className="text-[#9cb8d9] text-sm leading-relaxed max-w-xs mx-auto">
+          <p className="text-[var(--sf-text2,#9cb8d9)] text-sm leading-relaxed max-w-xs mx-auto">
             Premium research-grade peptides, HPLC-tested before every dispatch.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -267,7 +267,7 @@ export default function Login() {
             {settings.facebookUrl && (
               <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-white/5 hover:bg-emerald-600/25 border border-white/[0.08] hover:border-emerald-500/40 flex items-center justify-center transition-all">
-                <svg className="w-4 h-4 text-[#9cb8d9] hover:text-white" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-[var(--sf-text2,#9cb8d9)] hover:text-white" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
                 </svg>
               </a>
@@ -275,7 +275,7 @@ export default function Login() {
             {settings.instagramUrl && (
               <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-white/5 hover:bg-pink-600/30 border border-white/[0.08] hover:border-pink-500/40 flex items-center justify-center transition-all">
-                <svg className="w-4 h-4 text-[#9cb8d9]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-[var(--sf-text2,#9cb8d9)]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
                   <circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
                 </svg>
@@ -284,7 +284,7 @@ export default function Login() {
             {settings.twitterUrl && (
               <a href={settings.twitterUrl} target="_blank" rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-white/5 hover:bg-sky-600/30 border border-white/[0.08] hover:border-sky-500/40 flex items-center justify-center transition-all">
-                <svg className="w-4 h-4 text-[#9cb8d9]" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-[var(--sf-text2,#9cb8d9)]" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                 </svg>
               </a>
@@ -292,7 +292,7 @@ export default function Login() {
             {whatsappHref && (
               <a href={whatsappHref} target="_blank" rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-white/5 hover:bg-green-600/30 border border-white/[0.08] hover:border-green-500/40 flex items-center justify-center transition-all">
-                <svg className="w-4 h-4 text-[#9cb8d9]" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-[var(--sf-text2,#9cb8d9)]" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                 </svg>
               </a>
@@ -305,7 +305,7 @@ export default function Login() {
       <div className="w-full lg:w-1/2 flex items-center justify-center px-6 py-12">
         <div className="w-full max-w-md">
           {/* Back to shop link */}
-          <Link to="/products" className="inline-flex items-center gap-1.5 text-[#9cb8d9] hover:text-white text-sm mb-8 transition-colors group">
+          <Link to="/products" className="inline-flex items-center gap-1.5 text-[var(--sf-text2,#9cb8d9)] hover:text-white text-sm mb-8 transition-colors group">
             <svg className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/></svg>
             Back to shop
           </Link>
@@ -314,7 +314,7 @@ export default function Login() {
               <motion.div key="login" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.25 }}>
                 <div className="mb-8">
                   <h1 className="text-3xl font-bold text-white">Welcome back</h1>
-                  <p className="text-[#9cb8d9] mt-1.5 text-sm">Sign in to your account to continue</p>
+                  <p className="text-[var(--sf-text2,#9cb8d9)] mt-1.5 text-sm">Sign in to your account to continue</p>
                 </div>
 
                 <AnimatePresence>
@@ -330,7 +330,7 @@ export default function Login() {
                 {/* Google */}
                 <button onClick={handleGoogle} disabled={googleLoading || loading}
                   className="w-full flex items-center justify-center gap-3 py-3 bg-white hover:bg-gray-100 disabled:opacity-50 text-gray-900 rounded-xl text-sm font-semibold transition-all shadow-lg shadow-white/5 mb-5">
-                  {googleLoading ? <Loader2 className="w-4 h-4 animate-spin text-[#3a5a82]" /> : <GoogleIcon />}
+                  {googleLoading ? <Loader2 className="w-4 h-4 animate-spin text-[var(--sf-subtle,#3a5a82)]" /> : <GoogleIcon />}
                   {googleLoading ? 'Signing in...' : 'Continue with Google'}
                 </button>
 
@@ -342,43 +342,43 @@ export default function Login() {
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label htmlFor="login-email" className="block text-[#9cb8d9] text-xs font-medium mb-1.5 tracking-wide">Email address</label>
+                    <label htmlFor="login-email" className="block text-[var(--sf-text2,#9cb8d9)] text-xs font-medium mb-1.5 tracking-wide">Email address</label>
                     <div className="relative">
-                      <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#3a5a82] pointer-events-none z-10" />
+                      <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--sf-subtle,#3a5a82)] pointer-events-none z-10" />
                       <input id="login-email" type="email" value={formData.email}
                         onChange={e => setFormData({ ...formData, email: e.target.value })}
                         placeholder="you@example.com" required autoComplete="email"
-                        style={{ background: '#0d1f38', border: '1px solid rgba(255,255,255,0.25)', color: '#fff', width: '100%', borderRadius: '12px', padding: '12px 16px 12px 40px', fontSize: '14px', outline: 'none', display: 'block' }}
+                        style={{ background: 'var(--sf-card, #0d1f38)', border: '1px solid var(--sf-line2, rgba(255,255,255,0.25))', color: 'var(--sf-text, #fff)', width: '100%', borderRadius: '12px', padding: '12px 16px 12px 40px', fontSize: '14px', outline: 'none', display: 'block' }}
                         onFocus={e => (e.target.style.borderColor = '#3b82f6')}
-                        onBlur={e => (e.target.style.borderColor = 'rgba(255,255,255,0.25)')}
+                        onBlur={e => (e.target.style.borderColor = 'var(--sf-line2, rgba(255,255,255,0.25))')}
                       />
                     </div>
                   </div>
 
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label htmlFor="login-password" className="text-[#9cb8d9] text-xs font-medium tracking-wide">Password</label>
+                      <label htmlFor="login-password" className="text-[var(--sf-text2,#9cb8d9)] text-xs font-medium tracking-wide">Password</label>
                       <button type="button" onClick={() => { setMode('forgot'); setResetEmail(formData.email); }}
                         className="text-blue-400 hover:text-blue-300 text-xs transition-colors">Forgot password?</button>
                     </div>
                     <div className="relative">
-                      <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#3a5a82] pointer-events-none z-10" />
+                      <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--sf-subtle,#3a5a82)] pointer-events-none z-10" />
                       <input id="login-password" type={showPassword ? 'text' : 'password'} value={formData.password}
                         onChange={e => setFormData({ ...formData, password: e.target.value })}
                         placeholder="Your password" required autoComplete="current-password"
-                        style={{ background: '#0d1f38', border: '1px solid rgba(255,255,255,0.25)', color: '#fff', width: '100%', borderRadius: '12px', padding: '12px 44px 12px 40px', fontSize: '14px', outline: 'none', display: 'block' }}
+                        style={{ background: 'var(--sf-card, #0d1f38)', border: '1px solid var(--sf-line2, rgba(255,255,255,0.25))', color: 'var(--sf-text, #fff)', width: '100%', borderRadius: '12px', padding: '12px 44px 12px 40px', fontSize: '14px', outline: 'none', display: 'block' }}
                         onFocus={e => (e.target.style.borderColor = '#3b82f6')}
-                        onBlur={e => (e.target.style.borderColor = 'rgba(255,255,255,0.25)')}
+                        onBlur={e => (e.target.style.borderColor = 'var(--sf-line2, rgba(255,255,255,0.25))')}
                       />
                       <button type="button" onClick={() => setShowPassword(v => !v)}
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#3a5a82] hover:text-white transition-colors">
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--sf-subtle,#3a5a82)] hover:text-white transition-colors">
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
                     </div>
                   </div>
 
-                  <label htmlFor="rememberMe" className="flex items-center gap-3 text-[#9cb8d9] text-sm mt-1 select-none cursor-pointer py-2 -my-1 active:opacity-80 group">
+                  <label htmlFor="rememberMe" className="flex items-center gap-3 text-[var(--sf-text2,#9cb8d9)] text-sm mt-1 select-none cursor-pointer py-2 -my-1 active:opacity-80 group">
                     <span className="relative flex h-5 w-5 shrink-0 items-center justify-center">
                       <input
                         id="rememberMe"
@@ -387,7 +387,7 @@ export default function Login() {
                         onChange={e => setRememberMe(e.target.checked)}
                         className="sr-only"
                       />
-                      <span className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-all ${rememberMe ? 'border-emerald-500 bg-emerald-500' : 'border-white/30 bg-[#0d1f38] group-hover:border-white/50'}`} aria-hidden="true">
+                      <span className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-all ${rememberMe ? 'border-emerald-500 bg-emerald-500' : 'border-white/30 bg-[var(--sf-card,#0d1f38)] group-hover:border-white/50'}`} aria-hidden="true">
                         {rememberMe && (
                           <svg className="h-3 w-3 text-white" fill="none" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="2.5">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M2 6l3 3 5-5" />
@@ -411,7 +411,7 @@ export default function Login() {
                   </button>
                 </form>
 
-                <p className="text-center text-[#3a5a82] text-sm mt-6">
+                <p className="text-center text-[var(--sf-subtle,#3a5a82)] text-sm mt-6">
                   Don't have an account?{' '}
                   <Link to="/register" className="text-blue-400 hover:text-blue-300 font-medium transition-colors">Create one free</Link>
                 </p>
@@ -432,7 +432,7 @@ export default function Login() {
                     </a>
                     {/* X/Twitter share */}
                     <a href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}`} target="_blank" rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0b1a30] hover:bg-[#0f2040] border border-white/[0.08] text-gray-300 rounded-lg text-xs font-medium transition-all">
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--sf-card,#0b1a30)] hover:bg-[var(--sf-card,#0f2040)] border border-white/[0.08] text-gray-300 rounded-lg text-xs font-medium transition-all">
                       <XIcon className="w-3.5 h-3.5" /> Share
                     </a>
                   </div>
@@ -451,7 +451,7 @@ export default function Login() {
               <motion.div key="forgot" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.25 }}>
                 <div className="mb-8">
                   <h1 className="text-3xl font-bold text-white">{resetSent ? 'Check your inbox' : 'Reset password'}</h1>
-                  <p className="text-[#9cb8d9] mt-1.5 text-sm">{resetSent ? 'A reset link is on its way.' : "We'll email you a reset link."}</p>
+                  <p className="text-[var(--sf-text2,#9cb8d9)] mt-1.5 text-sm">{resetSent ? 'A reset link is on its way.' : "We'll email you a reset link."}</p>
                 </div>
 
                 {resetSent ? (
@@ -459,7 +459,7 @@ export default function Login() {
                     <div className="w-20 h-20 rounded-full bg-green-500/15 flex items-center justify-center mx-auto">
                       <CheckCircle2 className="w-10 h-10 text-green-400" />
                     </div>
-                    <p className="text-[#9cb8d9] text-sm">Reset link sent to <span className="text-white font-medium">{resetEmail}</span>. Check your spam folder too.</p>
+                    <p className="text-[var(--sf-text2,#9cb8d9)] text-sm">Reset link sent to <span className="text-white font-medium">{resetEmail}</span>. Check your spam folder too.</p>
                     <button onClick={() => { setMode('login'); setResetSent(false); }}
                       className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-sm font-semibold transition-colors mt-2">
                       Back to Sign In
@@ -472,12 +472,12 @@ export default function Login() {
                     )}
                     <form onSubmit={handleReset} className="space-y-4">
                       <div>
-                        <label htmlFor="reset-email" className="block text-[#9cb8d9] text-xs font-medium mb-1.5">Email address</label>
+                        <label htmlFor="reset-email" className="block text-[var(--sf-text2,#9cb8d9)] text-xs font-medium mb-1.5">Email address</label>
                         <div className="relative">
-                          <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#3a5a82]" />
+                          <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--sf-subtle,#3a5a82)]" />
                           <input id="reset-email" type="email" value={resetEmail} onChange={e => setResetEmail(e.target.value)}
                             placeholder="you@example.com" required
-                            className="w-full bg-[#060f1e] border border-white/[0.08] hover:border-white/20 focus:border-emerald-500 rounded-xl pl-10 pr-4 py-3 text-white text-sm placeholder-gray-600 outline-none transition-colors" />
+                            className="w-full bg-[var(--sf-bg,#060f1e)] border border-white/[0.08] hover:border-white/20 focus:border-emerald-500 rounded-xl pl-10 pr-4 py-3 text-white text-sm placeholder-gray-600 outline-none transition-colors" />
                         </div>
                       </div>
                       <button type="submit" disabled={resetLoading}
@@ -487,7 +487,7 @@ export default function Login() {
                       </button>
                     </form>
                     <button onClick={() => setMode('login')}
-                      className="w-full mt-4 text-[#3a5a82] hover:text-white text-sm transition-colors text-center">
+                      className="w-full mt-4 text-[var(--sf-subtle,#3a5a82)] hover:text-white text-sm transition-colors text-center">
                       ← Back to Sign In
                     </button>
                   </>

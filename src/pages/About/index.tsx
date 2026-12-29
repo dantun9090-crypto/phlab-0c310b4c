@@ -19,12 +19,12 @@ const QUALITY_DEFAULT = '';
 /** Subtle lab-themed gradient block used when no real image is configured. */
 function ImageFallback({ className = '', variant = 'blue' }: { className?: string; variant?: 'blue' | 'emerald' }) {
   const grad = variant === 'emerald'
-    ? 'from-emerald-900/40 via-[#0b1a30] to-[#060f1e]'
-    : 'from-blue-900/40 via-[#0b1a30] to-[#060f1e]';
+    ? 'from-emerald-900/40 via-[var(--sf-card,#0b1a30)] to-[var(--sf-bg,#060f1e)]'
+    : 'from-blue-900/40 via-[var(--sf-card,#0b1a30)] to-[var(--sf-bg,#060f1e)]';
   return (
     <div className={`relative w-full h-full bg-gradient-to-br ${grad} ${className}`}>
       <div className="absolute inset-0 opacity-[0.06]" style={{
-        backgroundImage: 'linear-gradient(rgba(96,165,250,1) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,1) 1px, transparent 1px)',
+        backgroundImage: 'var(--sf-primary-fill, linear-gradient(rgba(96,165,250,1) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,1) 1px, transparent 1px))',
         backgroundSize: '40px 40px',
       }} />
       <div className="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-blue-600/15 blur-2xl" />
@@ -206,7 +206,7 @@ export default function AboutPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#060f1e] text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[var(--sf-bg,#060f1e)] text-white overflow-x-hidden">
 
       {/* ── HERO ── */}
       <section ref={heroRef} className="page-hero relative min-h-[460px] md:min-h-[780px] overflow-hidden flex items-center md:items-end hero-scanline">
@@ -227,12 +227,12 @@ export default function AboutPage() {
 
 
         {/* Multi-layer overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#060f1e] via-[#060f1e]/60 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#060f1e]/80 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--sf-bg,#060f1e)] via-[var(--sf-bg,#060f1e)]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[var(--sf-bg,#060f1e)]/80 via-transparent to-transparent" />
 
         {/* Grid texture */}
         <div className="absolute inset-0 pointer-events-none opacity-[0.025]"
-          style={{ backgroundImage: 'linear-gradient(rgba(96,165,250,1) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,1) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
+          style={{ backgroundImage: 'var(--sf-primary-fill, linear-gradient(rgba(96,165,250,1) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,1) 1px, transparent 1px))', backgroundSize: '60px 60px' }} />
         <div className="hero-top-shimmer pointer-events-none" />
 
         {/* Content */}
@@ -249,7 +249,7 @@ export default function AboutPage() {
             </div>
 
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-6 max-w-3xl">
-              <span className="text-[#f0f6ff]">Science-Led.</span>
+              <span className="text-[var(--sf-text,#f0f6ff)]">Science-Led.</span>
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
                 Quality-Driven.
@@ -257,9 +257,9 @@ export default function AboutPage() {
               <span className="sr-only"> About PH Labs, UK peptide research supplier.</span>
             </h1>
 
-            <p className="text-[#cfe0f5] text-lg md:text-xl max-w-2xl leading-relaxed mb-10">
+            <p className="text-[var(--sf-text,#cfe0f5)] text-lg md:text-xl max-w-2xl leading-relaxed mb-10">
               PH Labs is a UK-based laboratory reagent supplier of synthetic peptides for in-vitro research use only.
-              Every batch HPLC-tested. Every result documented. <strong className="text-[#e8f0fe]">Not for human or veterinary consumption.</strong>
+              Every batch HPLC-tested. Every result documented. <strong className="text-[var(--sf-text,#e8f0fe)]">Not for human or veterinary consumption.</strong>
             </p>
 
             {/* CTA row */}
@@ -273,7 +273,7 @@ export default function AboutPage() {
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.12] text-[#e8f0fe] font-semibold rounded-2xl transition-all duration-300"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.12] text-[var(--sf-text,#e8f0fe)] font-semibold rounded-2xl transition-all duration-300"
               >
                 <Mail className="w-4 h-4" />
                 Get in Touch
@@ -283,7 +283,7 @@ export default function AboutPage() {
         </div>
 
         {/* Bottom fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#060f1e] to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[var(--sf-bg,#060f1e)] to-transparent" />
       </section>
 
       {/* ── STATS STRIP ── */}
@@ -295,8 +295,8 @@ export default function AboutPage() {
               <FadeIn key={s.label} delay={i * 80} direction="up">
                 <div className="py-10 px-6 lg:px-10 text-center group">
                   <s.icon className="w-5 h-5 text-blue-400/60 mx-auto mb-3 group-hover:text-blue-400 transition-colors" />
-                  <div className="text-2xl md:text-3xl font-bold text-[#f0f6ff] mb-1">{s.value}</div>
-                  <div className="text-[#b8ccea] text-xs uppercase tracking-wider font-medium">{s.label}</div>
+                  <div className="text-2xl md:text-3xl font-bold text-[var(--sf-text,#f0f6ff)] mb-1">{s.value}</div>
+                  <div className="text-[var(--sf-info,#b8ccea)] text-xs uppercase tracking-wider font-medium">{s.label}</div>
                 </div>
               </FadeIn>
             ))}
@@ -314,16 +314,16 @@ export default function AboutPage() {
                 <div className="h-px w-8 bg-blue-400/50" />
                 <span className="text-blue-400 text-xs font-bold uppercase tracking-[0.2em]">Our Mission</span>
               </div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#f0f6ff] leading-tight">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--sf-text,#f0f6ff)] leading-tight">
                 Raising the Standard for<br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Research Compounds</span>
               </h2>
-              <p className="text-[#cfe0f5] text-base md:text-lg leading-relaxed">
+              <p className="text-[var(--sf-text,#cfe0f5)] text-base md:text-lg leading-relaxed">
                 We founded PH Labs with a single conviction: researchers deserve suppliers
                 they can fully trust. That means HPLC analytical data for every batch, clear labelling,
                 and support from people who actually understand the science.
               </p>
-              <p className="text-[#b8ccea] leading-relaxed">
+              <p className="text-[var(--sf-info,#b8ccea)] leading-relaxed">
                 All compounds are sourced from accredited manufacturers, tested for identity and purity
                 before dispatch, and shipped from the UK with no import complications.
               </p>
@@ -357,13 +357,13 @@ export default function AboutPage() {
                 ) : (
                   <ImageFallback />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#060f1e]/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[var(--sf-bg,#060f1e)]/40 to-transparent" />
               </div>
               {/* Floating badge */}
-              <div className="absolute -bottom-6 -left-4 md:-left-8 bg-[#0b1a30]/90 border border-blue-500/30 rounded-2xl px-5 py-3.5">
+              <div className="absolute -bottom-6 -left-4 md:-left-8 bg-[var(--sf-card,#0b1a30)]/90 border border-blue-500/30 rounded-2xl px-5 py-3.5">
                 <div className="flex items-center gap-3">
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.6)]" />
-                  <span className="text-[#e8f0fe] text-sm font-semibold">HPLC data on file for every batch</span>
+                  <span className="text-[var(--sf-text,#e8f0fe)] text-sm font-semibold">HPLC data on file for every batch</span>
                 </div>
               </div>
               {/* Corner accent */}
@@ -375,7 +375,7 @@ export default function AboutPage() {
 
       {/* ── PILLARS ── */}
       <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#04101f]/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[var(--sf-bg,#04101f)]/80 to-transparent" />
         <div className="absolute inset-y-0 left-0 right-0 border-y border-white/[0.04]" />
 
         <div className="relative max-w-6xl mx-auto px-6 lg:px-10">
@@ -385,10 +385,10 @@ export default function AboutPage() {
               <span className="text-blue-400 text-xs font-bold uppercase tracking-[0.2em]">Our Pillars</span>
               <div className="h-px w-8 bg-blue-400/50" />
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#f0f6ff] mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-[var(--sf-text,#f0f6ff)] mb-4">
               Built on Four Commitments
             </h2>
-            <p className="text-[#b8ccea] max-w-xl mx-auto">
+            <p className="text-[var(--sf-info,#b8ccea)] max-w-xl mx-auto">
               Every decision we make returns to the same foundation: quality, transparency, reliability, and care.
             </p>
           </FadeIn>
@@ -408,8 +408,8 @@ export default function AboutPage() {
                   <div className={`relative w-11 h-11 rounded-xl ${p.iconBg} flex items-center justify-center mb-5 border ${p.border}`}>
                     <p.icon className={`w-5 h-5 ${p.iconColor}`} />
                   </div>
-                  <h3 className="text-[#e8f0fe] font-bold text-base mb-3 leading-snug">{p.title}</h3>
-                  <p className="text-[#b8ccea] text-sm leading-relaxed">{p.desc}</p>
+                  <h3 className="text-[var(--sf-text,#e8f0fe)] font-bold text-base mb-3 leading-snug">{p.title}</h3>
+                  <p className="text-[var(--sf-info,#b8ccea)] text-sm leading-relaxed">{p.desc}</p>
                 </div>
               </FadeIn>
             ))}
@@ -436,7 +436,7 @@ export default function AboutPage() {
               ) : (
                 <ImageFallback variant="emerald" />
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#060f1e]/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--sf-bg,#060f1e)]/30 to-transparent" />
             </div>
             <div className="absolute -top-4 -right-4 w-28 h-28 rounded-full bg-blue-600/20 pointer-events-none" />
             <div className="absolute -bottom-4 -left-4 w-20 h-20 rounded-full bg-emerald-600/15 pointer-events-none" />
@@ -448,11 +448,11 @@ export default function AboutPage() {
               <div className="h-px w-8 bg-emerald-400/50" />
               <span className="text-emerald-400 text-xs font-bold uppercase tracking-[0.2em]">Quality Standards</span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#f0f6ff] leading-tight">
+            <h2 className="text-3xl md:text-4xl font-bold text-[var(--sf-text,#f0f6ff)] leading-tight">
               Every Batch. Every Detail.<br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-300">No Exceptions.</span>
             </h2>
-            <p className="text-[#cfe0f5] leading-relaxed">
+            <p className="text-[var(--sf-text,#cfe0f5)] leading-relaxed">
               Our QA process is non-negotiable. From sourcing through dispatch, every compound passes
               strict criteria before it ever reaches a researcher.
             </p>
@@ -464,7 +464,7 @@ export default function AboutPage() {
                     <div className="w-5 h-5 rounded-full bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-emerald-600/30 transition-colors">
                       <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                     </div>
-                    <span className="text-[#cfe0f5] text-sm leading-relaxed">{s}</span>
+                    <span className="text-[var(--sf-text,#cfe0f5)] text-sm leading-relaxed">{s}</span>
                   </li>
                 </FadeIn>
               ))}
@@ -493,10 +493,10 @@ export default function AboutPage() {
               <span className="text-blue-400 text-xs font-bold uppercase tracking-[0.2em]">Our Expertise</span>
               <div className="h-px w-8 bg-blue-400/50" />
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#f0f6ff] mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-[var(--sf-text,#f0f6ff)] mb-4">
               Disciplines Behind Every Batch
             </h2>
-            <p className="text-[#b8ccea] max-w-xl mx-auto">
+            <p className="text-[var(--sf-info,#b8ccea)] max-w-xl mx-auto">
               PH Labs operates with dedicated functions for analytical testing, quality assurance, and researcher support.
             </p>
           </FadeIn>
@@ -504,7 +504,7 @@ export default function AboutPage() {
           <div className="grid sm:grid-cols-3 gap-6">
             {expertise.map((m, i) => (
               <FadeIn key={m.title} delay={i * 100} direction="up">
-                <div className="group relative bg-[#0b1a30]/60 border border-white/[0.07] rounded-2xl p-8 hover:border-blue-500/25 hover:bg-[#0d1e35]/80 transition-all duration-400 text-center overflow-hidden h-full">
+                <div className="group relative bg-[var(--sf-card,#0b1a30)]/60 border border-white/[0.07] rounded-2xl p-8 hover:border-blue-500/25 hover:bg-[var(--sf-card,#0d1e35)]/80 transition-all duration-400 text-center overflow-hidden h-full">
                   <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-32 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-blue-600/15 pointer-events-none" />
 
                   <div className={`relative w-16 h-16 rounded-2xl bg-gradient-to-br ${m.gradient} flex items-center justify-center mx-auto mb-5 shadow-lg`}>
@@ -512,8 +512,8 @@ export default function AboutPage() {
                     <div className="absolute inset-0 rounded-2xl ring-1 ring-white/10" />
                   </div>
 
-                  <h3 className="text-[#e8f0fe] font-bold text-base mb-2">{m.title}</h3>
-                  <p className="text-[#b8ccea] text-sm leading-relaxed">{m.desc}</p>
+                  <h3 className="text-[var(--sf-text,#e8f0fe)] font-bold text-base mb-2">{m.title}</h3>
+                  <p className="text-[var(--sf-info,#b8ccea)] text-sm leading-relaxed">{m.desc}</p>
                 </div>
               </FadeIn>
             ))}
@@ -530,10 +530,10 @@ export default function AboutPage() {
             <span className="text-emerald-400 text-xs font-bold uppercase tracking-[0.2em]">Independent Testing</span>
             <div className="h-px w-8 bg-emerald-400/50" />
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-[#f0f6ff] mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-[var(--sf-text,#f0f6ff)] mb-4">
             Who Tests Our Products
           </h2>
-          <p className="text-[#b8ccea] max-w-2xl mx-auto">
+          <p className="text-[var(--sf-info,#b8ccea)] max-w-2xl mx-auto">
             Purity figures on this site come from named, independent laboratories and are published per batch,
             so any result can be checked against the vial in your hand.
           </p>
@@ -542,12 +542,12 @@ export default function AboutPage() {
         <div className="grid sm:grid-cols-3 gap-6">
           {testingSteps.map((step, i) => (
             <FadeIn key={step.title} delay={i * 100} direction="up">
-              <div className="bg-[#0b1a30]/60 border border-white/[0.07] rounded-2xl p-8 h-full">
+              <div className="bg-[var(--sf-card,#0b1a30)]/60 border border-white/[0.07] rounded-2xl p-8 h-full">
                 <div className="w-12 h-12 rounded-2xl bg-emerald-600/15 border border-emerald-500/25 flex items-center justify-center mb-5">
                   <step.icon className="w-5 h-5 text-emerald-400" />
                 </div>
-                <h3 className="text-[#e8f0fe] font-bold text-base mb-2">{step.title}</h3>
-                <p className="text-[#b8ccea] text-sm leading-relaxed">{step.desc}</p>
+                <h3 className="text-[var(--sf-text,#e8f0fe)] font-bold text-base mb-2">{step.title}</h3>
+                <p className="text-[var(--sf-info,#b8ccea)] text-sm leading-relaxed">{step.desc}</p>
               </div>
             </FadeIn>
           ))}
@@ -566,13 +566,13 @@ export default function AboutPage() {
             )}
             <Link
               to="/lab-reports"
-              className="inline-flex min-h-[48px] items-center gap-2 px-7 py-3.5 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.12] text-[#e8f0fe] font-semibold rounded-2xl transition-colors"
+              className="inline-flex min-h-[48px] items-center gap-2 px-7 py-3.5 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.12] text-[var(--sf-text,#e8f0fe)] font-semibold rounded-2xl transition-colors"
             >
               View lab reports
               <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
-          <p className="mt-6 text-center text-xs text-[#8caad4]">
+          <p className="mt-6 text-center text-xs text-[var(--sf-text2,#8caad4)]">
             For Research Use Only. Not for Human Consumption.
           </p>
         </FadeIn>
@@ -581,7 +581,7 @@ export default function AboutPage() {
       {/* ── CTA BAND ── */}
       <section className="max-w-6xl mx-auto px-6 lg:px-10 pb-24">
         <FadeIn direction="up">
-          <div className="relative rounded-3xl overflow-hidden border border-blue-500/20 bg-gradient-to-br from-[#0d1f3c] via-[#091628] to-[#060f1e]">
+          <div className="relative rounded-3xl overflow-hidden border border-blue-500/20 bg-gradient-to-br from-[var(--sf-card,#0d1f3c)] via-[var(--sf-card,#091628)] to-[var(--sf-bg,#060f1e)]">
             {/* Glow spots */}
             <div className="absolute top-0 left-1/4 w-72 h-72 rounded-full bg-blue-600/15 pointer-events-none" />
             <div className="absolute bottom-0 right-1/4 w-48 h-48 rounded-full bg-cyan-600/10 pointer-events-none" />
@@ -592,10 +592,10 @@ export default function AboutPage() {
                   <Award className="w-5 h-5 text-amber-400" />
                   <span className="text-amber-400 text-xs font-bold uppercase tracking-[0.2em]">Ready to Research?</span>
                 </div>
-                <h2 className="text-2xl md:text-3xl font-bold text-[#f0f6ff] mb-3">
+                <h2 className="text-2xl md:text-3xl font-bold text-[var(--sf-text,#f0f6ff)] mb-3">
                   Explore Our Full Reagent Catalogue
                 </h2>
-                <p className="text-[#b8ccea] max-w-md">
+                <p className="text-[var(--sf-info,#b8ccea)] max-w-md">
                   Synthetic peptides, GLP-1 analogues and NAD+ precursors — HPLC-tested, UK-dispatched. Research Use Only.
                 </p>
               </div>
@@ -611,7 +611,7 @@ export default function AboutPage() {
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-[#e8f0fe] font-semibold rounded-2xl transition-all duration-300 whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-[var(--sf-text,#e8f0fe)] font-semibold rounded-2xl transition-all duration-300 whitespace-nowrap"
                 >
                   <Mail className="w-4 h-4" />
                   Contact Team

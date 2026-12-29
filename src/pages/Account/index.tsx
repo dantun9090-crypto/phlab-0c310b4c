@@ -204,12 +204,12 @@ function StatusBadge({ status }: { status: string }) {
 
 
 // ── Luxury card styles ──
-const cardBase = "relative bg-[#0b1829] border border-white/[0.07] rounded-2xl";
-const sectionHeading = "text-xs font-semibold uppercase tracking-[0.15em] text-[#3a5a82] mb-4";
+const cardBase = "relative bg-[var(--sf-card,#0b1829)] border border-white/[0.07] rounded-2xl";
+const sectionHeading = "text-xs font-semibold uppercase tracking-[0.15em] text-[var(--sf-subtle,#3a5a82)] mb-4";
 const luxuryInput = "w-full rounded-xl px-4 py-3 text-sm outline-none transition-all duration-200";
 const luxuryInputError = "w-full rounded-xl px-4 py-3 text-sm outline-none transition-all duration-200";
-const inputBaseStyle: React.CSSProperties = { background: '#0d1f38', border: '1.5px solid rgba(255,255,255,0.2)', color: '#ffffff', fontFamily: 'inherit' };
-const inputErrorStyleBase: React.CSSProperties = { background: '#0d1f38', border: '1.5px solid rgba(239,68,68,0.6)', color: '#ffffff', fontFamily: 'inherit' };
+const inputBaseStyle: React.CSSProperties = { background: 'var(--sf-card, #0d1f38)', border: '1.5px solid var(--sf-line2, rgba(255,255,255,0.2))', color: 'var(--sf-text, #ffffff)', fontFamily: 'inherit' };
+const inputErrorStyleBase: React.CSSProperties = { background: 'var(--sf-card, #0d1f38)', border: '1.5px solid rgba(239,68,68,0.6)', color: 'var(--sf-text, #ffffff)', fontFamily: 'inherit' };
 const luxuryBtn = "inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white font-semibold rounded-xl text-sm transition-all duration-200 shadow-[0_4px_20px_rgba(99,102,241,0.3)] hover:shadow-[0_4px_28px_rgba(99,102,241,0.45)] hover:-translate-y-px active:translate-y-0";
 const ghostBtn = "inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/[0.14] text-gray-300 hover:text-white font-medium rounded-xl text-sm transition-all duration-200";
 
@@ -712,7 +712,7 @@ export default function AccountPage() {
   // ── Loading state ──
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#060f1e] flex items-center justify-center">
+      <div className="min-h-screen bg-[var(--sf-bg,#060f1e)] flex items-center justify-center">
         <div className="flex flex-col items-center gap-5">
           <div className="relative w-14 h-14">
             <div className="absolute inset-0 rounded-full border-2 border-blue-500/20 animate-ping" />
@@ -721,7 +721,7 @@ export default function AccountPage() {
               <User className="w-4 h-4 text-blue-400" />
             </div>
           </div>
-          <p className="text-[#9cb8d9] text-sm tracking-wide">Loading your account…</p>
+          <p className="text-[var(--sf-text2,#9cb8d9)] text-sm tracking-wide">Loading your account…</p>
         </div>
       </div>
     );
@@ -730,7 +730,7 @@ export default function AccountPage() {
   // ── Not logged in ──
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#060f1e] pt-24 pb-20 flex items-center justify-center px-4">
+      <div className="min-h-screen bg-[var(--sf-bg,#060f1e)] pt-24 pb-20 flex items-center justify-center px-4">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -741,7 +741,7 @@ export default function AccountPage() {
               <User className="w-9 h-9 text-blue-400" />
             </div>
             <h1 className="text-2xl font-bold text-white mb-2 tracking-tight">Member Access Required</h1>
-            <p className="text-[#9cb8d9] text-sm mb-8 leading-relaxed">Sign in to your account to access your dashboard, orders, and exclusive member benefits.</p>
+            <p className="text-[var(--sf-text2,#9cb8d9)] text-sm mb-8 leading-relaxed">Sign in to your account to access your dashboard, orders, and exclusive member benefits.</p>
             <div className="flex flex-col gap-3">
               <Link to="/login" className={luxuryBtn + ' w-full'}>
                 Sign In
@@ -770,7 +770,7 @@ export default function AccountPage() {
   const memberInitials = `${profile?.firstName?.[0] || ''}${profile?.lastName?.[0] || ''}`.toUpperCase() || user.email?.[0]?.toUpperCase() || 'M';
 
   return (
-    <div className="min-h-screen bg-[#060f1e] pt-24 pb-20 relative overflow-hidden">
+    <div className="min-h-screen bg-[var(--sf-bg,#060f1e)] pt-24 pb-20 relative overflow-hidden">
       {/* 18+ gate for accounts created without a date of birth (Google sign-up). */}
       <DobGateModal />
       {/* Ambient background */}
@@ -782,7 +782,7 @@ export default function AccountPage() {
         {/* ── Back to Shop ── */}
         <Link
           to="/products"
-          className="inline-flex items-center gap-1.5 text-[#9cb8d9] hover:text-white text-sm mb-8 transition-colors group"
+          className="inline-flex items-center gap-1.5 text-[var(--sf-text2,#9cb8d9)] hover:text-white text-sm mb-8 transition-colors group"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:-translate-x-0.5">
             <path d="M15 18l-6-6 6-6" />
@@ -852,7 +852,7 @@ export default function AccountPage() {
                   <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-violet-700 flex items-center justify-center text-white font-bold text-xl shadow-[0_8px_24px_rgba(99,102,241,0.35)]">
                     {memberInitials}
                   </div>
-                  <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-[#060f1e] flex items-center justify-center">
+                  <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-[var(--sf-line,#060f1e)] flex items-center justify-center">
                     <Check className="w-2.5 h-2.5 text-white" />
                   </div>
                 </div>
@@ -860,10 +860,10 @@ export default function AccountPage() {
                 <p className="text-white font-bold text-base leading-tight">
                   {profile?.firstName} {profile?.lastName}
                 </p>
-                <p className="text-[#3a5a82] text-xs mt-1 truncate max-w-full">{user.email}</p>
+                <p className="text-[var(--sf-subtle,#3a5a82)] text-xs mt-1 truncate max-w-full">{user.email}</p>
 
                 {/* Member since */}
-                <div className="mt-3 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-[#9cb8d9] text-xs">
+                <div className="mt-3 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-[var(--sf-text2,#9cb8d9)] text-xs">
                   Member since {formatDate(profile?.createdAt)}
                 </div>
               </div>
@@ -876,7 +876,7 @@ export default function AccountPage() {
                 ].map(s => (
                   <div key={s.label} className="bg-white/[0.03] rounded-xl p-3 text-center border border-white/[0.05]">
                     <p className="text-white font-bold text-lg leading-none">{s.value}</p>
-                    <p className="text-[#3a5a82] text-[10px] mt-1 uppercase tracking-wider">{s.label}</p>
+                    <p className="text-[var(--sf-subtle,#3a5a82)] text-[10px] mt-1 uppercase tracking-wider">{s.label}</p>
                   </div>
                 ))}
               </div>
@@ -899,13 +899,13 @@ export default function AccountPage() {
                             : 'text-amber-400/90 border border-amber-500/25 hover:text-amber-200 hover:bg-amber-500/[0.08]'
                           : isActive
                             ? 'bg-gradient-to-r from-blue-600/20 to-violet-600/10 text-white border border-blue-500/20'
-                            : 'text-[#9cb8d9] hover:text-white hover:bg-white/[0.04]'
+                            : 'text-[var(--sf-text2,#9cb8d9)] hover:text-white hover:bg-white/[0.04]'
                       }`}
                     >
-                      <Icon className={`w-4 h-4 flex-shrink-0 transition-colors ${tab.id === 'vip' ? (isActive ? 'text-amber-300' : 'text-amber-400/70 group-hover:text-amber-300') : isActive ? 'text-blue-400' : 'text-[#3a5a82] group-hover:text-[#9cb8d9]'}`} />
+                      <Icon className={`w-4 h-4 flex-shrink-0 transition-colors ${tab.id === 'vip' ? (isActive ? 'text-amber-300' : 'text-amber-400/70 group-hover:text-amber-300') : isActive ? 'text-blue-400' : 'text-[var(--sf-subtle,#3a5a82)] group-hover:text-[var(--sf-text2,#9cb8d9)]'}`} />
                       <span className="flex-1 text-left">{tab.label}</span>
                       {'count' in tab && typeof tab.count === 'number' && tab.count > 0 && (
-                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${isActive ? 'bg-blue-500/20 text-blue-300' : 'bg-white/[0.06] text-[#9cb8d9]'}`}>
+                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${isActive ? 'bg-blue-500/20 text-blue-300' : 'bg-white/[0.06] text-[var(--sf-text2,#9cb8d9)]'}`}>
                           {tab.count}
                         </span>
                       )}
@@ -1006,8 +1006,8 @@ export default function AccountPage() {
                     <div className="p-4">
                       {orders.length === 0 ? (
                         <div className="text-center py-10">
-                          <ShoppingBag className="w-10 h-10 text-[#3a5a82] mx-auto mb-3 opacity-50" />
-                          <p className="text-[#9cb8d9] text-sm mb-4">No orders yet</p>
+                          <ShoppingBag className="w-10 h-10 text-[var(--sf-subtle,#3a5a82)] mx-auto mb-3 opacity-50" />
+                          <p className="text-[var(--sf-text2,#9cb8d9)] text-sm mb-4">No orders yet</p>
                           <Link to="/products" className={luxuryBtn}>
                             Browse Products
                           </Link>
@@ -1023,7 +1023,7 @@ export default function AccountPage() {
                                 <p className="text-white text-sm font-medium truncate">
                                   {(order as any).bankTransferRef || `#${order.id.slice(0, 8).toUpperCase()}`}
                                 </p>
-                                <p className="text-[#3a5a82] text-xs">{formatDate(order.orderDate)}</p>
+                                <p className="text-[var(--sf-subtle,#3a5a82)] text-xs">{formatDate(order.orderDate)}</p>
                               </div>
                               <div className="flex items-center gap-3 flex-shrink-0">
                                 <StatusBadge status={badgeStatus(order as any)} />
@@ -1047,9 +1047,9 @@ export default function AccountPage() {
                       </div>
                       <div className="flex items-baseline gap-1 mb-1">
                         <span className="text-2xl font-bold text-white">£{(profile?.referralBalance || 0).toFixed(2)}</span>
-                        <span className="text-[#3a5a82] text-xs">balance</span>
+                        <span className="text-[var(--sf-subtle,#3a5a82)] text-xs">balance</span>
                       </div>
-                      <p className="text-[#9cb8d9] text-xs mb-4">{profile?.referralCount || 0} successful referral{profile?.referralCount !== 1 ? 's' : ''}</p>
+                      <p className="text-[var(--sf-text2,#9cb8d9)] text-xs mb-4">{profile?.referralCount || 0} successful referral{profile?.referralCount !== 1 ? 's' : ''}</p>
                       <button onClick={() => setActiveTab('referral')} className="text-xs text-violet-400 hover:text-violet-300 transition-colors">
                         Manage referrals →
                       </button>
@@ -1065,10 +1065,10 @@ export default function AccountPage() {
                       {profile?.address ? (
                         <div className="space-y-1">
                           <p className="text-gray-300 text-sm">{profile.address}</p>
-                          <p className="text-[#9cb8d9] text-sm">{[profile.city, profile.postcode].filter(Boolean).join(', ')}</p>
+                          <p className="text-[var(--sf-text2,#9cb8d9)] text-sm">{[profile.city, profile.postcode].filter(Boolean).join(', ')}</p>
                         </div>
                       ) : (
-                        <p className="text-[#3a5a82] text-sm">No address saved yet.</p>
+                        <p className="text-[var(--sf-subtle,#3a5a82)] text-sm">No address saved yet.</p>
                       )}
                       <button onClick={() => setActiveTab('profile')} className="mt-4 text-xs text-blue-400 hover:text-blue-300 transition-colors">
                         {profile?.address ? 'Edit address →' : 'Add address →'}
@@ -1093,13 +1093,13 @@ export default function AccountPage() {
                     <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
                     <div className="px-6 pt-6 pb-4 border-b border-white/[0.06]">
                       <h2 className="text-white font-bold text-base">Order History</h2>
-                      <p className="text-[#3a5a82] text-xs mt-1">{orders.length} order{orders.length !== 1 ? 's' : ''} total</p>
+                      <p className="text-[var(--sf-subtle,#3a5a82)] text-xs mt-1">{orders.length} order{orders.length !== 1 ? 's' : ''} total</p>
                     </div>
                     <div className="p-4">
                       {orders.length === 0 ? (
                         <div className="text-center py-12">
-                          <Package className="w-12 h-12 text-[#3a5a82] mx-auto mb-4 opacity-40" />
-                          <p className="text-[#9cb8d9] mb-5">No orders found</p>
+                          <Package className="w-12 h-12 text-[var(--sf-subtle,#3a5a82)] mx-auto mb-4 opacity-40" />
+                          <p className="text-[var(--sf-text2,#9cb8d9)] mb-5">No orders found</p>
                           <Link to="/products" className={luxuryBtn}>
                             <ShoppingBag className="w-4 h-4" /> Shop Now
                           </Link>
@@ -1125,12 +1125,12 @@ export default function AccountPage() {
                                           ? <span className="font-mono">{(order as any).bankTransferRef}</span>
                                           : `#${order.id.slice(0, 8).toUpperCase()}`}
                                       </p>
-                                      <p className="text-[#3a5a82] text-xs">{formatDate(order.orderDate)} · £{(order.totalAmount || 0).toFixed(2)}</p>
+                                      <p className="text-[var(--sf-subtle,#3a5a82)] text-xs">{formatDate(order.orderDate)} · £{(order.totalAmount || 0).toFixed(2)}</p>
                                     </div>
                                   </div>
                                   <div className="flex items-center gap-3">
                                     <StatusBadge status={badgeStatus(order as any)} />
-                                    <ChevronRight className={`w-4 h-4 text-[#3a5a82] transition-transform duration-200 ${isExpanded ? 'rotate-90' : ''}`} />
+                                    <ChevronRight className={`w-4 h-4 text-[var(--sf-subtle,#3a5a82)] transition-transform duration-200 ${isExpanded ? 'rotate-90' : ''}`} />
                                   </div>
                                 </button>
 
@@ -1172,7 +1172,7 @@ export default function AccountPage() {
                                           <p className={sectionHeading}>Tracking</p>
                                           <OrderTrackingBar status={order.status} />
                                           {order.trackingNumber && (
-                                            <p className="text-[#9cb8d9] text-xs mt-2.5">Tracking #: <span className="text-white font-mono">{order.trackingNumber}</span></p>
+                                            <p className="text-[var(--sf-text2,#9cb8d9)] text-xs mt-2.5">Tracking #: <span className="text-white font-mono">{order.trackingNumber}</span></p>
                                           )}
                                         </div>
 
@@ -1193,13 +1193,13 @@ export default function AccountPage() {
                                         <div className="rounded-xl bg-white/[0.02] border border-white/[0.04] p-4 space-y-2">
                                           {(order as any).discount > 0 && (
                                             <div className="flex justify-between text-sm">
-                                              <span className="text-[#9cb8d9]">Discount</span>
+                                              <span className="text-[var(--sf-text2,#9cb8d9)]">Discount</span>
                                               <span className="text-emerald-400">-£{((order as any).discount).toFixed(2)}</span>
                                             </div>
                                           )}
                                           {(order as any).shippingCost > 0 && (
                                             <div className="flex justify-between text-sm">
-                                              <span className="text-[#9cb8d9]">Shipping</span>
+                                              <span className="text-[var(--sf-text2,#9cb8d9)]">Shipping</span>
                                               <span className="text-gray-300">£{((order as any).shippingCost).toFixed(2)}</span>
                                             </div>
                                           )}
@@ -1240,13 +1240,13 @@ export default function AccountPage() {
                     <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
                     <div className="px-6 pt-6 pb-4 border-b border-white/[0.06]">
                       <h2 className="text-white font-bold text-base">Receipts</h2>
-                      <p className="text-[#3a5a82] text-xs mt-1">Print-ready A4 invoices — open to save as PDF</p>
+                      <p className="text-[var(--sf-subtle,#3a5a82)] text-xs mt-1">Print-ready A4 invoices — open to save as PDF</p>
                     </div>
                     <div className="p-4">
                       {orders.length === 0 ? (
                         <div className="text-center py-12">
-                          <FileText className="w-12 h-12 text-[#3a5a82] mx-auto mb-4 opacity-40" />
-                          <p className="text-[#9cb8d9] text-sm">No receipts available yet</p>
+                          <FileText className="w-12 h-12 text-[var(--sf-subtle,#3a5a82)] mx-auto mb-4 opacity-40" />
+                          <p className="text-[var(--sf-text2,#9cb8d9)] text-sm">No receipts available yet</p>
                         </div>
                       ) : (
                         <div className="space-y-2">
@@ -1259,7 +1259,7 @@ export default function AccountPage() {
                                 </div>
                                 <div className="flex-1 min-w-0">
                                   <p className="text-white text-sm font-semibold font-mono">{receiptRef}</p>
-                                  <p className="text-[#3a5a82] text-xs">{formatDate(order.orderDate)} · £{(order.totalAmount || 0).toFixed(2)}</p>
+                                  <p className="text-[var(--sf-subtle,#3a5a82)] text-xs">{formatDate(order.orderDate)} · £{(order.totalAmount || 0).toFixed(2)}</p>
                                 </div>
                                 <div className="flex items-center gap-2 flex-shrink-0">
                                   <StatusBadge status={badgeStatus(order as any)} />
@@ -1272,7 +1272,7 @@ export default function AccountPage() {
                                   </button>
                                   <button
                                     onClick={() => downloadCustomerInvoice(buildInvoiceOptions(order as any, receiptRef))}
-                                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white/[0.04] hover:bg-white/[0.08] text-[#9cb8d9] border border-white/[0.08] rounded-lg text-xs font-medium transition-colors"
+                                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white/[0.04] hover:bg-white/[0.08] text-[var(--sf-text2,#9cb8d9)] border border-white/[0.08] rounded-lg text-xs font-medium transition-colors"
                                     aria-label="Download invoice"
                                   >
                                     <Download className="w-3.5 h-3.5" />
@@ -1301,7 +1301,7 @@ export default function AccountPage() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <h2 className="text-white font-bold text-base">Lab Reports</h2>
-                        <p className="text-[#9cb8d9] text-xs mt-1 leading-relaxed">
+                        <p className="text-[var(--sf-text2,#9cb8d9)] text-xs mt-1 leading-relaxed">
                           Import a PDF certificate of analysis or HPLC report. When the PH Labs app is installed,
                           opening any PDF with it lands here automatically.
                         </p>
@@ -1317,7 +1317,7 @@ export default function AccountPage() {
                       >
                         <Upload className="w-7 h-7 text-emerald-400 mx-auto mb-3 opacity-80" />
                         <p className="text-white text-sm font-medium mb-1">Drop a PDF here</p>
-                        <p className="text-[#9cb8d9] text-xs mb-4">or pick one from your device — up to 10&nbsp;MB</p>
+                        <p className="text-[var(--sf-text2,#9cb8d9)] text-xs mb-4">or pick one from your device — up to 10&nbsp;MB</p>
                         <input
                           ref={fileInputRef}
                           type="file"
@@ -1357,7 +1357,7 @@ export default function AccountPage() {
                                   </div>
                                   <div className="flex-1 min-w-0">
                                     <p className="text-white text-sm font-medium truncate">{p.file.name}</p>
-                                    <p className="text-[#9cb8d9] text-xs">{formatBytes(p.file.size)} · application/pdf</p>
+                                    <p className="text-[var(--sf-text2,#9cb8d9)] text-xs">{formatBytes(p.file.size)} · application/pdf</p>
                                   </div>
                                   <button
                                     onClick={() => handleSaveReport(p)}
@@ -1370,7 +1370,7 @@ export default function AccountPage() {
                                   </button>
                                   <button
                                     onClick={() => handleDiscardPending(p.id)}
-                                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-[#9cb8d9] border border-white/[0.08] text-xs"
+                                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-[var(--sf-text2,#9cb8d9)] border border-white/[0.08] text-xs"
                                     aria-label="Discard"
                                   >
                                     <X className="w-3.5 h-3.5" />
@@ -1381,7 +1381,7 @@ export default function AccountPage() {
                                   type="application/pdf"
                                   className="w-full h-[420px] bg-black/40"
                                 >
-                                  <div className="p-4 text-xs text-[#9cb8d9]">
+                                  <div className="p-4 text-xs text-[var(--sf-text2,#9cb8d9)]">
                                     Your browser can&apos;t preview PDFs inline.{' '}
                                     <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-emerald-300 underline">Open in a new tab</a>.
                                   </div>
@@ -1398,13 +1398,13 @@ export default function AccountPage() {
                           <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Saved to your account
                         </h3>
                         {reportsLoading ? (
-                          <div className="flex items-center gap-2 text-[#9cb8d9] text-sm py-4">
+                          <div className="flex items-center gap-2 text-[var(--sf-text2,#9cb8d9)] text-sm py-4">
                             <Loader2 className="w-4 h-4 animate-spin" /> Loading reports…
                           </div>
                         ) : savedReports.length === 0 ? (
                           <div className="text-center py-8 border border-dashed border-white/[0.06] rounded-xl">
-                            <FlaskConical className="w-10 h-10 text-[#3a5a82] mx-auto mb-3 opacity-50" />
-                            <p className="text-[#9cb8d9] text-sm">No lab reports saved yet.</p>
+                            <FlaskConical className="w-10 h-10 text-[var(--sf-subtle,#3a5a82)] mx-auto mb-3 opacity-50" />
+                            <p className="text-[var(--sf-text2,#9cb8d9)] text-sm">No lab reports saved yet.</p>
                           </div>
                         ) : (
                           <div className="space-y-2">
@@ -1415,14 +1415,14 @@ export default function AccountPage() {
                                 </div>
                                 <div className="flex-1 min-w-0">
                                   <p className="text-white text-sm font-medium truncate">{r.name}</p>
-                                  <p className="text-[#3a5a82] text-xs">
+                                  <p className="text-[var(--sf-subtle,#3a5a82)] text-xs">
                                     {formatBytes(r.size)}
                                     {r.createdAt && ` · ${formatDate(r.createdAt)}`}
                                   </p>
                                 </div>
                                 <button
                                   onClick={() => setPreviewUrl(r.url)}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-[#9cb8d9] border border-white/[0.08] text-xs"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-[var(--sf-text2,#9cb8d9)] border border-white/[0.08] text-xs"
                                   aria-label="Preview"
                                 >
                                   <Eye className="w-3.5 h-3.5" /> View
@@ -1449,7 +1449,7 @@ export default function AccountPage() {
                         )}
                       </div>
 
-                      <p className="mt-6 text-[#3a5a82] text-[11px] leading-relaxed">
+                      <p className="mt-6 text-[var(--sf-subtle,#3a5a82)] text-[11px] leading-relaxed">
                         For research use only. Lab reports are stored privately in your PH Labs account — only you
                         and our compliance team can access them.
                       </p>
@@ -1469,13 +1469,13 @@ export default function AccountPage() {
                           <span className="text-white text-sm font-medium">Lab report preview</span>
                           <button
                             onClick={() => setPreviewUrl(null)}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-[#9cb8d9] border border-white/[0.08] text-xs"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-[var(--sf-text2,#9cb8d9)] border border-white/[0.08] text-xs"
                           >
                             <X className="w-3.5 h-3.5" /> Close
                           </button>
                         </div>
                         <object data={previewUrl} type="application/pdf" className="flex-1 w-full bg-black/40">
-                          <div className="p-4 text-xs text-[#9cb8d9]">
+                          <div className="p-4 text-xs text-[var(--sf-text2,#9cb8d9)]">
                             Can&apos;t preview inline.{' '}
                             <a href={previewUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-300 underline">Open in a new tab</a>.
                           </div>
@@ -1521,12 +1521,12 @@ export default function AccountPage() {
                       <Share2 className="w-4 h-4 text-violet-400" />
                       <h2 className="text-white font-bold text-base">Your Referral Link</h2>
                     </div>
-                    <p className="text-[#9cb8d9] text-sm mb-5">Share your unique link — earn £5 for every friend who registers and spends £50.</p>
+                    <p className="text-[var(--sf-text2,#9cb8d9)] text-sm mb-5">Share your unique link — earn £5 for every friend who registers and spends £50.</p>
 
                     {profile?.referralCode ? (
                       <div className="space-y-3">
                         <div className="flex gap-2">
-                          <div className="flex-1 bg-[#060f1e]/80 border border-white/[0.08] rounded-xl px-4 py-3 font-mono text-[#9cb8d9] text-sm truncate">
+                          <div className="flex-1 bg-[var(--sf-bg,#060f1e)]/80 border border-white/[0.08] rounded-xl px-4 py-3 font-mono text-[var(--sf-text2,#9cb8d9)] text-sm truncate">
                             {`${window.location.origin}/register?ref=${profile.referralCode}`}
                           </div>
                           <button
@@ -1541,12 +1541,12 @@ export default function AccountPage() {
                             {referralCopied ? 'Copied!' : 'Copy'}
                           </button>
                         </div>
-                        <p className="text-[#3a5a82] text-xs">
+                        <p className="text-[var(--sf-subtle,#3a5a82)] text-xs">
                           Code: <span className="text-violet-400 font-mono font-semibold">{profile.referralCode}</span>
                         </p>
                       </div>
                     ) : (
-                      <p className="text-[#9cb8d9] text-sm">Your referral link is being generated…</p>
+                      <p className="text-[var(--sf-text2,#9cb8d9)] text-sm">Your referral link is being generated…</p>
                     )}
                   </div>
 
@@ -1557,7 +1557,7 @@ export default function AccountPage() {
                       <Tag className="w-4 h-4 text-emerald-400" />
                       <h2 className="text-white font-bold text-base">Redeem Earnings</h2>
                     </div>
-                    <p className="text-[#9cb8d9] text-sm mb-5">Convert your balance into a discount code. Minimum balance of £30 required.</p>
+                    <p className="text-[var(--sf-text2,#9cb8d9)] text-sm mb-5">Convert your balance into a discount code. Minimum balance of £30 required.</p>
 
                     {redeemResult ? (
                       <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-6 text-center">
@@ -1566,7 +1566,7 @@ export default function AccountPage() {
                         </div>
                         <p className="text-emerald-300 font-bold mb-1">Your discount code is ready!</p>
                         <p className="text-emerald-400/70 text-sm mb-4">Worth £{redeemResult.value.toFixed(2)} — apply at checkout</p>
-                        <div className="bg-[#04101f] border border-emerald-500/20 rounded-xl px-5 py-3 font-mono text-emerald-300 text-lg font-bold tracking-widest break-all mb-4">
+                        <div className="bg-[var(--sf-bg,#04101f)] border border-emerald-500/20 rounded-xl px-5 py-3 font-mono text-emerald-300 text-lg font-bold tracking-widest break-all mb-4">
                           {redeemResult.code}
                         </div>
                         <button
@@ -1585,7 +1585,7 @@ export default function AccountPage() {
                       <div className="space-y-4">
                         {/* Progress bar */}
                         <div>
-                          <div className="flex justify-between text-xs text-[#9cb8d9] mb-2">
+                          <div className="flex justify-between text-xs text-[var(--sf-text2,#9cb8d9)] mb-2">
                             <span>Balance</span>
                             <span>£{(profile?.referralBalance || 0).toFixed(2)} / £30.00</span>
                           </div>
@@ -1628,7 +1628,7 @@ export default function AccountPage() {
                         </button>
 
                         {(profile?.referralBalance || 0) < 30 && (
-                          <p className="text-[#3a5a82] text-xs flex items-center gap-1.5">
+                          <p className="text-[var(--sf-subtle,#3a5a82)] text-xs flex items-center gap-1.5">
                             <AlertCircle className="w-3.5 h-3.5 text-amber-500/60 flex-shrink-0" />
                             Need £{(30 - (profile?.referralBalance || 0)).toFixed(2)} more to unlock a discount code
                           </p>
@@ -1653,7 +1653,7 @@ export default function AccountPage() {
                           </div>
                           <div className="pt-1">
                             <p className="text-white text-sm font-semibold">{item.title}</p>
-                            <p className="text-[#9cb8d9] text-xs mt-1 leading-relaxed">{item.desc}</p>
+                            <p className="text-[var(--sf-text2,#9cb8d9)] text-xs mt-1 leading-relaxed">{item.desc}</p>
                           </div>
                         </div>
                       ))}
@@ -1670,7 +1670,7 @@ export default function AccountPage() {
                     <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent pointer-events-none" />
                     <div className="px-6 pt-6 pb-4 border-b border-white/[0.06]">
                       <h2 className="text-white font-bold text-base">Personal Details</h2>
-                      <p className="text-[#3a5a82] text-xs mt-1">Update your profile and delivery information</p>
+                      <p className="text-[var(--sf-subtle,#3a5a82)] text-xs mt-1">Update your profile and delivery information</p>
                     </div>
 
                     <div className="p-6 space-y-6">
@@ -1679,7 +1679,7 @@ export default function AccountPage() {
                         <p className={sectionHeading}>Personal Information</p>
                         <div className="grid sm:grid-cols-2 gap-4">
                           <div>
-                            <label htmlFor="profileFirstName" className="block text-xs text-[#9cb8d9] mb-1.5">First Name</label>
+                            <label htmlFor="profileFirstName" className="block text-xs text-[var(--sf-text2,#9cb8d9)] mb-1.5">First Name</label>
                             <input
                               id="profileFirstName"
                               value={editFirstName}
@@ -1690,7 +1690,7 @@ export default function AccountPage() {
                             />
                           </div>
                           <div>
-                            <label htmlFor="profileLastName" className="block text-xs text-[#9cb8d9] mb-1.5">Last Name</label>
+                            <label htmlFor="profileLastName" className="block text-xs text-[var(--sf-text2,#9cb8d9)] mb-1.5">Last Name</label>
                             <input
                               id="profileLastName"
                               value={editLastName}
@@ -1701,8 +1701,8 @@ export default function AccountPage() {
                             />
                           </div>
                           <div className="sm:col-span-2">
-                            <label className="block text-xs text-[#9cb8d9] mb-1.5">Email</label>
-                            <p className="text-[#9cb8d9] text-sm py-3 px-4 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-center justify-between">
+                            <label className="block text-xs text-[var(--sf-text2,#9cb8d9)] mb-1.5">Email</label>
+                            <p className="text-[var(--sf-text2,#9cb8d9)] text-sm py-3 px-4 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-center justify-between">
                               <span>{user.email}</span>
                               {user.emailVerified
                                 ? <span className="flex items-center gap-1.5 text-emerald-400 text-xs"><Check className="w-3 h-3" />Verified</span>
@@ -1710,7 +1710,7 @@ export default function AccountPage() {
                             </p>
                           </div>
                           <div className="sm:col-span-2">
-                            <label htmlFor="profilePhone" className="block text-xs text-[#9cb8d9] mb-1.5">Phone</label>
+                            <label htmlFor="profilePhone" className="block text-xs text-[var(--sf-text2,#9cb8d9)] mb-1.5">Phone</label>
                             <input
                               id="profilePhone"
                               value={editPhone}
@@ -1730,7 +1730,7 @@ export default function AccountPage() {
                         {/* Same order as checkout: postcode → house no. → street → city. */}
                         <div className="grid sm:grid-cols-2 gap-4">
                           <div>
-                            <label htmlFor="profilePostcode" className="block text-xs text-[#9cb8d9] mb-1.5">Postcode</label>
+                            <label htmlFor="profilePostcode" className="block text-xs text-[var(--sf-text2,#9cb8d9)] mb-1.5">Postcode</label>
                             <input
                               id="profilePostcode"
                               value={editPostcode}
@@ -1742,7 +1742,7 @@ export default function AccountPage() {
                             {fieldErrors.postcode && <p className="mt-1.5 text-red-400 text-xs flex items-center gap-1"><AlertCircle className="w-3 h-3 shrink-0" />{fieldErrors.postcode}</p>}
                           </div>
                           <div>
-                            <label htmlFor="profileHouseNumber" className="block text-xs text-[#9cb8d9] mb-1.5">House no. / name</label>
+                            <label htmlFor="profileHouseNumber" className="block text-xs text-[var(--sf-text2,#9cb8d9)] mb-1.5">House no. / name</label>
                             <input
                               id="profileHouseNumber"
                               value={editHouseNumber}
@@ -1765,7 +1765,7 @@ export default function AccountPage() {
                             />
                           </div>
                           <div className="sm:col-span-2">
-                            <label htmlFor="profileAddress" className="block text-xs text-[#9cb8d9] mb-1.5">Street Address</label>
+                            <label htmlFor="profileAddress" className="block text-xs text-[var(--sf-text2,#9cb8d9)] mb-1.5">Street Address</label>
                             <input
                               id="profileAddress"
                               value={editAddress}
@@ -1777,7 +1777,7 @@ export default function AccountPage() {
                             {fieldErrors.address && <p className="mt-1.5 text-red-400 text-xs flex items-center gap-1"><AlertCircle className="w-3 h-3 shrink-0" />{fieldErrors.address}</p>}
                           </div>
                           <div className="sm:col-span-2">
-                            <label htmlFor="profileNoHouseNumber" className="flex items-start gap-2 text-xs text-[#9cb8d9] cursor-pointer">
+                            <label htmlFor="profileNoHouseNumber" className="flex items-start gap-2 text-xs text-[var(--sf-text2,#9cb8d9)] cursor-pointer">
                               <input
                                 id="profileNoHouseNumber"
                                 type="checkbox"
@@ -1789,7 +1789,7 @@ export default function AccountPage() {
                             </label>
                           </div>
                           <div className="sm:col-span-2">
-                            <label htmlFor="profileCity" className="block text-xs text-[#9cb8d9] mb-1.5">City</label>
+                            <label htmlFor="profileCity" className="block text-xs text-[var(--sf-text2,#9cb8d9)] mb-1.5">City</label>
                             <input
                               id="profileCity"
                               value={editCity}
@@ -1828,16 +1828,16 @@ export default function AccountPage() {
                         ) : (
                           <div className="space-y-4">
                             <div>
-                              <label htmlFor="currentPwd" className="block text-xs text-[#9cb8d9] mb-1.5">Current Password</label>
+                              <label htmlFor="currentPwd" className="block text-xs text-[var(--sf-text2,#9cb8d9)] mb-1.5">Current Password</label>
                               <input id="currentPwd" type="password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} className={luxuryInput} style={inputBaseStyle} placeholder="Enter current password" />
                             </div>
                             <div className="grid sm:grid-cols-2 gap-4">
                               <div>
-                                <label htmlFor="newPwd" className="block text-xs text-[#9cb8d9] mb-1.5">New Password</label>
+                                <label htmlFor="newPwd" className="block text-xs text-[var(--sf-text2,#9cb8d9)] mb-1.5">New Password</label>
                                 <input id="newPwd" type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} className={luxuryInput} style={inputBaseStyle} placeholder="Min. 8 characters" />
                               </div>
                               <div>
-                                <label htmlFor="confirmPwd" className="block text-xs text-[#9cb8d9] mb-1.5">Confirm New Password</label>
+                                <label htmlFor="confirmPwd" className="block text-xs text-[var(--sf-text2,#9cb8d9)] mb-1.5">Confirm New Password</label>
                                 <input id="confirmPwd" type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} className={luxuryInput} style={inputBaseStyle} placeholder="Repeat new password" />
                               </div>
                             </div>
@@ -1869,20 +1869,20 @@ export default function AccountPage() {
                     <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent pointer-events-none" />
                     <div className="px-6 pt-6 pb-4 border-b border-white/[0.06]">
                       <h2 className="text-white font-bold text-base">Password</h2>
-                      <p className="text-[#3a5a82] text-xs mt-1">Keep your account secure</p>
+                      <p className="text-[var(--sf-subtle,#3a5a82)] text-xs mt-1">Keep your account secure</p>
                     </div>
                     <div className="p-6 space-y-4">
                       <div>
-                        <label htmlFor="secCurrentPwd" className="block text-xs text-[#9cb8d9] mb-1.5">Current Password</label>
+                        <label htmlFor="secCurrentPwd" className="block text-xs text-[var(--sf-text2,#9cb8d9)] mb-1.5">Current Password</label>
                         <input id="secCurrentPwd" type="password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} className={luxuryInput} style={inputBaseStyle} placeholder="Enter current password" />
                       </div>
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div>
-                          <label htmlFor="secNewPwd" className="block text-xs text-[#9cb8d9] mb-1.5">New Password</label>
+                          <label htmlFor="secNewPwd" className="block text-xs text-[var(--sf-text2,#9cb8d9)] mb-1.5">New Password</label>
                           <input id="secNewPwd" type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} className={luxuryInput} style={inputBaseStyle} placeholder="Min. 8 characters" />
                         </div>
                         <div>
-                          <label htmlFor="secConfirmPwd" className="block text-xs text-[#9cb8d9] mb-1.5">Confirm New Password</label>
+                          <label htmlFor="secConfirmPwd" className="block text-xs text-[var(--sf-text2,#9cb8d9)] mb-1.5">Confirm New Password</label>
                           <input id="secConfirmPwd" type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} className={luxuryInput} style={inputBaseStyle} placeholder="Repeat new password" />
                         </div>
                       </div>
@@ -1905,7 +1905,7 @@ export default function AccountPage() {
                         <p className="text-white font-semibold text-sm">
                           Email {user.emailVerified ? 'Verified' : 'Not Verified'}
                         </p>
-                        <p className="text-[#9cb8d9] text-xs mt-1">{user.email}</p>
+                        <p className="text-[var(--sf-text2,#9cb8d9)] text-xs mt-1">{user.email}</p>
                         {!user.emailVerified && (
                           <div className="mt-3">
                             {verifSent && <p className="text-emerald-400 text-xs mb-2">Verification email sent! Check your inbox.</p>}
@@ -1933,7 +1933,7 @@ export default function AccountPage() {
                       <div className="flex items-start justify-between gap-4">
                         <div>
                           <p className="text-white font-semibold text-sm">Delete Account</p>
-                          <p className="text-[#9cb8d9] text-xs mt-1">Permanently remove your account and all associated data. This action cannot be undone.</p>
+                          <p className="text-[var(--sf-text2,#9cb8d9)] text-xs mt-1">Permanently remove your account and all associated data. This action cannot be undone.</p>
                         </div>
                         {!showDeleteConfirm && (
                           <button
@@ -1965,7 +1965,7 @@ export default function AccountPage() {
                                 onChange={e => setDeletePassword(e.target.value)}
                                 placeholder="Your password"
                                 className="w-full rounded-xl px-4 py-3 text-sm outline-none transition-colors"
-                                style={{ background: '#0d1f38', border: '1.5px solid rgba(239,68,68,0.5)', color: '#fff', fontFamily: 'inherit' }}
+                                style={{ background: 'var(--sf-card, #0d1f38)', border: '1.5px solid rgba(239,68,68,0.5)', color: 'var(--sf-text, #fff)', fontFamily: 'inherit' }}
                               />
                               {deleteError && (
                                 <p className="text-red-400 text-xs flex items-center gap-1.5">

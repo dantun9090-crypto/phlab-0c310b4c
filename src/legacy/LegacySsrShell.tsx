@@ -89,8 +89,8 @@ export function LegacySsrShell({ banner }: { banner?: PromoBannerLite | null } =
       data-keep-dark
       style={{
         minHeight: '100vh',
-        background: '#020617',
-        color: '#f0f8ff',
+        background: 'var(--sf-bg, #020617)',
+        color: 'var(--sf-text, #f0f8ff)',
         // Explicit system sans stack — without it the pre-CSS paint falls
         // back to the browser default serif and the hero H1 visibly flashes
         // (this exact bug killed a previous SSR shell attempt).
@@ -143,7 +143,7 @@ export function LegacySsrShell({ banner }: { banner?: PromoBannerLite | null } =
                 borderRadius: 999,
                 background: 'rgba(16,185,129,0.1)',
                 border: '1px solid rgba(16,185,129,0.25)',
-                color: '#4ade80',
+                color: 'var(--sf-accent, #4ade80)',
                 fontSize: '0.65rem',
                 fontWeight: 700,
                 letterSpacing: '0.12em',
@@ -159,16 +159,16 @@ export function LegacySsrShell({ banner }: { banner?: PromoBannerLite | null } =
               fontSize: 'clamp(1.75rem, 7.5vw, 4.2rem)',
               fontWeight: 900,
               lineHeight: 1.04,
-              color: '#f0f8ff',
+              color: 'var(--sf-text, #f0f8ff)',
               margin: 0,
             }}
           >
             <span style={{ display: 'block' }}>Research Peptides UK</span>
-            <span style={{ display: 'block', color: '#10b981' }}>Third-Party Tested</span>
+            <span style={{ display: 'block', color: 'var(--sf-accent, #10b981)' }}>Third-Party Tested</span>
             <span
               style={{
                 display: 'block',
-                color: '#c9d8f0',
+                color: 'var(--sf-text, #c9d8f0)',
                 fontWeight: 400,
                 fontSize: '0.72em',
               }}
@@ -181,13 +181,13 @@ export function LegacySsrShell({ banner }: { banner?: PromoBannerLite | null } =
             style={{
               fontSize: '1.05rem',
               lineHeight: 1.75,
-              color: '#9cb8d9',
+              color: 'var(--sf-text2, #9cb8d9)',
               maxWidth: 480,
               margin: 0,
             }}
           >
             PH Labs supplies tested research peptides and analytical-grade laboratory reagents to qualified UK researchers — including BPC-157, TB-500, GHK-Cu and bacteriostatic water, held in UK stock. Every batch is HPLC and mass-spectrometry verified with a Certificate of Analysis.{' '}
-            <strong style={{ color: '#f0a0a0' }}>
+            <strong style={{ color: 'var(--sf-danger, #f0a0a0)' }}>
               Research Use Only — Not For Human Consumption.
             </strong>
           </p>
@@ -202,8 +202,8 @@ export function LegacySsrShell({ banner }: { banner?: PromoBannerLite | null } =
               maxWidth: 960,
               borderRadius: 12,
               background:
-                'linear-gradient(90deg, rgba(15,23,42,0.6) 0%, rgba(30,41,59,0.6) 50%, rgba(15,23,42,0.6) 100%)',
-              border: '1px solid rgba(255,255,255,0.05)',
+                'linear-gradient(90deg, var(--sf-chip, rgba(15,23,42,0.6)) 0%, var(--sf-chip, rgba(30,41,59,0.6)) 50%, var(--sf-chip, rgba(15,23,42,0.6)) 100%)',
+              border: '1px solid var(--sf-line, rgba(255,255,255,0.05))',
             }}
           />
         </div>
@@ -226,8 +226,8 @@ export function LegacySsrShell({ banner }: { banner?: PromoBannerLite | null } =
                 height: 320,
                 borderRadius: 12,
                 background:
-                  'linear-gradient(180deg, rgba(15,23,42,0.6) 0%, rgba(30,41,59,0.6) 100%)',
-                border: '1px solid rgba(255,255,255,0.05)',
+                  'linear-gradient(180deg, var(--sf-chip, rgba(15,23,42,0.6)) 0%, var(--sf-chip, rgba(30,41,59,0.6)) 100%)',
+                border: '1px solid var(--sf-line, rgba(255,255,255,0.05))',
               }}
             />
           ))}

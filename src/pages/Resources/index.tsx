@@ -140,13 +140,13 @@ export default function Resources() {
               style={{ background: 'linear-gradient(135deg, rgba(99,102,241,0.2), rgba(129,140,248,0.1))', border: '1px solid rgba(129,140,248,0.3)' }}>
               <FlaskConical className="w-4 h-4 text-indigo-400" />
             </div>
-            <span style={{ fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#818cf8' }}>Research Library</span>
+            <span style={{ fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--sf-text2, #818cf8)' }}>Research Library</span>
           </div>
           <h1 className="font-black tracking-tight leading-[1.04] mb-4 animate-slide-in-up"
-            style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', color: '#f0f6ff', animationDelay: '0.15s' }}>
+            style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', color: 'var(--sf-text, #f0f6ff)', animationDelay: '0.15s' }}>
             Peptide Science{' '}
             <span style={{
-              background: 'linear-gradient(135deg, #818cf8 0%, #a78bfa 50%, #c7d2fe 100%)',
+              background: 'var(--sf-primary-fill, linear-gradient(135deg, #818cf8 0%, #a78bfa 50%, #c7d2fe 100%))',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
@@ -154,7 +154,7 @@ export default function Resources() {
               Resources
             </span>
           </h1>
-          <p className="text-lg max-w-2xl leading-relaxed mb-6 animate-slide-in-up" style={{ color: '#5a7ea8', animationDelay: '0.25s' }}>
+          <p className="text-lg max-w-2xl leading-relaxed mb-6 animate-slide-in-up" style={{ color: 'var(--sf-muted, #5a7ea8)', animationDelay: '0.25s' }}>
             In-depth scientific articles on research peptides — mechanisms, analytical methods, and preclinical data, written for researchers and science professionals.
           </p>
           {/* Category pills */}
@@ -171,7 +171,7 @@ export default function Resources() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
         {/* Featured article */}
         <div className="mb-14">
-          <p className="text-[#3a5a82] text-xs font-semibold uppercase tracking-widest mb-4">Featured Article</p>
+          <p className="text-[var(--sf-subtle,#3a5a82)] text-xs font-semibold uppercase tracking-widest mb-4">Featured Article</p>
           <Link
             to={`/resources/${featured.slug}`}
             className="group block rounded-2xl border border-white/[0.07] hover:border-blue-500/30 transition-all duration-300 overflow-hidden"
@@ -182,17 +182,17 @@ export default function Resources() {
                 <span className={`text-xs font-medium px-3 py-1 rounded-full border ${getCategoryColor(featured.category)}`}>
                   {featured.category}
                 </span>
-                <span className="flex items-center gap-1.5 text-[#3a5a82] text-xs">
+                <span className="flex items-center gap-1.5 text-[var(--sf-subtle,#3a5a82)] text-xs">
                   <Clock className="w-3.5 h-3.5" />
                   {featured.readTime} min read
                 </span>
-                <span className="text-[#3a5a82] text-xs">{formatDate(featured.publishDate)}</span>
+                <span className="text-[var(--sf-subtle,#3a5a82)] text-xs">{formatDate(featured.publishDate)}</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#f0f6ff] mb-3 group-hover:text-blue-200 transition-colors leading-snug">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--sf-text,#f0f6ff)] mb-3 group-hover:text-blue-200 transition-colors leading-snug">
                 {featured.title}
               </h2>
-              <p className="text-[#4a6a8a] text-sm mb-2 italic">{featured.subtitle}</p>
-              <p className="text-[#9cb8d9] leading-relaxed mb-6 max-w-3xl">{featured.excerpt}</p>
+              <p className="text-[var(--sf-subtle,#4a6a8a)] text-sm mb-2 italic">{featured.subtitle}</p>
+              <p className="text-[var(--sf-text2,#9cb8d9)] leading-relaxed mb-6 max-w-3xl">{featured.excerpt}</p>
               <div className="flex items-center gap-2 text-blue-400 text-sm font-medium group-hover:gap-3 transition-all">
                 <BookOpen className="w-4 h-4" />
                 Read full article
@@ -204,7 +204,7 @@ export default function Resources() {
 
         {/* Article grid - grouped by category with H2 headers */}
         <div>
-          <p className="text-[#3a5a82] text-xs font-semibold uppercase tracking-widest mb-6">Research Library</p>
+          <p className="text-[var(--sf-subtle,#3a5a82)] text-xs font-semibold uppercase tracking-widest mb-6">Research Library</p>
           {orderedCategories.map((categoryKey, _catIdx) => {
             const group = categoryGroups[categoryKey];
             if (!group || group.articles.length === 0) return null;
@@ -212,7 +212,7 @@ export default function Resources() {
             return (
               <div key={categoryKey} className="mb-12">
                 {/* H2 Category Header */}
-                <h2 className="text-2xl font-bold text-[#f0f6ff] mb-6 pb-3 border-b border-white/[0.07]">
+                <h2 className="text-2xl font-bold text-[var(--sf-text,#f0f6ff)] mb-6 pb-3 border-b border-white/[0.07]">
                   {group.heading}
                 </h2>
                 
@@ -230,16 +230,16 @@ export default function Resources() {
                           {article.category}
                         </span>
                       </div>
-                      <h3 className="text-[#e0eeff] font-semibold text-base mb-2 group-hover:text-blue-200 transition-colors leading-snug flex-1">
+                      <h3 className="text-[var(--sf-text,#e0eeff)] font-semibold text-base mb-2 group-hover:text-blue-200 transition-colors leading-snug flex-1">
                         {article.title}
                       </h3>
-                      <p className="text-[#3a5a82] text-xs leading-relaxed mb-4 line-clamp-3">{article.excerpt}</p>
+                      <p className="text-[var(--sf-subtle,#3a5a82)] text-xs leading-relaxed mb-4 line-clamp-3">{article.excerpt}</p>
                       <div className="flex items-center justify-between mt-auto pt-3 border-t border-white/[0.05]">
-                        <div className="flex items-center gap-1.5 text-[#3a5a82] text-xs">
+                        <div className="flex items-center gap-1.5 text-[var(--sf-subtle,#3a5a82)] text-xs">
                           <Clock className="w-3 h-3" />
                           {article.readTime} min
                         </div>
-                        <span className="text-[#3a5a82] text-xs">{formatDate(article.publishDate)}</span>
+                        <span className="text-[var(--sf-subtle,#3a5a82)] text-xs">{formatDate(article.publishDate)}</span>
                       </div>
                     </Link>
                   ))}

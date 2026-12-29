@@ -77,7 +77,7 @@ export default function TidePayPanel({
           errorCorrectionLevel: "M",
           margin: 1,
           width: 320,
-          color: { dark: "#020617", light: "#ffffff" },
+          color: { dark: "#020617", light: "var(--sf-text, #ffffff)" },
         });
         if (!cancelled) setQrDataUrl(url);
       } catch {

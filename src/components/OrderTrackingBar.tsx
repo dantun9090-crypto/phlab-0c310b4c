@@ -68,7 +68,7 @@ export function OrderTrackingBar({ status }: { status: string }) {
                 ${
                   i <= currentIdx
                     ? "bg-gradient-to-br from-blue-500 to-violet-600 border-blue-500/50 text-white shadow-[0_0_12px_rgba(99,102,241,0.4)]"
-                    : "bg-[#060f1e] border-white/[0.08] text-[#3a5a82]"
+                    : "bg-[var(--sf-bg,#060f1e)] border-white/[0.08] text-[var(--sf-subtle,#3a5a82)]"
                 }`}
             >
               {isComplete ? (

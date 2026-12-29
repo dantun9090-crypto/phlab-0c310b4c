@@ -46,7 +46,7 @@ export function PayAgainCTA({ order }: Props) {
     >
       <div className="text-sm">
         <p className="text-orange-200 font-semibold">Payment not completed</p>
-        <p className="text-[#9cb8d9] text-xs mt-0.5">
+        <p className="text-[var(--sf-text2,#9cb8d9)] text-xs mt-0.5">
           {disabled
             ? `Bank confirmation can take a few minutes — you can retry in ${formatCooldown(remainingMs)} to avoid a double charge.`
             : "Your bank payment was cancelled or didn't go through. You can try again."}

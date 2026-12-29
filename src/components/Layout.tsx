@@ -40,6 +40,7 @@ import { initAnalytics, trackPageView, trackAddToCart, trackBeginCheckout, rende
 import { merchantItemId } from '@/lib/merchant-item-id';
 import { logCartEvent, safeCartWrite, safeCartRead } from '@/lib/cart-telemetry';
 import TransactionalLink from '@/components/TransactionalLink';
+import { applyStorefrontTheme, isStorefrontPath } from '@/lib/storefront-theme';
 import LegacyHostNotice from '@/components/LegacyHostNotice';
 import { isLegacyHost, transactionalHref, buildTransactionalHrefWithCart } from '@/lib/legacy-host';
 
@@ -112,6 +113,13 @@ const FREE_SHIPPING_THRESHOLD = 50;
 
 export function Layout({ children }: LayoutProps) {
   const location = useLocation();
+
+  // Keep the light shop look in step with client-side navigation (/vip stays
+  // dark), and hand the dark look back when leaving the shop layout.
+  useEffect(() => {
+    applyStorefrontTheme(isStorefrontPath(location.pathname));
+  }, [location.pathname]);
+  useEffect(() => () => applyStorefrontTheme(false), []);
   const navigate = useNavigate();
   // /contact is the Google Ads landing page — keep its chrome free of
   // peptide-named elements (policy bot follows the bridge-page CTA here).
@@ -713,7 +721,7 @@ export function Layout({ children }: LayoutProps) {
       ═══════════════════════════════════════════════════════════════ */}
       {!isAuthPage && <header
         className={`site-header fixed left-0 right-0 border-b border-white/[0.06] ${isMobileMenuOpen ? 'z-[10020]' : 'z-[100]'}`}
-        style={{ background: '#030a14', top: `calc(${researchBannerOffset} + 36px)`, paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)' }}
+        style={{ background: 'var(--sf-bg, #030a14)', top: `calc(${researchBannerOffset} + 36px)`, paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)' }}
       >
         <div className="w-full pl-4 pr-4 sm:pl-4 sm:pr-6">
           <div className="navbar flex items-center justify-between h-[64px]">
@@ -760,7 +768,7 @@ export function Layout({ children }: LayoutProps) {
               {firebaseUser ? (
                 <TransactionalLink
                   to="/account"
-                  className="group hidden md:flex items-center gap-1.5 px-3 py-2 text-[#7a9ec8] hover:text-white hover:bg-white/[0.06] rounded-xl text-[13px] font-medium transition-all duration-300 border border-transparent hover:border-white/[0.08]"
+                  className="group hidden md:flex items-center gap-1.5 px-3 py-2 text-[var(--sf-muted,#7a9ec8)] hover:text-white hover:bg-white/[0.06] rounded-xl text-[13px] font-medium transition-all duration-300 border border-transparent hover:border-white/[0.08]"
                 >
                   <UserIcon className="w-4 h-4 text-blue-400/60 group-hover:text-emerald-400 transition-colors" />
                   <span>Account</span>
@@ -768,7 +776,7 @@ export function Layout({ children }: LayoutProps) {
               ) : (
                 <TransactionalLink
                   to="/login"
-                  className="group hidden md:flex items-center gap-1.5 px-3 py-2 text-[#7a9ec8] hover:text-white hover:bg-white/[0.06] rounded-xl text-[13px] font-medium transition-all duration-300 border border-transparent hover:border-white/[0.08]"
+                  className="group hidden md:flex items-center gap-1.5 px-3 py-2 text-[var(--sf-muted,#7a9ec8)] hover:text-white hover:bg-white/[0.06] rounded-xl text-[13px] font-medium transition-all duration-300 border border-transparent hover:border-white/[0.08]"
                 >
                   <UserIcon className="w-4 h-4 text-blue-400/60 group-hover:text-emerald-400 transition-colors" />
                   <span>Login</span>
@@ -782,7 +790,7 @@ export function Layout({ children }: LayoutProps) {
               <button
                 onClick={() => setIsSearchOpen(!isSearchOpen)}
                 aria-label="Search"
-                className="group relative min-w-[44px] min-h-[44px] flex items-center justify-center text-[#7a9ec8] hover:text-white transition-all duration-300 rounded-xl hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
+                className="group relative min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--sf-muted,#7a9ec8)] hover:text-white transition-all duration-300 rounded-xl hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
               >
                 <Search className="w-[17px] h-[17px] group-hover:text-emerald-400 transition-colors" />
               </button>
@@ -791,7 +799,7 @@ export function Layout({ children }: LayoutProps) {
               <button
                 onClick={() => setIsCartOpen(true)}
                 aria-label="Open shopping cart"
-                className="group relative min-w-[44px] min-h-[44px] flex items-center justify-center text-[#7a9ec8] hover:text-white transition-all duration-300 rounded-xl hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
+                className="group relative min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--sf-muted,#7a9ec8)] hover:text-white transition-all duration-300 rounded-xl hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
               >
                 <ShoppingCart className="w-[18px] h-[18px] group-hover:text-emerald-400 transition-colors" />
                 {getTotalItems() > 0 && (
@@ -820,7 +828,7 @@ export function Layout({ children }: LayoutProps) {
           className={`overflow-hidden transition-all duration-300 ease-in-out ${
             isSearchOpen ? 'max-h-[400px] opacity-100' : 'max-h-0 opacity-0'
           }`}
-          style={{ background: 'rgba(4,16,31,0.98)', borderTop: '1px solid rgba(255,255,255,0.06)' }}
+          style={{ background: 'var(--sf-glass, rgba(4,16,31,0.98))', borderTop: '1px solid var(--sf-line, rgba(255,255,255,0.06))' }}
         >
           <div className="px-4 py-3 max-w-2xl mx-auto relative">
             <form
@@ -845,7 +853,7 @@ export function Layout({ children }: LayoutProps) {
               }}
               className="flex items-center gap-3"
             >
-              <Search className="w-4 h-4 text-[#9cb8d9] shrink-0" />
+              <Search className="w-4 h-4 text-[var(--sf-text2,#9cb8d9)] shrink-0" />
               <label htmlFor="site-search" className="sr-only">Search</label>
               <input
                 ref={searchInputRef}
@@ -862,7 +870,7 @@ export function Layout({ children }: LayoutProps) {
                 }}
                 placeholder="Search peptides, articles, guides..."
                 aria-label="Search peptides, articles, guides"
-                className="flex-1 bg-transparent text-[#f0f6ff] placeholder-[#5a80a6] text-sm outline-none"
+                className="flex-1 bg-transparent text-[var(--sf-text,#f0f6ff)] placeholder-[var(--sf-muted,#5a80a6)] text-sm outline-none"
                 autoComplete="off"
               />
               {searchQuery && (
@@ -870,7 +878,7 @@ export function Layout({ children }: LayoutProps) {
                   type="button"
                   onClick={() => { setSearchQuery(''); setSuggestions([]); searchInputRef.current?.focus(); }}
                   aria-label="Clear search"
-                  className="text-[#8aa8c8] hover:text-white transition-colors"
+                  className="text-[var(--sf-text2,#8aa8c8)] hover:text-white transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -888,7 +896,7 @@ export function Layout({ children }: LayoutProps) {
               <div
                 ref={suggestionsRef}
                 className="absolute left-4 right-4 top-full mt-1 rounded-xl overflow-hidden z-50"
-                style={{ background: '#07121f', border: '1px solid rgba(255,255,255,0.09)', boxShadow: '0 16px 40px rgba(0,0,0,0.7)' }}
+                style={{ background: 'var(--sf-bg, #07121f)', border: '1px solid var(--sf-line2, rgba(255,255,255,0.09))', boxShadow: 'var(--sf-shadow, 0 16px 40px rgba(0,0,0,0.7))' }}
               >
                 {suggestions.map((s, i) => (
                   <button
@@ -903,16 +911,16 @@ export function Layout({ children }: LayoutProps) {
                     }}
                     className="w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors text-sm"
                     style={{
-                      background: activeSuggestion === i ? 'rgba(255,255,255,0.06)' : 'transparent',
-                      borderBottom: i < suggestions.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none',
+                      background: activeSuggestion === i ? 'var(--sf-tint2, rgba(255,255,255,0.06))' : 'transparent',
+                      borderBottom: i < suggestions.length - 1 ? '1px solid var(--sf-line, rgba(255,255,255,0.04))' : 'none',
                     }}
                   >
                     {s.type === 'product'
-                      ? <FlaskConical className="w-3.5 h-3.5 shrink-0" style={{ color: '#16a34a' }} />
-                      : <BookOpen className="w-3.5 h-3.5 shrink-0" style={{ color: '#3b82f6' }} />
+                      ? <FlaskConical className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--sf-accent, #16a34a)' }} />
+                      : <BookOpen className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--sf-info, #3b82f6)' }} />
                     }
-                    <span style={{ color: '#c8dff0' }}>{s.label}</span>
-                    <span className="ml-auto text-[10px] font-medium shrink-0" style={{ color: s.type === 'product' ? '#166534' : '#1e3a8a' }}>
+                    <span style={{ color: 'var(--sf-text, #c8dff0)' }}>{s.label}</span>
+                    <span className="ml-auto text-[10px] font-medium shrink-0" style={{ color: s.type === 'product' ? 'var(--sf-accent, #166534)' : 'var(--sf-subtle, #1e3a8a)' }}>
                       {s.type === 'product' ? 'Peptide' : 'Article'}
                     </span>
                   </button>
@@ -924,10 +932,10 @@ export function Layout({ children }: LayoutProps) {
             {!searchQuery && recentSearches.length > 0 && (
               <div
                 className="absolute left-4 right-4 top-full mt-1 rounded-xl overflow-hidden z-50"
-                style={{ background: '#07121f', border: '1px solid rgba(255,255,255,0.09)', boxShadow: '0 16px 40px rgba(0,0,0,0.7)' }}
+                style={{ background: 'var(--sf-bg, #07121f)', border: '1px solid var(--sf-line2, rgba(255,255,255,0.09))', boxShadow: 'var(--sf-shadow, 0 16px 40px rgba(0,0,0,0.7))' }}
               >
                 <div className="flex items-center justify-between px-4 pt-2.5 pb-1.5">
-                  <span className="text-[10px] font-bold tracking-widest uppercase" style={{ color: '#2a4a6a' }}>Recent searches</span>
+                  <span className="text-[10px] font-bold tracking-widest uppercase" style={{ color: 'var(--sf-subtle, #2a4a6a)' }}>Recent searches</span>
                   <button
                     type="button"
                     onClick={() => {
@@ -935,7 +943,7 @@ export function Layout({ children }: LayoutProps) {
                       try { localStorage.removeItem('php_recent_searches'); } catch { /* ignore */ }
                     }}
                     className="text-[10px] transition-colors hover:text-white"
-                    style={{ color: '#2a4a6a' }}
+                    style={{ color: 'var(--sf-subtle, #2a4a6a)' }}
                   >
                     Clear all
                   </button>
@@ -949,11 +957,11 @@ export function Layout({ children }: LayoutProps) {
                       setIsSearchOpen(false);
                     }}
                     className="w-full flex items-center gap-3 px-4 py-2 text-left transition-colors text-sm hover:bg-white/[0.05]"
-                    style={{ borderBottom: i < recentSearches.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none' }}
+                    style={{ borderBottom: i < recentSearches.length - 1 ? '1px solid var(--sf-line, rgba(255,255,255,0.04))' : 'none' }}
                   >
-                    <Search className="w-3 h-3 shrink-0" style={{ color: '#2a4a6a' }} />
-                    <span style={{ color: '#8caad4' }}>{term}</span>
-                    <ArrowRight className="w-3 h-3 ml-auto shrink-0" style={{ color: '#1e3a5a' }} />
+                    <Search className="w-3 h-3 shrink-0" style={{ color: 'var(--sf-subtle, #2a4a6a)' }} />
+                    <span style={{ color: 'var(--sf-text2, #8caad4)' }}>{term}</span>
+                    <ArrowRight className="w-3 h-3 ml-auto shrink-0" style={{ color: 'var(--sf-subtle, #1e3a5a)' }} />
                   </button>
                 ))}
               </div>
@@ -1073,7 +1081,7 @@ export function Layout({ children }: LayoutProps) {
                       return (
                         <div key={cartKey} className="flex gap-3 bg-gray-800/50 rounded-xl p-3 border border-white/10">
                           {/* Product Image */}
-                          <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center bg-[#030a14] border border-white/5">
+                          <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center bg-[var(--sf-bg,#030a14)] border border-white/5">
                             {cartImgSrc ? (
                               // codeql[js/xss] codeql[js/client-side-unvalidated-url-redirection] — URL whitelistowany przez safeImageSrc (http/https/względny/data:image)
                               <img src={cartImgSrc} alt={item.name} width="64" height="64" className="w-full h-full object-contain" loading="lazy" />
@@ -1138,7 +1146,7 @@ export function Layout({ children }: LayoutProps) {
                   <>
                     {/* Free shipping progress bar */}
                     {getSubtotal() < FREE_SHIPPING_THRESHOLD ? (
-                      <div className="bg-[#0a1929] border border-white/[0.08] rounded-xl p-3">
+                      <div className="bg-[var(--sf-card,#0a1929)] border border-white/[0.08] rounded-xl p-3">
                         <div className="flex justify-between items-center mb-1.5">
                           <span className="text-xs text-gray-400 flex items-center gap-1.5">
                             <Truck className="w-3 h-3 text-emerald-400" />
@@ -1224,7 +1232,7 @@ export function Layout({ children }: LayoutProps) {
                       <ChevronLeft className="w-4 h-4" />
                       Continue Shopping — add more products
                     </button>
-                    <p className="text-[10px] text-[#7895bd] text-center">Your cart stays saved while you keep browsing.</p>
+                    <p className="text-[10px] text-[var(--sf-muted,#7895bd)] text-center">Your cart stays saved while you keep browsing.</p>
                   </>
                 ) : null}
               </div>
@@ -1235,7 +1243,7 @@ export function Layout({ children }: LayoutProps) {
       {/* ═══════════════════════════════════════════════════════════════
           PREMIUM FOOTER
       ═══════════════════════════════════════════════════════════════ */}
-      {!isAuthPage && !holdForResearchGate && <footer className="relative bg-[#03080f] mt-auto overflow-hidden">
+      {!isAuthPage && !holdForResearchGate && <footer className="relative bg-[var(--sf-bg,#03080f)] mt-auto overflow-hidden">
         {/* Background glow */}
 
 
@@ -1246,11 +1254,11 @@ export function Layout({ children }: LayoutProps) {
         {/* ── Newsletter / CTA banner ── */}
         <div className="border-b border-white/[0.05]">
           <div className="container mx-auto px-6 py-8">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-6 rounded-2xl border border-blue-500/15 bg-gradient-to-r from-blue-900/20 via-[#060f1e]/60 to-indigo-900/20 px-7 py-6">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6 rounded-2xl border border-blue-500/15 bg-gradient-to-r from-blue-900/20 via-[var(--sf-bg,#060f1e)]/60 to-indigo-900/20 px-7 py-6">
               <div>
                 <div className="text-[10px] font-bold tracking-[0.18em] uppercase text-blue-300 mb-1">Research Updates</div>
                 <div className="text-lg font-bold text-white">{isContactPage ? 'Stay at the frontier of laboratory science' : 'Stay at the frontier of peptide science'}</div>
-                <p className="text-[#5a80a6] text-sm mt-1">{isContactPage ? 'New arrivals and research breakthroughs.' : 'New arrivals, HPLC reports, and research breakthroughs.'}</p>
+                <p className="text-[var(--sf-muted,#5a80a6)] text-sm mt-1">{isContactPage ? 'New arrivals and research breakthroughs.' : 'New arrivals, HPLC reports, and research breakthroughs.'}</p>
               </div>
               <a
                 href="/contact"
@@ -1278,7 +1286,7 @@ export function Layout({ children }: LayoutProps) {
                   <span className="text-[10px] text-blue-300/90 font-medium tracking-widest uppercase">Research Grade</span>
                 </div>
               </a>
-              <p className="text-[#5a80a6] text-sm leading-relaxed mb-4 max-w-[260px]">
+              <p className="text-[var(--sf-muted,#5a80a6)] text-sm leading-relaxed mb-4 max-w-[260px]">
                 {isContactPage
                   ? 'UK-registered laboratory supplier supporting qualified research teams.'
                   : (siteSettings.footerTagline || 'HPLC-tested, research-grade lyophilised peptides. For laboratory research use only.')}
@@ -1324,7 +1332,7 @@ export function Layout({ children }: LayoutProps) {
                 {siteSettings.twitterUrl && (
                   <a href={siteSettings.twitterUrl} target="_blank" rel="noopener noreferrer"
                     aria-label="Follow us on X (Twitter)"
-                    className="w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 hover:border-white/20 flex items-center justify-center text-[#8caad4] hover:text-white transition-all duration-200 hover:-translate-y-px">
+                    className="w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 hover:border-white/20 flex items-center justify-center text-[var(--sf-text2,#8caad4)] hover:text-white transition-all duration-200 hover:-translate-y-px">
                     <TwitterXIcon className="w-3.5 h-3.5" />
                   </a>
                 )}
@@ -1345,7 +1353,7 @@ export function Layout({ children }: LayoutProps) {
               </h3>
               <ul className="space-y-2.5">
                 <li>
-                  <a href="/products" className="group flex items-center gap-2 text-[#5a80a6] hover:text-[#8caad4] transition-colors text-sm">
+                  <a href="/products" className="group flex items-center gap-2 text-[var(--sf-muted,#5a80a6)] hover:text-[var(--sf-text2,#8caad4)] transition-colors text-sm">
                     <span className="w-1 h-1 rounded-full bg-blue-600/40 group-hover:bg-blue-400 transition-colors flex-shrink-0" />
                     {isContactPage ? 'All Products' : 'All Peptides'}
                   </a>
@@ -1365,7 +1373,7 @@ export function Layout({ children }: LayoutProps) {
                   );
                   return cats.map(([slug, label]) => (
                     <li key={slug}>
-                      <a href={`/products?category=${slug}`} className="group flex items-center gap-2 text-[#5a80a6] hover:text-[#8caad4] transition-colors text-sm">
+                      <a href={`/products?category=${slug}`} className="group flex items-center gap-2 text-[var(--sf-muted,#5a80a6)] hover:text-[var(--sf-text2,#8caad4)] transition-colors text-sm">
                         <span className="w-1 h-1 rounded-full bg-blue-600/40 group-hover:bg-blue-400 transition-colors flex-shrink-0" />
                         {label}
                       </a>
@@ -1374,7 +1382,7 @@ export function Layout({ children }: LayoutProps) {
                 })()}
                 {isVip && (
                   <li>
-                    <a href="/vip" className="group flex items-center gap-2 text-[#5a80a6] hover:text-[#8caad4] transition-colors text-sm">
+                    <a href="/vip" className="group flex items-center gap-2 text-[var(--sf-muted,#5a80a6)] hover:text-[var(--sf-text2,#8caad4)] transition-colors text-sm">
                       <span className="w-1 h-1 rounded-full bg-blue-600/40 group-hover:bg-blue-400 transition-colors flex-shrink-0" />
                       VIP Store
                     </a>
@@ -1404,7 +1412,7 @@ export function Layout({ children }: LayoutProps) {
                   
                 ].filter(l => l.href !== '/verify' || siteSettings.verifyBatchEnabled !== false).map(l => (
                   <li key={l.label}>
-                    <a href={l.href} className="group flex items-center gap-2 text-[#5a80a6] hover:text-[#8caad4] transition-colors text-sm">
+                    <a href={l.href} className="group flex items-center gap-2 text-[var(--sf-muted,#5a80a6)] hover:text-[var(--sf-text2,#8caad4)] transition-colors text-sm">
                       <span className="w-1 h-1 rounded-full bg-blue-600/40 group-hover:bg-blue-400 transition-colors flex-shrink-0" />
                       {l.label}
                     </a>
@@ -1428,7 +1436,7 @@ export function Layout({ children }: LayoutProps) {
                   { label: 'Privacy Requests', href: '/privacy-requests' },
                 ].map(l => (
                   <li key={l.label}>
-                    <Link to={l.href} className="group flex items-center gap-2 text-[#5a80a6] hover:text-[#8caad4] transition-colors text-sm">
+                    <Link to={l.href} className="group flex items-center gap-2 text-[var(--sf-muted,#5a80a6)] hover:text-[var(--sf-text2,#8caad4)] transition-colors text-sm">
                       <span className="w-1 h-1 rounded-full bg-blue-600/40 group-hover:bg-blue-400 transition-colors flex-shrink-0" />
                       {l.label}
                     </Link>
@@ -1440,7 +1448,7 @@ export function Layout({ children }: LayoutProps) {
                     onClick={() => {
                       import('@/components/CookieConsent').then(m => m.openCookieSettings());
                     }}
-                    className="group flex items-center gap-2 text-[#5a80a6] hover:text-[#8caad4] transition-colors text-sm w-full text-left"
+                    className="group flex items-center gap-2 text-[var(--sf-muted,#5a80a6)] hover:text-[var(--sf-text2,#8caad4)] transition-colors text-sm w-full text-left"
                   >
                     <span className="w-1 h-1 rounded-full bg-blue-600/40 group-hover:bg-blue-400 transition-colors flex-shrink-0" />
                     Cookie Settings
@@ -1455,32 +1463,32 @@ export function Layout({ children }: LayoutProps) {
                 <Mail className="w-3.5 h-3.5" /> Contact
               </h3>
               <div className="space-y-3 mb-6">
-                <p className="font-semibold text-sm" style={{ color: '#7a9ec2' }}>PH Labs</p>
-                <p className="text-xs" style={{ color: '#5a80a6' }}>Registered in England &amp; Wales</p>
+                <p className="font-semibold text-sm" style={{ color: 'var(--sf-muted, #7a9ec2)' }}>PH Labs</p>
+                <p className="text-xs" style={{ color: 'var(--sf-muted, #5a80a6)' }}>Registered in England &amp; Wales</p>
                 <a href="mailto:info@phlabs.co.uk"
-                  className="group flex items-center gap-2 text-[#5a80a6] hover:text-[#8caad4] transition-colors text-sm break-all">
+                  className="group flex items-center gap-2 text-[var(--sf-muted,#5a80a6)] hover:text-[var(--sf-text2,#8caad4)] transition-colors text-sm break-all">
                   <Mail className="w-3.5 h-3.5 flex-shrink-0 text-blue-500/60 group-hover:text-blue-400 transition-colors" />
                   info@phlabs.co.uk
                 </a>
                 {siteSettings.contactPhone && (
                   <a href={`tel:${siteSettings.contactPhone}`}
-                    className="group flex items-center gap-2 text-[#5a80a6] hover:text-[#8caad4] transition-colors text-sm">
+                    className="group flex items-center gap-2 text-[var(--sf-muted,#5a80a6)] hover:text-[var(--sf-text2,#8caad4)] transition-colors text-sm">
                     <MapPin className="w-3.5 h-3.5 flex-shrink-0 text-blue-500/60 group-hover:text-blue-400 transition-colors" />
                     {siteSettings.contactPhone}
                   </a>
                 )}
                 {siteSettings.whatsappNumber && (
                   <a href={`https://wa.me/${siteSettings.whatsappNumber}`} target="_blank" rel="noopener noreferrer"
-                    className="group flex items-center gap-2 text-[#8aa8c8] hover:text-green-400 transition-colors text-sm">
+                    className="group flex items-center gap-2 text-[var(--sf-text2,#8aa8c8)] hover:text-green-400 transition-colors text-sm">
                     <WhatsAppIcon className="w-3.5 h-3.5 flex-shrink-0 text-green-600/50 group-hover:text-green-400 transition-colors" />
                     WhatsApp
                   </a>
                 )}
               </div>
               {/* Payment info */}
-              <div className="rounded-xl p-3 space-y-2" style={{ background: 'rgba(37,99,235,0.05)', border: '1px solid rgba(37,99,235,0.1)' }}>
-                <div className="text-[10px] font-bold tracking-wider uppercase" style={{ color: '#9cb8d9' }}>Secure Payment</div>
-                <p className="text-[11px] leading-relaxed" style={{ color: '#8aa8c8' }}>
+              <div className="rounded-xl p-3 space-y-2" style={{ background: 'var(--sf-accent-soft, rgba(37,99,235,0.05))', border: '1px solid var(--sf-line, rgba(37,99,235,0.1))' }}>
+                <div className="text-[10px] font-bold tracking-wider uppercase" style={{ color: 'var(--sf-text2, #9cb8d9)' }}>Secure Payment</div>
+                <p className="text-[11px] leading-relaxed" style={{ color: 'var(--sf-text2, #8aa8c8)' }}>
                   Secure Open Banking / Pay by Bank — FCA-regulated, bank-grade security. No card details stored.
                 </p>
                 <div className="flex items-center gap-1.5 flex-wrap">
@@ -1489,9 +1497,9 @@ export function Layout({ children }: LayoutProps) {
                     { icon: Shield, label: 'FCA-Regulated' },
                     { icon: Landmark, label: 'Open Banking' },
                   ].map(({ icon: BIcon, label }) => (
-                    <div key={label} className="flex items-center gap-1 px-2 py-1 rounded-lg" style={{ background: 'rgba(37,99,235,0.06)', border: '1px solid rgba(37,99,235,0.12)' }}>
+                    <div key={label} className="flex items-center gap-1 px-2 py-1 rounded-lg" style={{ background: 'var(--sf-accent-soft, rgba(37,99,235,0.06))', border: '1px solid var(--sf-line, rgba(37,99,235,0.12))' }}>
                       <BIcon className="w-2.5 h-2.5 text-blue-500/60" />
-                      <span className="text-[10px] font-semibold" style={{ color: '#9cb8d9' }}>{label}</span>
+                      <span className="text-[10px] font-semibold" style={{ color: 'var(--sf-text2, #9cb8d9)' }}>{label}</span>
                     </div>
                   ))}
                 </div>
@@ -1514,8 +1522,8 @@ export function Layout({ children }: LayoutProps) {
                     <Landmark className="w-4 h-4 text-blue-400" />
                   </div>
                   <div>
-                    <p className="text-[#c8daf0] text-xs font-semibold mb-0.5">Secure Open Banking / Pay by Bank</p>
-                    <p className="text-[#8aa8c8] text-[11px] leading-relaxed">
+                    <p className="text-[var(--sf-text,#c8daf0)] text-xs font-semibold mb-0.5">Secure Open Banking / Pay by Bank</p>
+                    <p className="text-[var(--sf-text2,#8aa8c8)] text-[11px] leading-relaxed">
                       Payments processed directly via your bank — no card details stored. FCA-regulated, bank-grade security.
                     </p>
                   </div>
@@ -1526,8 +1534,8 @@ export function Layout({ children }: LayoutProps) {
                     <Shield className="w-4 h-4 text-green-400" />
                   </div>
                   <div>
-                    <p className="text-[#c8daf0] text-xs font-semibold mb-0.5">256-bit SSL Encryption</p>
-                    <p className="text-[#8aa8c8] text-[11px] leading-relaxed">
+                    <p className="text-[var(--sf-text,#c8daf0)] text-xs font-semibold mb-0.5">256-bit SSL Encryption</p>
+                    <p className="text-[var(--sf-text2,#8aa8c8)] text-[11px] leading-relaxed">
                       All data transmitted over this site is protected by industry-standard TLS/SSL encryption.
                     </p>
                   </div>
@@ -1567,7 +1575,7 @@ export function Layout({ children }: LayoutProps) {
               ? ['Third-Party Lab Tested', 'UK Registered Company']
               : ['≥99% HPLC Purity', 'Third-Party Lab Tested', 'UK Registered Company', 'CoA With Every Order']
             ).map(badge => (
-              <span key={badge} className="text-[10px] font-bold tracking-wider uppercase" style={{ color: '#8caad4' }}>
+              <span key={badge} className="text-[10px] font-bold tracking-wider uppercase" style={{ color: 'var(--sf-text2, #8caad4)' }}>
                 {badge}
               </span>
             ))}
@@ -1591,7 +1599,7 @@ export function Layout({ children }: LayoutProps) {
                 textDecoration: 'none',
                 fontFamily: 'system-ui, -apple-system, sans-serif',
                 fontSize: '14px',
-                color: '#166534',
+                color: 'var(--sf-accent, #166534)',
               }}
             >
               <img
@@ -1610,7 +1618,7 @@ export function Layout({ children }: LayoutProps) {
           {/* ── Bottom bar ── */}
 
           <div className="flex flex-col md:flex-row justify-between items-center gap-3">
-            <p className="text-[#7a9ec2] text-xs">
+            <p className="text-[var(--sf-muted,#7a9ec2)] text-xs">
               © 2026 PH Labs — All rights reserved. Registered in England &amp; Wales, United Kingdom.
 
               {siteSettings.companyRegNumber && (
@@ -1621,7 +1629,7 @@ export function Layout({ children }: LayoutProps) {
               {siteSettings.companyAddress && <> {siteSettings.companyAddress}.</>}
             </p>
             {!isContactPage && (
-            <p className="text-[#7a9ec2] text-xs text-center md:text-right">
+            <p className="text-[var(--sf-muted,#7a9ec2)] text-xs text-center md:text-right">
               For laboratory research use only. Not for human or veterinary consumption.
             </p>
             )}
@@ -1648,14 +1656,14 @@ export function Layout({ children }: LayoutProps) {
             >
               {/* Tooltip — visible on hover of the link */}
               <span
-                className="opacity-0 group-hover:opacity-100 transition-all duration-200 translate-x-2 group-hover:translate-x-0 bg-[#0b1a30] border border-white/10 text-white text-xs font-semibold px-3 py-2 rounded-xl whitespace-nowrap pointer-events-none select-none"
-                style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.5)' }}
+                className="opacity-0 group-hover:opacity-100 transition-all duration-200 translate-x-2 group-hover:translate-x-0 bg-[var(--sf-card,#0b1a30)] border border-white/10 text-white text-xs font-semibold px-3 py-2 rounded-xl whitespace-nowrap pointer-events-none select-none"
+                style={{ boxShadow: 'var(--sf-shadow, 0 4px 20px rgba(0,0,0,0.5))' }}
               >
                 Admin Panel
               </span>
               {/* Circle button */}
               <div
-                className="w-14 h-14 rounded-full bg-[#0d1f3c] border-2 border-blue-500/50 flex items-center justify-center group-hover:bg-[#1a3a6c] group-hover:border-blue-400 group-hover:scale-110 active:scale-95 transition-all duration-300 shrink-0"
+                className="w-14 h-14 rounded-full bg-[var(--sf-card,#0d1f3c)] border-2 border-blue-500/50 flex items-center justify-center group-hover:bg-[var(--sf-card,#1a3a6c)] group-hover:border-blue-400 group-hover:scale-110 active:scale-95 transition-all duration-300 shrink-0"
                 style={{ boxShadow: '0 4px 20px rgba(37,99,235,0.35)' }}
               >
                 <SettingsIcon
@@ -1680,8 +1688,8 @@ export function Layout({ children }: LayoutProps) {
         >
           {/* Tooltip */}
           <span
-            className="hidden sm:block opacity-0 group-hover:opacity-100 transition-all duration-200 translate-x-2 group-hover:translate-x-0 bg-[#0b1a30] border border-white/10 text-white text-xs font-semibold px-3 py-2 rounded-xl whitespace-nowrap pointer-events-none"
-            style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.4)' }}
+            className="hidden sm:block opacity-0 group-hover:opacity-100 transition-all duration-200 translate-x-2 group-hover:translate-x-0 bg-[var(--sf-card,#0b1a30)] border border-white/10 text-white text-xs font-semibold px-3 py-2 rounded-xl whitespace-nowrap pointer-events-none"
+            style={{ boxShadow: 'var(--sf-shadow, 0 4px 20px rgba(0,0,0,0.4))' }}
           >
             Chat with us
           </span>
@@ -1691,7 +1699,7 @@ export function Layout({ children }: LayoutProps) {
             <span className="absolute inset-0 rounded-full bg-[#25D366]/40 animate-ping" style={{ animationDuration: '2s' }} />
             <span className="absolute inset-1 rounded-full bg-[#25D366]/20 animate-ping" style={{ animationDuration: '2s', animationDelay: '0.4s' }} />
             {/* Main circle */}
-            <span className="absolute inset-0 w-11 h-11 rounded-full bg-[#25D366] group-hover:bg-[#1ebe5c] flex items-center justify-center transition-all duration-300 group-hover:scale-110 active:scale-95 shadow-[0_4px_24px_rgba(37,211,102,0.5)]">
+            <span className="absolute inset-0 w-11 h-11 rounded-full bg-[#25D366] group-hover:bg-[var(--sf-primary-fill,#1ebe5c)] flex items-center justify-center transition-all duration-300 group-hover:scale-110 active:scale-95 shadow-[0_4px_24px_rgba(37,211,102,0.5)]">
               <WhatsAppIcon className="w-5 h-5 text-white" />
             </span>
           </div>
@@ -1706,7 +1714,7 @@ export function Layout({ children }: LayoutProps) {
           role="status"
           aria-live="polite"
         >
-          <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-emerald-500/40 bg-[#0b1a30]/95 backdrop-blur shadow-2xl shadow-emerald-500/10 max-w-[92vw]">
+          <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-emerald-500/40 bg-[var(--sf-card,#0b1a30)]/95 backdrop-blur shadow-2xl shadow-emerald-500/10 max-w-[92vw]">
             <div className="w-7 h-7 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0">
               <ShoppingCart className="w-4 h-4 text-emerald-300" />
             </div>
@@ -1729,11 +1737,11 @@ export function Layout({ children }: LayoutProps) {
         <div
           className="px-4 py-2.5 text-center"
           style={{
-            background: 'linear-gradient(to top, rgba(4,8,18,0.98) 0%, rgba(4,8,18,0.92) 100%)',
+            background: 'var(--sf-bg, linear-gradient(to top, rgba(4,8,18,0.98) 0%, rgba(4,8,18,0.92) 100%))',
             borderTop: '1px solid rgba(245,158,11,0.2)',
           }}
         >
-          <p className="text-[10px] leading-relaxed" style={{ color: 'rgba(245,158,11,0.7)' }}>
+          <p className="text-[10px] leading-relaxed" style={{ color: 'var(--sf-warn, rgba(245,158,11,0.7))' }}>
             <span className="font-bold">Research use only.</span>{' '}
             All products are strictly for laboratory research. Not for human or veterinary consumption. Not intended to diagnose, treat, cure or prevent any disease. Not evaluated by MHRA or FDA. 18+ only.
           </p>

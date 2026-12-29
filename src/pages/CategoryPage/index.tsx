@@ -189,7 +189,7 @@ function getLowestPrice(p: Product) {
 // ─── Skeleton ─────────────────────────────────────────────────────────────────
 function SkeletonCard() {
   return (
-    <div className="rounded-2xl overflow-hidden animate-pulse" style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.06)', height: 340 }}>
+    <div className="rounded-2xl overflow-hidden animate-pulse" style={{ background: 'var(--sf-tint1, rgba(255,255,255,0.025))', border: '1px solid var(--sf-line, rgba(255,255,255,0.06))', height: 340 }}>
       <div className="h-48 bg-white/5" />
       <div className="p-5 space-y-3">
         <div className="h-3 bg-white/5 rounded w-1/3" />
@@ -333,7 +333,7 @@ export default function CategoryPage() {
   const accent = config?.color ?? '#3b82f6';
 
   return (
-    <div className="relative min-h-screen" style={{ background: '#030914' }}>
+    <div className="relative min-h-screen" style={{ background: 'var(--sf-bg, #030914)' }}>
       <AnimatedBackground />
 
       {/* ── Hero / Header ───────────────────────────────────────────── */}
@@ -346,7 +346,7 @@ export default function CategoryPage() {
 
         <div className="relative z-10 max-w-6xl mx-auto">
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs mb-8" style={{ color: '#3a5a82' }}>
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs mb-8" style={{ color: 'var(--sf-subtle, #3a5a82)' }}>
             <Link to="/" className="hover:text-blue-400 transition-colors">Home</Link>
             <ChevronRight className="w-3 h-3 opacity-50" />
             <Link to="/products" className="hover:text-blue-400 transition-colors">Products</Link>
@@ -371,14 +371,14 @@ export default function CategoryPage() {
               </div>
               <h1
                 className="font-extrabold leading-tight"
-                style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.6rem)', color: '#f0f8ff', letterSpacing: '-0.025em' }}
+                style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.6rem)', color: 'var(--sf-text, #f0f8ff)', letterSpacing: '-0.025em' }}
               >
                 {config?.label} Peptides
               </h1>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed" style={{ color: '#7a98b8' }}>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed" style={{ color: 'var(--sf-muted, #7a98b8)' }}>
                 {config?.description}
               </p>
-              <p className="mt-2 text-xs" style={{ color: '#1e3a2a' }}>
+              <p className="mt-2 text-xs" style={{ color: 'var(--sf-subtle, #1e3a2a)' }}>
                 For laboratory research use only · Not evaluated by the MHRA · Not for human use
               </p>
             </div>
@@ -386,17 +386,17 @@ export default function CategoryPage() {
 
           {/* Stats bar */}
           {!loading && (
-            <div className="flex items-center gap-6 mt-8 pt-6" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+            <div className="flex items-center gap-6 mt-8 pt-6" style={{ borderTop: '1px solid var(--sf-line, rgba(255,255,255,0.05))' }}>
               <div className="flex items-center gap-2">
                 <span className="text-xl font-bold" style={{ color: accent }}>{sorted.length}</span>
-                <span className="text-xs" style={{ color: '#3a5a82' }}>compounds available</span>
+                <span className="text-xs" style={{ color: 'var(--sf-subtle, #3a5a82)' }}>compounds available</span>
               </div>
-              <div className="w-px h-4" style={{ background: 'rgba(255,255,255,0.07)' }} />
-              <span className="text-xs" style={{ color: '#3a5a82' }}>HPLC ≥99% purity</span>
-              <div className="w-px h-4" style={{ background: 'rgba(255,255,255,0.07)' }} />
-              <span className="text-xs" style={{ color: '#3a5a82' }}>CoA included</span>
-              <div className="w-px h-4" style={{ background: 'rgba(255,255,255,0.07)' }} />
-              <span className="text-xs" style={{ color: '#3a5a82' }}>UK dispatch 1–3 days</span>
+              <div className="w-px h-4" style={{ background: 'var(--sf-tint2, rgba(255,255,255,0.07))' }} />
+              <span className="text-xs" style={{ color: 'var(--sf-subtle, #3a5a82)' }}>HPLC ≥99% purity</span>
+              <div className="w-px h-4" style={{ background: 'var(--sf-tint2, rgba(255,255,255,0.07))' }} />
+              <span className="text-xs" style={{ color: 'var(--sf-subtle, #3a5a82)' }}>CoA included</span>
+              <div className="w-px h-4" style={{ background: 'var(--sf-tint2, rgba(255,255,255,0.07))' }} />
+              <span className="text-xs" style={{ color: 'var(--sf-subtle, #3a5a82)' }}>UK dispatch 1–3 days</span>
             </div>
           )}
         </div>
@@ -411,9 +411,9 @@ export default function CategoryPage() {
             <Link
               to="/products"
               className="inline-flex items-center gap-2 text-sm transition-colors"
-              style={{ color: '#3a5a82' }}
-              onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#8db4d8'}
-              onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#3a5a82'}
+              style={{ color: 'var(--sf-subtle, #3a5a82)' }}
+              onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--sf-text2, #8db4d8)'}
+              onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--sf-subtle, #3a5a82)'}
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               All categories
@@ -425,9 +425,9 @@ export default function CategoryPage() {
                 onClick={() => setSortOpen(v => !v)}
                 className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm transition-all"
                 style={{
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  color: '#8db4d8',
+                  background: 'var(--sf-tint2, rgba(255,255,255,0.04))',
+                  border: '1px solid var(--sf-line, rgba(255,255,255,0.08))',
+                  color: 'var(--sf-text2, #8db4d8)',
                 }}
               >
                 <SlidersHorizontal className="w-3.5 h-3.5 opacity-60" />
@@ -436,15 +436,15 @@ export default function CategoryPage() {
               {sortOpen && (
                 <div
                   className="absolute right-0 top-full mt-1.5 py-1.5 rounded-xl z-50"
-                  style={{ minWidth: 180, background: '#030f1e', border: '1px solid rgba(255,255,255,0.08)', boxShadow: '0 12px 40px rgba(0,0,0,0.7)' }}
+                  style={{ minWidth: 180, background: 'var(--sf-bg, #030f1e)', border: '1px solid var(--sf-line, rgba(255,255,255,0.08))', boxShadow: 'var(--sf-shadow, 0 12px 40px rgba(0,0,0,0.7))' }}
                 >
                   {SORT_OPTIONS.map(o => (
                     <button
                       key={o.id}
                       onClick={() => { setSort(o.id); setSortOpen(false); }}
                       className="w-full text-left px-4 py-2 text-sm transition-colors"
-                      style={{ color: sort === o.id ? accent : '#8db4d8', background: sort === o.id ? `${accent}10` : 'transparent' }}
-                      onMouseEnter={e => { if (sort !== o.id) (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)'; }}
+                      style={{ color: sort === o.id ? `color-mix(in srgb, ${accent} var(--sf-cat-strength, 100%), #0b1220)` : 'var(--sf-text2, #8db4d8)', background: sort === o.id ? `${accent}10` : 'transparent' }}
+                      onMouseEnter={e => { if (sort !== o.id) (e.currentTarget as HTMLElement).style.background = 'var(--sf-tint2, rgba(255,255,255,0.04))'; }}
                       onMouseLeave={e => { if (sort !== o.id) (e.currentTarget as HTMLElement).style.background = 'transparent'; }}
                     >
                       {o.label}
@@ -464,14 +464,14 @@ export default function CategoryPage() {
             <div className="text-center py-24">
               <div
                 className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5"
-                style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}
+                style={{ background: 'var(--sf-tint2, rgba(255,255,255,0.04))', border: '1px solid var(--sf-line, rgba(255,255,255,0.08))' }}
               >
                 <FlaskConical className="w-7 h-7 opacity-20" />
               </div>
-              <p className="text-lg font-semibold mb-2" style={{ color: '#c8dff5' }}>
+              <p className="text-lg font-semibold mb-2" style={{ color: 'var(--sf-text, #c8dff5)' }}>
                 {isKnownSlug ? 'No products in this category yet' : 'Category not found'}
               </p>
-              <p className="text-sm mb-6" style={{ color: '#3a5a82' }}>
+              <p className="text-sm mb-6" style={{ color: 'var(--sf-subtle, #3a5a82)' }}>
                 {isKnownSlug
                   ? 'Check back soon or browse the full catalogue'
                   : 'This category does not exist — browse the full catalogue'}
@@ -479,7 +479,7 @@ export default function CategoryPage() {
               <Link
                 to="/products"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all"
-                style={{ background: `${accent}18`, border: `1px solid ${accent}30`, color: accent }}
+                style={{ background: `${accent}18`, border: `1px solid ${accent}30`, color: `color-mix(in srgb, ${accent} var(--sf-cat-strength, 100%), #0b1220)` }}
               >
                 <ArrowLeft className="w-4 h-4" /> View All Products
               </Link>
@@ -544,8 +544,8 @@ export default function CategoryPage() {
       {/* ── Other Categories ─────────────────────────────────────────── */}
       <section id="other-categories" className="pb-16 px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="pt-10" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-            <p className="text-xs font-bold tracking-widest uppercase mb-5" style={{ color: '#1e3a2a' }}>
+          <div className="pt-10" style={{ borderTop: '1px solid var(--sf-line, rgba(255,255,255,0.05))' }}>
+            <p className="text-xs font-bold tracking-widest uppercase mb-5" style={{ color: 'var(--sf-subtle, #1e3a2a)' }}>
               Browse other categories
             </p>
             <div className="flex flex-wrap gap-2">
@@ -556,14 +556,14 @@ export default function CategoryPage() {
                     key={s}
                     to={`/products/category/${s}`}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200"
-                    style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)', color: '#5a80a6' }}
+                    style={{ background: 'var(--sf-tint2, rgba(255,255,255,0.04))', border: '1px solid var(--sf-line, rgba(255,255,255,0.07))', color: 'var(--sf-muted, #5a80a6)' }}
                     onMouseEnter={e => {
                       (e.currentTarget as HTMLElement).style.borderColor = `${c.color}40`;
                       (e.currentTarget as HTMLElement).style.color = c.color;
                     }}
                     onMouseLeave={e => {
-                      (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.07)';
-                      (e.currentTarget as HTMLElement).style.color = '#5a80a6';
+                      (e.currentTarget as HTMLElement).style.borderColor = 'var(--sf-line, rgba(255,255,255,0.07))';
+                      (e.currentTarget as HTMLElement).style.color = 'var(--sf-muted, #5a80a6)';
                     }}
                   >
                     {c.icon} {c.label}

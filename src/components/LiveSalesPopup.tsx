@@ -282,7 +282,7 @@ export default function LiveSalesPopup() {
     >
       <div
         className="flex items-center gap-3 rounded-xl border border-white/10 p-3 pr-8 shadow-2xl backdrop-blur"
-        style={{ background: 'rgba(2, 6, 23, 0.92)' }}
+        style={{ background: 'var(--sf-glass, rgba(2, 6, 23, 0.92))' }}
       >
         <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-800">
           {order.productImage ? (

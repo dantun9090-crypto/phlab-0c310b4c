@@ -53,7 +53,7 @@ export function UnderConstruction({ targetDate }: Props) {
       style={{
         opacity: visible ? 1 : 0,
         transition: 'opacity 0.6s ease',
-        background: 'radial-gradient(ellipse at 50% 35%, #041630 0%, #020a18 55%, #010610 100%)',
+        background: 'var(--sf-bg, radial-gradient(ellipse at 50% 35%, #041630 0%, #020a18 55%, #010610 100%))',
       }}
     >
       {/* Ambient orbs */}
@@ -106,7 +106,7 @@ export function UnderConstruction({ targetDate }: Props) {
         >
           <span
             style={{
-              background: 'linear-gradient(135deg, #06d6f0 0%, #60a5fa 40%, #a78bfa 80%)',
+              background: 'var(--sf-primary-fill, linear-gradient(135deg, #06d6f0 0%, #60a5fa 40%, #a78bfa 80%))',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
@@ -117,7 +117,7 @@ export function UnderConstruction({ targetDate }: Props) {
           </span>
         </h1>
 
-        <p className="text-[#9cb8d9] text-base sm:text-lg max-w-md leading-relaxed mb-10">
+        <p className="text-[var(--sf-text2,#9cb8d9)] text-base sm:text-lg max-w-md leading-relaxed mb-10">
           We're making some exciting improvements to our website.
           <br className="hidden sm:block" />
           Thank you for your patience.
@@ -132,7 +132,7 @@ export function UnderConstruction({ targetDate }: Props) {
                   className="relative w-16 sm:w-20 h-16 sm:h-20 rounded-2xl flex items-center justify-center"
                   style={{
                     background: 'linear-gradient(145deg, rgba(37,99,235,0.15), rgba(6,214,240,0.05))',
-                    border: '1px solid rgba(96,165,250,0.2)',
+                    border: '1px solid var(--sf-line, rgba(96,165,250,0.2))',
                     boxShadow: '0 0 24px rgba(37,99,235,0.12), inset 0 1px 0 rgba(255,255,255,0.06)',
                   }}
                 >
@@ -140,7 +140,7 @@ export function UnderConstruction({ targetDate }: Props) {
                   <span
                     className="text-2xl sm:text-3xl font-black tabular-nums"
                     style={{
-                      background: 'linear-gradient(135deg, #e0f2ff 0%, #93c5fd 100%)',
+                      background: 'var(--sf-primary-fill, linear-gradient(135deg, #e0f2ff 0%, #93c5fd 100%))',
                       WebkitBackgroundClip: 'text',
                       WebkitTextFillColor: 'transparent',
                       backgroundClip: 'text',
@@ -152,7 +152,7 @@ export function UnderConstruction({ targetDate }: Props) {
                   {/* Subtle top shine */}
                   <div className="absolute top-0 left-0 right-0 h-px rounded-t-2xl bg-gradient-to-r from-transparent via-blue-400/30 to-transparent" />
                 </div>
-                <span className="text-[10px] sm:text-xs font-semibold text-[#3a5a82] uppercase tracking-widest mt-2">
+                <span className="text-[10px] sm:text-xs font-semibold text-[var(--sf-subtle,#3a5a82)] uppercase tracking-widest mt-2">
                   {label}
                 </span>
               </div>
@@ -168,7 +168,7 @@ export function UnderConstruction({ targetDate }: Props) {
         </div>
 
         {/* Contact line */}
-        <p className="text-[#3a5a82] text-sm">
+        <p className="text-[var(--sf-subtle,#3a5a82)] text-sm">
           Questions?{' '}
           <a
             href="mailto:info@phlabs.co.uk"

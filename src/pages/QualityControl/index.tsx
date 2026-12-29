@@ -135,14 +135,14 @@ function FaqItem({ q, a }: { q: string; a: string }) {
         className="w-full flex items-start justify-between gap-4 py-5 text-left group"
         aria-expanded={open}
       >
-        <span className="text-[#c8d8f0] font-medium text-sm group-hover:text-white transition-colors">{q}</span>
+        <span className="text-[var(--sf-text,#c8d8f0)] font-medium text-sm group-hover:text-white transition-colors">{q}</span>
         <ChevronRight className={`w-4 h-4 text-blue-400 shrink-0 mt-0.5 transition-transform duration-300 ${open ? 'rotate-90' : ''}`} />
       </button>
       <div
         className="overflow-hidden transition-all duration-300"
         style={{ maxHeight: open ? '300px' : '0px', opacity: open ? 1 : 0 }}
       >
-        <p className="text-[#4a7aaa] text-sm leading-relaxed pb-5">{a}</p>
+        <p className="text-[var(--sf-muted,#4a7aaa)] text-sm leading-relaxed pb-5">{a}</p>
       </div>
     </div>
   );
@@ -208,13 +208,13 @@ export default function QualityControl() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#060f1e] text-white">
+    <div className="min-h-screen bg-[var(--sf-bg,#060f1e)] text-white">
 
         {/* ── Hero ──────────────────────────────────────────────────────── */}
         <section className="page-hero relative overflow-hidden hero-scanline">
           {/* Grid texture */}
           <div className="absolute inset-0 pointer-events-none opacity-[0.025]"
-            style={{ backgroundImage: 'linear-gradient(#4a90d9 1px, transparent 1px), linear-gradient(90deg, #4a90d9 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
+            style={{ backgroundImage: 'var(--sf-primary-fill, linear-gradient(#4a90d9 1px, transparent 1px), linear-gradient(90deg, #4a90d9 1px, transparent 1px))', backgroundSize: '48px 48px' }} />
           {/* Ambient glow */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full opacity-[0.08] pointer-events-none"
             style={{ background: 'radial-gradient(circle, #2563eb 0%, transparent 70%)' }} />
@@ -226,12 +226,12 @@ export default function QualityControl() {
                 <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-blue-400/70">Analytical Quality Assurance</span>
               </div>
 
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#f0f6ff] leading-[1.1] tracking-tight mb-6 max-w-3xl animate-slide-in-up" style={{ animationDelay: '0.15s' }}>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[var(--sf-text,#f0f6ff)] leading-[1.1] tracking-tight mb-6 max-w-3xl animate-slide-in-up" style={{ animationDelay: '0.15s' }}>
                 Rigorous Testing.<br />
                 <span className="text-blue-400">Every Batch.</span>
               </h1>
 
-              <p className="text-[#4a7aaa] text-base md:text-lg leading-relaxed max-w-2xl mb-10 animate-slide-in-up" style={{ animationDelay: '0.25s' }}>
+              <p className="text-[var(--sf-muted,#4a7aaa)] text-base md:text-lg leading-relaxed max-w-2xl mb-10 animate-slide-in-up" style={{ animationDelay: '0.25s' }}>
                 Every batch of research compound from PH Labs is tested by HPLC before dispatch. Analytical results are documented for every batch. We only tell you what we actually do.
               </p>
 
@@ -242,7 +242,7 @@ export default function QualityControl() {
                   View Research Compounds
                 </a>
                 <a href="/contact"
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.1] transition-colors rounded-xl text-sm font-semibold text-[#c8d8f0]">
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.1] transition-colors rounded-xl text-sm font-semibold text-[var(--sf-text,#c8d8f0)]">
                   <Download className="w-4 h-4" />
                   Request a CoA
                 </a>
@@ -256,12 +256,12 @@ export default function QualityControl() {
                 { value: 8, suffix: '-step', label: 'QC Process', sub: 'Receipt to dispatch' },
                 { value: 100, suffix: '%', label: 'Batches Documented', sub: 'Results on file' },
               ].map(({ value, suffix, label, sub }) => (
-                <div key={label} className="bg-[#060f1e] px-6 py-6 text-center">
-                  <div className="text-3xl md:text-4xl font-bold text-[#f0f6ff] mb-1">
+                <div key={label} className="bg-[var(--sf-bg,#060f1e)] px-6 py-6 text-center">
+                  <div className="text-3xl md:text-4xl font-bold text-[var(--sf-text,#f0f6ff)] mb-1">
                     <Counter end={value} suffix={suffix} />
                   </div>
-                  <div className="text-xs font-semibold text-[#c8d8f0] mb-0.5">{label}</div>
-                  <div className="text-[10px] text-[#3a5a82] uppercase tracking-wider">{sub}</div>
+                  <div className="text-xs font-semibold text-[var(--sf-text,#c8d8f0)] mb-0.5">{label}</div>
+                  <div className="text-[10px] text-[var(--sf-subtle,#3a5a82)] uppercase tracking-wider">{sub}</div>
                 </div>
               ))}
             </AnimatedSection>
@@ -276,10 +276,10 @@ export default function QualityControl() {
                 <div className="h-px w-8 bg-blue-500/50" />
                 <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-blue-400/70">Analytical Methods</span>
               </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-[#f0f6ff] mb-3">
+              <h2 className="text-2xl md:text-3xl font-bold text-[var(--sf-text,#f0f6ff)] mb-3">
                 Our Testing Method
               </h2>
-              <p className="text-[#4a7aaa] text-sm max-w-xl">
+              <p className="text-[var(--sf-muted,#4a7aaa)] text-sm max-w-xl">
                 We use HPLC (High-Performance Liquid Chromatography) to test every batch before release. This is the single analytical method we currently use.
               </p>
             </AnimatedSection>
@@ -294,15 +294,15 @@ export default function QualityControl() {
                       </div>
                       <div>
                         <div className={`text-xl font-bold ${m.color} mb-0.5`}>{m.acronym}</div>
-                        <div className="text-[11px] text-[#3a5a82] leading-tight">{m.fullName}</div>
+                        <div className="text-[11px] text-[var(--sf-subtle,#3a5a82)] leading-tight">{m.fullName}</div>
                       </div>
                     </div>
-                    <p className="text-[#4a7aaa] text-sm leading-relaxed mb-5">{m.description}</p>
+                    <p className="text-[var(--sf-muted,#4a7aaa)] text-sm leading-relaxed mb-5">{m.description}</p>
                     <div className="space-y-1.5">
                       {m.metrics.map(metric => (
                         <div key={metric} className="flex items-center gap-2">
                           <div className={`w-1 h-1 rounded-full ${m.color.replace('text-', 'bg-')}`} />
-                          <span className="text-[#8aabcc] text-xs font-mono">{metric}</span>
+                          <span className="text-[var(--sf-text2,#8aabcc)] text-xs font-mono">{metric}</span>
                         </div>
                       ))}
                     </div>
@@ -321,10 +321,10 @@ export default function QualityControl() {
                 <div className="h-px w-8 bg-blue-500/50" />
                 <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-blue-400/70">Production Workflow</span>
               </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-[#f0f6ff] mb-3">
+              <h2 className="text-2xl md:text-3xl font-bold text-[var(--sf-text,#f0f6ff)] mb-3">
                 8-Step Quality Control Pipeline
               </h2>
-              <p className="text-[#4a7aaa] text-sm max-w-xl">
+              <p className="text-[var(--sf-muted,#4a7aaa)] text-sm max-w-xl">
                 From raw material intake through final dispatch — every stage is governed by documented in-process control procedures.
               </p>
             </AnimatedSection>
@@ -338,18 +338,18 @@ export default function QualityControl() {
                   <AnimatedSection key={step}>
                     <div className="flex gap-5 items-start group">
                       {/* Step bubble */}
-                      <div className="relative shrink-0 w-14 h-14 rounded-xl border border-blue-500/25 bg-[#0b1a30] flex flex-col items-center justify-center z-10">
+                      <div className="relative shrink-0 w-14 h-14 rounded-xl border border-blue-500/25 bg-[var(--sf-card,#0b1a30)] flex flex-col items-center justify-center z-10">
                         <span className="text-[9px] font-bold text-blue-500/50 uppercase tracking-widest leading-none">{step}</span>
                       </div>
                       {/* Content */}
                       <div className="flex-1 pt-1 pb-4 border-b border-white/[0.05] group-last:border-b-0">
                         <div className="flex items-center gap-2 mb-1.5">
-                          <span className="text-[#e8f0fe] font-semibold text-sm">{label}</span>
+                          <span className="text-[var(--sf-text,#e8f0fe)] font-semibold text-sm">{label}</span>
                           {i === 6 && (
                             <span className="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/20">Batch Documented</span>
                           )}
                         </div>
-                        <p className="text-[#4a7aaa] text-xs leading-relaxed">{detail}</p>
+                        <p className="text-[var(--sf-muted,#4a7aaa)] text-xs leading-relaxed">{detail}</p>
                       </div>
                     </div>
                   </AnimatedSection>
@@ -367,7 +367,7 @@ export default function QualityControl() {
                 <div className="h-px w-8 bg-blue-500/50" />
                 <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-blue-400/70">Standards & Compliance</span>
               </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-[#f0f6ff]">
+              <h2 className="text-2xl md:text-3xl font-bold text-[var(--sf-text,#f0f6ff)]">
                 Quality Standards We Uphold
               </h2>
             </AnimatedSection>
@@ -375,13 +375,13 @@ export default function QualityControl() {
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
               {certifications.map(({ icon, label, sub }) => (
                 <AnimatedSection key={label}>
-                  <div className="flex items-start gap-3.5 p-5 rounded-xl border border-white/[0.07] bg-[#0b1a30]/50 hover:border-blue-500/30 hover:bg-[#0b1a30] transition-all duration-300">
+                  <div className="flex items-start gap-3.5 p-5 rounded-xl border border-white/[0.07] bg-[var(--sf-card,#0b1a30)]/50 hover:border-blue-500/30 hover:bg-[var(--sf-card,#0b1a30)] transition-all duration-300">
                     <div className="w-9 h-9 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0">
                       {icon}
                     </div>
                     <div>
-                      <div className="text-[#c8d8f0] font-semibold text-sm mb-0.5">{label}</div>
-                      <div className="text-[#3a5a82] text-xs">{sub}</div>
+                      <div className="text-[var(--sf-text,#c8d8f0)] font-semibold text-sm mb-0.5">{label}</div>
+                      <div className="text-[var(--sf-subtle,#3a5a82)] text-xs">{sub}</div>
                     </div>
                   </div>
                 </AnimatedSection>
@@ -411,7 +411,7 @@ export default function QualityControl() {
                 <div className="h-px w-8 bg-blue-500/50" />
                 <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-blue-400/70">QC FAQs</span>
               </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-[#f0f6ff]">
+              <h2 className="text-2xl md:text-3xl font-bold text-[var(--sf-text,#f0f6ff)]">
                 Common Quality Questions
               </h2>
             </AnimatedSection>
@@ -431,10 +431,10 @@ export default function QualityControl() {
                 <div className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-400">HPLC Tested · UK Research Supplier</span>
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#f0f6ff] mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-[var(--sf-text,#f0f6ff)] mb-4">
                 Contact Us About Your Order
               </h2>
-              <p className="text-[#4a7aaa] text-sm leading-relaxed mb-8 max-w-lg mx-auto">
+              <p className="text-[var(--sf-muted,#4a7aaa)] text-sm leading-relaxed mb-8 max-w-lg mx-auto">
                 Have questions about your batch or analytical results? Contact our team with your order reference and we'll provide all available HPLC documentation for that batch.
               </p>
               <div className="flex flex-wrap gap-3 justify-center">
@@ -444,7 +444,7 @@ export default function QualityControl() {
                   Contact Us
                 </a>
                 <a href="/products"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.1] transition-colors rounded-xl text-sm font-semibold text-[#c8d8f0]">
+                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.1] transition-colors rounded-xl text-sm font-semibold text-[var(--sf-text,#c8d8f0)]">
                   Browse Compounds
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>

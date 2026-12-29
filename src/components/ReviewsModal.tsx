@@ -52,7 +52,7 @@ export const ReviewsModal: React.FC<ReviewsModalProps> = ({
       aria-modal="true"
       aria-label={`Customer reviews${productName ? ` for ${productName}` : ''}`}
     >
-      <div className="w-full sm:w-auto sm:max-w-2xl sm:mx-4 bg-[#0b1220] sm:rounded-2xl rounded-t-2xl shadow-2xl max-h-[85vh] sm:max-h-[80vh] flex flex-col border border-white/10">
+      <div className="w-full sm:w-auto sm:max-w-2xl sm:mx-4 bg-[var(--sf-bg,#0b1220)] sm:rounded-2xl rounded-t-2xl shadow-2xl max-h-[85vh] sm:max-h-[80vh] flex flex-col border border-white/10">
         <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 shrink-0">
           <div>
             <h2 className="text-lg font-bold text-white">Customer Reviews</h2>

@@ -70,7 +70,7 @@ export default function WallidTrustElements({
             return (
               <span
                 key={b.id}
-                className="inline-flex items-center gap-1.5 text-[11px] font-medium text-gray-300 bg-[#060f1e] border border-white/10 rounded-full px-2.5 py-1"
+                className="inline-flex items-center gap-1.5 text-[11px] font-medium text-gray-300 bg-[var(--sf-bg,#060f1e)] border border-white/10 rounded-full px-2.5 py-1"
               >
                 <Icon className="w-3.5 h-3.5 text-emerald-400" />
                 {b.label}

@@ -56,9 +56,9 @@ export default function TopStripe() {
       style={{
         height: '36px',
         background:
-          'linear-gradient(90deg, #030914 0%, #040d1a 50%, #061426 100%)',
-        borderBottom: '1px solid rgba(255,255,255,0.06)',
-        color: '#f0fdfa',
+          'var(--sf-bg, linear-gradient(90deg, #030914 0%, #040d1a 50%, #061426 100%))',
+        borderBottom: '1px solid var(--sf-line, rgba(255,255,255,0.06))',
+        color: 'var(--sf-text, #f0fdfa)',
         fontSize: '12px',
         fontWeight: 600,
         letterSpacing: '0.01em',
@@ -97,7 +97,7 @@ export default function TopStripe() {
         }}
         aria-label="Dismiss announcement"
         className="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center hover:bg-black/25 transition-colors"
-        style={{ color: 'rgba(255,255,255,0.92)' }}
+        style={{ color: 'var(--sf-muted, rgba(255,255,255,0.92))' }}
       >
         <X className="w-3.5 h-3.5" />
       </button>

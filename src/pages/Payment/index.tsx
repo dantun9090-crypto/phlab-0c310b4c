@@ -185,14 +185,14 @@ export default function PaymentPage() {
       <div
         className="p-6 rounded-[20px] text-center"
         style={{
-          background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)',
+          background: 'var(--sf-card, linear-gradient(135deg, #1a1a2e 0%, #16213e 100%))',
           border: '1px solid rgba(233, 69, 96, 0.2)',
-          boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
-          color: '#f0f6ff',
+          boxShadow: 'var(--sf-shadow, 0 20px 40px rgba(0, 0, 0, 0.3))',
+          color: 'var(--sf-text, #f0f6ff)',
         }}
       >
-        <h1 className="text-xl font-bold mb-3" style={{ color: '#e94560' }}>{title}</h1>
-        <div className="text-sm" style={{ color: '#a0a0a0' }}>{msg}</div>
+        <h1 className="text-xl font-bold mb-3" style={{ color: 'var(--sf-danger, #e94560)' }}>{title}</h1>
+        <div className="text-sm" style={{ color: 'var(--sf-muted, #a0a0a0)' }}>{msg}</div>
       </div>
     );
 
@@ -204,15 +204,15 @@ export default function PaymentPage() {
           'No order selected',
           <>
             This payment page can only be opened from a checkout link that includes an order reference.
-            Please return to <a href="/checkout" style={{ color: '#e94560' }}>checkout</a> or contact{' '}
-            <a href="mailto:info@phlabs.co.uk" style={{ color: '#e94560' }}>info@phlabs.co.uk</a>.
+            Please return to <a href="/checkout" style={{ color: 'var(--sf-danger, #e94560)' }}>checkout</a> or contact{' '}
+            <a href="mailto:info@phlabs.co.uk" style={{ color: 'var(--sf-danger, #e94560)' }}>info@phlabs.co.uk</a>.
           </>,
         );
       case 'unauthorised':
         return wrap(
           'Sign in required',
           <>
-            Please <a href="/login" style={{ color: '#e94560' }}>sign in</a> with the account used to place this order.
+            Please <a href="/login" style={{ color: 'var(--sf-danger, #e94560)' }}>sign in</a> with the account used to place this order.
           </>,
         );
       case 'not-found':
@@ -235,7 +235,7 @@ export default function PaymentPage() {
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
-      <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ background: '#060f1e' }}>
+      <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ background: 'var(--sf-bg, #060f1e)' }}>
         <div className="w-full max-w-[420px]">
 
           {showBankFallback ? (
@@ -245,14 +245,14 @@ export default function PaymentPage() {
               data-testid="bank-fallback"
               className="p-6 rounded-[20px]"
               style={{
-                background: 'linear-gradient(135deg, #0b1a30 0%, #0d1f38 100%)',
+                background: 'var(--sf-card, linear-gradient(135deg, #0b1a30 0%, #0d1f38 100%))',
                 border: '1px solid rgba(16, 185, 129, 0.3)',
               }}
             >
               <div className="text-center mb-5">
                 <div className="text-3xl mb-2">🏦</div>
-                <h2 className="text-xl font-bold" style={{ color: '#10b981' }}>Complete via Bank Transfer</h2>
-                <p className="text-sm mt-1" style={{ color: '#9cb8d9' }}>
+                <h2 className="text-xl font-bold" style={{ color: 'var(--sf-accent, #10b981)' }}>Complete via Bank Transfer</h2>
+                <p className="text-sm mt-1" style={{ color: 'var(--sf-text2, #9cb8d9)' }}>
                   Online payment is temporarily unavailable. Please send your payment directly to our bank account below.
                 </p>
               </div>
@@ -262,34 +262,34 @@ export default function PaymentPage() {
                 style={{ background: 'rgba(16, 185, 129, 0.07)', border: '1px solid rgba(16, 185, 129, 0.2)' }}
               >
                 <div className="flex justify-between text-sm">
-                  <span style={{ color: '#9cb8d9' }}>Account Name</span>
-                  <span className="font-semibold" style={{ color: '#f0f6ff' }}>PH Labs</span>
+                  <span style={{ color: 'var(--sf-text2, #9cb8d9)' }}>Account Name</span>
+                  <span className="font-semibold" style={{ color: 'var(--sf-text, #f0f6ff)' }}>PH Labs</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span style={{ color: '#9cb8d9' }}>Sort Code</span>
-                  <span className="font-semibold font-mono" style={{ color: '#f0f6ff' }}>XX-XX-XX</span>
+                  <span style={{ color: 'var(--sf-text2, #9cb8d9)' }}>Sort Code</span>
+                  <span className="font-semibold font-mono" style={{ color: 'var(--sf-text, #f0f6ff)' }}>XX-XX-XX</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span style={{ color: '#9cb8d9' }}>Account Number</span>
-                  <span className="font-semibold font-mono" style={{ color: '#f0f6ff' }}>XXXXXXXX</span>
+                  <span style={{ color: 'var(--sf-text2, #9cb8d9)' }}>Account Number</span>
+                  <span className="font-semibold font-mono" style={{ color: 'var(--sf-text, #f0f6ff)' }}>XXXXXXXX</span>
                 </div>
                 {reference && (
                   <div className="flex justify-between text-sm pt-1 border-t" style={{ borderColor: 'rgba(16,185,129,0.15)' }}>
-                    <span style={{ color: '#9cb8d9' }}>Reference</span>
-                    <span className="font-semibold font-mono" style={{ color: '#10b981' }}>{reference}</span>
+                    <span style={{ color: 'var(--sf-text2, #9cb8d9)' }}>Reference</span>
+                    <span className="font-semibold font-mono" style={{ color: 'var(--sf-accent, #10b981)' }}>{reference}</span>
                   </div>
                 )}
                 {displayAmount > 0 && (
                   <div className="flex justify-between text-sm">
-                    <span style={{ color: '#9cb8d9' }}>Amount</span>
-                    <span className="font-bold" style={{ color: '#f0f6ff' }}>£{displayAmount.toFixed(2)}</span>
+                    <span style={{ color: 'var(--sf-text2, #9cb8d9)' }}>Amount</span>
+                    <span className="font-bold" style={{ color: 'var(--sf-text, #f0f6ff)' }}>£{displayAmount.toFixed(2)}</span>
                   </div>
                 )}
               </div>
 
-              <p className="text-xs text-center mb-4" style={{ color: '#3a5a82' }}>
+              <p className="text-xs text-center mb-4" style={{ color: 'var(--sf-subtle, #3a5a82)' }}>
                 Once payment is sent, email your receipt to{' '}
-                <a href="mailto:info@phlabs.co.uk" style={{ color: '#10b981' }}>
+                <a href="mailto:info@phlabs.co.uk" style={{ color: 'var(--sf-accent, #10b981)' }}>
                   info@phlabs.co.uk
                 </a>{' '}
                 with your order reference.
@@ -298,7 +298,7 @@ export default function PaymentPage() {
               <button
                 onClick={() => { setShowBankFallback(false); setStatus(null); }}
                 className="w-full py-3 rounded-xl text-sm font-semibold transition-all"
-                style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.3)', color: '#10b981' }}
+                style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.3)', color: 'var(--sf-accent, #10b981)' }}
               >
                 Try Online Payment Again
               </button>
@@ -310,14 +310,14 @@ export default function PaymentPage() {
           <div
             className="p-6 rounded-[20px]"
             style={{
-              background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)',
+              background: 'var(--sf-card, linear-gradient(135deg, #1a1a2e 0%, #16213e 100%))',
               border: '1px solid rgba(233, 69, 96, 0.2)',
-              boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
+              boxShadow: 'var(--sf-shadow, 0 20px 40px rgba(0, 0, 0, 0.3))',
             }}
           >
             <h1
               className="text-center font-bold mb-6"
-              style={{ color: '#e94560', fontSize: '22px', letterSpacing: '1px' }}
+              style={{ color: 'var(--sf-danger, #e94560)', fontSize: '22px', letterSpacing: '1px' }}
             >
               🔬 PH LABS Payment
             </h1>
@@ -335,11 +335,11 @@ export default function PaymentPage() {
                 border: '1px solid rgba(233, 69, 96, 0.2)',
               }}
             >
-              <div className="text-xs uppercase mb-1.5" style={{ color: '#a0a0a0', letterSpacing: '2px' }}>GBP</div>
-              <div className="font-bold" style={{ color: '#e94560', fontSize: '36px' }}>
+              <div className="text-xs uppercase mb-1.5" style={{ color: 'var(--sf-muted, #a0a0a0)', letterSpacing: '2px' }}>GBP</div>
+              <div className="font-bold" style={{ color: 'var(--sf-danger, #e94560)', fontSize: '36px' }}>
                 £{displayAmount.toFixed(2)}
               </div>
-              <div className="text-[11px] mt-2" style={{ color: '#9cb8d9' }}>
+              <div className="text-[11px] mt-2" style={{ color: 'var(--sf-text2, #9cb8d9)' }}>
                 Amount locked to order — cannot be edited
               </div>
             </div>
@@ -347,26 +347,26 @@ export default function PaymentPage() {
             {/* Order summary (read-only) */}
             <div className="mb-6 space-y-2 text-sm">
               <div className="flex justify-between">
-                <span style={{ color: '#a0a0a0' }}>Reference</span>
-                <span className="font-mono" style={{ color: '#f0f6ff' }}>{reference}</span>
+                <span style={{ color: 'var(--sf-muted, #a0a0a0)' }}>Reference</span>
+                <span className="font-mono" style={{ color: 'var(--sf-text, #f0f6ff)' }}>{reference}</span>
               </div>
               {userName && (
                 <div className="flex justify-between">
-                  <span style={{ color: '#a0a0a0' }}>Name</span>
-                  <span style={{ color: '#f0f6ff' }}>{userName}</span>
+                  <span style={{ color: 'var(--sf-muted, #a0a0a0)' }}>Name</span>
+                  <span style={{ color: 'var(--sf-text, #f0f6ff)' }}>{userName}</span>
                 </div>
               )}
               {userEmail && (
                 <div className="flex justify-between">
-                  <span style={{ color: '#a0a0a0' }}>Email</span>
-                  <span style={{ color: '#f0f6ff' }}>{userEmail}</span>
+                  <span style={{ color: 'var(--sf-muted, #a0a0a0)' }}>Email</span>
+                  <span style={{ color: 'var(--sf-text, #f0f6ff)' }}>{userEmail}</span>
                 </div>
               )}
             </div>
 
             <div
               className="flex items-center justify-center gap-2 mb-3 text-[11px] font-semibold uppercase"
-              style={{ color: '#7dd3fc', letterSpacing: '1px' }}
+              style={{ color: 'var(--sf-info, #7dd3fc)', letterSpacing: '1px' }}
             >
               <WallidMark size={16} />
               <span>Open Banking</span>
@@ -403,9 +403,9 @@ export default function PaymentPage() {
                       : status.type === 'success' ? 'rgba(34, 197, 94, 0.1)'
                       : 'rgba(239, 68, 68, 0.1)',
                   color:
-                    status.type === 'loading' ? '#e94560'
-                      : status.type === 'success' ? '#22c55e'
-                      : '#f87171',
+                    status.type === 'loading' ? 'var(--sf-danger, #e94560)'
+                      : status.type === 'success' ? 'var(--sf-accent, #22c55e)'
+                      : 'var(--sf-danger, #f87171)',
                   border:
                     status.type === 'loading' ? '1px solid rgba(233, 69, 96, 0.3)'
                       : status.type === 'success' ? '1px solid rgba(34, 197, 94, 0.3)'
@@ -416,7 +416,7 @@ export default function PaymentPage() {
               </div>
             )}
 
-            <div className="mt-4 text-center text-[11px]" style={{ color: '#666' }}>
+            <div className="mt-4 text-center text-[11px]" style={{ color: 'var(--sf-subtle, #666)' }}>
               Powered by Wallid Pay by Bank | FCA-regulated bank transfer
             </div>
 

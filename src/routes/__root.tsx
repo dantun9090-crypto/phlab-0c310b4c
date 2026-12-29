@@ -1403,6 +1403,7 @@ function installCanonicalEnforcer() {
 // build script `scripts/emit-csp-style-hash.ts` can compute the CSP
 // `sha256-...` directive from the same source.
 import { CRITICAL_CSS_BASE, CRITICAL_CSS_LANDING } from "@/lib/critical-css";
+import { isStorefrontPath, NON_STOREFRONT_PATH_SOURCE, STOREFRONT_PAGE_BG } from "@/lib/storefront-theme";
 
 function RootShell({ children }: { children: React.ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -1411,8 +1412,15 @@ function RootShell({ children }: { children: React.ReactNode }) {
   // interactivity (see static-content-routes.ts). CSR is skipped on these
   // paths anyway, so omitting <Scripts /> cannot break hydration.
   const omitClientEntry = isStaticContentPath(pathname);
+  const storefront = isStorefrontPath(pathname);
+  const pageBg = storefront ? STOREFRONT_PAGE_BG : "#060f1e";
   return (
-    <html lang="en-GB" suppressHydrationWarning style={{ backgroundColor: "#060f1e" }}>
+    <html
+      lang="en-GB"
+      suppressHydrationWarning
+      data-storefront={storefront ? "" : undefined}
+      style={{ backgroundColor: pageBg }}
+    >
       <head suppressHydrationWarning>
         <meta httpEquiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
         <meta httpEquiv="Pragma" content="no-cache" />
@@ -1451,12 +1459,12 @@ function RootShell({ children }: { children: React.ReactNode }) {
             modulepreload links for hashed bundles. Old service workers can
             otherwise intercept those requests before cleanup starts. */}
         <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: NONCE_PROPAGATOR }} />
-        {/* Apply persisted day/night theme before paint to avoid flash. */}
+        {/* Pick the shop (light) or dark appearance before paint to avoid flash. */}
         <script
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{try{localStorage.setItem('phlabs-theme-mode','dark');}catch(e2){}var d=document.documentElement;d.classList.remove('light');d.classList.add('dark');d.setAttribute('data-theme-mode','dark');d.style.backgroundColor='#060f1e';if(document.body)document.body.style.backgroundColor='#060f1e';}catch(e){}})();",
+              `(function(){try{try{localStorage.setItem('phlabs-theme-mode','dark');}catch(e2){}var d=document.documentElement;var s=!new RegExp(${JSON.stringify(NON_STOREFRONT_PATH_SOURCE)}).test(location.pathname);var bg=s?'${STOREFRONT_PAGE_BG}':'#060f1e';d.classList.remove('light');if(s){d.setAttribute('data-storefront','');d.classList.remove('dark');d.removeAttribute('data-theme-mode');}else{d.removeAttribute('data-storefront');d.classList.add('dark');d.setAttribute('data-theme-mode','dark');}d.style.backgroundColor=bg;if(document.body)document.body.style.backgroundColor=bg;}catch(e){}})();`,
 
           }}
         />
@@ -1472,7 +1480,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
         </noscript>
       </head>
 
-      <body suppressHydrationWarning style={{ backgroundColor: "#060f1e", color: "#f0f6ff", margin: 0 }}>
+      <body suppressHydrationWarning style={{ backgroundColor: pageBg, color: storefront ? "#0b1220" : "#f0f6ff", margin: 0 }}>
         {children}
         {!omitClientEntry && <Scripts />}
       </body>
