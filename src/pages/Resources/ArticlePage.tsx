@@ -325,7 +325,7 @@ export default function ArticlePage() {
     setMeta('description', metaDesc);
 
     setMeta('keywords', [...article.keywords, 'research peptides UK', 'PH Labs'].join(', '));
-    setMeta('og:title', `${article.title} | PH Labs`, true);
+    setMeta('og:title', document.title, true);
     setMeta('og:description', metaDesc, true);
     setMeta('og:url', articleUrl, true);
     setMeta('og:type', 'article', true);
@@ -336,7 +336,7 @@ export default function ArticlePage() {
     if (canonical) canonical.setAttribute('href', articleUrl);
 
     // Article + BreadcrumbList schema
-    const fallbackImage = 'https://cdn.wegic.ai/assets/onepage/uploads/2031481443271393281/image/2026/03/14/01KKPB20SGJ3T4RK47TQPSAV0N.png';
+    const fallbackImage = 'https://phlabs.co.uk/og-image.jpg';
     const articleImage = (article as any).image || (article as any).coverImage || fallbackImage;
     const schema = [
       {
@@ -354,7 +354,7 @@ export default function ArticlePage() {
           name: 'PH Labs',
           logo: {
             '@type': 'ImageObject',
-            url: 'https://cdn.wegic.ai/assets/onepage/uploads/2031481443271393281/image/2026/03/14/01KKPB20SGJ3T4RK47TQPSAV0N.png',
+            url: 'https://phlabs.co.uk/logo.png',
           },
         },
         keywords: article.keywords.join(', '),

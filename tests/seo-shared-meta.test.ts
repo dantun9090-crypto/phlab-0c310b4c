@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { ARTICLE_SEO } from "@/lib/article-seo";
 import { CATEGORY_SEO } from "@/lib/category-seo";
 import { PRODUCT_SEO_OVERRIDES } from "@/lib/product-seo-overrides";
+import { resolveFinalRedirect } from "@/lib/legacy-redirects";
+import { filterLinkableProducts } from "@/lib/product-link-availability";
 import { SEO_LIMITS, metaForPath } from "@/lib/seo-meta";
 import { articles } from "@/pages/Resources/data/articles";
 
@@ -44,5 +46,14 @@ describe("shared search titles and descriptions", () => {
     expect(PRODUCT_SEO_OVERRIDES["pt-141-research"]?.title).toBe(
       "PT-141 UK — Bremelanotide Research Peptide | PH Labs",
     );
+  });
+
+  it("product cards in articles never link to a redirecting address", () => {
+    const links = filterLinkableProducts(
+      ["retatrutide", "tirzepatide", "ipamorelin", "tb-500", "ghk-cu"].map((slug) => ({ slug })),
+    );
+    for (const { slug } of links) {
+      expect(resolveFinalRedirect(`/products/${slug}`), slug).toBeFalsy();
+    }
   });
 });

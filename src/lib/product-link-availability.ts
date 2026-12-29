@@ -28,9 +28,13 @@ const UNLISTED_PRODUCT_SLUGS = new Set([
   "selank-research-peptide",
   "semax-research-peptide",
   "tesamorelin-research-peptide",
+  // /products/ipamorelin 301s to an article, so there is no product page to link.
+  "ipamorelin",
 ]);
 
 const PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
+  retatrutide: "retatrutide-research-peptide",
+  tirzepatide: "tirzepatide-research-peptide",
   "ghk-cu": "ghk-cu-research-peptide",
   kpv: "kpv-research-peptide",
   "melanotan-2": "melanotan-ii-research-peptide",

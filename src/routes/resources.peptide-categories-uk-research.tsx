@@ -1,16 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegacyMount } from "@/lib/legacy-mount";
 import { SITE_URL } from "@/lib/seo-meta";
+import { ARTICLE_SEO } from "@/lib/article-seo";
 
-// Dedicated SEO metadata for the compliant Semrush-targeted pillar article
-// (targets "what are peptides" KDI 45 + "uk peptides" KDI 52). The splat
-// fallback would emit generic "Resource | PH Labs UK" meta — this route
-// owns the precise title, description, canonical, OG and Twitter tags.
-const PATH = "/resources/peptide-categories-uk-research";
-const URL = `${SITE_URL}${PATH}`;
-const TITLE = "Peptide Categories in UK Research — 7 Classes | PH Labs UK";
-const DESCRIPTION =
-  "The seven peptide classes characterised in UK laboratories: collagen fragments, BPC-157/TB-500, GH secretagogues, incretin analogues, melanocortin ligands, MOTS-c and immunomodulatory peptides. For Research Use Only.";
+// This article keeps its own route for keyword and social tags. Title and
+// description come from ARTICLE_SEO, the same source the article page uses, so
+// the server head and the rendered page cannot disagree. The Article and
+// breadcrumb JSON-LD come from ArticlePage, like every other article.
+const SLUG = "peptide-categories-uk-research";
+const URL = `${SITE_URL}/resources/${SLUG}`;
+const { title: TITLE, description: DESCRIPTION } = ARTICLE_SEO[SLUG]!;
 const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 export const Route = createFileRoute(
@@ -39,29 +38,6 @@ export const Route = createFileRoute(
       { name: "twitter:url", content: URL },
     ],
     links: [{ rel: "canonical", href: URL }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline:
-            "Peptide Categories in UK Laboratory Research: 7 Classes Studied in Modern Labs",
-          description: DESCRIPTION,
-          mainEntityOfPage: URL,
-          url: URL,
-          image: OG_IMAGE,
-          inLanguage: "en-GB",
-          datePublished: "2026-06-28",
-          author: { "@type": "Organization", name: "PH Labs UK" },
-          publisher: {
-            "@type": "Organization",
-            name: "PH Labs UK",
-            logo: { "@type": "ImageObject", url: `${SITE_URL}/og-image.jpg` },
-          },
-        }),
-      },
-    ],
   }),
-  component: () => <LegacyMount path={PATH} />,
+  component: () => <LegacyMount path={`/resources/${SLUG}`} />,
 });
