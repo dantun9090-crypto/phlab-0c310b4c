@@ -27,8 +27,8 @@ function Highlight({ text, query }: { text: string; query: string }) {
           <mark
             key={i}
             style={{
-              background: 'var(--sf-accent-soft, rgba(59,130,246,0.3))',
-              color: 'var(--sf-text2, #93c5fd)',
+              background: 'rgba(59,130,246,0.3)',
+              color: '#93c5fd',
               borderRadius: '3px',
               padding: '0 2px',
             }}
@@ -48,15 +48,15 @@ function SkeletonCard() {
   return (
     <div
       className="rounded-2xl overflow-hidden animate-pulse"
-      style={{ background: 'var(--sf-bg, linear-gradient(155deg,#07121f,#040c18))', border: '1px solid var(--sf-line, rgba(255,255,255,0.05))' }}
+      style={{ background: 'linear-gradient(155deg,#07121f,#040c18)', border: '1px solid rgba(255,255,255,0.05)' }}
     >
-      <div className="h-36 w-full" style={{ background: 'var(--sf-tint2, rgba(255,255,255,0.04))' }} />
+      <div className="h-36 w-full" style={{ background: 'rgba(255,255,255,0.04)' }} />
       <div className="p-4 space-y-2.5">
-        <div className="h-4 rounded-lg w-3/4" style={{ background: 'var(--sf-tint2, rgba(255,255,255,0.06))' }} />
-        <div className="h-3 rounded-lg w-1/2" style={{ background: 'var(--sf-tint2, rgba(255,255,255,0.04))' }} />
-        <div className="h-3 rounded-lg w-full" style={{ background: 'var(--sf-tint2, rgba(255,255,255,0.04))' }} />
-        <div className="h-3 rounded-lg w-2/3" style={{ background: 'var(--sf-tint2, rgba(255,255,255,0.04))' }} />
-        <div className="h-8 rounded-xl mt-3" style={{ background: 'var(--sf-tint2, rgba(255,255,255,0.05))' }} />
+        <div className="h-4 rounded-lg w-3/4" style={{ background: 'rgba(255,255,255,0.06)' }} />
+        <div className="h-3 rounded-lg w-1/2" style={{ background: 'rgba(255,255,255,0.04)' }} />
+        <div className="h-3 rounded-lg w-full" style={{ background: 'rgba(255,255,255,0.04)' }} />
+        <div className="h-3 rounded-lg w-2/3" style={{ background: 'rgba(255,255,255,0.04)' }} />
+        <div className="h-8 rounded-xl mt-3" style={{ background: 'rgba(255,255,255,0.05)' }} />
       </div>
     </div>
   );
@@ -69,17 +69,17 @@ function ArticleCard({ article, query }: { article: Article; query: string }) {
       to={`/resources/${article.slug}`}
       className="group flex flex-col rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-0.5"
       style={{
-        background: 'var(--sf-bg, linear-gradient(155deg,#060d1e,#040918))',
-        border: '1px solid var(--sf-line, rgba(255,255,255,0.06))',
-        boxShadow: 'var(--sf-shadow, 0 4px 24px rgba(0,0,0,0.5))',
+        background: 'linear-gradient(155deg,#060d1e,#040918)',
+        border: '1px solid rgba(255,255,255,0.06)',
+        boxShadow: '0 4px 24px rgba(0,0,0,0.5)',
       }}
       onMouseEnter={e => {
         (e.currentTarget as HTMLElement).style.border = '1px solid rgba(59,130,246,0.22)';
-        (e.currentTarget as HTMLElement).style.boxShadow = 'var(--sf-shadow, 0 12px 40px rgba(0,0,0,0.7),0 0 30px rgba(59,130,246,0.07))';
+        (e.currentTarget as HTMLElement).style.boxShadow = '0 12px 40px rgba(0,0,0,0.7),0 0 30px rgba(59,130,246,0.07)';
       }}
       onMouseLeave={e => {
-        (e.currentTarget as HTMLElement).style.border = '1px solid var(--sf-line, rgba(255,255,255,0.06))';
-        (e.currentTarget as HTMLElement).style.boxShadow = 'var(--sf-shadow, 0 4px 24px rgba(0,0,0,0.5))';
+        (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,255,255,0.06)';
+        (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 24px rgba(0,0,0,0.5)';
       }}
     >
       {/* Category badge */}
@@ -88,7 +88,7 @@ function ArticleCard({ article, query }: { article: Article; query: string }) {
       >
         <span
           className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded-lg"
-          style={{ background: 'var(--sf-accent-soft, rgba(59,130,246,0.12))', color: 'var(--sf-info, #60a5fa)', border: '1px solid var(--sf-line, rgba(59,130,246,0.2))' }}
+          style={{ background: 'rgba(59,130,246,0.12)', color: '#60a5fa', border: '1px solid rgba(59,130,246,0.2)' }}
         >
           <BookOpen className="w-2.5 h-2.5" />
           {article.category}
@@ -99,14 +99,14 @@ function ArticleCard({ article, query }: { article: Article; query: string }) {
       <div className="flex flex-col flex-1 px-5 pt-3 pb-5 gap-2">
         <h3
           className="font-bold text-[15px] leading-snug group-hover:text-blue-300 transition-colors"
-          style={{ color: 'var(--sf-text, #ddeeff)' }}
+          style={{ color: '#ddeeff' }}
         >
           <Highlight text={article.title} query={query} />
         </h3>
-        <p className="text-xs leading-relaxed line-clamp-2" style={{ color: 'var(--sf-subtle, #2a4a6e)' }}>
+        <p className="text-xs leading-relaxed line-clamp-2" style={{ color: '#2a4a6e' }}>
           <Highlight text={article.subtitle} query={query} />
         </p>
-        <div className="flex items-center gap-1 mt-auto pt-2 text-xs font-semibold" style={{ color: 'var(--sf-subtle, #1e3a7a)' }}>
+        <div className="flex items-center gap-1 mt-auto pt-2 text-xs font-semibold" style={{ color: '#1e3a7a' }}>
           Read article
           <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
         </div>
@@ -147,21 +147,21 @@ function ProductCard({ product, query }: { product: Product; query: string }) {
       to={`/products/${slug}`}
       className="group flex flex-col rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-0.5"
       style={{
-        background: 'var(--sf-bg, linear-gradient(155deg,#07121f,#040c18))',
-        border: '1px solid var(--sf-line, rgba(255,255,255,0.06))',
-        boxShadow: 'var(--sf-shadow, 0 4px 24px rgba(0,0,0,0.5))',
+        background: 'linear-gradient(155deg,#07121f,#040c18)',
+        border: '1px solid rgba(255,255,255,0.06)',
+        boxShadow: '0 4px 24px rgba(0,0,0,0.5)',
       }}
       onMouseEnter={e => {
         (e.currentTarget as HTMLElement).style.border = '1px solid rgba(22,163,74,0.2)';
-        (e.currentTarget as HTMLElement).style.boxShadow = 'var(--sf-shadow, 0 12px 40px rgba(0,0,0,0.7),0 0 30px rgba(22,163,74,0.07))';
+        (e.currentTarget as HTMLElement).style.boxShadow = '0 12px 40px rgba(0,0,0,0.7),0 0 30px rgba(22,163,74,0.07)';
       }}
       onMouseLeave={e => {
-        (e.currentTarget as HTMLElement).style.border = '1px solid var(--sf-line, rgba(255,255,255,0.06))';
-        (e.currentTarget as HTMLElement).style.boxShadow = 'var(--sf-shadow, 0 4px 24px rgba(0,0,0,0.5))';
+        (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,255,255,0.06)';
+        (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 24px rgba(0,0,0,0.5)';
       }}
     >
       {/* Image */}
-      <div className="relative h-36 w-full" style={{ background: 'var(--sf-card, linear-gradient(145deg,#061a10,#04110a))', borderRadius: '1rem 1rem 0 0', overflow: 'hidden' }}>
+      <div className="relative h-36 w-full" style={{ background: 'linear-gradient(145deg,#061a10,#04110a)', borderRadius: '1rem 1rem 0 0', overflow: 'hidden' }}>
         {imgUrl ? (
           <img
             src={imgUrl}
@@ -174,14 +174,14 @@ function ProductCard({ product, query }: { product: Product; query: string }) {
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-            <FlaskConical className="w-10 h-10 opacity-20" style={{ color: 'var(--sf-accent, #16a34a)' }} />
+            <FlaskConical className="w-10 h-10 opacity-20" style={{ color: '#16a34a' }} />
           </div>
         )}
         {/* Popular badge */}
         {product.popular && (
           <span
             className="absolute top-2.5 left-2.5 text-[9px] font-bold tracking-wider px-2 py-0.5 rounded-full flex items-center gap-1"
-            style={{ background: 'linear-gradient(135deg,#b45309,#d97706)', color: 'var(--sf-text, #fff)', boxShadow: '0 2px 10px rgba(180,83,9,0.5)' }}
+            style={{ background: 'linear-gradient(135deg,#b45309,#d97706)', color: '#fff', boxShadow: '0 2px 10px rgba(180,83,9,0.5)' }}
           >
             <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
             Popular
@@ -189,7 +189,7 @@ function ProductCard({ product, query }: { product: Product; query: string }) {
         )}
         <span
           className="absolute top-2.5 right-2.5 text-[9px] font-bold tracking-wider px-2 py-0.5 rounded-full"
-          style={{ background: 'rgba(22,163,74,0.8)', color: 'var(--sf-text, #fff)' }}
+          style={{ background: 'rgba(22,163,74,0.8)', color: '#fff' }}
         >
           HPLC ≥99%
         </span>
@@ -198,20 +198,20 @@ function ProductCard({ product, query }: { product: Product; query: string }) {
       {/* Content */}
       <div className="flex flex-col flex-1 px-4 pt-3 pb-4 gap-2">
         {product.category && (
-          <span className="text-[10px] font-semibold tracking-widest uppercase" style={{ color: 'var(--sf-subtle, #1d5c3a)' }}>
+          <span className="text-[10px] font-semibold tracking-widest uppercase" style={{ color: '#1d5c3a' }}>
             {product.category}
           </span>
         )}
-        <h3 className="font-bold text-[15px] leading-snug group-hover:text-emerald-300 transition-colors" style={{ color: 'var(--sf-text, #ddeeff)' }}>
+        <h3 className="font-bold text-[15px] leading-snug group-hover:text-emerald-300 transition-colors" style={{ color: '#ddeeff' }}>
           <Highlight text={product.name ?? ''} query={query} />
         </h3>
         {product.description && (
-          <p className="text-xs leading-relaxed line-clamp-2" style={{ color: 'var(--sf-subtle, #2a4a5e)' }}>
+          <p className="text-xs leading-relaxed line-clamp-2" style={{ color: '#2a4a5e' }}>
             <Highlight text={product.description} query={query} />
           </p>
         )}
         <div className="flex items-center justify-between mt-auto pt-2">
-          <span className="text-base font-bold" style={{ color: 'var(--sf-accent, #4ade80)' }}>
+          <span className="text-base font-bold" style={{ color: '#4ade80' }}>
             from £{minPrice.toFixed(2)}
           </span>
           {firstVar && (
@@ -219,7 +219,7 @@ function ProductCard({ product, query }: { product: Product; query: string }) {
               onClick={handleAdd}
               aria-label={`Add ${product.name} to cart`}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all"
-              style={{ background: 'var(--sf-primary-fill, linear-gradient(135deg,#16a34a,#15803d))', color: 'var(--sf-text, #fff)', border: '1px solid rgba(74,222,128,0.2)' }}
+              style={{ background: 'linear-gradient(135deg,#16a34a,#15803d)', color: '#fff', border: '1px solid rgba(74,222,128,0.2)' }}
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 20px rgba(22,163,74,0.5)'; }}
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.boxShadow = 'none'; }}
             >
@@ -253,8 +253,8 @@ function FilterChip({
       className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200"
       style={
         active
-          ? { background: 'var(--sf-accent-soft, rgba(59,130,246,0.2))', color: 'var(--sf-text2, #93c5fd)', border: '1px solid var(--sf-line, rgba(59,130,246,0.4))' }
-          : { background: 'var(--sf-tint2, rgba(255,255,255,0.04))', color: 'var(--sf-subtle, #3a5a82)', border: '1px solid var(--sf-line, rgba(255,255,255,0.08))' }
+          ? { background: 'rgba(59,130,246,0.2)', color: '#93c5fd', border: '1px solid rgba(59,130,246,0.4)' }
+          : { background: 'rgba(255,255,255,0.04)', color: '#3a5a82', border: '1px solid rgba(255,255,255,0.08)' }
       }
     >
       {label}
@@ -262,8 +262,8 @@ function FilterChip({
         className="px-1.5 py-0.5 rounded-full text-[10px] font-bold"
         style={
           active
-            ? { background: 'var(--sf-accent-soft, rgba(59,130,246,0.3))', color: 'var(--sf-text, #bfdbfe)' }
-            : { background: 'var(--sf-tint2, rgba(255,255,255,0.06))', color: 'var(--sf-subtle, #2a4a6a)' }
+            ? { background: 'rgba(59,130,246,0.3)', color: '#bfdbfe' }
+            : { background: 'rgba(255,255,255,0.06)', color: '#2a4a6a' }
         }
       >
         {count}
@@ -369,17 +369,17 @@ export default function SearchPage() {
   }, [query]);
 
   return (
-    <section id="search" className="min-h-screen" style={{ background: 'var(--sf-bg, #010608)' }}>
+    <section id="search" className="min-h-screen" style={{ background: '#010608' }}>
       {/* Hero */}
-      <div className="relative overflow-hidden" style={{ background: 'var(--sf-bg, #030812)', paddingTop: '4rem', paddingBottom: '2.5rem' }}>
+      <div className="relative overflow-hidden" style={{ background: '#030812', paddingTop: '4rem', paddingBottom: '2.5rem' }}>
         <AnimatedBackground variant="blue" />
         <div className="relative z-10 container mx-auto px-4 max-w-3xl text-center">
-          <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: 'var(--sf-subtle, #1e3a7a)' }}>
+          <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: '#1e3a7a' }}>
             Search
           </p>
-          <h1 className="text-3xl sm:text-4xl font-black mb-6" style={{ color: 'var(--sf-text, #f0f6ff)', letterSpacing: '-0.02em' }}>
+          <h1 className="text-3xl sm:text-4xl font-black mb-6" style={{ color: '#f0f6ff', letterSpacing: '-0.02em' }}>
             {query ? (
-              <>Results for <span style={{ color: 'var(--sf-info, #60a5fa)' }}>"{query}"</span></>
+              <>Results for <span style={{ color: '#60a5fa' }}>"{query}"</span></>
             ) : (
               'Search Peptides & Research'
             )}
@@ -389,9 +389,9 @@ export default function SearchPage() {
           <form onSubmit={handleSubmit} className="flex items-center gap-2 max-w-xl mx-auto">
             <div
               className="flex items-center flex-1 gap-3 px-4 py-3 rounded-2xl"
-              style={{ background: 'var(--sf-tint2, rgba(255,255,255,0.05))', border: '1px solid var(--sf-line2, rgba(255,255,255,0.1))' }}
+              style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)' }}
             >
-              <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--sf-subtle, #3a5a82)' }} />
+              <Search className="w-4 h-4 shrink-0" style={{ color: '#3a5a82' }} />
               <label htmlFor="search-page-input" className="sr-only">Search</label>
               <input
                 id="search-page-input"
@@ -404,14 +404,14 @@ export default function SearchPage() {
                 placeholder="Search peptides, articles, guides..."
                 aria-label="Search peptides, articles, guides"
                 className="flex-1 bg-transparent text-sm outline-none"
-                style={{ color: 'var(--sf-text, #f0f6ff)' }}
+                style={{ color: '#f0f6ff' }}
               />
               {inputValue && (
                 <button
                   type="button"
                   onClick={() => { setInputValue(''); navigate('/search'); }}
                   aria-label="Clear"
-                  className="text-[var(--sf-muted,#5a80a6)] hover:text-white transition-colors"
+                  className="text-[#5a80a6] hover:text-white transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -420,7 +420,7 @@ export default function SearchPage() {
             <button
               type="submit"
               className="px-5 py-3 rounded-2xl text-sm font-semibold transition-all shrink-0"
-              style={{ background: 'var(--sf-primary-fill, linear-gradient(135deg,#2563eb,#4f46e5))', color: 'var(--sf-text, #fff)', boxShadow: '0 4px 20px rgba(37,99,235,0.35)' }}
+              style={{ background: 'linear-gradient(135deg,#2563eb,#4f46e5)', color: '#fff', boxShadow: '0 4px 20px rgba(37,99,235,0.35)' }}
             >
               Search
             </button>
@@ -453,7 +453,7 @@ export default function SearchPage() {
                 onClick={() => setFilter('articles')}
               />
               {!loadingProducts && totalResults > 0 && (
-                <span className="ml-auto text-xs" style={{ color: 'var(--sf-subtle, #1e3a5a)' }}>
+                <span className="ml-auto text-xs" style={{ color: '#1e3a5a' }}>
                   {totalResults} result{totalResults !== 1 ? 's' : ''} found
                 </span>
               )}
@@ -463,8 +463,8 @@ export default function SearchPage() {
             {loadingProducts && (
               <div>
                 <div className="flex items-center gap-2 mb-4">
-                  <FlaskConical className="w-4 h-4" style={{ color: 'var(--sf-accent, #16a34a)' }} />
-                  <span className="text-sm font-semibold" style={{ color: 'var(--sf-subtle, #1d5c3a)' }}>Peptides</span>
+                  <FlaskConical className="w-4 h-4" style={{ color: '#16a34a' }} />
+                  <span className="text-sm font-semibold" style={{ color: '#1d5c3a' }}>Peptides</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-10">
                   {Array.from({ length: 4 }).map((_, i) => <SkeletonCard key={i} />)}
@@ -476,13 +476,13 @@ export default function SearchPage() {
             {!loadingProducts && filter !== 'articles' && (
               <div className="mb-10">
                 <div className="flex items-center gap-2 mb-4">
-                  <FlaskConical className="w-4 h-4" style={{ color: 'var(--sf-accent, #16a34a)' }} />
-                  <span className="text-sm font-semibold" style={{ color: 'var(--sf-subtle, #1d5c3a)' }}>
+                  <FlaskConical className="w-4 h-4" style={{ color: '#16a34a' }} />
+                  <span className="text-sm font-semibold" style={{ color: '#1d5c3a' }}>
                     Peptides
                   </span>
                   <span
                     className="text-xs px-2 py-0.5 rounded-full font-semibold"
-                    style={{ background: 'rgba(22,163,74,0.12)', color: 'var(--sf-accent, #4ade80)' }}
+                    style={{ background: 'rgba(22,163,74,0.12)', color: '#4ade80' }}
                   >
                     {visibleProducts.length}
                   </span>
@@ -494,7 +494,7 @@ export default function SearchPage() {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-sm py-6 text-center rounded-xl" style={{ color: 'var(--sf-subtle, #1e3a5a)', background: 'var(--sf-tint1, rgba(255,255,255,0.02))', border: '1px solid var(--sf-line, rgba(255,255,255,0.04))' }}>
+                  <p className="text-sm py-6 text-center rounded-xl" style={{ color: '#1e3a5a', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)' }}>
                     No peptides matched "{query}"
                   </p>
                 )}
@@ -505,13 +505,13 @@ export default function SearchPage() {
             {filter !== 'products' && (
               <div>
                 <div className="flex items-center gap-2 mb-4">
-                  <BookOpen className="w-4 h-4" style={{ color: 'var(--sf-info, #3b82f6)' }} />
-                  <span className="text-sm font-semibold" style={{ color: 'var(--sf-subtle, #1e3a7a)' }}>
+                  <BookOpen className="w-4 h-4" style={{ color: '#3b82f6' }} />
+                  <span className="text-sm font-semibold" style={{ color: '#1e3a7a' }}>
                     Research Articles
                   </span>
                   <span
                     className="text-xs px-2 py-0.5 rounded-full font-semibold"
-                    style={{ background: 'var(--sf-accent-soft, rgba(59,130,246,0.12))', color: 'var(--sf-text2, #93c5fd)' }}
+                    style={{ background: 'rgba(59,130,246,0.12)', color: '#93c5fd' }}
                   >
                     {visibleArticles.length}
                   </span>
@@ -523,7 +523,7 @@ export default function SearchPage() {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-sm py-6 text-center rounded-xl" style={{ color: 'var(--sf-subtle, #1e3a5a)', background: 'var(--sf-tint1, rgba(255,255,255,0.02))', border: '1px solid var(--sf-line, rgba(255,255,255,0.04))' }}>
+                  <p className="text-sm py-6 text-center rounded-xl" style={{ color: '#1e3a5a', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)' }}>
                     No articles matched "{query}"
                   </p>
                 )}
@@ -535,20 +535,20 @@ export default function SearchPage() {
               <div className="text-center py-16">
                 <div
                   className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5"
-                  style={{ background: 'var(--sf-tint2, rgba(255,255,255,0.04))', border: '1px solid var(--sf-line, rgba(255,255,255,0.08))' }}
+                  style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}
                 >
-                  <Search className="w-7 h-7" style={{ color: 'var(--sf-subtle, #1e3a5a)' }} />
+                  <Search className="w-7 h-7" style={{ color: '#1e3a5a' }} />
                 </div>
-                <h2 className="text-xl font-bold mb-2" style={{ color: 'var(--sf-text2, #9cb8d9)' }}>
+                <h2 className="text-xl font-bold mb-2" style={{ color: '#9cb8d9' }}>
                   No results for "{query}"
                 </h2>
-                <p className="text-sm mb-6" style={{ color: 'var(--sf-subtle, #1e3a5a)' }}>
+                <p className="text-sm mb-6" style={{ color: '#1e3a5a' }}>
                   Try a different keyword — e.g. "BPC-157", "NAD+", "tissue repair"
                 </p>
                 <Link
                   to="/products"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all"
-                  style={{ background: 'var(--sf-primary-fill, linear-gradient(135deg,#2563eb,#4f46e5))', color: 'var(--sf-text, #fff)' }}
+                  style={{ background: 'linear-gradient(135deg,#2563eb,#4f46e5)', color: '#fff' }}
                 >
                   <FlaskConical className="w-4 h-4" />
                   Browse all peptides
@@ -561,8 +561,8 @@ export default function SearchPage() {
         {/* Empty state — no query yet */}
         {!query && (
           <div className="text-center py-16">
-            <Search className="w-10 h-10 mx-auto mb-4 opacity-20" style={{ color: 'var(--sf-text2, #9cb8d9)' }} />
-            <p className="text-base" style={{ color: 'var(--sf-subtle, #1e3a5a)' }}>
+            <Search className="w-10 h-10 mx-auto mb-4 opacity-20" style={{ color: '#9cb8d9' }} />
+            <p className="text-base" style={{ color: '#1e3a5a' }}>
               Enter a search term above to find peptides and research articles.
             </p>
           </div>

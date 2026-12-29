@@ -20,3 +20,12 @@
 - [ ] Waiting on owner: publish; three open security warnings (packer can mark paid, address lookup open to anyone, lockout status visible on shared network); AI search crawlers are blocked in robots.txt and at the server (needs an explicit yes); bank-safe invoice labels items "Health Supplement".
 - [x] Security batch 7 (2026-12-24): orders subtract stock and cancellations return it; lockout counter bound to the browser; protocol-library email needs the sign-up reference. Waiting on publish.
 - [x] Security batch 8 (2026-12-24): after-publish page refresh can only be started by the shop server; visitors get status only. Waiting on publish.
+
+## Storefront visual redesign — 29 December 2026
+
+- [x] Remember “wróć” and preserve the pre-redesign baseline (8962909c).
+- [x] Light shop palette scoped to home, products, cart and checkout; admin/VIP excluded.
+- [x] Retain copy, images, URLs and onClick handlers (AST comparison: no differences).
+- [x] Desktop/mobile: home, catalogue, product, cart, checkout, menus and footer exercised; no contrast failures in sampled pages.
+- [x] Production compilation passed (Vite/Nitro); full wrapper still blocked by its existing generated-cache domain guard.
+- [x] No publishing; preview awaiting owner review.

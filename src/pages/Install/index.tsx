@@ -82,7 +82,7 @@ export default function InstallPage() {
         {/* Hero */}
         <div className="text-center mb-10">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-5 shadow-2xl shadow-emerald-500/25"
-            style={{ background: 'var(--sf-primary-fill, linear-gradient(135deg, #10b981, #059669))' }}>
+            style={{ background: 'linear-gradient(135deg, #10b981, #059669)' }}>
             <Download className="w-8 h-8 text-white" />
           </div>
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">
@@ -107,7 +107,7 @@ export default function InstallPage() {
         {/* Detected platform — quick action */}
         {mounted && !installed && (
           <div className="mb-10 p-5 md:p-6 rounded-2xl border"
-            style={{ background: 'var(--sf-tint1, rgba(255,255,255,0.03))', borderColor: 'var(--sf-line, rgba(255,255,255,0.08))' }}>
+            style={{ background: 'rgba(255,255,255,0.03)', borderColor: 'rgba(255,255,255,0.08)' }}>
             <p className="text-xs uppercase tracking-wider text-slate-400 mb-2">Detected</p>
             <p className="text-white font-semibold text-lg mb-4">{label}</p>
             <InstallAppButton />
@@ -200,7 +200,7 @@ export default function InstallPage() {
 function Guide({ icon, title, steps }: { icon: React.ReactNode; title: string; steps: React.ReactNode[] }) {
   return (
     <div className="p-5 rounded-2xl border"
-      style={{ background: 'var(--sf-tint1, rgba(255,255,255,0.03))', borderColor: 'var(--sf-line, rgba(255,255,255,0.08))' }}>
+      style={{ background: 'rgba(255,255,255,0.03)', borderColor: 'rgba(255,255,255,0.08)' }}>
       <div className="flex items-center gap-3 mb-3">
         <div className="w-9 h-9 rounded-xl flex items-center justify-center text-emerald-400"
           style={{ background: 'rgba(16,185,129,0.12)', border: '1px solid rgba(16,185,129,0.25)' }}>
@@ -226,7 +226,7 @@ function Guide({ icon, title, steps }: { icon: React.ReactNode; title: string; s
 function Faq({ q, children }: { q: string; children: React.ReactNode }) {
   return (
     <details className="group p-4 rounded-xl border"
-      style={{ background: 'var(--sf-tint1, rgba(255,255,255,0.03))', borderColor: 'var(--sf-line, rgba(255,255,255,0.08))' }}>
+      style={{ background: 'rgba(255,255,255,0.03)', borderColor: 'rgba(255,255,255,0.08)' }}>
       <summary className="cursor-pointer font-semibold text-white text-sm flex items-center justify-between">
         {q}
         <span className="text-emerald-400 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
@@ -253,9 +253,9 @@ function QuickActions({ platform }: { platform: Platform }) {
   const baseBtn =
     'flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-medium text-sm min-h-[48px] transition-colors w-full';
   const primaryStyle = {
-    background: 'var(--sf-tint2, rgba(255,255,255,0.05))',
-    color: 'var(--sf-text, #cfe1f5)',
-    border: '1px solid var(--sf-line2, rgba(255,255,255,0.10))',
+    background: 'rgba(255,255,255,0.05)',
+    color: '#cfe1f5',
+    border: '1px solid rgba(255,255,255,0.10)',
   } as const;
 
   return (

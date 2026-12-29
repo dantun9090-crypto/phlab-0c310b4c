@@ -161,11 +161,11 @@ function ArticleTable({ data }: { data: TableData }) {
     <div className="overflow-x-auto my-6 rounded-xl border border-white/[0.08]">
       <table className="w-full text-sm">
         <thead>
-          <tr className="bg-[var(--sf-card,#0a1828)]">
+          <tr className="bg-[#0a1828]">
             {data.headers.map((h) => (
               <th
                 key={h}
-                className="px-4 py-3 text-left text-[var(--sf-text2,#8caad4)] font-semibold text-xs uppercase tracking-wide border-b border-white/[0.08]"
+                className="px-4 py-3 text-left text-[#8caad4] font-semibold text-xs uppercase tracking-wide border-b border-white/[0.08]"
               >
                 {h}
               </th>
@@ -174,9 +174,9 @@ function ArticleTable({ data }: { data: TableData }) {
         </thead>
         <tbody>
           {data.rows.map((row, i) => (
-            <tr key={i} className={i % 2 === 0 ? 'bg-[var(--sf-bg,#060f1e)]' : 'bg-[var(--sf-bg,#071120)]'}>
+            <tr key={i} className={i % 2 === 0 ? 'bg-[#060f1e]' : 'bg-[#071120]'}>
               {row.map((cell, j) => (
-                <td key={j} className="px-4 py-3 text-[var(--sf-text2,#a8c4e8)] border-b border-white/[0.04]">
+                <td key={j} className="px-4 py-3 text-[#a8c4e8] border-b border-white/[0.04]">
                   {cell}
                 </td>
               ))}
@@ -210,7 +210,7 @@ function SectionBlock({ section }: { section: Section }) {
       {section.heading && (
         <h2
           id={headingId}
-          className="text-xl font-bold text-[var(--sf-text,#e0eeff)] mb-4 scroll-mt-24 border-l-2 border-blue-500/50 pl-4"
+          className="text-xl font-bold text-[#e0eeff] mb-4 scroll-mt-24 border-l-2 border-blue-500/50 pl-4"
         >
           {section.heading}
         </h2>
@@ -219,7 +219,7 @@ function SectionBlock({ section }: { section: Section }) {
         para.trim() ? (
           <p 
             key={i} 
-            className="text-[var(--sf-muted,#7a9cc0)] leading-relaxed mb-4 text-[15px] [&_a]:text-[var(--sf-info,#a8ccff)] [&_a]:underline [&_a]:decoration-[#4a7fb8] [&_a]:underline-offset-2 hover:[&_a]:text-white"
+            className="text-[#7a9cc0] leading-relaxed mb-4 text-[15px] [&_a]:text-[#a8ccff] [&_a]:underline [&_a]:decoration-[#4a7fb8] [&_a]:underline-offset-2 hover:[&_a]:text-white"
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(para.trim(), { ALLOWED_TAGS: ['a','strong','em','b','i','u','br','span','sup','sub','code'], ALLOWED_ATTR: ['href','title','target','rel','class'] }) }}
           />
         ) : null
@@ -234,8 +234,8 @@ function TableOfContents({ sections, activeId }: { sections: Section[]; activeId
   const headings = sections.filter((s) => s.heading);
   if (headings.length === 0) return null;
   return (
-    <div className="sticky top-24 rounded-xl border border-white/[0.07] bg-[var(--sf-card,#0a1828)]/60 p-5">
-      <p className="text-[var(--sf-subtle,#3a5a82)] text-xs font-semibold uppercase tracking-widest mb-4">
+    <div className="sticky top-24 rounded-xl border border-white/[0.07] bg-[#0a1828]/60 p-5">
+      <p className="text-[#3a5a82] text-xs font-semibold uppercase tracking-widest mb-4">
         In this article
       </p>
       <nav className="space-y-1">
@@ -249,7 +249,7 @@ function TableOfContents({ sections, activeId }: { sections: Section[]; activeId
               className={`block text-xs py-1.5 px-2 rounded transition-colors leading-snug ${
                 isActive
                   ? 'text-blue-300 bg-blue-500/10'
-                  : 'text-[var(--sf-subtle,#3a5a82)] hover:text-[var(--sf-text2,#8caad4)] hover:bg-white/[0.03]'
+                  : 'text-[#3a5a82] hover:text-[#8caad4] hover:bg-white/[0.03]'
               }`}
             >
               {s.heading}
@@ -425,9 +425,9 @@ export default function ArticlePage() {
     categoryColors[article.category] ?? 'bg-blue-500/15 text-blue-300 border-blue-500/25';
 
   return (
-    <div className="min-h-screen" style={{ background: 'var(--sf-bg, #010608)' }}>
-      <section className="relative overflow-hidden page-hero pb-12" style={{ background: 'var(--sf-bg, #010608)' }}>
-        <div className="absolute inset-0" style={{ background: 'var(--sf-bg, radial-gradient(ellipse 100% 80% at 50% -10%, #071d44 0%, #040e1e 50%, #010608 100%))' }} />
+    <div className="min-h-screen" style={{ background: '#010608' }}>
+      <section className="relative overflow-hidden page-hero pb-12" style={{ background: '#010608' }}>
+        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 100% 80% at 50% -10%, #071d44 0%, #040e1e 50%, #010608 100%)' }} />
         <MolecularBackground opacity={0.4} />
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 left-1/4 w-[500px] h-[200px] rounded-full" style={{ background: 'rgba(26,86,232,0.04)', opacity: 0 }} />
@@ -436,9 +436,9 @@ export default function ArticlePage() {
           <Link
             to="/resources"
             className="inline-flex items-center gap-1.5 text-sm transition-colors mb-6"
-            style={{ color: 'var(--sf-subtle, #2e4e70)' }}
-            onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--sf-info, #60a5fa)'}
-            onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--sf-subtle, #2e4e70)'}
+            style={{ color: '#2e4e70' }}
+            onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#60a5fa'}
+            onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#2e4e70'}
           >
             <ArrowLeft className="w-4 h-4" />
             Research Library
@@ -447,20 +447,20 @@ export default function ArticlePage() {
             <span className={`text-xs font-medium px-3 py-1 rounded-full border ${catColor}`}>
               {article.category}
             </span>
-            <span className="flex items-center gap-1.5 text-xs" style={{ color: 'var(--sf-subtle, #2e4e70)' }}>
+            <span className="flex items-center gap-1.5 text-xs" style={{ color: '#2e4e70' }}>
               <Clock className="w-3.5 h-3.5" />
               {article.readTime} min read
             </span>
-            <time className="text-xs" style={{ color: 'var(--sf-subtle, #2e4e70)' }} dateTime={article.publishDate}>{formatDate(article.publishDate)}</time>
+            <time className="text-xs" style={{ color: '#2e4e70' }} dateTime={article.publishDate}>{formatDate(article.publishDate)}</time>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-bold mb-3 leading-tight" style={{ color: 'var(--sf-text, #eef4ff)', letterSpacing: '-0.02em' }}>
+          <h1 className="text-3xl sm:text-4xl font-bold mb-3 leading-tight" style={{ color: '#eef4ff', letterSpacing: '-0.02em' }}>
             {article.title}
           </h1>
-          <p className="text-base italic mb-4" style={{ color: 'var(--sf-subtle, #3a5a78)' }}>{article.subtitle}</p>
-          <p className="text-sm leading-relaxed max-w-3xl" style={{ color: 'var(--sf-muted, #5a7ea8)' }}>{article.excerpt}</p>
+          <p className="text-base italic mb-4" style={{ color: '#3a5a78' }}>{article.subtitle}</p>
+          <p className="text-sm leading-relaxed max-w-3xl" style={{ color: '#5a7ea8' }}>{article.excerpt}</p>
         </div>
       </section>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12" style={{ background: 'var(--sf-bg, #010608)' }}>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12" style={{ background: '#010608' }}>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-10">
           <article>
             {article.content.map((section, i) => (
@@ -468,12 +468,12 @@ export default function ArticlePage() {
             ))}
             {faqs.length > 0 && (
               <section className="mt-12 pt-8 border-t border-white/[0.07]" data-testid="article-faq">
-                <h2 id="faq" className="text-lg font-bold text-[var(--sf-text,#e0eeff)] mb-5 scroll-mt-24">Frequently Asked Questions</h2>
+                <h2 id="faq" className="text-lg font-bold text-[#e0eeff] mb-5 scroll-mt-24">Frequently Asked Questions</h2>
                 <div className="space-y-4">
                   {faqs.map((faq) => (
-                    <div key={faq.q} className="p-5 rounded-xl border border-white/[0.07] bg-[var(--sf-card,#0a1828)]/50">
-                      <h3 className="text-[var(--sf-text,#e0eeff)] text-sm font-semibold mb-2 leading-snug">{faq.q}</h3>
-                      <p className="text-[var(--sf-muted,#7a9cc0)] text-sm leading-relaxed">{faq.a}</p>
+                    <div key={faq.q} className="p-5 rounded-xl border border-white/[0.07] bg-[#0a1828]/50">
+                      <h3 className="text-[#e0eeff] text-sm font-semibold mb-2 leading-snug">{faq.q}</h3>
+                      <p className="text-[#7a9cc0] text-sm leading-relaxed">{faq.a}</p>
                     </div>
                   ))}
                 </div>
@@ -481,14 +481,14 @@ export default function ArticlePage() {
             )}
             {article.references.length > 0 && (
               <section className="mt-12 pt-8 border-t border-white/[0.07]">
-                <h2 className="text-lg font-bold text-[var(--sf-text,#e0eeff)] mb-5">References</h2>
+                <h2 className="text-lg font-bold text-[#e0eeff] mb-5">References</h2>
                 <ol className="space-y-3">
                   {article.references.map((ref) => (
-                    <li key={ref.id} className="flex gap-3 text-xs text-[var(--sf-subtle,#3a5a82)] leading-relaxed">
-                      <span className="text-[var(--sf-text2,#9cb8d9)] font-mono shrink-0 mt-0.5">[{ref.id}]</span>
+                    <li key={ref.id} className="flex gap-3 text-xs text-[#3a5a82] leading-relaxed">
+                      <span className="text-[#9cb8d9] font-mono shrink-0 mt-0.5">[{ref.id}]</span>
                       <span>
                         {ref.authors} ({ref.year}).{' '}
-                        <em className="text-[var(--sf-subtle,#4a6a8a)]">{ref.title}.</em> {ref.journal}.{' '}
+                        <em className="text-[#4a6a8a]">{ref.title}.</em> {ref.journal}.{' '}
                         {ref.doi && (
                           <a
                             href={`https://doi.org/${ref.doi}`}
@@ -507,24 +507,24 @@ export default function ArticlePage() {
             )}
             {relatedProducts.length > 0 && (
               <section className="mt-12">
-                <h2 className="text-lg font-bold text-[var(--sf-text,#e0eeff)] mb-2">Shop Related Compounds</h2>
-                <p className="text-[var(--sf-subtle,#3a5a82)] text-xs mb-5">HPLC-tested ≥99% purity · Same-day UK dispatch · Batch CoA included</p>
+                <h2 className="text-lg font-bold text-[#e0eeff] mb-2">Shop Related Compounds</h2>
+                <p className="text-[#3a5a82] text-xs mb-5">HPLC-tested ≥99% purity · Same-day UK dispatch · Batch CoA included</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {relatedProducts.map((p) => (
                     <Link
                       key={p.slug}
                       to={`/products/${p.slug}`}
-                      className="group flex items-center gap-3 p-4 rounded-xl border border-white/[0.07] bg-[var(--sf-bg,#04101f)]/70 hover:border-emerald-500/30 hover:bg-emerald-500/[0.04] transition-all duration-200"
+                      className="group flex items-center gap-3 p-4 rounded-xl border border-white/[0.07] bg-[#04101f]/70 hover:border-emerald-500/30 hover:bg-emerald-500/[0.04] transition-all duration-200"
                     >
                       <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
                         style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)' }}>
                         <FlaskConical className="w-4 h-4 text-emerald-400" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[var(--sf-text,#d0e8ff)] text-sm font-semibold group-hover:text-emerald-300 transition-colors truncate">{p.name}</p>
-                        <p className="text-[var(--sf-subtle,#3a5a82)] text-xs truncate">{p.tagline}</p>
+                        <p className="text-[#d0e8ff] text-sm font-semibold group-hover:text-emerald-300 transition-colors truncate">{p.name}</p>
+                        <p className="text-[#3a5a82] text-xs truncate">{p.tagline}</p>
                       </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-[var(--sf-text2,#9cb8d9)] group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#9cb8d9] group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all shrink-0" />
                     </Link>
                   ))}
                 </div>
@@ -532,18 +532,18 @@ export default function ArticlePage() {
             )}
             {related.length > 0 && (
               <section className="mt-12">
-                <h2 className="text-lg font-bold text-[var(--sf-text,#e0eeff)] mb-5">Related Articles</h2>
+                <h2 className="text-lg font-bold text-[#e0eeff] mb-5">Related Articles</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {related.map((rel) => (
                     <Link
                       key={rel.slug}
                       to={`/resources/${rel.slug}`}
-                      className="group block p-5 rounded-xl border border-white/[0.07] bg-[var(--sf-card,#0a1828)]/50 hover:border-blue-500/25 transition-all"
+                      className="group block p-5 rounded-xl border border-white/[0.07] bg-[#0a1828]/50 hover:border-blue-500/25 transition-all"
                     >
-                      <p className="text-[var(--sf-text,#e0eeff)] text-sm font-medium group-hover:text-blue-300 transition-colors mb-1 leading-snug">
+                      <p className="text-[#e0eeff] text-sm font-medium group-hover:text-blue-300 transition-colors mb-1 leading-snug">
                         {rel.title}
                       </p>
-                      <p className="text-[var(--sf-subtle,#3a5a82)] text-xs flex items-center gap-1">
+                      <p className="text-[#3a5a82] text-xs flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         {rel.readTime} min read
                       </p>

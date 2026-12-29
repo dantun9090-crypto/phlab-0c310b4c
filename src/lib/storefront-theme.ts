@@ -3,15 +3,15 @@
  * /admin, /vip and the ad landing pages keep their own dark appearance.
  * The same pattern is embedded in the pre-paint script in __root.tsx.
  */
-export const NON_STOREFRONT_PATH_SOURCE =
-  "^/(?:admin|vip|compound|landingad|landing|lp|uk-research-store)(?:/|$)";
+export const STOREFRONT_PATH_SOURCE =
+  "^/(?:$|products(?:/|$)|cart(?:/|$)|checkout(?:/|$))";
 
-const NON_STOREFRONT_PATH = new RegExp(NON_STOREFRONT_PATH_SOURCE);
+const STOREFRONT_PATH = new RegExp(STOREFRONT_PATH_SOURCE);
 
 export const STOREFRONT_PAGE_BG = "#f8f9fb";
 
 export function isStorefrontPath(pathname: string): boolean {
-  return !NON_STOREFRONT_PATH.test(pathname);
+  return STOREFRONT_PATH.test(pathname);
 }
 
 /** Switches the document between the light shop look and the dark one. */

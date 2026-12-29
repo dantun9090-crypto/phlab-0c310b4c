@@ -1403,7 +1403,7 @@ function installCanonicalEnforcer() {
 // build script `scripts/emit-csp-style-hash.ts` can compute the CSP
 // `sha256-...` directive from the same source.
 import { CRITICAL_CSS_BASE, CRITICAL_CSS_LANDING } from "@/lib/critical-css";
-import { isStorefrontPath, NON_STOREFRONT_PATH_SOURCE, STOREFRONT_PAGE_BG } from "@/lib/storefront-theme";
+import { isStorefrontPath, STOREFRONT_PATH_SOURCE, STOREFRONT_PAGE_BG } from "@/lib/storefront-theme";
 
 function RootShell({ children }: { children: React.ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -1464,7 +1464,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html:
-              `(function(){try{try{localStorage.setItem('phlabs-theme-mode','dark');}catch(e2){}var d=document.documentElement;var s=!new RegExp(${JSON.stringify(NON_STOREFRONT_PATH_SOURCE)}).test(location.pathname);var bg=s?'${STOREFRONT_PAGE_BG}':'#060f1e';d.classList.remove('light');if(s){d.setAttribute('data-storefront','');d.classList.remove('dark');d.removeAttribute('data-theme-mode');}else{d.removeAttribute('data-storefront');d.classList.add('dark');d.setAttribute('data-theme-mode','dark');}d.style.backgroundColor=bg;if(document.body)document.body.style.backgroundColor=bg;}catch(e){}})();`,
+              `(function(){try{try{localStorage.setItem('phlabs-theme-mode','dark');}catch(e2){}var d=document.documentElement;var s=new RegExp(${JSON.stringify(STOREFRONT_PATH_SOURCE)}).test(location.pathname);var bg=s?'${STOREFRONT_PAGE_BG}':'#060f1e';d.classList.remove('light');if(s){d.setAttribute('data-storefront','');d.classList.remove('dark');d.removeAttribute('data-theme-mode');}else{d.removeAttribute('data-storefront');d.classList.add('dark');d.setAttribute('data-theme-mode','dark');}d.style.backgroundColor=bg;if(document.body)document.body.style.backgroundColor=bg;}catch(e){}})();`,
 
           }}
         />

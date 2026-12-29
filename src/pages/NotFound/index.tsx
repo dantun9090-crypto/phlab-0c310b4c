@@ -94,7 +94,7 @@ export default function NotFoundPage() {
   }, []);
 
   return (
-    <section id="not-found" className="flex flex-col items-center justify-center min-h-screen bg-[var(--sf-bg,#060f1e)] px-6 py-20">
+    <section id="not-found" className="flex flex-col items-center justify-center min-h-screen bg-[#060f1e] px-6 py-20">
       {/* Ambient glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-600/[0.06] rounded-full pointer-events-none" />
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-emerald-600/[0.04] rounded-full pointer-events-none" />
@@ -110,10 +110,10 @@ export default function NotFoundPage() {
           <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight mb-4" style={{ fontFamily: 'Georgia, serif' }}>
             404
           </h1>
-          <p className="text-xl font-semibold text-[var(--sf-text,#c8daf0)] mb-3">
+          <p className="text-xl font-semibold text-[#c8daf0] mb-3">
             Research protocol not located
           </p>
-          <p className="text-[var(--sf-text2,#a8c0e0)] text-sm leading-relaxed max-w-md mx-auto">
+          <p className="text-[#a8c0e0] text-sm leading-relaxed max-w-md mx-auto">
             The compound you are looking for does not exist at this location, or has been moved to a different sequence in the catalogue.
           </p>
         </div>
@@ -129,7 +129,7 @@ export default function NotFoundPage() {
           </Link>
           <Link
             to="/products"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.1] hover:border-white/[0.2] text-[var(--sf-text,#c8daf0)] hover:text-white font-semibold text-sm rounded-xl transition-all duration-200"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.1] hover:border-white/[0.2] text-[#c8daf0] hover:text-white font-semibold text-sm rounded-xl transition-all duration-200"
           >
             Browse All Compounds
             <ArrowRight className="w-4 h-4" />
@@ -141,7 +141,7 @@ export default function NotFoundPage() {
 
         {/* Category shortcuts */}
         <div>
-          <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[var(--sf-text2,#8aa8d0)] mb-4">Browse by research category</p>
+          <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#8aa8d0] mb-4">Browse by research category</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {categories.map(cat => {
               const Icon = cat.icon;
@@ -161,7 +161,7 @@ export default function NotFoundPage() {
         </div>
 
         {/* MHRA disclaimer */}
-        <p className="text-[11px] text-[var(--sf-muted,#7090b8)] leading-relaxed max-w-lg mx-auto">
+        <p className="text-[11px] text-[#7090b8] leading-relaxed max-w-lg mx-auto">
           All products supplied by PH Labs are for laboratory research use only. Not for human or veterinary consumption.
         </p>
       </div>

@@ -452,11 +452,11 @@ function CheckoutSuccessPage() {
   return (
     <main
       className="min-h-screen flex items-center justify-center px-4 py-12 bg-slate-950"
-      style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "3rem 1rem", background: "var(--sf-bg, #020617)", fontFamily: "system-ui, -apple-system, sans-serif" }}
+      style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "3rem 1rem", background: "#020617", fontFamily: "system-ui, -apple-system, sans-serif" }}
     >
       <div
         className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center"
-        style={{ width: "100%", maxWidth: "28rem", borderRadius: "1rem", border: "1px solid var(--sf-line, #1e293b)", background: "var(--sf-card, #0f172a)", padding: "2rem", textAlign: "center", color: "var(--sf-text, #fff)" }}
+        style={{ width: "100%", maxWidth: "28rem", borderRadius: "1rem", border: "1px solid #1e293b", background: "#0f172a", padding: "2rem", textAlign: "center", color: "#fff" }}
       >
         {phase === "checking" && (
           <>

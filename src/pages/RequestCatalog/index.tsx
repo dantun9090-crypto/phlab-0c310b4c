@@ -106,12 +106,12 @@ export default function RequestCatalog() {
 
 
   return (
-    <main className="min-h-screen bg-[var(--sf-bg,#060b18)] text-white">
+    <main className="min-h-screen bg-[#060b18] text-white">
       <section className="border-b border-white/10 py-20 sm:py-28">
         <div className="mx-auto max-w-3xl px-6 text-center">
-          <p className="text-[11px] uppercase tracking-[0.55em] text-[var(--sf-warn,#c9a44c)]">PH Labs · Catalogue</p>
+          <p className="text-[11px] uppercase tracking-[0.55em] text-[#c9a44c]">PH Labs · Catalogue</p>
           <h1 className="mt-6 text-[2.4rem] sm:text-5xl font-light leading-[1.1]" style={{ fontFamily: "'Cormorant Garamond',serif" }}>
-            Request the Full <span className="italic text-[var(--sf-warn,#c9a44c)]">Research Catalogue</span>
+            Request the Full <span className="italic text-[#c9a44c]">Research Catalogue</span>
           </h1>
           <div className="mx-auto mt-8 h-px w-16 bg-[#c9a44c]" />
           <p className="mt-8 text-white/70 leading-[1.75]">
@@ -123,7 +123,7 @@ export default function RequestCatalog() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-24 bg-[var(--sf-bg,#080e1f)]">
+      <section className="py-16 sm:py-24 bg-[#080e1f]">
         <div className="mx-auto max-w-3xl px-6">
           {status === "ok" && sentReceipt ? (
             <div
@@ -155,8 +155,8 @@ export default function RequestCatalog() {
                 </p>
               </div>
 
-              <div className="mt-10 rounded-xl border border-white/10 bg-[var(--sf-bg,#060b18)] p-6 text-left">
-                <p className="text-[11px] uppercase tracking-[0.3em] text-[var(--sf-warn,#c9a44c)] mb-3">Email Receipt</p>
+              <div className="mt-10 rounded-xl border border-white/10 bg-[#060b18] p-6 text-left">
+                <p className="text-[11px] uppercase tracking-[0.3em] text-[#c9a44c] mb-3">Email Receipt</p>
                 <dl className="space-y-2 text-sm">
                   <div className="flex flex-col sm:flex-row sm:gap-3">
                     <dt className="text-white/45 sm:w-24">To</dt>
@@ -182,7 +182,7 @@ export default function RequestCatalog() {
 
             <form
               onSubmit={submit}
-              className="rounded-2xl border border-white/[0.09] bg-[var(--sf-bg,#060b18)] p-8 sm:p-12 space-y-6"
+              className="rounded-2xl border border-white/[0.09] bg-[#060b18] p-8 sm:p-12 space-y-6"
               noValidate
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -192,7 +192,7 @@ export default function RequestCatalog() {
                 <Field label="Email *" type="email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} required maxLength={320} placeholder="researcher@institution.ac.uk" />
               </div>
               <label className="block">
-                <span className="block text-[11px] uppercase tracking-[0.3em] text-[var(--sf-warn,#c9a44c)] mb-2.5">Research purpose (optional)</span>
+                <span className="block text-[11px] uppercase tracking-[0.3em] text-[#c9a44c] mb-2.5">Research purpose (optional)</span>
                 <textarea
                   value={form.purpose}
                   onChange={(e) => setForm({ ...form, purpose: e.target.value })}
@@ -215,7 +215,7 @@ export default function RequestCatalog() {
                   I confirm I am a <strong>qualified researcher</strong> or
                   representative of an accredited laboratory / institution,
                   aged 18+, and that any materials supplied are for{" "}
-                  <strong className="text-[var(--sf-warn,#c9a44c)]">research use only</strong>
+                  <strong className="text-[#c9a44c]">research use only</strong>
                   {" "}— not for human consumption or any non-research application.
                 </span>
               </label>
@@ -231,7 +231,7 @@ export default function RequestCatalog() {
                 <span className="text-sm text-white/75 leading-[1.7]">
                   I consent to PH Labs processing my details to send the
                   catalogue, in line with the{" "}
-                  <a href="/privacy-policy" className="text-[var(--sf-warn,#c9a44c)] underline underline-offset-4">Privacy Policy</a>.
+                  <a href="/privacy-policy" className="text-[#c9a44c] underline underline-offset-4">Privacy Policy</a>.
                 </span>
               </label>
 
@@ -251,7 +251,7 @@ export default function RequestCatalog() {
                       href={CATALOGUE_PDF_URL}
                       download
                       onClick={() => trackEvent("download_catalog_pdf", { location: "request_catalog_error_fallback" })}
-                      className="inline-flex items-center text-[var(--sf-warn,#c9a44c)] underline underline-offset-4"
+                      className="inline-flex items-center text-[#c9a44c] underline underline-offset-4"
                     >
                       Download catalogue directly
                     </a>
@@ -274,7 +274,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="block text-[11px] uppercase tracking-[0.3em] text-[var(--sf-warn,#c9a44c)] mb-2.5">{label}</span>
+      <span className="block text-[11px] uppercase tracking-[0.3em] text-[#c9a44c] mb-2.5">{label}</span>
       <input
         type={type}
         required={required}

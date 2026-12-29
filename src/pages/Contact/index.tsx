@@ -284,15 +284,15 @@ export default function Contact() {
   }] : contactCards;
 
   const socialLinks = [
-    settings.facebookUrl    && { href: settings.facebookUrl,  icon: <FacebookIcon  className="w-4 h-4" />, label: 'Facebook',  color: 'bg-[#1877F2]/10 border-[#1877F2]/30 text-[var(--sf-info,#1877F2)] hover:bg-[#1877F2]/20' },
+    settings.facebookUrl    && { href: settings.facebookUrl,  icon: <FacebookIcon  className="w-4 h-4" />, label: 'Facebook',  color: 'bg-[#1877F2]/10 border-[#1877F2]/30 text-[#1877F2] hover:bg-[#1877F2]/20' },
     settings.instagramUrl   && { href: settings.instagramUrl, icon: <InstagramIcon className="w-4 h-4" />, label: 'Instagram', color: 'bg-pink-600/10 border-pink-500/30 text-pink-400 hover:bg-pink-600/20' },
     settings.twitterUrl     && { href: settings.twitterUrl,   icon: <TwitterXIcon  className="w-4 h-4" />, label: 'X / Twitter', color: 'bg-white/5 border-white/20 text-white hover:bg-white/10' },
     settings.youtubeUrl     && { href: settings.youtubeUrl,   icon: <YoutubeIcon   className="w-4 h-4" />, label: 'YouTube',   color: 'bg-red-600/10 border-red-500/30 text-red-400 hover:bg-red-600/20' },
-    settings.linkedinUrl    && { href: settings.linkedinUrl,  icon: <LinkedInIcon  className="w-4 h-4" />, label: 'LinkedIn',  color: 'bg-[#0A66C2]/10 border-[#0A66C2]/30 text-[var(--sf-info,#0A66C2)] hover:bg-[#0A66C2]/20' },
+    settings.linkedinUrl    && { href: settings.linkedinUrl,  icon: <LinkedInIcon  className="w-4 h-4" />, label: 'LinkedIn',  color: 'bg-[#0A66C2]/10 border-[#0A66C2]/30 text-[#0A66C2] hover:bg-[#0A66C2]/20' },
   ].filter(Boolean) as { href: string; icon: React.ReactNode; label: string; color: string }[];
 
   return (
-    <div className="min-h-screen bg-[var(--sf-bg,#060f1e)] text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#060f1e] text-white overflow-x-hidden">
 
       {/* ── Ambient background ── */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden -z-0">
@@ -305,9 +305,9 @@ export default function Contact() {
       </div>
 
       {/* ── HERO ── */}
-      <div className="page-hero relative overflow-hidden hero-scanline" style={{ background: 'var(--sf-bg, linear-gradient(180deg, #061020 0%, #060f1e 100%))' }}>
+      <div className="page-hero relative overflow-hidden hero-scanline" style={{ background: 'linear-gradient(180deg, #061020 0%, #060f1e 100%)' }}>
         <div className="absolute inset-0 pointer-events-none opacity-[0.025]"
-          style={{ backgroundImage: 'var(--sf-primary-fill, linear-gradient(rgba(96,165,250,1) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,1) 1px, transparent 1px))', backgroundSize: '60px 60px' }} />
+          style={{ backgroundImage: 'linear-gradient(rgba(96,165,250,1) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,1) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
         <div className="hero-top-shimmer pointer-events-none" />
 
         <div className="max-w-6xl mx-auto px-6 lg:px-10 py-20 md:py-28 relative z-10">
@@ -324,12 +324,12 @@ export default function Contact() {
             </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] mb-5">
-              <span className="text-[var(--sf-text,#f0f6ff)]">Premium Research</span>
+              <span className="text-[#f0f6ff]">Premium Research</span>
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Supplies — Talk to the Team</span>
             </h1>
 
-            <p className="text-[var(--sf-text2,#8aabcf)] text-lg leading-relaxed">
+            <p className="text-[#8aabcf] text-lg leading-relaxed">
               {settings.contactSubheading || 'Documentation and batch reports for qualified researchers and UK laboratories. Our team typically replies within one business day.'}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -363,8 +363,8 @@ export default function Contact() {
 
             <FadeIn direction="left">
               <div>
-                <h2 className="text-xl font-bold text-[var(--sf-text,#f0f6ff)] mb-1">Contact Information</h2>
-                <p className="text-[var(--sf-text2,#9cb8d9)] text-sm">Find the best way to reach us below.</p>
+                <h2 className="text-xl font-bold text-[#f0f6ff] mb-1">Contact Information</h2>
+                <p className="text-[#9cb8d9] text-sm">Find the best way to reach us below.</p>
               </div>
             </FadeIn>
 
@@ -383,8 +383,8 @@ export default function Contact() {
                         {card.icon}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[var(--sf-text2,#9cb8d9)] text-xs font-semibold uppercase tracking-wider mb-0.5">{card.label}</p>
-                        <p className="text-[var(--sf-text,#f0f6ff)] text-sm font-medium truncate group-hover:text-white transition-colors">{card.value}</p>
+                        <p className="text-[#9cb8d9] text-xs font-semibold uppercase tracking-wider mb-0.5">{card.label}</p>
+                        <p className="text-[#f0f6ff] text-sm font-medium truncate group-hover:text-white transition-colors">{card.value}</p>
                       </div>
                       <ArrowRight className={`w-4 h-4 ${card.iconColor} opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 shrink-0`} />
                     </a>
@@ -394,8 +394,8 @@ export default function Contact() {
                         {card.icon}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[var(--sf-text2,#9cb8d9)] text-xs font-semibold uppercase tracking-wider mb-0.5">{card.label}</p>
-                        <p className="text-[var(--sf-text,#f0f6ff)] text-sm font-medium">{card.value}</p>
+                        <p className="text-[#9cb8d9] text-xs font-semibold uppercase tracking-wider mb-0.5">{card.label}</p>
+                        <p className="text-[#f0f6ff] text-sm font-medium">{card.value}</p>
                       </div>
                     </div>
                   )}
@@ -407,7 +407,7 @@ export default function Contact() {
             {socialLinks.length > 0 && (
               <FadeIn delay={360}>
                 <div className="pt-2">
-                  <p className="text-[var(--sf-subtle,#3a5a82)] text-xs font-semibold uppercase tracking-widest mb-3">Follow Us</p>
+                  <p className="text-[#3a5a82] text-xs font-semibold uppercase tracking-widest mb-3">Follow Us</p>
                   <div className="flex flex-wrap gap-2">
                     {socialLinks.map(s => (
                       <a
@@ -430,8 +430,8 @@ export default function Contact() {
 
           {/* RIGHT COLUMN — contact form */}
           <FadeIn direction="right" className="lg:col-span-3">
-            <div className="relative rounded-3xl overflow-hidden border border-white/[0.08] bg-[var(--sf-bg,#080f1e)]"
-              style={{ boxShadow: 'var(--sf-shadow, 0 24px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05))' }}>
+            <div className="relative rounded-3xl overflow-hidden border border-white/[0.08] bg-[#080f1e]"
+              style={{ boxShadow: '0 24px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05)' }}>
 
               {/* Top gradient bar */}
               <div className="h-1 w-full bg-gradient-to-r from-blue-600 via-cyan-400 to-blue-600" />
@@ -446,13 +446,13 @@ export default function Contact() {
                     <div className="w-20 h-20 rounded-full bg-green-600/15 border border-green-500/30 flex items-center justify-center mb-5">
                       <CheckCircle2 className="w-10 h-10 text-green-400" />
                     </div>
-                    <h3 className="text-2xl font-bold text-[var(--sf-text,#f0f6ff)] mb-2">Message Sent</h3>
-                    <p className="text-[var(--sf-text2,#9cb8d9)] max-w-sm">
+                    <h3 className="text-2xl font-bold text-[#f0f6ff] mb-2">Message Sent</h3>
+                    <p className="text-[#9cb8d9] max-w-sm">
                       Thanks for reaching out. We'll get back to you as soon as possible — usually within one business day.
                     </p>
                     <button
                       onClick={() => { setSent(false); setForm({ name: '', email: '', subject: '', message: '' }); }}
-                      className="mt-8 px-6 py-2.5 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-[var(--sf-text,#e8f0fe)] font-semibold rounded-xl transition-all"
+                      className="mt-8 px-6 py-2.5 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-[#e8f0fe] font-semibold rounded-xl transition-all"
                     >
                       Send Another Message
                     </button>
@@ -464,8 +464,8 @@ export default function Contact() {
                         <MessageSquare className="w-5 h-5 text-blue-400" />
                       </div>
                       <div>
-                        <h2 className="text-xl font-bold text-[var(--sf-text,#f0f6ff)]">Send a Message</h2>
-                        <p className="text-[var(--sf-text2,#9cb8d9)] text-sm">We typically reply within one business day.</p>
+                        <h2 className="text-xl font-bold text-[#f0f6ff]">Send a Message</h2>
+                        <p className="text-[#9cb8d9] text-sm">We typically reply within one business day.</p>
                       </div>
                     </div>
 
@@ -478,7 +478,7 @@ export default function Contact() {
                     <form onSubmit={handleSubmit} className="space-y-5">
                       <div className="grid sm:grid-cols-2 gap-5">
                         <div>
-                          <label htmlFor="contact-name" className="block text-[var(--sf-text2,#9cb8d9)] text-xs font-semibold uppercase tracking-wider mb-2">
+                          <label htmlFor="contact-name" className="block text-[#9cb8d9] text-xs font-semibold uppercase tracking-wider mb-2">
                             Full Name *
                           </label>
                           <input
@@ -491,13 +491,13 @@ export default function Contact() {
                             placeholder="Your name"
                             required
                             maxLength={100}
-                            className="w-full rounded-xl px-4 py-3 text-sm placeholder-[var(--sf-muted,#5a7a9a)] outline-none transition-all duration-200 focus:ring-2 focus:ring-emerald-500/50"
-                            style={{ background: 'var(--sf-card, #0d1f38)', border: '1.5px solid var(--sf-line2, rgba(255,255,255,0.25))', color: 'var(--sf-text, #f0f6ff)' }}
+                            className="w-full rounded-xl px-4 py-3 text-sm placeholder-[#5a7a9a] outline-none transition-all duration-200 focus:ring-2 focus:ring-emerald-500/50"
+                            style={{ background: '#0d1f38', border: '1.5px solid rgba(255,255,255,0.25)', color: '#f0f6ff' }}
                           />
 
                         </div>
                         <div>
-                          <label htmlFor="contact-email" className="block text-[var(--sf-text2,#9cb8d9)] text-xs font-semibold uppercase tracking-wider mb-2">
+                          <label htmlFor="contact-email" className="block text-[#9cb8d9] text-xs font-semibold uppercase tracking-wider mb-2">
                             Email Address *
                           </label>
                           <input
@@ -510,15 +510,15 @@ export default function Contact() {
                             placeholder="your@email.com"
                             required
                             maxLength={254}
-                            className="w-full rounded-xl px-4 py-3 text-sm placeholder-[var(--sf-muted,#5a7a9a)] outline-none transition-all duration-200 focus:ring-2 focus:ring-emerald-500/50"
-                            style={{ background: 'var(--sf-card, #0d1f38)', border: '1.5px solid var(--sf-line2, rgba(255,255,255,0.25))', color: 'var(--sf-text, #f0f6ff)' }}
+                            className="w-full rounded-xl px-4 py-3 text-sm placeholder-[#5a7a9a] outline-none transition-all duration-200 focus:ring-2 focus:ring-emerald-500/50"
+                            style={{ background: '#0d1f38', border: '1.5px solid rgba(255,255,255,0.25)', color: '#f0f6ff' }}
                           />
 
                         </div>
                       </div>
 
                       <div>
-                        <label htmlFor="contact-subject" className="block text-[var(--sf-text2,#9cb8d9)] text-xs font-semibold uppercase tracking-wider mb-2">
+                        <label htmlFor="contact-subject" className="block text-[#9cb8d9] text-xs font-semibold uppercase tracking-wider mb-2">
                           Subject
                         </label>
                         <input
@@ -530,14 +530,14 @@ export default function Contact() {
                           onChange={e => setForm(p => ({ ...p, subject: e.target.value }))}
                           placeholder="What can we help you with?"
                           maxLength={200}
-                          className="w-full rounded-xl px-4 py-3 text-sm placeholder-[var(--sf-muted,#5a7a9a)] outline-none transition-all duration-200 focus:ring-2 focus:ring-emerald-500/50"
-                          style={{ background: 'var(--sf-card, #0d1f38)', border: '1.5px solid var(--sf-line2, rgba(255,255,255,0.25))', color: 'var(--sf-text, #f0f6ff)' }}
+                          className="w-full rounded-xl px-4 py-3 text-sm placeholder-[#5a7a9a] outline-none transition-all duration-200 focus:ring-2 focus:ring-emerald-500/50"
+                          style={{ background: '#0d1f38', border: '1.5px solid rgba(255,255,255,0.25)', color: '#f0f6ff' }}
                         />
 
                       </div>
 
                       <div>
-                        <label htmlFor="contact-message" className="block text-[var(--sf-text2,#9cb8d9)] text-xs font-semibold uppercase tracking-wider mb-2">
+                        <label htmlFor="contact-message" className="block text-[#9cb8d9] text-xs font-semibold uppercase tracking-wider mb-2">
                           Message *
                         </label>
                         <textarea
@@ -548,8 +548,8 @@ export default function Contact() {
                           placeholder="Tell us how we can help..."
                           required
                           maxLength={4000}
-                          className="w-full rounded-xl px-4 py-3 text-sm placeholder-[var(--sf-muted,#5a7a9a)] outline-none transition-all duration-200 resize-none focus:ring-2 focus:ring-emerald-500/50"
-                          style={{ background: 'var(--sf-card, #0d1f38)', border: '1.5px solid var(--sf-line2, rgba(255,255,255,0.25))', color: 'var(--sf-text, #f0f6ff)' }}
+                          className="w-full rounded-xl px-4 py-3 text-sm placeholder-[#5a7a9a] outline-none transition-all duration-200 resize-none focus:ring-2 focus:ring-emerald-500/50"
+                          style={{ background: '#0d1f38', border: '1.5px solid rgba(255,255,255,0.25)', color: '#f0f6ff' }}
                         />
 
                       </div>
@@ -563,7 +563,7 @@ export default function Contact() {
                           required
                           aria-required="true"
                         />
-                        <span className="text-xs sm:text-sm text-[var(--sf-text,#cde0ff)] leading-[1.65]">
+                        <span className="text-xs sm:text-sm text-[#cde0ff] leading-[1.65]">
                           I confirm I'm a qualified researcher or lab representative and that any
                           materials supplied are for <strong className="text-amber-300">research use only</strong>.
                         </span>

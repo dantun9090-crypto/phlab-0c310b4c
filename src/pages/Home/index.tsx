@@ -599,14 +599,14 @@ export default function HomePage() {
                 fontSize: `clamp(${banner?.textOverlayHeadingSizePx ?? 24}px, 4vw, ${Math.round((banner?.textOverlayHeadingSizePx ?? 24) * 2)}px)`,
                 fontWeight: banner?.textOverlayHeadingWeight ?? 900,
                 color: banner?.textOverlayHeadingColor || '#ffffff',
-                textShadow: 'var(--sf-text-shadow, 0 2px 24px rgba(0,0,0,0.7))',
+                textShadow: '0 2px 24px rgba(0,0,0,0.7)',
                 lineHeight: 1.1,
               }}>{bannerOverlayHeading}</p>
               {bannerOverlaySubtext && (
                 <p className="mt-3 font-medium max-w-xl" style={{
                   fontSize: `clamp(${banner?.textOverlaySubtextSizePx ?? 13}px, 1.6vw, ${Math.round((banner?.textOverlaySubtextSizePx ?? 13) * 1.6)}px)`,
                   color: banner?.textOverlaySubtextColor || 'rgba(255,255,255,0.8)',
-                  textShadow: 'var(--sf-text-shadow, 0 1px 8px rgba(0,0,0,0.5))',
+                  textShadow: '0 1px 8px rgba(0,0,0,0.5)',
                 }}>{bannerOverlaySubtext}</p>
               )}
             </div>

@@ -27,9 +27,9 @@ html[data-storefront] {
   --sf-text: #0b1220;
   --sf-text2: #344054;
   --sf-muted: #52607a;
-  --sf-subtle: #5a6478;
+  --sf-subtle: #475467;
   --sf-watermark: rgba(11, 18, 32, 0.07);
-  --sf-accent: #047857;
+  --sf-accent: #036b4d;
   --sf-accent-hover: #05855f;
   --sf-accent-soft: #ecfdf5;
   --sf-primary-fill: #047857;
@@ -43,7 +43,7 @@ html[data-storefront] {
   --sf-shadow-hover: 0 2px 4px rgba(16, 24, 40, 0.06), 0 18px 40px -20px rgba(16, 24, 40, 0.22);
   --sf-shadow-color: rgba(16, 24, 40, 0.1);
   --sf-text-shadow: none;
-  --sf-cat-strength: 55%;
+  --sf-cat-strength: 45%;
 
   /* ── Type: two families only (both already served by the site) ── */
   --sf-font-body: "Inter Tight", "Inter Tight Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -466,3 +466,5 @@ html[data-storefront] .phl-home-button-secondary:hover { border-color: #98a2b3; 
 @media (min-width: 1024px) {
   html[data-storefront] .phl-home section.py-20 { padding-block: 6rem; }
 }
+
+html[data-storefront] [style*="--sf-watermark"] { color: var(--sf-subtle) !important; }
