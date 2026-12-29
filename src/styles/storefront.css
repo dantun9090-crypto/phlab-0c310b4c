@@ -522,6 +522,8 @@ html[data-storefront] .phl-hero-grid { opacity: 0.12; }
 html[data-storefront] .phl-research-hero { background: var(--sf-bg); }
 @media (max-width: 640px) {
   html[data-storefront] :is(button, a[role="button"], [role="button"], summary) { min-height: 44px; min-width: 44px; }
+  html[data-storefront] .phl-home a { min-height: 44px; min-width: 44px; }
+  html[data-storefront] .phl-home a:not(.group) { display: inline-flex; align-items: center; }
 }
 
 

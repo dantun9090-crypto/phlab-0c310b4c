@@ -680,10 +680,10 @@ export default function HomePage() {
           FEATURED PRODUCTS
       ════════════════════════════════ */}
       {/* Always render section shell to prevent CLS — skeletons shown while Firebase loads */}
-      <section id="featured" className="py-20" style={{ background: 'var(--sf-bg, linear-gradient(180deg, #030a14 0%, #040d1a 50%, #030a14 100%))', minHeight: '520px' }}>
+      <section id="featured" className="py-12 sm:py-16" style={{ background: 'var(--sf-bg, linear-gradient(180deg, #030a14 0%, #040d1a 50%, #030a14 100%))' }}>
         {enrichedFeatured.length > 0 ? (
         <div className="container mx-auto px-6">
-            <div className="will-fade flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-12">
+            <div className="will-fade flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-6">
               <div>
                 <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: 'var(--sf-accent, #10b981)' }}>Research Catalogue</p>
                 <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)', fontWeight: 800, color: 'var(--sf-text, #f0f8ff)', letterSpacing: '-0.025em', lineHeight: 1.15 }}>
@@ -691,20 +691,13 @@ export default function HomePage() {
                 </h2>
                 <p className="mt-2 text-sm" style={{ color: 'var(--sf-muted, #7a98b8)' }}>Analytically verified · Batch documented · CoA included</p>
               </div>
-              <Link to="/products"
-                className="inline-flex items-center gap-2 text-sm font-semibold transition-colors"
-                style={{ color: 'var(--sf-accent, #10b981)' }}
-                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--sf-accent, #4ade80)'}
-                onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--sf-accent, #10b981)'}
-              >
-                View All Products <ArrowRight className="w-4 h-4" />
-              </Link>
+
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 will-fade">
               {enrichedFeatured.slice(0, 5).map((p: any, i: number) => (
                 <Link to={`/products/${p.slug}`} key={i}
-                  className="group relative rounded-2xl overflow-hidden flex flex-col transition-all duration-300"
+                  className="group relative rounded-2xl overflow-hidden flex flex-col transition-all duration-200"
                   style={{
                     background: 'var(--sf-tint1, rgba(255,255,255,0.025))',
                     border: '1px solid var(--sf-line, rgba(255,255,255,0.06))',
@@ -712,28 +705,30 @@ export default function HomePage() {
                   onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(16,185,129,0.25)'; (e.currentTarget as HTMLElement).style.background = 'var(--sf-tint2, rgba(255,255,255,0.04))'; }}
                   onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--sf-line, rgba(255,255,255,0.06))'; (e.currentTarget as HTMLElement).style.background = 'var(--sf-tint1, rgba(255,255,255,0.025))'; }}
                 >
-                  {/* Image area */}
-                  <div className="relative overflow-hidden" style={{ aspectRatio: '4/3', background: 'var(--sf-bg, #040d1a)' }}>
-                    {p.image ? (
-                      <img {...cfImgProps(p.image, { widths: [300, 400, 500, 700], sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw', quality: 78, fallbackWidth: 400 })} alt={`${p.name} research peptide vial — PH Labs`} loading="lazy" fetchPriority="low" width="400" height="300" decoding="async" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'contain' }} className="transition-transform duration-700 group-hover:scale-105" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <FlaskConical style={{ width: 48, height: 48, color: 'var(--sf-accent, rgba(16,185,129,0.3))' }} />
-                      </div>
-                    )}
+                  <div className="relative z-10 flex items-center justify-between gap-3 px-4 pt-4 pb-3">
                     {/* Category badge */}
-                    <div className="absolute top-3 left-3">
-                      <span className="px-2.5 py-1 rounded-lg text-xs font-bold" style={{ background: `${p.categoryColor}18`, border: `1px solid ${p.categoryColor}35`, color: `color-mix(in srgb, ${p.categoryColor} var(--sf-cat-strength, 100%), #0b1220)` }}>
+                    <div className="min-w-0">
+                      <span className="inline-flex px-2.5 py-1 rounded-lg text-xs font-bold break-words" style={{ background: `${p.categoryColor}18`, border: `1px solid ${p.categoryColor}35`, color: `var(--sf-accent, ${p.categoryColor})` }}>
                         {p.category}
                       </span>
                     </div>
                     {/* HPLC badge */}
-                    <div className="absolute top-3 right-3">
+                    <div className="shrink-0">
                       <span className="px-2 py-1 rounded-lg text-xs font-bold flex items-center gap-1" style={{ background: 'var(--sf-chip, rgba(0,0,0,0.6))', border: '1px solid var(--sf-line2, rgba(255,255,255,0.1))', color: 'var(--sf-accent, #4ade80)', textShadow: 'var(--sf-text-shadow, 0 1px 2px rgba(0,0,0,0.65))' }}>
                         <CheckCircle2 style={{ width: 10, height: 10 }} />
                         ≥99%
                       </span>
                     </div>
+                  </div>
+                  {/* Image area */}
+                  <div className="relative mx-4 overflow-hidden rounded-2xl p-3" style={{ aspectRatio: '4/3', background: 'var(--sf-bg, #040d1a)' }}>
+                    {p.image ? (
+                      <img {...cfImgProps(p.image, { widths: [300, 400, 500, 700], sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw', quality: 78, fallbackWidth: 400 })} alt={`${p.name} research peptide vial — PH Labs`} loading="lazy" fetchPriority="low" width="400" height="300" decoding="async" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'contain', background: '#fff' }} className="rounded-xl transition-transform duration-200 group-hover:scale-105" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <FlaskConical style={{ width: 48, height: 48, color: 'var(--sf-accent, rgba(16,185,129,0.3))' }} />
+                      </div>
+                    )}
                   </div>
 
                   {/* Content */}
@@ -751,6 +746,16 @@ export default function HomePage() {
                   </div>
                 </Link>
               ))}
+            </div>
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <Link to="/products"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors"
+                style={{ color: 'var(--sf-accent, #10b981)' }}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--sf-accent, #4ade80)'}
+                onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--sf-accent, #10b981)'}
+              >
+                View All Products <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         ) : (
