@@ -126,14 +126,14 @@ export function metaForPath(splat: string): PageMeta {
   // in search (low CTR despite impressions).
   const articleMetaOverrides: Record<string, PageMeta> = {
     "research-peptides-uk": {
-      title: "Research Peptides UK: Sourcing & Purity Guide 2026 | PH Labs",
+      title: "Research Peptides UK: Sourcing & Purity Guide 2027 | PH Labs",
       description:
         "Research peptides UK guide: how to assess purity (HPLC, LC-MS, CoA), storage, legality for laboratory research and what third-party testing proves.",
       ogType: "article",
       exact: true,
     },
     "bpc-157-vs-tb-500-comparison": {
-      title: "BPC-157 vs TB-500: Research Comparison (2026) | PH Labs",
+      title: "BPC-157 vs TB-500: Research Comparison (2027) | PH Labs",
       description:
         "BPC-157 vs TB-500 (BPC 157 and TB500) compared: mechanisms, half-life and research applications side by side. For laboratory research use only.",
       ogType: "article",
@@ -161,21 +161,21 @@ export function metaForPath(splat: string): PageMeta {
       exact: true,
     },
     "cjc-1295-vs-ipamorelin": {
-      title: "CJC-1295 vs Ipamorelin: Research Guide (2026) | PH Labs",
+      title: "CJC-1295 vs Ipamorelin: Research Guide (2027) | PH Labs",
       description:
         "CJC-1295 vs ipamorelin compared: GHRH analogue vs GHS-R1a agonist, half-life, selectivity and study design. For laboratory research use only.",
       ogType: "article",
       exact: true,
     },
     "ipamorelin-vs-tesamorelin": {
-      title: "Ipamorelin vs Tesamorelin: Research Guide (2026) | PH Labs",
+      title: "Ipamorelin vs Tesamorelin: Research Guide (2027) | PH Labs",
       description:
         "Ipamorelin vs tesamorelin compared: GHS-R1a agonist vs stabilised GHRH(1-44) analogue, pharmacology and published data. Laboratory research use only.",
       ogType: "article",
       exact: true,
     },
     "ghk-cu-vs-bpc-157": {
-      title: "GHK-Cu vs BPC-157: Research Guide (2026) | PH Labs",
+      title: "GHK-Cu vs BPC-157: Research Guide (2027) | PH Labs",
       description:
         "GHK-Cu vs BPC-157 compared: copper tripeptide vs pentadecapeptide, signalling pathways, preclinical data and handling. Laboratory research use only.",
       ogType: "article",
@@ -189,9 +189,9 @@ export function metaForPath(splat: string): PageMeta {
       exact: true,
     },
     "complete-uk-peptide-guide-2025": {
-      title: "UK Peptide Guide 2026: BPC-157, TB-500 & GLP-1 Research",
+      title: "UK Peptide Guide 2027: BPC-157, TB-500 & GLP-1 Research",
       description:
-        "The complete UK guide to research peptides in 2026: sourcing, HPLC purity verification, storage, compliance and the most-studied compounds. CoA per batch.",
+        "The complete UK guide to research peptides in 2027: sourcing, HPLC purity verification, storage, compliance and the most-studied compounds. CoA per batch.",
       ogType: "article",
       exact: true,
     },
@@ -217,7 +217,7 @@ export function metaForPath(splat: string): PageMeta {
       exact: true,
     },
     "peptide-safety-legality-uk": {
-      title: "Research Peptide Legality & Safety in the UK (2026)",
+      title: "Research Peptide Legality & Safety in the UK (2027)",
       description:
         "UK rules for buying research peptides: what 'research use only' means in practice, quality verification and the compliance points every laboratory should know.",
       ogType: "article",

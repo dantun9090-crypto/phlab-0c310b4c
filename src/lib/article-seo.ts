@@ -48,7 +48,7 @@ export const ARTICLE_SEO: Record<string, ArticleSeo> = {
       "How thymosin beta-4 and its TB-500 fragment sequester actin and influence cell motility and angiogenesis in preclinical models. Research use only.",
   },
   "ghk-cu-copper-peptide-research": {
-    title: "GHK-Cu Copper Peptide: Research Guide (2026) | PH Labs",
+    title: "GHK-Cu Copper Peptide: Research Guide (2027) | PH Labs",
     description:
       "GHK-Cu copper tripeptide explained: structure, copper binding, gene-expression and collagen findings from published laboratory studies. Research use only.",
   },
@@ -103,7 +103,7 @@ export const ARTICLE_SEO: Record<string, ArticleSeo> = {
       "PT-141 (bremelanotide), a cyclic melanocortin agonist: MC3R/MC4R pharmacology and central pathway research summarised. Laboratory research use only.",
   },
   "glow-blend-skin-peptide-research": {
-    title: "GLOW Peptide Blend: Research Guide (2026) | PH Labs",
+    title: "GLOW Peptide Blend: Research Guide (2027) | PH Labs",
     description:
       "GLOW peptide blend research guide: the constituent peptides, their molecular targets and published laboratory findings. For research use only.",
   },
