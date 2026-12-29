@@ -1,4 +1,5 @@
 import { resolveFinalRedirect } from "../src/lib/legacy-redirects.ts";
+import { botPrerenderCacheKey, prerenderRouteMismatch } from "./prerender-route-guard.mjs";
 // cloudflare/phlabs-prerender.mjs
 // Hash-at-cache-miss, serve-raw-on-HIT. ALL HTML routes use this path.
 // Bot/prerender branch: UA sniff -> Prerender.io -> hash-CSP -> cache separately.
@@ -205,7 +206,7 @@ const SCANNER_PATH_PREFIXES = [
   "/sitemap.txt",
   "//",            // double-slash prefix probes (//.bash_history, //redmine/*)
 
-  // 2026-08-03 error-monitor burst (25 events/5 min) — framework & server
+  // 2026-08-03 error-monitor burst (25 events / 5 min) — framework & server
   // config probes: JS bundler configs, Laravel storage, nginx/apache vhosts,
   // credential dumps. All 404 on this app; block at edge so they never reach
   // the origin error monitor or prerender.io.
@@ -1063,12 +1064,22 @@ export default {
     }
 
     if (isBot) {
-      const cacheKey = new Request(url.toString() + "?__prerender=1", { method: "GET" });
+      const cacheKey = new Request(botPrerenderCacheKey(url), { method: "GET" });
       const cache = caches.default;
       let cached = await cache.match(cacheKey);
       let cacheStatus = "HIT";
       let prerenderFetchMs = 0;
       let hashComputeMs = 0;
+
+      // Self-heal an already-poisoned cache slot instead of waiting for TTL.
+      if (cached) {
+        const cachedMismatch = prerenderRouteMismatch(await cached.clone().text(), path);
+        if (cachedMismatch) {
+          console.warn(`[PHL-CRIT] Cached prerender route mismatch for ${path}: ${cachedMismatch} — evicting`);
+          await cache.delete(cacheKey);
+          cached = null;
+        }
+      }
 
       if (!cached) {
         cacheStatus = "MISS";
@@ -1089,16 +1100,21 @@ export default {
         });
         prerenderFetchMs = Date.now() - prerenderStart;
 
-        if (!prerenderRes.ok) {
-          console.warn("[PHL-WARN] Prerender.io returned " + prerenderRes.status + " — falling back to origin");
-          const originRes = await fetch(request);
+        const renderedBody = prerenderRes.ok
+          ? injectHeroImagePreload(stripHostingInjectedScriptsFromHtml(await prerenderRes.text()))
+          : "";
+        const routeMismatch = renderedBody ? prerenderRouteMismatch(renderedBody, path) : null;
+        if (!prerenderRes.ok || routeMismatch) {
+          const rejection = routeMismatch || `HTTP_${prerenderRes.status}`;
+          console.warn(`[PHL-CRIT] Prerender rejected for ${path}: ${rejection} — falling back to route-specific origin`);
+          const originRes = await fetch(request, { cf: { cacheTtl: 0, cacheEverything: false } });
           const body = stripHostingInjectedScriptsFromHtml(await originRes.text());
           const hashStart = Date.now();
           const response = await buildHashCspResponse(body, originRes.status, originRes.statusText);
           hashComputeMs = Date.now() - hashStart;
           const cacheHeaders = new Headers(response.headers);
           cacheHeaders.set("Cache-Control", "public, max-age=" + CACHE_TTL.prerender + ", s-maxage=" + CACHE_TTL.prerender);
-          cacheHeaders.set("X-PHL-Via", "hash-csp;bot=1;prerender=FAIL;cache=" + cacheStatus + ";origin=" + prerenderFetchMs + "ms;hash=" + hashComputeMs + "ms;total=" + (Date.now() - startTime) + "ms");
+          cacheHeaders.set("X-PHL-Via", "hash-csp;bot=1;prerender=" + (routeMismatch ? "ROUTE_MISMATCH" : "FAIL") + ";cache=" + cacheStatus + ";origin=" + prerenderFetchMs + "ms;hash=" + hashComputeMs + "ms;total=" + (Date.now() - startTime) + "ms");
           const timingFail = `cf-cache;desc="${cacheStatus}", origin;dur=${prerenderFetchMs}, csp-hash;dur=${hashComputeMs}, worker;dur=${Date.now() - startTime}`;
           cacheHeaders.set("Server-Timing", timingFail);
           ctx.waitUntil(cache.put(cacheKey, new Response(response.clone().body, { status: response.status, statusText: response.statusText, headers: cacheHeaders })));
@@ -1108,7 +1124,7 @@ export default {
           return response;
         }
 
-        const body = injectHeroImagePreload(stripHostingInjectedScriptsFromHtml(await prerenderRes.text()));
+        const body = renderedBody;
 
         if (body.includes("__CSP_NONCE__")) {
           console.error("[PHL-CRIT] Prerendered HTML contains __CSP_NONCE__");
@@ -1434,7 +1450,7 @@ export default {
       headers: passRes.headers,
     });
     out.headers.set("X-PHL-Via", "edge-html-miss;bot=0;warm=" + (wEligible ? "miss" : "skip") + ";origin=" + originMs + "ms;total=" + (Date.now() - startTime) + "ms");
-    out.headers.set("Server-Timing", `edge-html;desc="${wEligible ? "MISS" : "SKIP"}", origin;dur=${originMs}, worker;dur=${Date.now() - startTime}`);
+    out.headers.set("Server-Timing", `edge-html;desc="${wEligible ? "MISS" : "SKIP"}", origin;dur=${originMs}, worker;dur=${total}`);
     // Strip cf-cache-status on non-home HTML shells: we bypass CF cache on the
     // origin subrequest for these paths and force no-store, so any residual
     // cf-cache-status inherited from the subrequest is misleading and would
