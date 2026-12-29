@@ -529,7 +529,7 @@ function SeoProductBlock({ product, displayName }: { product: SeoProduct; displa
       {product.purity ? <p>Purity: {product.purity}</p> : null}
       <p>{product.description}</p>
       <p>
-        Category: {product.category}. Supplied by PH Labs UK for laboratory and analytical research use only.{" "}
+        Category: {product.category}. Supplied by PH Labs UK.{" "}
         <a href={url}>{url}</a>
       </p>
     </div>
