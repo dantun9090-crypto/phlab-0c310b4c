@@ -1480,7 +1480,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
         </noscript>
       </head>
 
-      <body suppressHydrationWarning style={{ backgroundColor: pageBg, color: storefront ? "#0b1220" : "#f0f6ff", margin: 0 }}>
+      <body suppressHydrationWarning style={{ backgroundColor: pageBg, color: storefront ? "#f2f5fa" : "#f0f6ff", margin: 0 }}>
         {children}
         {!omitClientEntry && <Scripts />}
       </body>

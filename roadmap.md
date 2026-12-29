@@ -29,3 +29,12 @@
 - [x] Desktop/mobile: home, catalogue, product, cart, checkout, menus and footer exercised; no contrast failures in sampled pages.
 - [x] Production compilation passed (Vite/Nitro); full wrapper still blocked by its existing generated-cache domain guard.
 - [x] No publishing; preview awaiting owner review.
+
+## Storefront refinement — navy luxury
+
+- [x] Replace the rejected white palette with lighter navy and restrained emerald.
+- [x] Apply one visual theme across all customer pages, excluding admin and VIP.
+- [x] Preserve content, SEO, image assets, tracking and commerce/auth logic (no page component/handler/data edits).
+- [x] Sampled customer pages on desktop/mobile share the navy palette; mobile menu and cart open/close exercised. 984 tests pass; production compilation and platform checks pass.
+- [ ] Full add-to-cart/checkout and final product contrast verification blocked by preview navigating back to home during checks; no commerce or hydration logic changed. Full build wrapper still blocked by its generated-cache domain guard.
+- [x] Keep changes in preview only; no publishing.
