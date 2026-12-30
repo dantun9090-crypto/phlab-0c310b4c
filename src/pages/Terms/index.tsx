@@ -7,7 +7,6 @@ export default function Terms() {
     title: 'Terms & Conditions | PH Labs UK',
     metaDescription: 'Terms & Conditions — PH Labs UK. Research-use only peptides. Ordering, payment, returns & shipping. Governed by English law.',
     canonical: 'https://phlabs.co.uk/terms-and-conditions',
-    ogImage: 'https://cdn.wegic.ai/assets/onepage/agent/images/1779306071785_0.jpg',
   });
 
   const sections = [

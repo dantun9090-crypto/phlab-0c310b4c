@@ -71,7 +71,7 @@ export default function LandingPage() {
           
           const ogImage = document.querySelector('meta[property="og:image"]') || document.createElement('meta');
           ogImage.setAttribute('property', 'og:image');
-          ogImage.setAttribute('content', d.heroImageUrl || 'https://cdn.wegic.ai/assets/onepage/uploads/2031481443271393281/image/2026/03/14/01KKPB20SGJ3T4RK47TQPSAV0N.png');
+          ogImage.setAttribute('content', d.heroImageUrl || 'https://phlabs.co.uk/og-image.jpg');
           if (!document.querySelector('meta[property="og:image"]')) document.head.appendChild(ogImage);
           
           const ogUrl = document.querySelector('meta[property="og:url"]') || document.createElement('meta');
@@ -114,9 +114,9 @@ export default function LandingPage() {
             "@type": "Organization",
             "name": "PH Labs",
             "url": "https://phlabs.co.uk",
-            "logo": "https://cdn.wegic.ai/assets/onepage/uploads/2031481443271393281/image/2026/03/14/01KKPB20SGJ3T4RK47TQPSAV0N.png",
+            "logo": "https://phlabs.co.uk/logo.png",
             "description": d.metaDescription || "Premium research-grade compounds with HPLC-verified purity. For laboratory research use only.",
-            "image": d.heroImageUrl || "https://cdn.wegic.ai/assets/onepage/uploads/2031481443271393281/image/2026/03/14/01KKPB20SGJ3T4RK47TQPSAV0N.png"
+            "image": d.heroImageUrl || "https://phlabs.co.uk/og-image.jpg"
           });
           document.head.appendChild(jsonLd);
         } else {

@@ -3,10 +3,10 @@
 ## Full SEO and AI-answers audit — 30 December 2026
 
 - [x] Read all 116 sitemap pages as Google, checked internal links, missing pages, redirects, robots.txt, llms.txt, Search Console and Semrush UK.
-- [x] Fixed: post-publish refresh was cut off after the response (Google kept old copies); one-off recache of all 116 pages requested; duplicate structured data on product pages; two duplicate comparisons left the sitemap; visible `**` in four articles. 988 tests pass.
+- [x] Fixed: post-publish refresh was cut off after the response (Google kept old copies); one-off recache of all 116 pages requested; duplicate structured data on product pages; two duplicate comparisons left the sitemap; visible `**` in four articles; own link-preview image on policy and landing pages. Stale edge copies purged; the four pages Google had copied as the homepage now show their own content. 988 tests pass.
 - [ ] Waiting on owner: publish; then confirm the refresh finishes and recache all pages once more.
 - [ ] Waiting on owner: AI search crawlers are blocked (robots.txt and edge); dosing/injection wording (BPC-157 vs TB-500 article, Retatrutide handling markup, "dosing" wording) and "weight loss" figures on /research.
-- [ ] Not done, low impact: a few product cards link through a redirect; unknown article or category addresses answer 200; Lovable visit counter script is blocked by the security policy.
+- [ ] Not done, low impact: a few product cards link through a redirect; unknown article or category addresses answer 200; Lovable visit counter script is blocked by the security policy; stale-file recovery sends the page renderer to the homepage if old files are ever served again.
 
 ## Customer finishing pass — 30 December 2026
 

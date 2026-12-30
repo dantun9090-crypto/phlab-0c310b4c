@@ -7,7 +7,6 @@ export default function PrivacyPolicy() {
     title: 'Privacy Policy | PH Labs UK',
     metaDescription: 'Privacy Policy — PH Labs UK. UK GDPR & Data Protection Act 2018 compliant. How we collect and protect your data when you buy laboratory supplies in the UK.',
     canonical: 'https://phlabs.co.uk/privacy-policy',
-    ogImage: 'https://cdn.wegic.ai/assets/onepage/agent/images/1779306071783_0.jpg',
   });
 
   const sections = [

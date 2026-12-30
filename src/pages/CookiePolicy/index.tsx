@@ -7,7 +7,6 @@ export default function CookiePolicy() {
     title: 'Cookie Policy | PH Labs UK',
     metaDescription: 'Cookie Policy — PH Labs UK. Essential & analytics cookies on our UK research peptides store. GDPR compliant. Manage your cookie preferences easily.',
     canonical: 'https://phlabs.co.uk/cookies',
-    ogImage: 'https://cdn.wegic.ai/assets/onepage/agent/images/1779306071784_0.jpg',
   });
 
   const sections = [
