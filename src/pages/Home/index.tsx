@@ -25,6 +25,7 @@ import { excludeVipProducts } from '@/lib/vip-visibility';
 // Firebase is dynamically imported below to keep it off the home-route critical chunk.
 const loadFirebase = () => import('@/lib/firebase');
 import { nameToSlug } from '@/lib/seedProducts';
+import { productUrlSlug } from '@/lib/product-url-slug';
 import { markPrerenderPending, markPrerenderReady, flipPrerenderReadyWhenRendered } from '@/lib/prerender-ready';
 import { sendPublicMail } from '@/lib/sendPublicMail';
 import { cfImgProps } from '@/lib/cf-image';
@@ -316,7 +317,7 @@ export default function HomePage() {
       const catEntry = Object.entries(CATEGORY_MAP).find(([key]) => lower.includes(key));
       const firstVariantPrice = p.variants?.[0]?.price;
       return {
-        slug: nameToSlug(p.name),
+        slug: productUrlSlug(p),
         name: p.name,
         price: firstVariantPrice ? `£${Number(firstVariantPrice).toFixed(2)}` : `£${Number(p.price ?? 0).toFixed(2)}`,
         category: catEntry?.[1].label ?? 'Research',
@@ -485,7 +486,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="phl-home min-h-screen shadow-none overflow-x-hidden" style={{ background: '#030a14', color: '#e4f0ff', ['--phl-page-bg' as any]: '#030a14' }}>
+    <div className="phl-home min-h-screen shadow-none overflow-x-hidden" style={{ background: 'var(--sf-bg, #030a14)', color: 'var(--sf-text, #e4f0ff)', ['--phl-page-bg' as any]: '#030a14' }}>
       <SmartBanner />
 
 
@@ -499,16 +500,16 @@ export default function HomePage() {
       {/* ════════════════════════════════
           TRUST BAR
       ════════════════════════════════ */}
-      <section id="trust-bar" aria-labelledby="trust-bar-heading" style={{ background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+      <section id="trust-bar" aria-labelledby="trust-bar-heading" style={{ background: 'var(--sf-tint1, rgba(255,255,255,0.02))', borderTop: '1px solid var(--sf-line, rgba(255,255,255,0.05))', borderBottom: '1px solid var(--sf-line, rgba(255,255,255,0.05))' }}>
         <h2 id="trust-bar-heading" className="sr-only">Quality and delivery guarantees</h2>
         <div className="container mx-auto px-6 py-4">
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
             {trustBadges.map(({ icon: Icon, title, desc }) => (
               <div key={title} className="flex items-center gap-2.5">
-                <Icon style={{ width: 16, height: 16, color: '#10b981', flexShrink: 0 }} />
+                <Icon style={{ width: 16, height: 16, color: 'var(--sf-accent, #10b981)', flexShrink: 0 }} />
                 <div>
-                  <span style={{ color: '#c8dff5', fontSize: '0.78rem', fontWeight: 700 }}>{title}</span>
-                  <span style={{ color: '#7a98b8', fontSize: '0.72rem' }} className="ml-1.5">{desc}</span>
+                  <span style={{ color: 'var(--sf-text, #c8dff5)', fontSize: '0.78rem', fontWeight: 700 }}>{title}</span>
+                  <span style={{ color: 'var(--sf-muted, #7a98b8)', fontSize: '0.72rem' }} className="ml-1.5">{desc}</span>
                 </div>
               </div>
             ))}
@@ -680,71 +681,66 @@ export default function HomePage() {
           FEATURED PRODUCTS
       ════════════════════════════════ */}
       {/* Always render section shell to prevent CLS — skeletons shown while Firebase loads */}
-      <section id="featured" className="py-20" style={{ background: 'linear-gradient(180deg, #030a14 0%, #040d1a 50%, #030a14 100%)', minHeight: '520px' }}>
+      <section id="featured" className="py-12 sm:py-16" style={{ background: 'var(--sf-bg, linear-gradient(180deg, #030a14 0%, #040d1a 50%, #030a14 100%))' }}>
         {enrichedFeatured.length > 0 ? (
         <div className="container mx-auto px-6">
-            <div className="will-fade flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-12">
+            <div className="will-fade flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-6">
               <div>
-                <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: '#10b981' }}>Research Catalogue</p>
-                <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)', fontWeight: 800, color: '#f0f8ff', letterSpacing: '-0.025em', lineHeight: 1.15 }}>
+                <p className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: 'var(--sf-accent, #10b981)' }}>Research Catalogue</p>
+                <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)', fontWeight: 800, color: 'var(--sf-text, #f0f8ff)', letterSpacing: '-0.025em', lineHeight: 1.15 }}>
                   Featured Compounds
                 </h2>
-                <p className="mt-2 text-sm" style={{ color: '#7a98b8' }}>Analytically verified · Batch documented · CoA included</p>
+                <p className="mt-2 text-sm" style={{ color: 'var(--sf-muted, #7a98b8)' }}>Analytically verified · Batch documented · CoA included</p>
               </div>
-              <Link to="/products"
-                className="inline-flex items-center gap-2 text-sm font-semibold transition-colors"
-                style={{ color: '#10b981' }}
-                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#4ade80'}
-                onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#10b981'}
-              >
-                View All Products <ArrowRight className="w-4 h-4" />
-              </Link>
+
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 will-fade">
               {enrichedFeatured.slice(0, 5).map((p: any, i: number) => (
                 <Link to={`/products/${p.slug}`} key={i}
-                  className="group relative rounded-2xl overflow-hidden flex flex-col transition-all duration-300"
+                  className="group relative rounded-2xl overflow-hidden flex flex-col transition-all duration-200"
                   style={{
-                    background: 'rgba(255,255,255,0.025)',
-                    border: '1px solid rgba(255,255,255,0.06)',
+                    background: 'var(--sf-tint1, rgba(255,255,255,0.025))',
+                    border: '1px solid var(--sf-line, rgba(255,255,255,0.06))',
                   }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(16,185,129,0.25)'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)'; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.06)'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.025)'; }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(16,185,129,0.25)'; (e.currentTarget as HTMLElement).style.background = 'var(--sf-tint2, rgba(255,255,255,0.04))'; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--sf-line, rgba(255,255,255,0.06))'; (e.currentTarget as HTMLElement).style.background = 'var(--sf-tint1, rgba(255,255,255,0.025))'; }}
                 >
-                  {/* Image area */}
-                  <div className="relative overflow-hidden" style={{ aspectRatio: '4/3', background: '#040d1a' }}>
-                    {p.image ? (
-                      <img {...cfImgProps(p.image, { widths: [300, 400, 500, 700], sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw', quality: 78, fallbackWidth: 400 })} alt={`${p.name} research peptide vial — PH Labs`} loading="lazy" fetchPriority="low" width="400" height="300" decoding="async" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'contain' }} className="transition-transform duration-700 group-hover:scale-105" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <FlaskConical style={{ width: 48, height: 48, color: 'rgba(16,185,129,0.3)' }} />
-                      </div>
-                    )}
+                  <div className="relative z-10 flex items-center justify-between gap-3 px-4 pt-4 pb-3">
                     {/* Category badge */}
-                    <div className="absolute top-3 left-3">
-                      <span className="px-2.5 py-1 rounded-lg text-xs font-bold" style={{ background: `${p.categoryColor}18`, border: `1px solid ${p.categoryColor}35`, color: p.categoryColor }}>
+                    <div className="min-w-0">
+                      <span className="inline-flex px-2.5 py-1 rounded-lg text-xs font-bold break-words" style={{ background: `${p.categoryColor}18`, border: `1px solid ${p.categoryColor}35`, color: `var(--sf-accent, ${p.categoryColor})` }}>
                         {p.category}
                       </span>
                     </div>
                     {/* HPLC badge */}
-                    <div className="absolute top-3 right-3">
-                      <span className="px-2 py-1 rounded-lg text-xs font-bold flex items-center gap-1" style={{ background: 'rgba(0,0,0,0.6)', border: '1px solid rgba(255,255,255,0.1)', color: '#4ade80', textShadow: '0 1px 2px rgba(0,0,0,0.65)' }}>
+                    <div className="shrink-0">
+                      <span className="px-2 py-1 rounded-lg text-xs font-bold flex items-center gap-1" style={{ background: 'var(--sf-chip, rgba(0,0,0,0.6))', border: '1px solid var(--sf-line2, rgba(255,255,255,0.1))', color: 'var(--sf-accent, #4ade80)', textShadow: 'var(--sf-text-shadow, 0 1px 2px rgba(0,0,0,0.65))' }}>
                         <CheckCircle2 style={{ width: 10, height: 10 }} />
                         ≥99%
                       </span>
                     </div>
                   </div>
+                  {/* Image area */}
+                  <div className="relative mx-4 overflow-hidden rounded-2xl p-3" style={{ aspectRatio: '4/3', background: 'var(--sf-bg, #040d1a)' }}>
+                    {p.image ? (
+                      <img {...cfImgProps(p.image, { widths: [300, 400, 500, 700], sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw', quality: 78, fallbackWidth: 400 })} alt={`${p.name} research peptide vial — PH Labs`} loading="lazy" fetchPriority="low" width="400" height="300" decoding="async" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'contain', background: '#fff' }} className="rounded-xl transition-transform duration-200 group-hover:scale-105" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <FlaskConical style={{ width: 48, height: 48, color: 'var(--sf-accent, rgba(16,185,129,0.3))' }} />
+                      </div>
+                    )}
+                  </div>
 
                   {/* Content */}
                   <div className="p-5 flex flex-col gap-3 flex-1">
                     <div>
-                      <h3 className="font-bold text-base leading-snug mb-1" style={{ color: '#e4f0ff' }}>{p.name}</h3>
-                      <p className="text-xs" style={{ color: '#7a98b8' }}>HPLC-verified research compound</p>
+                      <h3 className="font-bold text-base leading-snug mb-1" style={{ color: 'var(--sf-text, #e4f0ff)' }}>{p.name}</h3>
+                      <p className="text-xs" style={{ color: 'var(--sf-muted, #7a98b8)' }}>HPLC-verified research compound</p>
                     </div>
-                    <div className="flex items-center justify-between mt-auto pt-3" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-                      <span style={{ color: '#f0f8ff', fontSize: '1.15rem', fontWeight: 800 }}>{p.price}</span>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold transition-all duration-200 group-hover:gap-2" style={{ color: '#10b981' }}>
+                    <div className="flex items-center justify-between mt-auto pt-3" style={{ borderTop: '1px solid var(--sf-line, rgba(255,255,255,0.05))' }}>
+                      <span style={{ color: 'var(--sf-text, #f0f8ff)', fontSize: '1.15rem', fontWeight: 800 }}>{p.price}</span>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold transition-all duration-200 group-hover:gap-2" style={{ color: 'var(--sf-accent, #10b981)' }}>
                         View Details <ArrowRight style={{ width: 13, height: 13 }} />
                       </span>
                     </div>
@@ -752,22 +748,32 @@ export default function HomePage() {
                 </Link>
               ))}
             </div>
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <Link to="/products"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors"
+                style={{ color: 'var(--sf-accent, #10b981)' }}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--sf-accent, #4ade80)'}
+                onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--sf-accent, #10b981)'}
+              >
+                View All Products <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         ) : (
           /* Skeleton placeholder while Firebase loads — prevents CLS */
           <div className="container mx-auto px-6">
             <div className="mb-12">
-              <div className="h-3 rounded-full w-32 mb-3 animate-pulse" style={{ background: '#0d1f3a' }} />
-              <div className="h-8 rounded-full w-64 animate-pulse" style={{ background: '#0d1f3a' }} />
+              <div className="h-3 rounded-full w-32 mb-3 animate-pulse" style={{ background: 'var(--sf-card, #0d1f3a)' }} />
+              <div className="h-8 rounded-full w-64 animate-pulse" style={{ background: 'var(--sf-card, #0d1f3a)' }} />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="rounded-2xl overflow-hidden animate-pulse" style={{ background: '#0b1a30', border: '1px solid rgba(255,255,255,0.05)', minHeight: '380px' }}>
-                  <div style={{ aspectRatio: '4/3', background: '#0d1f3a' }} />
+                <div key={i} className="rounded-2xl overflow-hidden animate-pulse" style={{ background: 'var(--sf-card, #0b1a30)', border: '1px solid var(--sf-line, rgba(255,255,255,0.05))', minHeight: '380px' }}>
+                  <div style={{ aspectRatio: '4/3', background: 'var(--sf-card, #0d1f3a)' }} />
                   <div className="p-5 space-y-3">
-                    <div className="h-4 rounded-full w-2/3" style={{ background: '#0d1f3a' }} />
-                    <div className="h-3 rounded-full w-full" style={{ background: '#0d1f3a' }} />
-                    <div className="h-3 rounded-full w-4/5" style={{ background: '#0d1f3a' }} />
+                    <div className="h-4 rounded-full w-2/3" style={{ background: 'var(--sf-card, #0d1f3a)' }} />
+                    <div className="h-3 rounded-full w-full" style={{ background: 'var(--sf-card, #0d1f3a)' }} />
+                    <div className="h-3 rounded-full w-4/5" style={{ background: 'var(--sf-card, #0d1f3a)' }} />
                   </div>
                 </div>
               ))}
@@ -779,14 +785,14 @@ export default function HomePage() {
       {/* ════════════════════════════════
           LAB QUALITY
       ════════════════════════════════ */}
-      <section id="lab-quality" className="py-20 cv-auto" style={{ background: 'linear-gradient(180deg, #040d1a 0%, #030a14 100%)' }}>
+      <section id="lab-quality" className="py-20 cv-auto" style={{ background: 'var(--sf-bg, linear-gradient(180deg, #040d1a 0%, #030a14 100%))' }}>
         <div className="container mx-auto px-6">
           <div className="will-fade max-w-2xl mb-14">
-            <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: '#10b981' }}>Analytical Standards</p>
-            <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)', fontWeight: 800, color: '#f0f8ff', letterSpacing: '-0.025em', lineHeight: 1.15 }}>
+            <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: 'var(--sf-accent, #10b981)' }}>Analytical Standards</p>
+            <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)', fontWeight: 800, color: 'var(--sf-text, #f0f8ff)', letterSpacing: '-0.025em', lineHeight: 1.15 }}>
               What "≥99% Purity" Actually Means
             </h2>
-            <p className="mt-4 text-base leading-relaxed" style={{ color: '#7a98b8' }}>
+            <p className="mt-4 text-base leading-relaxed" style={{ color: 'var(--sf-muted, #7a98b8)' }}>
               Every compound is analytically tested before dispatch. We document methodology, instrument parameters, and batch results — not just a number.
             </p>
           </div>
@@ -799,18 +805,18 @@ export default function HomePage() {
               { icon: Snowflake, title: 'Cold-Pack Dispatch', desc: 'Thermal packaging maintains peptide stability from warehouse to door', step: '04' },
             ].map(({ icon: Icon, title, desc, step }) => (
               <div key={title} className="relative rounded-2xl p-6 flex flex-col gap-4" style={{
-                background: 'rgba(255,255,255,0.025)',
-                border: '1px solid rgba(255,255,255,0.06)',
+                background: 'var(--sf-tint1, rgba(255,255,255,0.025))',
+                border: '1px solid var(--sf-line, rgba(255,255,255,0.06))',
               }}>
                 <div className="flex items-start justify-between">
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)' }}>
-                    <Icon style={{ width: 18, height: 18, color: '#10b981' }} />
+                    <Icon style={{ width: 18, height: 18, color: 'var(--sf-accent, #10b981)' }} />
                   </div>
-                  <span style={{ fontSize: '2.5rem', fontWeight: 900, color: 'rgba(255,255,255,0.04)', lineHeight: 1, letterSpacing: '-0.04em' }}>{step}</span>
+                  <span style={{ fontSize: '2.5rem', fontWeight: 900, color: 'var(--sf-watermark, rgba(255,255,255,0.04))', lineHeight: 1, letterSpacing: '-0.04em' }}>{step}</span>
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm mb-2" style={{ color: '#d8ecff' }}>{title}</h3>
-                  <p className="text-xs leading-relaxed" style={{ color: '#7a98b8' }}>{desc}</p>
+                  <h3 className="font-bold text-sm mb-2" style={{ color: 'var(--sf-text, #d8ecff)' }}>{title}</h3>
+                  <p className="text-xs leading-relaxed" style={{ color: 'var(--sf-muted, #7a98b8)' }}>{desc}</p>
                 </div>
               </div>
             ))}
@@ -823,16 +829,16 @@ export default function HomePage() {
           }}>
             <div className="flex items-center gap-4">
               <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)' }}>
-                <FileCheck style={{ width: 18, height: 18, color: '#4ade80' }} />
+                <FileCheck style={{ width: 18, height: 18, color: 'var(--sf-accent, #4ade80)' }} />
               </div>
               <div>
-                <div className="font-bold text-sm mb-0.5" style={{ color: '#e4f0ff' }}>Full Certificate of Analysis — Included With Every Order</div>
-                <p className="text-xs" style={{ color: '#7a98b8' }}>HPLC trace + mass spectrometry data. Request prior to purchase via our contact page.</p>
+                <div className="font-bold text-sm mb-0.5" style={{ color: 'var(--sf-text, #e4f0ff)' }}>Full Certificate of Analysis — Included With Every Order</div>
+                <p className="text-xs" style={{ color: 'var(--sf-muted, #7a98b8)' }}>HPLC trace + mass spectrometry data. Request prior to purchase via our contact page.</p>
               </div>
             </div>
             <Link to="/lab-reports"
               className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300"
-              style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)', color: '#4ade80' }}
+              style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)', color: 'var(--sf-accent, #4ade80)' }}
               onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = 'rgba(16,185,129,0.18)'}
               onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'rgba(16,185,129,0.1)'}
             >
@@ -845,11 +851,11 @@ export default function HomePage() {
       {/* ════════════════════════════════
           RESEARCH AREAS
       ════════════════════════════════ */}
-      <section id="research-areas" className="py-20 cv-auto" style={{ background: 'linear-gradient(180deg, #030a14 0%, #040d1a 100%)' }}>
+      <section id="research-areas" className="py-20 cv-auto" style={{ background: 'var(--sf-bg, linear-gradient(180deg, #030a14 0%, #040d1a 100%))' }}>
         <div className="container mx-auto px-6">
           <div className="will-fade max-w-2xl mb-14">
-            <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: '#10b981' }}>Peptide Research Areas</p>
-            <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)', fontWeight: 800, color: '#f0f8ff', letterSpacing: '-0.025em', lineHeight: 1.15 }}>
+            <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: 'var(--sf-accent, #10b981)' }}>Peptide Research Areas</p>
+            <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)', fontWeight: 800, color: 'var(--sf-text, #f0f8ff)', letterSpacing: '-0.025em', lineHeight: 1.15 }}>
               Active Areas of Preclinical Research
             </h2>
           </div>
@@ -858,23 +864,23 @@ export default function HomePage() {
             {benefits.map(({ icon: Icon, label, title, desc, tag, color, slug }) => (
               <Link to={slug} key={title}
                 className="group relative rounded-2xl p-6 flex flex-col gap-4 transition-all duration-300"
-                style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.06)' }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = `${color}30`; (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)'; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.06)'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.025)'; }}
+                style={{ background: 'var(--sf-tint1, rgba(255,255,255,0.025))', border: '1px solid var(--sf-line, rgba(255,255,255,0.06))' }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = `${color}30`; (e.currentTarget as HTMLElement).style.background = 'var(--sf-tint2, rgba(255,255,255,0.04))'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--sf-line, rgba(255,255,255,0.06))'; (e.currentTarget as HTMLElement).style.background = 'var(--sf-tint1, rgba(255,255,255,0.025))'; }}
               >
                 <div className="absolute top-0 inset-x-6 h-px rounded-full" style={{ background: `linear-gradient(90deg, transparent, ${color}40, transparent)` }} />
                 <div className="flex items-start justify-between">
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `${color}12`, border: `1px solid ${color}25` }}>
                     <Icon style={{ width: 18, height: 18, color }} />
                   </div>
-                  <span className="px-2 py-0.5 rounded-full text-xs font-bold" style={{ background: `${color}12`, color, border: `1px solid ${color}25` }}>{tag}</span>
+                  <span className="px-2 py-0.5 rounded-full text-xs font-bold" style={{ background: `${color}12`, color: `color-mix(in srgb, ${color} var(--sf-cat-strength, 100%), #0b1220)`, border: `1px solid ${color}25` }}>{tag}</span>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold mb-1 uppercase tracking-wider" style={{ color: `${color}90` }}>{label}</p>
-                  <h3 className="font-bold text-base mb-2" style={{ color: '#d8ecff' }}>{title}</h3>
-                  <p className="text-xs leading-relaxed" style={{ color: '#7a98b8' }}>{desc}</p>
+                  <p className="text-xs font-semibold mb-1 uppercase tracking-wider" style={{ color: `color-mix(in srgb, ${color}90 var(--sf-cat-strength, 100%), #0b1220)` }}>{label}</p>
+                  <h3 className="font-bold text-base mb-2" style={{ color: 'var(--sf-text, #d8ecff)' }}>{title}</h3>
+                  <p className="text-xs leading-relaxed" style={{ color: 'var(--sf-muted, #7a98b8)' }}>{desc}</p>
                 </div>
-                <div className="flex items-center gap-1.5 text-xs font-semibold mt-auto" style={{ color }}>
+                <div className="flex items-center gap-1.5 text-xs font-semibold mt-auto" style={{ color: `color-mix(in srgb, ${color} var(--sf-cat-strength, 100%), #0b1220)` }}>
                   Explore compounds <ArrowRight style={{ width: 13, height: 13 }} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </div>
               </Link>
@@ -897,9 +903,9 @@ export default function HomePage() {
               { val: '1–3d', label: 'UK Dispatch', sub: 'Same-day available' },
             ].map(({ val, label, sub }) => (
               <div key={label} className="text-center">
-                <div style={{ fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', fontWeight: 900, color: '#10b981', letterSpacing: '-0.04em', lineHeight: 1 }}>{val}</div>
-                <div className="font-semibold text-sm mt-1.5" style={{ color: '#d8ecff' }}>{label}</div>
-                <div className="text-xs mt-0.5" style={{ color: '#3a5a82' }}>{sub}</div>
+                <div style={{ fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', fontWeight: 900, color: 'var(--sf-accent, #10b981)', letterSpacing: '-0.04em', lineHeight: 1 }}>{val}</div>
+                <div className="font-semibold text-sm mt-1.5" style={{ color: 'var(--sf-text, #d8ecff)' }}>{label}</div>
+                <div className="text-xs mt-0.5" style={{ color: 'var(--sf-subtle, #3a5a82)' }}>{sub}</div>
               </div>
             ))}
           </div>
@@ -923,10 +929,10 @@ export default function HomePage() {
       {/* ════════════════════════════════
           PROTOCOL LIBRARY CTA
       ════════════════════════════════ */}
-      <section id="protocol-library" className="py-20 cv-auto" style={{ background: '#030a14' }}>
+      <section id="protocol-library" className="py-20 cv-auto" style={{ background: 'var(--sf-bg, #030a14)' }}>
         <div className="container mx-auto px-6">
           <div className="will-fade rounded-2xl overflow-hidden relative" style={{
-            background: 'linear-gradient(135deg, #061828 0%, #040f1e 50%, #060d1c 100%)',
+            background: 'var(--sf-card, linear-gradient(135deg, #061828 0%, #040f1e 50%, #060d1c 100%))',
             border: '1px solid rgba(16,185,129,0.15)',
           }}>
             {/* Subtle grid bg */}
@@ -938,20 +944,20 @@ export default function HomePage() {
             <div className="relative z-10 grid md:grid-cols-2 gap-12 items-center p-10 md:p-14">
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-6" style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)' }}>
-                  <FlaskConical style={{ width: 13, height: 13, color: '#4ade80' }} />
-                  <span style={{ color: '#4ade80', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Free Resource</span>
+                  <FlaskConical style={{ width: 13, height: 13, color: 'var(--sf-accent, #4ade80)' }} />
+                  <span style={{ color: 'var(--sf-accent, #4ade80)', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Free Resource</span>
                 </div>
-                <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', fontWeight: 800, color: '#f0f8ff', letterSpacing: '-0.025em', lineHeight: 1.2, marginBottom: '16px' }}>
+                <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', fontWeight: 800, color: 'var(--sf-text, #f0f8ff)', letterSpacing: '-0.025em', lineHeight: 1.2, marginBottom: '16px' }}>
                   Research Protocol Library
                 </h2>
-                <p className="text-sm leading-relaxed mb-6" style={{ color: '#7a98b8' }}>
+                <p className="text-sm leading-relaxed mb-6" style={{ color: 'var(--sf-muted, #7a98b8)' }}>
                   Comprehensive reconstitution protocols, dosing references, and storage guides for 14 research compounds. Compiled from peer-reviewed preclinical literature.
                 </p>
                 <div className="flex flex-col gap-2">
                   {['BPC-157 & TB-500 reconstitution guide', 'GLP-1 agonist protocol comparisons', 'Peptide storage & stability reference', '10% discount code included'].map(item => (
                     <div key={item} className="flex items-center gap-2">
-                      <CheckCircle2 style={{ width: 14, height: 14, color: '#10b981', flexShrink: 0 }} />
-                      <span style={{ color: '#9cb8d9', fontSize: '0.83rem' }}>{item}</span>
+                      <CheckCircle2 style={{ width: 14, height: 14, color: 'var(--sf-accent, #10b981)', flexShrink: 0 }} />
+                      <span style={{ color: 'var(--sf-text2, #9cb8d9)', fontSize: '0.83rem' }}>{item}</span>
                     </div>
                   ))}
                 </div>
@@ -960,12 +966,12 @@ export default function HomePage() {
                 {emailStatus === 'sent' || emailStatus === 'already_claimed' ? (
                   <div className="text-center py-6">
                     <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style={{ background: 'rgba(16,185,129,0.12)', border: '1px solid rgba(16,185,129,0.25)' }}>
-                      <CheckCircle2 style={{ width: 28, height: 28, color: '#10b981' }} />
+                      <CheckCircle2 style={{ width: 28, height: 28, color: 'var(--sf-accent, #10b981)' }} />
                     </div>
-                    <p className="font-bold text-base mb-1" style={{ color: '#e4f0ff' }}>
+                    <p className="font-bold text-base mb-1" style={{ color: 'var(--sf-text, #e4f0ff)' }}>
                       {emailStatus === 'sent' ? 'Protocol Library sent!' : 'You’ve already claimed this'}
                     </p>
-                    <p className="text-sm mb-5" style={{ color: '#7a98b8' }}>
+                    <p className="text-sm mb-5" style={{ color: 'var(--sf-muted, #7a98b8)' }}>
                       {emailStatus === 'sent'
                         ? 'Check your inbox and confirm your email to get the PDF download link.'
                         : 'Your discount code is still valid — use it at checkout.'}
@@ -973,24 +979,24 @@ export default function HomePage() {
                     <div className="rounded-xl p-5" style={{ background: 'rgba(16,185,129,0.06)', border: '1px dashed rgba(16,185,129,0.35)' }}>
                       <p className="text-[9px] sm:text-[10px] text-emerald-300/90 font-medium tracking-widest uppercase shadow-none mb-2">Your 10% Discount Code</p>
                       <div className="flex items-center justify-center gap-3 flex-wrap">
-                        <code style={{ fontSize: '1.6rem', fontWeight: 800, letterSpacing: '0.18em', color: '#f0f8ff', fontFamily: 'monospace' }}>{revealedCode}</code>
+                        <code style={{ fontSize: '1.6rem', fontWeight: 800, letterSpacing: '0.18em', color: 'var(--sf-text, #f0f8ff)', fontFamily: 'monospace' }}>{revealedCode}</code>
                         <button
                           type="button"
                           onClick={copyDiscountCode}
                           aria-label={codeCopied ? 'Discount code copied to clipboard' : `Copy discount code ${revealedCode} to clipboard`}
                           className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors"
-                          style={{ background: 'rgba(16,185,129,0.18)', color: '#4ade80', border: '1px solid rgba(16,185,129,0.35)' }}
+                          style={{ background: 'rgba(16,185,129,0.18)', color: 'var(--sf-accent, #4ade80)', border: '1px solid rgba(16,185,129,0.35)' }}
                         >
                           {codeCopied ? 'Copied!' : 'Copy'}
                         </button>
                       </div>
-                      <p className="text-[11px] mt-3" style={{ color: '#9cb8d9' }}>Apply at checkout for 10% off your first order.</p>
+                      <p className="text-[11px] mt-3" style={{ color: 'var(--sf-text2, #9cb8d9)' }}>Apply at checkout for 10% off your first order.</p>
                     </div>
                   </div>
                 ) : (
                   <form onSubmit={handleEmailSubmit} className="flex flex-col gap-4">
                     <div>
-                      <label htmlFor="protocol-library-email" className="block text-xs font-semibold mb-2" style={{ color: '#8db4d8' }}>Email address</label>
+                      <label htmlFor="protocol-library-email" className="block text-xs font-semibold mb-2" style={{ color: 'var(--sf-text2, #8db4d8)' }}>Email address</label>
                       <input
                         id="protocol-library-email"
                         name="email"
@@ -1004,19 +1010,19 @@ export default function HomePage() {
                         className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all duration-200"
 
                         style={{
-                          background: 'rgba(255,255,255,0.04)',
-                          border: '1px solid rgba(255,255,255,0.1)',
-                          color: '#e4f0ff',
+                          background: 'var(--sf-tint2, rgba(255,255,255,0.04))',
+                          border: '1px solid var(--sf-line2, rgba(255,255,255,0.1))',
+                          color: 'var(--sf-text, #e4f0ff)',
                         }}
                         onFocus={e => (e.target as HTMLInputElement).style.borderColor = 'rgba(16,185,129,0.4)'}
-                        onBlur={e => (e.target as HTMLInputElement).style.borderColor = 'rgba(255,255,255,0.1)'}
+                        onBlur={e => (e.target as HTMLInputElement).style.borderColor = 'var(--sf-line2, rgba(255,255,255,0.1))'}
                       />
                     </div>
                     <button type="submit" disabled={emailStatus === 'sending' || emailStatus === 'retrying'}
                       aria-busy={emailStatus === 'sending' || emailStatus === 'retrying'}
                       className="w-full py-3.5 rounded-xl font-bold text-sm text-white transition-all duration-300 flex items-center justify-center gap-2 disabled:cursor-not-allowed"
                       style={{
-                        background: 'linear-gradient(135deg, #0ea572 0%, #10b981 50%, #059669 100%)',
+                        background: 'var(--sf-primary-fill, linear-gradient(135deg, #0ea572 0%, #10b981 50%, #059669 100%))',
                         boxShadow: '0 4px 20px rgba(16,185,129,0.3)',
                         opacity: (emailStatus === 'sending' || emailStatus === 'retrying') ? 0.7 : 1,
                       }}
@@ -1034,17 +1040,17 @@ export default function HomePage() {
                     </button>
 
                     {emailStatus === 'retrying' && (
-                      <p className="text-center text-xs font-semibold" style={{ color: '#fbbf24' }}>
+                      <p className="text-center text-xs font-semibold" style={{ color: 'var(--sf-warn, #fbbf24)' }}>
                         Connection hiccup — trying again automatically…
                       </p>
                     )}
                     {emailStatus === 'error' && (
-                      <p className="text-center text-xs font-semibold" style={{ color: '#f87171' }}>
+                      <p className="text-center text-xs font-semibold" style={{ color: 'var(--sf-danger, #f87171)' }}>
                         Something went wrong. Please try again or email info@phlabs.co.uk.
                       </p>
                     )}
 
-                    <p className="text-center text-xs" style={{ color: '#3a5a82' }}>
+                    <p className="text-center text-xs" style={{ color: 'var(--sf-subtle, #3a5a82)' }}>
                       <Lock style={{ width: 10, height: 10, display: 'inline', marginRight: 4 }} />
                       No spam. Unsubscribe anytime.
                     </p>
@@ -1059,11 +1065,11 @@ export default function HomePage() {
       {/* ════════════════════════════════
           HOW IT WORKS
       ════════════════════════════════ */}
-      <section id="how-it-works" className="py-20 cv-auto" style={{ background: 'linear-gradient(180deg, #030a14 0%, #040d1a 100%)' }}>
+      <section id="how-it-works" className="py-20 cv-auto" style={{ background: 'var(--sf-bg, linear-gradient(180deg, #030a14 0%, #040d1a 100%))' }}>
         <div className="container mx-auto px-6">
           <div className="will-fade text-center mb-14">
-            <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: '#10b981' }}>Process</p>
-            <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)', fontWeight: 800, color: '#f0f8ff', letterSpacing: '-0.025em', lineHeight: 1.15 }}>
+            <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: 'var(--sf-accent, #10b981)' }}>Process</p>
+            <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)', fontWeight: 800, color: 'var(--sf-text, #f0f8ff)', letterSpacing: '-0.025em', lineHeight: 1.15 }}>
               From Order to Laboratory
             </h2>
           </div>
@@ -1076,18 +1082,18 @@ export default function HomePage() {
               { icon: FileCheck, step: '04', title: 'Batch Documentation Pack', desc: 'HPLC trace, mass spectrometry data and batch identifiers are included with every research order.', color: '#a855f7' },
             ].map(({ icon: Icon, step, title, desc, color }) => (
               <div key={step} className="relative rounded-2xl p-6 flex flex-col gap-4" style={{
-                background: 'rgba(255,255,255,0.025)',
-                border: '1px solid rgba(255,255,255,0.06)',
+                background: 'var(--sf-tint1, rgba(255,255,255,0.025))',
+                border: '1px solid var(--sf-line, rgba(255,255,255,0.06))',
               }}>
                 <div className="flex items-start justify-between">
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `${color}12`, border: `1px solid ${color}25` }}>
                     <Icon style={{ width: 18, height: 18, color }} />
                   </div>
-                  <span style={{ fontSize: '2.5rem', fontWeight: 900, color: 'rgba(255,255,255,0.04)', lineHeight: 1, letterSpacing: '-0.04em' }}>{step}</span>
+                  <span style={{ fontSize: '2.5rem', fontWeight: 900, color: 'var(--sf-watermark, rgba(255,255,255,0.04))', lineHeight: 1, letterSpacing: '-0.04em' }}>{step}</span>
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm mb-1.5" style={{ color: '#d8ecff' }}>{title}</h3>
-                  <p className="text-xs leading-relaxed" style={{ color: '#7a98b8' }}>{desc}</p>
+                  <h3 className="font-bold text-sm mb-1.5" style={{ color: 'var(--sf-text, #d8ecff)' }}>{title}</h3>
+                  <p className="text-xs leading-relaxed" style={{ color: 'var(--sf-muted, #7a98b8)' }}>{desc}</p>
                 </div>
               </div>
             ))}
@@ -1098,11 +1104,11 @@ export default function HomePage() {
       {/* ════════════════════════════════
           FAQ
       ════════════════════════════════ */}
-      <section id="faq" className="py-20 cv-auto" style={{ background: '#030a14' }}>
+      <section id="faq" className="py-20 cv-auto" style={{ background: 'var(--sf-bg, #030a14)' }}>
         <div className="container mx-auto px-6">
           <div className="will-fade max-w-2xl mb-14">
-            <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: '#10b981' }}>FAQs</p>
-            <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)', fontWeight: 800, color: '#f0f8ff', letterSpacing: '-0.025em', lineHeight: 1.15 }}>
+            <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: 'var(--sf-accent, #10b981)' }}>FAQs</p>
+            <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)', fontWeight: 800, color: 'var(--sf-text, #f0f8ff)', letterSpacing: '-0.025em', lineHeight: 1.15 }}>
               Common Questions
             </h2>
           </div>
@@ -1112,8 +1118,8 @@ export default function HomePage() {
               <div key={i}
                 className="rounded-2xl overflow-hidden transition-all duration-200"
                 style={{
-                  background: openFaq === i ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.025)',
-                  border: openFaq === i ? '1px solid rgba(16,185,129,0.2)' : '1px solid rgba(255,255,255,0.06)',
+                  background: openFaq === i ? 'var(--sf-tint2, rgba(255,255,255,0.04))' : 'var(--sf-tint1, rgba(255,255,255,0.025))',
+                  border: openFaq === i ? '1px solid rgba(16,185,129,0.2)' : '1px solid var(--sf-line, rgba(255,255,255,0.06))',
                 }}
               >
                 <button
@@ -1121,12 +1127,12 @@ export default function HomePage() {
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   aria-expanded={openFaq === i}
                 >
-                  <span className="font-semibold text-sm" style={{ color: '#d8ecff' }}>{faq.q}</span>
-                  <ChevronDown style={{ width: 16, height: 16, color: '#7a98b8', flexShrink: 0, transform: openFaq === i ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s ease' }} />
+                  <span className="font-semibold text-sm" style={{ color: 'var(--sf-text, #d8ecff)' }}>{faq.q}</span>
+                  <ChevronDown style={{ width: 16, height: 16, color: 'var(--sf-muted, #7a98b8)', flexShrink: 0, transform: openFaq === i ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s ease' }} />
                 </button>
                 {openFaq === i && (
                   <div className="px-6 pb-5">
-                    <p className="text-sm leading-relaxed" style={{ color: '#7a98b8' }}>{faq.a}</p>
+                    <p className="text-sm leading-relaxed" style={{ color: 'var(--sf-muted, #7a98b8)' }}>{faq.a}</p>
                   </div>
                 )}
               </div>
@@ -1138,20 +1144,20 @@ export default function HomePage() {
       {/* ════════════════════════════════
           FINAL CTA
       ════════════════════════════════ */}
-      <section id="cta" className="py-20" style={{ background: 'linear-gradient(180deg, #040d1a 0%, #030a14 100%)' }}>
+      <section id="cta" className="py-20" style={{ background: 'var(--sf-bg, linear-gradient(180deg, #040d1a 0%, #030a14 100%))' }}>
         <div className="container mx-auto px-6">
           <div className="will-fade text-center max-w-2xl mx-auto">
-            <p className="text-xs font-bold tracking-widest uppercase mb-4" style={{ color: '#10b981' }}>Get Started</p>
-            <h2 style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)', fontWeight: 900, color: '#f0f8ff', letterSpacing: '-0.03em', lineHeight: 1.1, marginBottom: '16px' }}>
+            <p className="text-xs font-bold tracking-widest uppercase mb-4" style={{ color: 'var(--sf-accent, #10b981)' }}>Get Started</p>
+            <h2 style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)', fontWeight: 900, color: 'var(--sf-text, #f0f8ff)', letterSpacing: '-0.03em', lineHeight: 1.1, marginBottom: '16px' }}>
               Analytically verified.<br />UK-dispatched. Documented.
             </h2>
-            <p className="text-base leading-relaxed mb-10" style={{ color: '#7a98b8' }}>
+            <p className="text-base leading-relaxed mb-10" style={{ color: 'var(--sf-muted, #7a98b8)' }}>
               14+ HPLC-tested research compounds. Free shipping over £50. Certificate of Analysis with every order.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link to="/products"
                 className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl font-bold text-sm text-white transition-all duration-300"
-                style={{ background: 'linear-gradient(135deg, #0ea572 0%, #10b981 50%, #059669 100%)', boxShadow: '0 4px 28px rgba(16,185,129,0.35)' }}
+                style={{ background: 'var(--sf-primary-fill, linear-gradient(135deg, #0ea572 0%, #10b981 50%, #059669 100%))', boxShadow: '0 4px 28px rgba(16,185,129,0.35)' }}
                 onMouseEnter={e => (e.currentTarget as HTMLElement).style.boxShadow = '0 6px 36px rgba(16,185,129,0.55)'}
                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 28px rgba(16,185,129,0.35)'}
               >
@@ -1159,9 +1165,9 @@ export default function HomePage() {
               </Link>
               <Link to="/contact"
                 className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl font-semibold text-sm transition-all duration-300"
-                style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', color: '#8db4d8' }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.08)'; (e.currentTarget as HTMLElement).style.color = '#e4f0ff'; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)'; (e.currentTarget as HTMLElement).style.color = '#8db4d8'; }}
+                style={{ background: 'var(--sf-tint2, rgba(255,255,255,0.04))', border: '1px solid var(--sf-line2, rgba(255,255,255,0.1))', color: 'var(--sf-text2, #8db4d8)' }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'var(--sf-tint3, rgba(255,255,255,0.08))'; (e.currentTarget as HTMLElement).style.color = 'var(--sf-text, #e4f0ff)'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'var(--sf-tint2, rgba(255,255,255,0.04))'; (e.currentTarget as HTMLElement).style.color = 'var(--sf-text2, #8db4d8)'; }}
               >
                 Contact Us
               </Link>
@@ -1175,7 +1181,7 @@ export default function HomePage() {
       ════════════════════════════════ */}
       <div data-mobile-sticky-bar className="fixed left-0 right-0 z-[97] lg:hidden" style={{
         bottom: 'calc(env(safe-area-inset-bottom, 0px) + 42px)',
-        background: 'rgba(3,10,20,0.97)',
+        background: 'var(--sf-glass, rgba(3,10,20,0.97))',
         borderTop: '1px solid rgba(16,185,129,0.15)',
         padding: '12px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left))',
         transform: 'translateZ(0)',
@@ -1184,15 +1190,15 @@ export default function HomePage() {
 
         <div className="flex items-center gap-3">
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold" style={{ color: '#4ade80' }}>
+            <p className="text-xs font-semibold" style={{ color: 'var(--sf-accent, #4ade80)' }}>
               <Truck className="w-3 h-3 inline mr-1" />
               Free UK Shipping over £50
             </p>
-            <p className="text-xs" style={{ color: '#3a5a82' }}>HPLC-verified · CoA included</p>
+            <p className="text-xs" style={{ color: 'var(--sf-subtle, #3a5a82)' }}>HPLC-verified · CoA included</p>
           </div>
           <Link to="/products"
             className="flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm text-white"
-            style={{ background: 'linear-gradient(135deg, #0ea572, #059669)', boxShadow: '0 4px 16px rgba(16,185,129,0.4)', flexShrink: 0 }}
+            style={{ background: 'var(--sf-primary-fill, linear-gradient(135deg, #0ea572, #059669))', boxShadow: '0 4px 16px rgba(16,185,129,0.4)', flexShrink: 0 }}
           >
             Shop Now <ArrowRight className="w-4 h-4" />
           </Link>

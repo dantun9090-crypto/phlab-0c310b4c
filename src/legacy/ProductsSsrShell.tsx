@@ -40,24 +40,24 @@ export function ProductsSsrShell() {
       data-phl-boot-keep=""
       // Same font stack ThemeContext applies to <body> after mount, so the
       // hero paragraph wraps identically before and after the React swap.
-      style={{ background: "#060f1e", fontFamily: 'var(--theme-font-body, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif)' }}
+      style={{ background: "var(--sf-bg, #060f1e)", fontFamily: 'var(--theme-font-body, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif)' }}
     >
       <style dangerouslySetInnerHTML={{ __html: PRE_CSS }} />
       <section
         className="relative overflow-hidden"
-        style={{ background: "#030812", paddingTop: "calc(var(--nav-h, 80px) + 2rem)", paddingBottom: "4rem" }}
+        style={{ background: "var(--sf-bg, #030812)", paddingTop: "calc(var(--nav-h, 80px) + 2rem)", paddingBottom: "4rem" }}
       >
         <div className="hero-top-shimmer pointer-events-none" />
         <div
           className="absolute inset-x-0 bottom-0 h-24 pointer-events-none"
-          style={{ background: "linear-gradient(to bottom, transparent, #060f1e)" }}
+          style={{ background: "linear-gradient(to bottom, transparent, var(--sf-bg, #060f1e))" }}
         />
 
         <div className="phl-psh-c container mx-auto px-6 relative z-10">
-          <nav className="flex items-center gap-2 mb-6 text-xs" style={{ color: "#3a5a82" }} aria-label="Breadcrumb">
+          <nav className="flex items-center gap-2 mb-6 text-xs" style={{ color: "var(--sf-subtle, #3a5a82)" }} aria-label="Breadcrumb">
             <a href="/" className="hover:text-blue-400 transition-colors">Home</a>
             <span>/</span>
-            <span style={{ color: "#9cb8d9" }}>Catalogue</span>
+            <span style={{ color: "var(--sf-text2, #9cb8d9)" }}>Catalogue</span>
           </nav>
 
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
@@ -67,7 +67,7 @@ export function ProductsSsrShell() {
                 style={{ background: "rgba(37,99,235,0.1)", border: "1px solid rgba(96,165,250,0.2)" }}
               >
                 <FlaskConical className="w-3.5 h-3.5 text-blue-400" />
-                <span style={{ fontSize: "0.65rem", fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "#60a5fa" }}>
+                <span style={{ fontSize: "0.65rem", fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--sf-info, #60a5fa)" }}>
                   Compound Catalogue
                 </span>
               </div>
@@ -77,11 +77,11 @@ export function ProductsSsrShell() {
                 // lineHeight 1.08 = computed value in the live page (a Layout-scoped
                 // rule overrides leading-tight there); keeps the paragraph at the
                 // same sub-pixel offset so its LCP size matches exactly.
-                style={{ fontSize: "clamp(2rem, 4.5vw, 3.25rem)", color: "#eef4ff", letterSpacing: "-0.025em", lineHeight: 1.08 }}
+                style={{ fontSize: "clamp(2rem, 4.5vw, 3.25rem)", color: "var(--sf-text, #eef4ff)", letterSpacing: "-0.025em", lineHeight: 1.08 }}
               >
                 Research Peptides UK — Third-Party Tested, UK Stock
               </h1>
-              <p className="phl-psh-p leading-relaxed text-base" style={{ color: "#9cb8d9", maxWidth: 560 }}>
+              <p className="phl-psh-p leading-relaxed text-base" style={{ color: "var(--sf-text2, #9cb8d9)", maxWidth: 560 }}>
                 HPLC-tested, research-grade lyophilised peptides. Every batch analytically verified to ≥99% purity by reverse-phase HPLC and confirmed by mass spectrometry. Certificate of Analysis included. For laboratory research use only.
               </p>
             </div>
@@ -95,10 +95,10 @@ export function ProductsSsrShell() {
                 <div
                   key={text}
                   className="flex items-center gap-2 px-3 py-1.5 rounded-lg"
-                  style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}
+                  style={{ background: "var(--sf-tint1, rgba(255,255,255,0.03))", border: "1px solid var(--sf-line, rgba(255,255,255,0.06))" }}
                 >
                   <Icon className="w-3.5 h-3.5 shrink-0" style={{ color }} />
-                  <span className="text-xs font-semibold" style={{ color: "#9ab8d8" }}>{text}</span>
+                  <span className="text-xs font-semibold" style={{ color: "var(--sf-text2, #9ab8d8)" }}>{text}</span>
                 </div>
               ))}
             </div>
@@ -106,10 +106,10 @@ export function ProductsSsrShell() {
         </div>
       </section>
 
-      <section className="py-4" style={{ background: "#04101f", borderBottom: "1px solid rgba(16,185,129,0.08)" }}>
+      <section className="py-4" style={{ background: "var(--sf-bg, #04101f)", borderBottom: "1px solid rgba(16,185,129,0.08)" }}>
         <div className="container mx-auto px-6">
-          <p className="text-xs text-center leading-relaxed" style={{ color: "#2a6645", maxWidth: 760, margin: "0 auto" }}>
-            <strong style={{ color: "#10b981" }}>Research Use Only.</strong>{" "}
+          <p className="text-xs text-center leading-relaxed" style={{ color: "var(--sf-subtle, #2a6645)", maxWidth: 760, margin: "0 auto" }}>
+            <strong style={{ color: "var(--sf-accent, #10b981)" }}>Research Use Only.</strong>{" "}
             All products are strictly for laboratory research. Not for human or veterinary consumption. Not intended to diagnose, treat, cure or prevent any disease. Not evaluated by MHRA or FDA. 18+ only.
           </p>
         </div>
@@ -122,9 +122,9 @@ export function ProductsSsrShell() {
               <div
                 key={i}
                 className="rounded-2xl overflow-hidden"
-                style={{ background: "#0b1a30", border: "1px solid rgba(255,255,255,0.05)", minHeight: "420px" }}
+                style={{ background: "var(--sf-card, #0b1a30)", border: "1px solid var(--sf-line, rgba(255,255,255,0.05))", minHeight: "420px" }}
               >
-                <div style={{ aspectRatio: "4/3", background: "#0d1f3a" }} />
+                <div style={{ aspectRatio: "4/3", background: "var(--sf-card, #0d1f3a)" }} />
               </div>
             ))}
           </div>

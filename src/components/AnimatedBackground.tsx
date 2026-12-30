@@ -240,7 +240,7 @@ export function AnimatedBackground({ variant = 'blue', className = '' }: Animate
 
       {/* Edge vignette */}
       <div className="absolute inset-0" style={{
-        background: 'linear-gradient(to bottom, #030812 0%, transparent 15%, transparent 85%, #030812 100%)',
+        background: 'linear-gradient(to bottom, var(--sf-bg, #030812) 0%, transparent 15%, transparent 85%, var(--sf-bg, #030812) 100%)',
       }} />
 
       {/* Horizontal scan-line shimmer — desktop only (animation repaints full layer = mobile jank) */}

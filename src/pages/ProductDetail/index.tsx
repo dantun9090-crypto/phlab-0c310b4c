@@ -40,6 +40,7 @@ import { ReviewPreview } from '@/components/ReviewPreview';
 import { ReviewsModal } from '@/components/ReviewsModal';
 import { useDeterministicReviews } from '@/hooks/useDeterministicReviews';
 import { listApprovedReviewsForProduct } from '@/lib/reviews';
+import { hasServerJsonLd } from '@/lib/server-json-ld';
 import type { MockReview } from '@/data/mockReviews';
 
 // Maps product name keywords → Resources article slug
@@ -790,7 +791,7 @@ export default function ProductDetail() {
     orgEl.id = 'org-schema-product';
     orgEl.textContent = JSON.stringify(orgSchema);
     document.getElementById('org-schema-product')?.remove();
-    document.head.appendChild(orgEl);
+    if (!hasServerJsonLd(document, 'Organization')) document.head.appendChild(orgEl);
     // BreadcrumbList schema — Home > Products > [Category] > [Product Name]
     const categoryName = product.category
       ? product.category.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
@@ -825,7 +826,7 @@ export default function ProductDetail() {
     bcEl.id = 'breadcrumb-schema';
     bcEl.textContent = JSON.stringify(breadcrumb);
     document.getElementById('breadcrumb-schema')?.remove();
-    document.head.appendChild(bcEl);
+    if (!hasServerJsonLd(document, 'BreadcrumbList', productUrl)) document.head.appendChild(bcEl);
 
     // FAQPage JSON-LD schema — keyword-rich, product-specific
     const categoryContext = product.category ? ` in the ${product.category.replace(/-/g, ' ')} research area` : '';
@@ -879,7 +880,7 @@ export default function ProductDetail() {
     faqEl.id = 'faq-schema';
     faqEl.textContent = JSON.stringify(faqSchema);
     document.getElementById('faq-schema')?.remove();
-    document.head.appendChild(faqEl);
+    if (!hasServerJsonLd(document, 'FAQPage', productUrl)) document.head.appendChild(faqEl);
 
     // ══ HowTo JSON-LD — reconstitution + storage (Retatrutide page) ══
     // Targets misspellings (retatrtide, retatrutife, retatrutidw, retatide) in
@@ -994,7 +995,7 @@ export default function ProductDetail() {
   if (loading) {
     // Prerender: render nothing visible — prerenderReady stays false until Firebase loads
     return (
-      <div className="min-h-screen bg-[#060f1e] pt-24 flex items-center justify-center" aria-hidden="true">
+      <div className="min-h-screen bg-[var(--sf-bg,#060f1e)] pt-24 flex items-center justify-center" aria-hidden="true">
         <div className="flex flex-col items-center gap-4">
           <div className="relative">
             <div className="w-12 h-12 rounded-full border-2 border-blue-600/20 border-t-blue-500 animate-spin" />
@@ -1008,14 +1009,14 @@ export default function ProductDetail() {
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-[#060f1e] pt-24 flex items-center justify-center">
+      <div className="min-h-screen bg-[var(--sf-bg,#060f1e)] pt-24 flex items-center justify-center">
         {/* Inject noindex so Google drops this URL if it sneaks into the index */}
         <head>
           <meta name="robots" content="noindex, nofollow" />
         </head>
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-[#f0f6ff] mb-4">Page Not Available</h2>
-          <p className="text-[#9cb8d9] mb-6">This product is no longer available or has been removed.</p>
+          <h2 className="text-2xl font-bold text-[var(--sf-text,#f0f6ff)] mb-4">Page Not Available</h2>
+          <p className="text-[var(--sf-text2,#9cb8d9)] mb-6">This product is no longer available or has been removed.</p>
           <Link to="/products" className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl transition-all shadow-[0_2px_12px_rgba(37,99,235,0.3)]">
             <ArrowLeft className="w-4 h-4" /> Back to Products
           </Link>
@@ -1030,20 +1031,20 @@ export default function ProductDetail() {
   if ((product as any).isVip === true && !isVipViewer && !isAdmin) {
     if (!vipChecked) {
       return (
-        <div className="min-h-screen bg-[#060f1e] pt-24 flex items-center justify-center" aria-hidden="true">
+        <div className="min-h-screen bg-[var(--sf-bg,#060f1e)] pt-24 flex items-center justify-center" aria-hidden="true">
           <div className="w-12 h-12 rounded-full border-2 border-blue-600/20 border-t-blue-500 animate-spin" />
         </div>
       );
     }
     // Indistinguishable from a removed product — no mention of VIP at all.
     return (
-      <div className="min-h-screen bg-[#060f1e] pt-24 flex items-center justify-center px-4">
+      <div className="min-h-screen bg-[var(--sf-bg,#060f1e)] pt-24 flex items-center justify-center px-4">
         <head>
           <meta name="robots" content="noindex, nofollow" />
         </head>
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-[#f0f6ff] mb-4">Page Not Available</h2>
-          <p className="text-[#9cb8d9] mb-6">This product is no longer available or has been removed.</p>
+          <h2 className="text-2xl font-bold text-[var(--sf-text,#f0f6ff)] mb-4">Page Not Available</h2>
+          <p className="text-[var(--sf-text2,#9cb8d9)] mb-6">This product is no longer available or has been removed.</p>
           <Link to="/products" className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl transition-all shadow-[0_2px_12px_rgba(37,99,235,0.3)]">
             <ArrowLeft className="w-4 h-4" /> Back to Products
           </Link>
@@ -1108,7 +1109,7 @@ export default function ProductDetail() {
   };
 
   return (
-    <div className="min-h-screen bg-[#060f1e] pt-24 pb-24">
+    <div className="min-h-screen bg-[var(--sf-bg,#060f1e)] pt-24 pb-24">
 
       {/* ── Ambient background ── */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden -z-0">
@@ -1146,7 +1147,7 @@ export default function ProductDetail() {
       {/* ── Slim research / stock bar ── */}
       <div
         className="relative z-10 border-b"
-        style={{ background: 'rgba(6,15,30,0.9)', borderColor: 'rgba(255,255,255,0.04)' }}
+        style={{ background: 'var(--sf-glass, rgba(6,15,30,0.9))', borderColor: 'var(--sf-line, rgba(255,255,255,0.04))' }}
       >
         <div className="container mx-auto px-4 md:px-6 py-2 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 min-w-0">
@@ -1180,7 +1181,7 @@ export default function ProductDetail() {
         <nav aria-label="Breadcrumb" className="mb-8">
           <div
             className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl"
-            style={{ background: 'rgba(11,26,48,0.6)', border: '1px solid rgba(255,255,255,0.07)', boxShadow: 'none' }}
+            style={{ background: 'var(--sf-chip, rgba(11,26,48,0.6))', border: '1px solid var(--sf-line, rgba(255,255,255,0.07))', boxShadow: 'none' }}
           >
             {/* Crumbs */}
             <ol className="flex items-center gap-1.5 min-w-0" itemScope itemType="https://schema.org/BreadcrumbList">
@@ -1188,8 +1189,8 @@ export default function ProductDetail() {
                 <Link
                   to="/"
                   itemProp="item"
-                  className="flex items-center gap-1.5 text-xs font-medium transition-colors duration-150 hover:text-[#a8c4e0]"
-                  style={{ color: '#4a7aaa' }}
+                  className="flex items-center gap-1.5 text-xs font-medium transition-colors duration-150 hover:text-[var(--sf-text2,#a8c4e0)]"
+                  style={{ color: 'var(--sf-muted, #4a7aaa)' }}
                 >
                   <svg className="w-3 h-3 shrink-0" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5L1.5 7.5V14h4.75V10h3.5v4H14.5V7.5L8 1.5z"/></svg>
                   <span itemProp="name">Home</span>
@@ -1198,15 +1199,15 @@ export default function ProductDetail() {
               </li>
 
               <li aria-hidden="true">
-                <ChevronRight className="w-3 h-3 shrink-0" style={{ color: '#2a4a7a' }} />
+                <ChevronRight className="w-3 h-3 shrink-0" style={{ color: 'var(--sf-subtle, #2a4a7a)' }} />
               </li>
 
               <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
                 <Link
                   to="/products"
                   itemProp="item"
-                  className="text-xs font-medium transition-colors duration-150 hover:text-[#a8c4e0]"
-                  style={{ color: '#4a7aaa' }}
+                  className="text-xs font-medium transition-colors duration-150 hover:text-[var(--sf-text2,#a8c4e0)]"
+                  style={{ color: 'var(--sf-muted, #4a7aaa)' }}
                 >
                   <span itemProp="name">Products</span>
                 </Link>
@@ -1216,14 +1217,14 @@ export default function ProductDetail() {
               {product.category && (
                 <>
                   <li aria-hidden="true">
-                    <ChevronRight className="w-3 h-3 shrink-0" style={{ color: '#2a4a7a' }} />
+                    <ChevronRight className="w-3 h-3 shrink-0" style={{ color: 'var(--sf-subtle, #2a4a7a)' }} />
                   </li>
                   <li className="hidden sm:block" itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
                     <Link
                       to={`/products?category=${encodeURIComponent(product.category)}`}
                       itemProp="item"
-                      className="text-xs font-medium transition-colors duration-150 hover:text-[#a8c4e0]"
-                      style={{ color: '#4a7aaa' }}
+                      className="text-xs font-medium transition-colors duration-150 hover:text-[var(--sf-text2,#a8c4e0)]"
+                      style={{ color: 'var(--sf-muted, #4a7aaa)' }}
                     >
                       <span itemProp="name">
                         {product.category.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}
@@ -1235,14 +1236,14 @@ export default function ProductDetail() {
               )}
 
               <li aria-hidden="true">
-                <ChevronRight className="w-3 h-3 shrink-0" style={{ color: '#2a4a7a' }} />
+                <ChevronRight className="w-3 h-3 shrink-0" style={{ color: 'var(--sf-subtle, #2a4a7a)' }} />
               </li>
 
               <li className="min-w-0" itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
                 <span
                   itemProp="name"
                   className="text-xs font-semibold truncate block max-w-[160px] sm:max-w-xs"
-                  style={{ color: '#8caad4' }}
+                  style={{ color: 'var(--sf-text2, #8caad4)' }}
                 >
                   {displayProductName}
                 </span>
@@ -1254,8 +1255,8 @@ export default function ProductDetail() {
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={() => navigate(-1)}
-                className="group inline-flex items-center gap-1.5 text-xs font-medium transition-all duration-200 hover:text-[#c8ddf0]"
-                style={{ color: '#4a7aaa' }}
+                className="group inline-flex items-center gap-1.5 text-xs font-medium transition-all duration-200 hover:text-[var(--sf-text,#c8ddf0)]"
+                style={{ color: 'var(--sf-muted, #4a7aaa)' }}
               >
                 <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
                 <span className="hidden sm:inline">Back</span>
@@ -1264,7 +1265,7 @@ export default function ProductDetail() {
                 <button
                   onClick={() => setEditing(true)}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200"
-                  style={{ background: 'rgba(37,99,235,0.15)', border: '1px solid rgba(37,99,235,0.25)', color: '#93c5fd' }}
+                  style={{ background: 'var(--sf-accent-soft, rgba(37,99,235,0.15))', border: '1px solid var(--sf-line, rgba(37,99,235,0.25))', color: 'var(--sf-text2, #93c5fd)' }}
                 >
                   <Edit2 className="w-3 h-3" />
                   Edit
@@ -1304,7 +1305,7 @@ export default function ProductDetail() {
               return (
                 <>
                   {/* ── Main image ── */}
-                  <div className="border border-white/[0.08] rounded-3xl overflow-hidden relative group shadow-[0_8px_48px_rgba(0,0,0,0.5)]" style={{ background: '#0b1a30' }}>
+                  <div className="border border-white/[0.08] rounded-3xl overflow-hidden relative group shadow-[0_8px_48px_rgba(0,0,0,0.5)]" style={{ background: 'var(--sf-card, #0b1a30)' }}>
                     <button
                       type="button"
                       className="aspect-square relative cursor-zoom-in select-none w-full block p-0 border-0 bg-transparent"
@@ -1431,7 +1432,7 @@ export default function ProductDetail() {
                     ].map(({ icon: Icon, label, color, bg }) => (
                       <div key={label} className={`flex flex-col items-center gap-1.5 py-3.5 px-2 rounded-2xl border ${bg} transition-all`}>
                         <Icon className={`w-4 h-4 ${color}`} />
-                        <span className="text-[10px] font-bold text-[#8aabcf] uppercase tracking-wide text-center leading-tight">{label}</span>
+                        <span className="text-[10px] font-bold text-[var(--sf-text2,#8aabcf)] uppercase tracking-wide text-center leading-tight">{label}</span>
                       </div>
                     ))}
                   </div>
@@ -1604,23 +1605,23 @@ export default function ProductDetail() {
             <div>
               <div className="flex items-center gap-3 mb-4 flex-wrap">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.15em]"
-                  style={{ background: 'rgba(37,99,235,0.12)', color: '#93c5fd', border: '1px solid rgba(37,99,235,0.2)' }}>
+                  style={{ background: 'var(--sf-accent-soft, rgba(37,99,235,0.12))', color: 'var(--sf-text2, #93c5fd)', border: '1px solid var(--sf-line, rgba(37,99,235,0.2))' }}>
                   {product.category?.replace(/-/g, ' ')}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.12em]"
-                  style={{ background: 'rgba(16,185,129,0.1)', color: '#4ade80', border: '1px solid rgba(16,185,129,0.2)' }}>
+                  style={{ background: 'rgba(16,185,129,0.1)', color: 'var(--sf-accent, #4ade80)', border: '1px solid rgba(16,185,129,0.2)' }}>
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                   ≥99% HPLC Verified
                 </span>
               </div>
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#f0f6ff] tracking-tight leading-[1.08] mb-4">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--sf-text,#f0f6ff)] tracking-tight leading-[1.08] mb-4">
                 {displayProductName}
                 {/* Append " UK" to H1 for SEO-priority slugs (Semrush-targeted
                     keyword phrases like "retatrutide uk"). Hand-curated via
                     PRODUCT_SEO_OVERRIDES so we boost only the high-value pages. */}
                 {!merchantAliasInfo && product.slug && PRODUCT_SEO_OVERRIDES[product.slug] ? ' UK' : ''}
                 {' '}
-                <span className="block text-base md:text-lg font-normal text-[#4a6a8a] mt-2 tracking-normal leading-snug">
+                <span className="block text-base md:text-lg font-normal text-[var(--sf-subtle,#4a6a8a)] mt-2 tracking-normal leading-snug">
                   Research Grade{' '}·{' '}UK Supplier{' '}·{' '}HPLC Verified
                 </span>
               </h1>
@@ -1664,7 +1665,7 @@ export default function ProductDetail() {
                   sr-only: visible to crawlers and screen readers, hidden visually. */}
               {!merchantAliasInfo && product.slug && PRODUCT_SEO_OVERRIDES[product.slug]?.misspellings?.length ? (
                 <p className="sr-only">
-                  <span className="font-semibold text-[#8aa3c0]">Also searched as:</span>{' '}
+                  <span className="font-semibold text-[var(--sf-muted,#8aa3c0)]">Also searched as:</span>{' '}
                   {PRODUCT_SEO_OVERRIDES[product.slug]!.misspellings!.join(', ')}.
                 </p>
               ) : null}
@@ -1676,8 +1677,8 @@ export default function ProductDetail() {
                 const hub = getCategoryHub(product.slug);
                 if (!hub) return null;
                 return (
-                  <p className="text-xs text-[#6b829e] mb-3 leading-relaxed">
-                    <span className="font-semibold text-[#8aa3c0]">Browse category:</span>{' '}
+                  <p className="text-xs text-[var(--sf-muted,#6b829e)] mb-3 leading-relaxed">
+                    <span className="font-semibold text-[var(--sf-muted,#8aa3c0)]">Browse category:</span>{' '}
                     <a
                       href={`/products/category/${hub.slug}`}
                       className="text-emerald-300/90 hover:text-emerald-200 underline decoration-emerald-500/40 hover:decoration-emerald-300 underline-offset-2"
@@ -1699,17 +1700,17 @@ export default function ProductDetail() {
                   <div className="space-y-4 mt-1">
                     {/* Part 1: What it does (research context) */}
                     <div>
-                      <p className="text-[10px] font-bold text-[#5a80a6] uppercase tracking-[0.18em] mb-1.5">Research Context</p>
-                      <p className="text-[#9cb8d9] leading-relaxed text-[14.5px]">{sanitizeLab(seoData?.uniqueContent || product.description)}</p>
+                      <p className="text-[10px] font-bold text-[var(--sf-muted,#5a80a6)] uppercase tracking-[0.18em] mb-1.5">Research Context</p>
+                      <p className="text-[var(--sf-text2,#9cb8d9)] leading-relaxed text-[14.5px]">{sanitizeLab(seoData?.uniqueContent || product.description)}</p>
                     </div>
                     {/* Part 2: Key details */}
                     <div>
-                      <p className="text-[10px] font-bold text-[#5a80a6] uppercase tracking-[0.18em] mb-2">Key Details</p>
+                      <p className="text-[10px] font-bold text-[var(--sf-muted,#5a80a6)] uppercase tracking-[0.18em] mb-2">Key Details</p>
                       <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
-                        {variantList && <div className="flex items-start gap-2"><span className="text-[#5a80a6] text-xs shrink-0">Concentrations:</span><span className="text-[#8caad4] text-xs font-medium">{variantList}</span></div>}
-                        <div className="flex items-start gap-2"><span className="text-[#5a80a6] text-xs shrink-0">Form:</span><span className="text-[#8caad4] text-xs font-medium">Lyophilised powder, sealed vial</span></div>
-                        <div className="flex items-start gap-2"><span className="text-[#5a80a6] text-xs shrink-0">Purity:</span><span className="text-[#8caad4] text-xs font-medium">{purityStr} by RP-HPLC</span></div>
-                        <div className="flex items-start gap-2"><span className="text-[#5a80a6] text-xs shrink-0">Batch ref.:</span><span className="text-[#8caad4] text-xs font-medium">{skuStr}</span></div>
+                        {variantList && <div className="flex items-start gap-2"><span className="text-[var(--sf-muted,#5a80a6)] text-xs shrink-0">Concentrations:</span><span className="text-[var(--sf-text2,#8caad4)] text-xs font-medium">{variantList}</span></div>}
+                        <div className="flex items-start gap-2"><span className="text-[var(--sf-muted,#5a80a6)] text-xs shrink-0">Form:</span><span className="text-[var(--sf-text2,#8caad4)] text-xs font-medium">Lyophilised powder, sealed vial</span></div>
+                        <div className="flex items-start gap-2"><span className="text-[var(--sf-muted,#5a80a6)] text-xs shrink-0">Purity:</span><span className="text-[var(--sf-text2,#8caad4)] text-xs font-medium">{purityStr} by RP-HPLC</span></div>
+                        <div className="flex items-start gap-2"><span className="text-[var(--sf-muted,#5a80a6)] text-xs shrink-0">Batch ref.:</span><span className="text-[var(--sf-text2,#8caad4)] text-xs font-medium">{skuStr}</span></div>
                       </div>
                     </div>
                     {/* HPLC test evidence — per-selected-variant */}
@@ -1745,8 +1746,8 @@ export default function ProductDetail() {
                     <div className="flex items-start gap-3 p-3.5 rounded-xl bg-blue-600/[0.06] border border-blue-500/15">
                       <ShieldCheck className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
                       <div>
-                        <p className="text-[10px] font-bold text-[#3a5a82] uppercase tracking-[0.18em] mb-1">Why PH Labs</p>
-                        <p className="text-[#5a7ea8] text-xs leading-relaxed">UK-based supplier. Free shipping over £50. Full Certificate of Analysis included with every order. Same-day dispatch before 2pm. Discreet packaging. All products batch-tested and third-party certified.</p>
+                        <p className="text-[10px] font-bold text-[var(--sf-subtle,#3a5a82)] uppercase tracking-[0.18em] mb-1">Why PH Labs</p>
+                        <p className="text-[var(--sf-muted,#5a7ea8)] text-xs leading-relaxed">UK-based supplier. Free shipping over £50. Full Certificate of Analysis included with every order. Same-day dispatch before 2pm. Discreet packaging. All products batch-tested and third-party certified.</p>
                       </div>
                     </div>
                   </div>
@@ -1758,7 +1759,7 @@ export default function ProductDetail() {
             <div className="flex flex-wrap items-center gap-3 py-1">
               <div className="flex items-center gap-1.5">
                 {[1,2,3,4,5].map(s => <Star key={s} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />)}
-                <span className="ml-1 text-[#9cb8d9] text-sm">Lab-verified quality</span>
+                <span className="ml-1 text-[var(--sf-text2,#9cb8d9)] text-sm">Lab-verified quality</span>
               </div>
               <span className="w-px h-4 bg-white/10" />
               <span className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-400">
@@ -1769,7 +1770,7 @@ export default function ProductDetail() {
 
             {/* Variant Selector */}
             <div>
-              <p className="text-xs font-bold text-[#4a6a8a] uppercase tracking-[0.2em] mb-3">Select Concentration / Quantity</p>
+              <p className="text-xs font-bold text-[var(--sf-subtle,#4a6a8a)] uppercase tracking-[0.2em] mb-3">Select Concentration / Quantity</p>
               {hasValidVariants ? (
                 <div className="flex flex-wrap gap-2.5">
                   {validVariants.map((v, idx) => {
@@ -1798,7 +1799,7 @@ export default function ProductDetail() {
                             ? 'bg-blue-600 border-blue-500 text-white shadow-[0_2px_20px_rgba(37,99,235,0.5)] scale-[1.02]'
                             : outOfStock
                             ? 'border-white/[0.05] text-white/20 cursor-not-allowed bg-white/[0.02] line-through'
-                            : 'border-white/[0.1] text-[#8caad4] hover:border-blue-500/60 hover:text-white bg-white/[0.04] hover:bg-blue-600/10'
+                            : 'border-white/[0.1] text-[var(--sf-text2,#8caad4)] hover:border-blue-500/60 hover:text-white bg-white/[0.04] hover:bg-blue-600/10'
                         }`}
                       >
                         {v.name}
@@ -1829,10 +1830,10 @@ export default function ProductDetail() {
 
 
             {/* ── Price block ── */}
-            <div className="rounded-3xl p-6 shadow-[0_4px_32px_rgba(0,0,0,0.4)]" style={{ background: '#0b1a30', border: '1px solid rgba(255,255,255,0.08)' }}>
+            <div className="rounded-3xl p-6 shadow-[0_4px_32px_rgba(0,0,0,0.4)]" style={{ background: 'var(--sf-card, #0b1a30)', border: '1px solid var(--sf-line, rgba(255,255,255,0.08))' }}>
               <div className="flex items-baseline gap-3 mb-3">
-                <span className="text-5xl font-bold text-[#f0f6ff] tracking-tight">£{displayPrice.toFixed(2)}</span>
-                <span className="text-[#3a5a82] text-sm font-medium">per vial</span>
+                <span className="text-5xl font-bold text-[var(--sf-text,#f0f6ff)] tracking-tight">£{displayPrice.toFixed(2)}</span>
+                <span className="text-[var(--sf-subtle,#3a5a82)] text-sm font-medium">per vial</span>
               </div>
 
               {/* ── Trust signals row ── */}
@@ -1879,8 +1880,8 @@ export default function ProductDetail() {
                 no offer markup — this block must stay outside the product's
                 price/offer surface. */}
             {relatedProducts.length > 0 && (
-              <div className="rounded-2xl border border-white/[0.07] bg-[#0b1a30] p-4">
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#4a6a8a] mb-3">
+              <div className="rounded-2xl border border-white/[0.07] bg-[var(--sf-card,#0b1a30)] p-4">
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--sf-subtle,#4a6a8a)] mb-3">
                   Frequently researched together
                 </p>
                 <ul className="space-y-1.5">
@@ -1888,7 +1889,7 @@ export default function ProductDetail() {
                     const rpSlug = (rp as any).slug || nameToSlug(rp.name);
                     return (
                       <li key={`frt-${rp.id}`} className="flex items-center justify-between gap-3">
-                        <span className="text-[#c8dcf0] text-xs leading-snug">{rp.name}</span>
+                        <span className="text-[var(--sf-text,#c8dcf0)] text-xs leading-snug">{rp.name}</span>
                         <Link
                           to={`/products/${rpSlug}`}
                           className="shrink-0 inline-flex items-center min-h-[44px] px-3 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors"
@@ -1971,7 +1972,7 @@ export default function ProductDetail() {
                 <div key={label} className={`flex flex-col items-center gap-1.5 border rounded-2xl p-3.5 ${bg} transition-all`}>
                   <Icon className={`w-4 h-4 ${color} mb-0.5`} />
                   <span className={`text-[10px] font-bold ${color} leading-tight uppercase tracking-wide`}>{label}</span>
-                  <span className="text-[10px] text-[#3a5570]">{sub}</span>
+                  <span className="text-[10px] text-[var(--sf-subtle,#3a5570)]">{sub}</span>
                 </div>
               ))}
             </div>
@@ -1991,8 +1992,8 @@ export default function ProductDetail() {
                 showLabel={true}
               />
               <div className="flex-1 min-w-0">
-                <div className="text-[10px] font-bold tracking-widest uppercase" style={{ color: '#4ade80' }}>Batch signature</div>
-                <div className="text-xs text-[#c8dff5] mt-0.5">Representative HPLC chromatogram — one dominant peak, minimal impurities. Actual per-batch trace ships with your CoA.</div>
+                <div className="text-[10px] font-bold tracking-widest uppercase" style={{ color: 'var(--sf-accent, #4ade80)' }}>Batch signature</div>
+                <div className="text-xs text-[var(--sf-text,#c8dff5)] mt-0.5">Representative HPLC chromatogram — one dominant peak, minimal impurities. Actual per-batch trace ships with your CoA.</div>
               </div>
             </div>
 
@@ -2003,12 +2004,12 @@ export default function ProductDetail() {
         <div className="mt-12 space-y-5 max-w-4xl">
 
           {/* Technical specifications */}
-          <div className="border border-white/[0.07] rounded-3xl overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.3)]" style={{ background: '#0b1a30' }}>
+          <div className="border border-white/[0.07] rounded-3xl overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.3)]" style={{ background: 'var(--sf-card, #0b1a30)' }}>
             <div className="flex items-center gap-3 px-6 py-4 border-b border-white/[0.06]">
               <div className="w-8 h-8 rounded-xl bg-blue-500/15 flex items-center justify-center">
                 <FlaskConical className="w-4 h-4 text-blue-400" />
               </div>
-              <h2 className="font-bold text-[#f0f6ff] text-sm tracking-wide">Technical Specifications</h2>
+              <h2 className="font-bold text-[var(--sf-text,#f0f6ff)] text-sm tracking-wide">Technical Specifications</h2>
               <span className="ml-auto px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/25 text-emerald-300 text-[10px] font-bold tracking-[0.15em] uppercase">HPLC Verified</span>
             </div>
             <div className="px-6 pb-6">
@@ -2024,8 +2025,8 @@ export default function ProductDetail() {
                   { label: 'SKU / Batch Ref.', value: product.sku || 'N/A' },
                 ].map(({ label, value }) => (
                   <div key={label} className="flex justify-between items-start gap-4 py-3 border-b border-white/[0.04] last:border-0">
-                    <span className="text-[#4a6a8a] text-xs font-semibold shrink-0 uppercase tracking-wide">{label}</span>
-                    <span className="text-[#a8c4e8] text-xs text-right font-mono">{value || 'N/A'}</span>
+                    <span className="text-[var(--sf-subtle,#4a6a8a)] text-xs font-semibold shrink-0 uppercase tracking-wide">{label}</span>
+                    <span className="text-[var(--sf-text2,#a8c4e8)] text-xs text-right font-mono">{value || 'N/A'}</span>
                   </div>
                 ))}
               </div>
@@ -2039,7 +2040,7 @@ export default function ProductDetail() {
             </div>
             <div>
               <p className="text-red-300 font-bold text-sm mb-1.5">Warning: Laboratory Reagent</p>
-              <p className="text-[#5a7a9a] text-xs leading-relaxed">
+              <p className="text-[var(--sf-muted,#5a7a9a)] text-xs leading-relaxed">
                 This product is a laboratory reagent for research use only. It is not approved for, and must not be used in, diagnostic or therapeutic procedures. Not for human consumption, self-experimentation, veterinary use, or food supplement application. Researchers must adhere to all relevant institutional, national, and international regulations governing the handling and use of research chemicals.
               </p>
             </div>
@@ -2087,8 +2088,8 @@ export default function ProductDetail() {
                   <ShieldCheck className="w-5 h-5 text-blue-400" />
                 </div>
                 <div>
-                  <p className="font-bold text-[#e8f0fe] text-sm">Research Grade</p>
-                  <p className="text-xs text-[#3a5a82] mt-0.5">Manufactured to highest research standards</p>
+                  <p className="font-bold text-[var(--sf-text,#e8f0fe)] text-sm">Research Grade</p>
+                  <p className="text-xs text-[var(--sf-subtle,#3a5a82)] mt-0.5">Manufactured to highest research standards</p>
                 </div>
               </div>
             )}
@@ -2103,7 +2104,7 @@ export default function ProductDetail() {
             <div className="mt-10 max-w-4xl">
               <div className="flex items-center gap-3 mb-5">
                 <div className="h-px flex-1 bg-white/[0.06]" />
-                <h2 className="text-xs font-bold text-[#4a6a8a] uppercase tracking-[0.2em]">Scientific Profile</h2>
+                <h2 className="text-xs font-bold text-[var(--sf-subtle,#4a6a8a)] uppercase tracking-[0.2em]">Scientific Profile</h2>
                 <div className="h-px flex-1 bg-white/[0.06]" />
               </div>
               <Link
@@ -2115,8 +2116,8 @@ export default function ProductDetail() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-[11px] font-bold text-blue-400 uppercase tracking-widest mb-1">Peer-Reviewed Research Article</p>
-                  <p className="text-[#d0e4f8] font-bold text-sm leading-snug mb-2 group-hover:text-white transition-colors">{article.title}</p>
-                  <p className="text-[#4a6e90] text-xs leading-relaxed line-clamp-2">{article.excerpt}</p>
+                  <p className="text-[var(--sf-text,#d0e4f8)] font-bold text-sm leading-snug mb-2 group-hover:text-white transition-colors">{article.title}</p>
+                  <p className="text-[var(--sf-muted,#4a6e90)] text-xs leading-relaxed line-clamp-2">{article.excerpt}</p>
                 </div>
                 <div className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-400 text-xs font-bold group-hover:bg-blue-600/35 transition-colors self-end sm:self-center whitespace-nowrap">
                   Read Article <ArrowRight className="w-3.5 h-3.5" />
@@ -2130,9 +2131,9 @@ export default function ProductDetail() {
                   { label: 'Purity', value: '≥99% by RP-HPLC' },
                   { label: 'Qualification', value: 'Peer-Reviewed Data' },
                 ].map(stat => (
-                  <div key={stat.label} className="bg-[#060f1e]/80 border border-white/[0.06] rounded-xl p-3 text-center">
-                    <p className="text-[10px] text-[#3a5a72] font-medium mb-0.5">{stat.label}</p>
-                    <p className="text-[11px] font-bold text-[#8ab4d8]">{stat.value}</p>
+                  <div key={stat.label} className="bg-[var(--sf-bg,#060f1e)]/80 border border-white/[0.06] rounded-xl p-3 text-center">
+                    <p className="text-[10px] text-[var(--sf-subtle,#3a5a72)] font-medium mb-0.5">{stat.label}</p>
+                    <p className="text-[11px] font-bold text-[var(--sf-text2,#8ab4d8)]">{stat.value}</p>
                   </div>
                 ))}
               </div>
@@ -2186,16 +2187,16 @@ export default function ProductDetail() {
           ];
           return (
             <div className="mt-8 max-w-4xl">
-              <h2 className="text-lg font-bold text-[#f0f6ff] mb-4 flex items-center gap-2">
+              <h2 className="text-lg font-bold text-[var(--sf-text,#f0f6ff)] mb-4 flex items-center gap-2">
                 <FlaskConical className="w-5 h-5 text-blue-400" />
                 Frequently Asked Questions
               </h2>
               <div className="space-y-2">
                 {faqs.map((faq, i) => (
                   <div key={i} className="rounded-2xl overflow-hidden transition-all duration-200"
-                    style={{ background: '#0b1a30', border: '1px solid rgba(255,255,255,0.07)' }}
-                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.11)'}
-                    onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.07)'}
+                    style={{ background: 'var(--sf-card, #0b1a30)', border: '1px solid var(--sf-line, rgba(255,255,255,0.07))' }}
+                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--sf-line2, rgba(255,255,255,0.11))'}
+                    onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--sf-line, rgba(255,255,255,0.07))'}
                   >
                     <button
                       onClick={() => setOpenFaq(openFaq === i ? null : i)}
@@ -2203,7 +2204,7 @@ export default function ProductDetail() {
                       aria-expanded={openFaq === i}
                       aria-label={`${openFaq === i ? 'Collapse' : 'Expand'} FAQ: ${faq.q}`}
                     >
-                      <span className="text-[#d0e4f8] font-semibold text-sm">{faq.q}</span>
+                      <span className="text-[var(--sf-text,#d0e4f8)] font-semibold text-sm">{faq.q}</span>
                       <div className={`w-7 h-7 rounded-full border border-white/[0.1] flex items-center justify-center shrink-0 transition-all duration-200 ${openFaq === i ? 'bg-blue-600/20 border-blue-500/40 rotate-180' : ''}`}>
                         <ChevronDown className="w-4 h-4 text-blue-400" />
                       </div>
@@ -2218,7 +2219,7 @@ export default function ProductDetail() {
                           transition={{ duration: 0.25, ease: 'easeInOut' }}
                           className="overflow-hidden"
                         >
-                          <p className="px-5 pb-5 text-[#9cb8d9] text-sm leading-relaxed border-t border-white/[0.04] pt-3">{faq.a}</p>
+                          <p className="px-5 pb-5 text-[var(--sf-text2,#9cb8d9)] text-sm leading-relaxed border-t border-white/[0.04] pt-3">{faq.a}</p>
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -2234,7 +2235,7 @@ export default function ProductDetail() {
           <div className="mt-12 max-w-4xl">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px flex-1 bg-white/[0.06]" />
-              <h2 className="text-xs font-bold text-[#4a6a8a] uppercase tracking-[0.2em]">You May Also Like</h2>
+              <h2 className="text-xs font-bold text-[var(--sf-subtle,#4a6a8a)] uppercase tracking-[0.2em]">You May Also Like</h2>
               <div className="h-px flex-1 bg-white/[0.06]" />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -2249,17 +2250,17 @@ export default function ProductDetail() {
                     key={rp.id}
                     to={`/products/${rpSlug}`}
                     className="group rounded-3xl overflow-hidden hover:-translate-y-1 transition-all duration-300"
-                    style={{ background: '#0b1a30', border: '1px solid rgba(255,255,255,0.07)' }}
+                    style={{ background: 'var(--sf-card, #0b1a30)', border: '1px solid var(--sf-line, rgba(255,255,255,0.07))' }}
                     onMouseEnter={e => {
                       (e.currentTarget as HTMLElement).style.borderColor = 'rgba(37,99,235,0.35)';
                       (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 32px rgba(37,99,235,0.18)';
                     }}
                     onMouseLeave={e => {
-                      (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.07)';
+                      (e.currentTarget as HTMLElement).style.borderColor = 'var(--sf-line, rgba(255,255,255,0.07))';
                       (e.currentTarget as HTMLElement).style.boxShadow = 'none';
                     }}
                   >
-                    <div className="aspect-square overflow-hidden" style={{ background: '#04101f' }}>
+                    <div className="aspect-square overflow-hidden" style={{ background: 'var(--sf-bg, #04101f)' }}>
                       <img
                         src={rpImg}
                         alt={rp.name}
@@ -2271,7 +2272,7 @@ export default function ProductDetail() {
                       />
                     </div>
                     <div className="p-3.5">
-                      <p className="text-[#c8dcf0] text-xs font-semibold leading-tight line-clamp-2 group-hover:text-white transition-colors">{rp.name}</p>
+                      <p className="text-[var(--sf-text,#c8dcf0)] text-xs font-semibold leading-tight line-clamp-2 group-hover:text-white transition-colors">{rp.name}</p>
                       <p className="text-blue-400 font-bold text-sm mt-1.5">from £{rpPrice.toFixed(2)}</p>
                     </div>
                   </Link>
@@ -2294,7 +2295,7 @@ export default function ProductDetail() {
             <div className="mt-12 max-w-4xl">
               <div className="flex items-center gap-3 mb-6">
                 <div className="h-px flex-1 bg-white/[0.06]" />
-                <h2 className="text-xs font-bold text-[#4a6a8a] uppercase tracking-[0.2em]">Related Research Articles</h2>
+                <h2 className="text-xs font-bold text-[var(--sf-subtle,#4a6a8a)] uppercase tracking-[0.2em]">Related Research Articles</h2>
                 <div className="h-px flex-1 bg-white/[0.06]" />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -2303,13 +2304,13 @@ export default function ProductDetail() {
                     key={a.slug}
                     to={`/resources/${a.slug}`}
                     className="group rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1"
-                    style={{ background: '#0b1a30', border: '1px solid rgba(255,255,255,0.07)' }}
+                    style={{ background: 'var(--sf-card, #0b1a30)', border: '1px solid var(--sf-line, rgba(255,255,255,0.07))' }}
                     onMouseEnter={(e) => {
                       (e.currentTarget as HTMLElement).style.borderColor = 'rgba(16,185,129,0.35)';
                       (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 32px rgba(16,185,129,0.15)';
                     }}
                     onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.07)';
+                      (e.currentTarget as HTMLElement).style.borderColor = 'var(--sf-line, rgba(255,255,255,0.07))';
                       (e.currentTarget as HTMLElement).style.boxShadow = 'none';
                     }}
                   >
@@ -2317,8 +2318,8 @@ export default function ProductDetail() {
                       <FileText className="w-3.5 h-3.5 text-emerald-400" />
                       <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400/80">Research</span>
                     </div>
-                    <p className="text-[#c8dcf0] text-sm font-semibold leading-snug line-clamp-2 group-hover:text-white transition-colors">{a.title}</p>
-                    <p className="text-[#7a9ec2] text-xs mt-1.5 line-clamp-3 leading-relaxed">{a.excerpt}</p>
+                    <p className="text-[var(--sf-text,#c8dcf0)] text-sm font-semibold leading-snug line-clamp-2 group-hover:text-white transition-colors">{a.title}</p>
+                    <p className="text-[var(--sf-muted,#7a9ec2)] text-xs mt-1.5 line-clamp-3 leading-relaxed">{a.excerpt}</p>
                     <span className="inline-flex items-center gap-1 mt-3 text-xs font-semibold text-emerald-400 group-hover:text-emerald-300 transition-colors">
                       Read article <ArrowRight className="w-3 h-3" />
                     </span>
@@ -2343,10 +2344,10 @@ export default function ProductDetail() {
               transition={{ type: 'spring', stiffness: 380, damping: 35 }}
               className="fixed bottom-0 left-0 right-0 z-50 lg:hidden"
             >
-              <div className="bg-[#060f1e]/97 border-t border-white/[0.1] flex items-center gap-3" style={{ padding: 'max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left))' }}>
+              <div className="bg-[var(--sf-bg,#060f1e)]/97 border-t border-white/[0.1] flex items-center gap-3" style={{ padding: 'max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left))' }}>
                 <div className="flex-1 min-w-0">
                   <p className="text-blue-400 font-bold text-base">£{displayPrice.toFixed(2)}</p>
-                  <p className="text-[#4ade80] text-xs font-semibold">
+                  <p className="text-[var(--sf-accent,#4ade80)] text-xs font-semibold">
                     <Truck className="w-3 h-3 inline mr-1" />
                     Free UK Shipping
                   </p>

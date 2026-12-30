@@ -1108,6 +1108,15 @@ export default {
           const rejection = routeMismatch || `HTTP_${prerenderRes.status}`;
           console.warn(`[PHL-CRIT] Prerender rejected for ${path}: ${rejection} — falling back to route-specific origin`);
           const originRes = await fetch(request, { cf: { cacheTtl: 0, cacheEverything: false } });
+          // A redirect must keep its destination: rebuilding it as an HTML
+          // page dropped Location, leaving crawlers a 301 that led nowhere.
+          const originLocation = originRes.headers.get("Location");
+          if (originRes.status >= 300 && originRes.status < 400 && originLocation) {
+            return new Response(null, {
+              status: originRes.status,
+              headers: { Location: originLocation, "Cache-Control": "public, max-age=3600" },
+            });
+          }
           const body = stripHostingInjectedScriptsFromHtml(await originRes.text());
           const hashStart = Date.now();
           const response = await buildHashCspResponse(body, originRes.status, originRes.statusText);

@@ -5,6 +5,7 @@ import { renderErrorPage } from "./lib/error-page";
 import { notifySsrError } from "./lib/ssr-alert";
 import { isGoneLegacyPath, resolveFinalRedirect } from "./lib/legacy-redirects";
 import { POST_PUBLISH_TRIGGER_HEADER, postPublishTriggerToken } from "./lib/post-publish-token";
+import { resolveWorkerCtx, type WorkerCtx } from "./lib/worker-ctx";
 
 // Firestore quota alert writer used by src/lib/firestore-rest.ts (kept here so
 // that shared module never imports ./server/*).
@@ -39,10 +40,6 @@ type WorkerEnv = {
    * Cookie is provisioned via POST /admin-unlock (form field `token`).
    */
   ADMIN_GATE_SECRET?: string;
-};
-
-type WorkerCtx = {
-  waitUntil?: (promise: Promise<unknown>) => void;
 };
 
 let serverEntryPromise: Promise<ServerEntry> | undefined;
@@ -1439,7 +1436,8 @@ async function normalizeCatastrophicSsrResponse(
 
 
 export default {
-  async fetch(request: Request, env: WorkerEnv, ctx: WorkerCtx): Promise<Response> {
+  async fetch(request: Request, env: WorkerEnv, platformCtx?: WorkerCtx): Promise<Response> {
+    const ctx = resolveWorkerCtx(request, platformCtx);
     const start = Date.now();
     const nonce = generateNonce();
     const url = new URL(request.url);

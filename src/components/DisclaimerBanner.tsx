@@ -49,7 +49,7 @@ export function DisclaimerBanner() {
     <div
       ref={bannerRef}
       data-phl-disclaimer-banner
-      className="w-full bg-[#1a1a2e] border-b border-[#2a2a3e] py-1 px-3"
+      className="w-full bg-[var(--sf-card,#1a1a2e)] border-b border-[var(--sf-line,#2a2a3e)] py-1 px-3"
       style={{
         position: 'fixed',
         top: 'calc(var(--rg-banner-h, 0px) + 36px + 64px)',

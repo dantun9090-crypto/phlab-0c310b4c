@@ -29,8 +29,8 @@ export default function NextDayCountdown() {
 
   return (
     <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-      <Clock className="w-4 h-4 text-[#8caad4] shrink-0" />
-      <p className="text-[12px] text-[#9cb8d9] leading-snug">
+      <Clock className="w-4 h-4 text-[var(--sf-text2,#8caad4)] shrink-0" />
+      <p className="text-[12px] text-[var(--sf-text2,#9cb8d9)] leading-snug">
         Next Day by 12 PM available Monday–Friday before 11:30 AM (UK time, excl. bank holidays).
       </p>
       <span className="sr-only">{tick}</span>

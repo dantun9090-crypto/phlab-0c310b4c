@@ -35,8 +35,8 @@ export function CoaButton({ product, className = '' }: CoaButtonProps) {
           'flex items-center justify-center gap-2.5 transition-all duration-200',
           'border',
           hasCertificate
-            ? 'bg-[#0b1a30] text-white border-blue-500/40 hover:border-blue-400 hover:bg-[#0e2240] hover:scale-[1.01] active:scale-[0.99] cursor-pointer shadow-[0_4px_24px_rgba(37,99,235,0.18)] focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:outline-none'
-            : 'bg-white/[0.04] text-[#5a7493] border-white/[0.06] cursor-not-allowed',
+            ? 'bg-[var(--sf-card,#0b1a30)] text-white border-blue-500/40 hover:border-blue-400 hover:bg-[var(--sf-card,#0e2240)] hover:scale-[1.01] active:scale-[0.99] cursor-pointer shadow-[0_4px_24px_rgba(37,99,235,0.18)] focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:outline-none'
+            : 'bg-white/[0.04] text-[var(--sf-muted,#5a7493)] border-white/[0.06] cursor-not-allowed',
           className,
         ].join(' ')}
       >

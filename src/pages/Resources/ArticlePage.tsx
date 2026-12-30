@@ -7,6 +7,7 @@ import { MolecularBackground } from '@/components/MolecularBackground';
 import { filterLinkableProducts } from '@/lib/product-link-availability';
 import { getAeoFaqs } from '@/lib/aeo-faqs';
 import { ARTICLE_SEO } from '@/lib/article-seo';
+import { formatArticleParagraph } from '@/lib/article-paragraph';
 
 // Maps article slug → relevant product slugs to link to
 const ARTICLE_PRODUCT_MAP: Record<string, Array<{ name: string; slug: string; tagline: string }>> = {
@@ -215,12 +216,12 @@ function SectionBlock({ section }: { section: Section }) {
           {section.heading}
         </h2>
       )}
-      {section.body.split('\n\n').map((para, i) =>
-        para.trim() ? (
+      {section.body.split('\n\n').map((raw) => formatArticleParagraph(raw)).map((para, i) =>
+        para ? (
           <p 
             key={i} 
-            className="text-[#7a9cc0] leading-relaxed mb-4 text-[15px] [&_a]:text-[#a8ccff] [&_a]:underline [&_a]:decoration-[#4a7fb8] [&_a]:underline-offset-2 hover:[&_a]:text-white"
-            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(para.trim(), { ALLOWED_TAGS: ['a','strong','em','b','i','u','br','span','sup','sub','code'], ALLOWED_ATTR: ['href','title','target','rel','class'] }) }}
+            className="text-[#7a9cc0] leading-relaxed mb-4 text-[15px] whitespace-pre-line [&_a]:text-[#a8ccff] [&_a]:underline [&_a]:decoration-[#4a7fb8] [&_a]:underline-offset-2 hover:[&_a]:text-white"
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(para, { ALLOWED_TAGS: ['a','strong','em','b','i','u','br','span','sup','sub','code'], ALLOWED_ATTR: ['href','title','target','rel','class'] }) }}
           />
         ) : null
       )}
@@ -325,7 +326,7 @@ export default function ArticlePage() {
     setMeta('description', metaDesc);
 
     setMeta('keywords', [...article.keywords, 'research peptides UK', 'PH Labs'].join(', '));
-    setMeta('og:title', `${article.title} | PH Labs`, true);
+    setMeta('og:title', document.title, true);
     setMeta('og:description', metaDesc, true);
     setMeta('og:url', articleUrl, true);
     setMeta('og:type', 'article', true);
@@ -336,7 +337,7 @@ export default function ArticlePage() {
     if (canonical) canonical.setAttribute('href', articleUrl);
 
     // Article + BreadcrumbList schema
-    const fallbackImage = 'https://cdn.wegic.ai/assets/onepage/uploads/2031481443271393281/image/2026/03/14/01KKPB20SGJ3T4RK47TQPSAV0N.png';
+    const fallbackImage = 'https://phlabs.co.uk/og-image.jpg';
     const articleImage = (article as any).image || (article as any).coverImage || fallbackImage;
     const schema = [
       {
@@ -354,7 +355,7 @@ export default function ArticlePage() {
           name: 'PH Labs',
           logo: {
             '@type': 'ImageObject',
-            url: 'https://cdn.wegic.ai/assets/onepage/uploads/2031481443271393281/image/2026/03/14/01KKPB20SGJ3T4RK47TQPSAV0N.png',
+            url: 'https://phlabs.co.uk/logo.png',
           },
         },
         keywords: article.keywords.join(', '),

@@ -282,7 +282,7 @@ function BpcTbSynergyPage() {
             <a href="/products/tb-500-thymosin-beta-4" className="rounded-lg bg-emerald-600 px-5 py-3 font-semibold text-white hover:bg-emerald-500">
               TB-500 reference vials →
             </a>
-            <a href="/research/bpc-157-vs-tb-500" className="rounded-lg border border-slate-700 px-5 py-3 font-semibold text-slate-200 hover:border-emerald-500 hover:text-emerald-400">
+            <a href="/resources/bpc-157-vs-tb-500-comparison" className="rounded-lg border border-slate-700 px-5 py-3 font-semibold text-slate-200 hover:border-emerald-500 hover:text-emerald-400">
               BPC-157 vs TB-500 comparison
             </a>
           </div>

@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { getProductImage } from '@/lib/productImages';
 import type { Product } from '@/lib/firebase';
 import { nameToSlug } from '@/lib/seedProducts';
+import { productUrlSlug } from '@/lib/product-url-slug';
+import { isVipProduct } from '@/lib/vip-visibility';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { cfImgProps } from '@/lib/cf-image';
 import PuritySignature from './PuritySignature';
@@ -40,7 +42,7 @@ function HighlightText({ text, query }: { text: string; query?: string }) {
     <>
       {parts.map((part, i) =>
         part.toLowerCase() === query.toLowerCase() ? (
-          <mark key={i} style={{ background: 'rgba(16,185,129,0.25)', color: '#4ade80', borderRadius: '3px', padding: '0 2px' }}>
+          <mark key={i} style={{ background: 'rgba(16,185,129,0.25)', color: 'var(--sf-accent, #4ade80)', borderRadius: '3px', padding: '0 2px' }}>
             {part}
           </mark>
         ) : (
@@ -83,6 +85,8 @@ export function ProductCard({
   const isTemporarilyUnavailable = product.visibility === 'out_of_stock';
   const isOutOfStock = isTemporarilyUnavailable || (stock ?? 0) < 1;
   const slug = nameToSlug(name);
+  // VIP products keep their existing links.
+  const pageSlug = isVipProduct(product) ? slug : productUrlSlug(product);
   const imgUrl = getProductImage(name, imageUrl, images);
   const categoryColor = CATEGORY_COLORS[category || ''] || '#3b82f6';
   const revealRef = useScrollReveal(index * 60);
@@ -120,17 +124,17 @@ export function ProductCard({
       data-product-card={slug || product.id || 'product'}
       className={`group relative rounded-2xl overflow-hidden flex flex-col phl-hover-lift phl-glass-card ${isAboveFold ? '' : 'scroll-reveal'}`}
       style={{
-        border: '1px solid rgba(255,255,255,0.06)',
+        border: '1px solid var(--sf-line, rgba(255,255,255,0.06))',
       }}
       onMouseEnter={e => {
         (e.currentTarget as HTMLElement).style.borderColor = 'rgba(16,185,129,0.2)';
       }}
       onMouseLeave={e => {
-        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.06)';
+        (e.currentTarget as HTMLElement).style.borderColor = 'var(--sf-line, rgba(255,255,255,0.06))';
       }}
     >
       {/* Image area */}
-      <Link to={`/products/${slug}`} className="relative block overflow-hidden" style={{ aspectRatio: '4/3', background: '#030a14' }}>
+      <Link to={`/products/${pageSlug}`} className="relative block overflow-hidden" style={{ aspectRatio: '4/3', background: 'var(--sf-bg, #030a14)' }}>
         {imgUrl ? (
           <img
             {...cfImgProps(imgUrl, { widths: [280, 400, 600, 800], sizes: '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 400px', quality: 90, fallbackWidth: 400 })}
@@ -149,7 +153,7 @@ export function ProductCard({
 
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-            <FlaskConical style={{ width: 48, height: 48, color: 'rgba(16,185,129,0.2)' }} />
+            <FlaskConical style={{ width: 48, height: 48, color: 'var(--sf-accent, rgba(16,185,129,0.2))' }} />
           </div>
         )}
 
@@ -159,7 +163,7 @@ export function ProductCard({
             <span className="px-2.5 py-1 rounded-lg text-xs font-bold" style={{
               background: `${categoryColor}15`,
               border: `1px solid ${categoryColor}30`,
-              color: categoryColor,
+              color: `color-mix(in srgb, ${categoryColor} var(--sf-cat-strength, 100%), #0b1220)`,
             }}>
               {category.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
             </span>
@@ -171,7 +175,7 @@ export function ProductCard({
           <span
             className="px-2 py-1 rounded-lg flex items-center gap-1.5"
             style={{
-              background: 'rgba(4,12,24,0.85)',
+              background: 'var(--sf-glass, rgba(4,12,24,0.85))',
               border: '1px solid rgba(16,185,129,0.3)',
             }}
           >
@@ -188,9 +192,9 @@ export function ProductCard({
         {isBestSeller && bestSellerRank && (
           <div className="absolute bottom-3 left-3">
             <span className="px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1" style={{
-              background: 'rgba(0,0,0,0.7)',
+              background: 'var(--sf-chip, rgba(0,0,0,0.7))',
               border: '1px solid rgba(245,158,11,0.4)',
-              color: '#fbbf24',
+              color: 'var(--sf-warn, #fbbf24)',
             }}>
               #{bestSellerRank} Best Seller
             </span>
@@ -201,9 +205,9 @@ export function ProductCard({
         {(product as any).popular && !isBestSeller && (
           <div className="absolute bottom-3 left-3">
             <span className="px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1" style={{
-              background: 'rgba(0,0,0,0.7)',
+              background: 'var(--sf-chip, rgba(0,0,0,0.7))',
               border: '1px solid rgba(249,115,22,0.45)',
-              color: '#fb923c',
+              color: 'var(--sf-warn, #fb923c)',
             }}>
               🔥 Popular
             </span>
@@ -213,7 +217,7 @@ export function ProductCard({
         {/* Out of stock overlay */}
         {isOutOfStock && (
           <div className="absolute inset-0 flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.72)' }}>
-            <span className="px-4 py-2 rounded-xl font-bold text-sm text-center" style={{ background: 'rgba(0,0,0,0.85)', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8' }}>
+            <span className="px-4 py-2 rounded-xl font-bold text-sm text-center" style={{ background: 'var(--sf-chip, rgba(0,0,0,0.85))', border: '1px solid var(--sf-line2, rgba(255,255,255,0.1))', color: 'var(--sf-muted, #94a3b8)' }}>
               {isTemporarilyUnavailable ? 'Temporarily Out of Stock' : 'Out of Stock'}
             </span>
           </div>
@@ -236,13 +240,13 @@ export function ProductCard({
           />
         </div>
 
-        <Link to={`/products/${slug}`}>
-          <h3 className="font-bold text-base leading-snug mb-1 transition-colors group-hover:text-emerald-400" style={{ color: '#e4f0ff' }}>
+        <Link to={`/products/${pageSlug}`}>
+          <h3 className="font-bold text-base leading-snug mb-1 transition-colors group-hover:text-emerald-400" style={{ color: 'var(--sf-text, #e4f0ff)' }}>
             <HighlightText text={name} query={highlight} />
           </h3>
         </Link>
 
-        <p className="text-xs leading-relaxed" style={{ color: '#7a98b8' }}>
+        <p className="text-xs leading-relaxed" style={{ color: 'var(--sf-muted, #7a98b8)' }}>
           HPLC-verified research compound · Certificate of Analysis included
         </p>
 
@@ -262,22 +266,22 @@ export function ProductCard({
                   style={isSelected ? {
                     background: 'rgba(16,185,129,0.15)',
                     border: '1px solid rgba(16,185,129,0.35)',
-                    color: '#4ade80',
+                    color: 'var(--sf-accent, #4ade80)',
                   } : {
-                    background: 'rgba(255,255,255,0.03)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    color: '#9cb8d9',
+                    background: 'var(--sf-tint1, rgba(255,255,255,0.03))',
+                    border: '1px solid var(--sf-line, rgba(255,255,255,0.08))',
+                    color: 'var(--sf-text2, #9cb8d9)',
                   }}
                   onMouseEnter={e => {
                     if (!isSelected) {
-                      (e.target as HTMLElement).style.borderColor = 'rgba(255,255,255,0.15)';
-                      (e.target as HTMLElement).style.color = '#8db4d8';
+                      (e.target as HTMLElement).style.borderColor = 'var(--sf-line2, rgba(255,255,255,0.15))';
+                      (e.target as HTMLElement).style.color = 'var(--sf-text2, #8db4d8)';
                     }
                   }}
                   onMouseLeave={e => {
                     if (!isSelected) {
-                      (e.target as HTMLElement).style.borderColor = 'rgba(255,255,255,0.08)';
-                      (e.target as HTMLElement).style.color = '#9cb8d9';
+                      (e.target as HTMLElement).style.borderColor = 'var(--sf-line, rgba(255,255,255,0.08))';
+                      (e.target as HTMLElement).style.color = 'var(--sf-text2, #9cb8d9)';
                     }
                   }}
                 >
@@ -291,13 +295,13 @@ export function ProductCard({
         )}
 
         {/* Price + CTA row */}
-        <div className="flex items-center justify-between gap-3 mt-auto pt-3" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+        <div className="flex items-center justify-between gap-3 mt-auto pt-3" style={{ borderTop: '1px solid var(--sf-line, rgba(255,255,255,0.05))' }}>
           <div>
-            <div style={{ color: '#f0f8ff', fontSize: '1.2rem', fontWeight: 800, lineHeight: 1 }}>
+            <div style={{ color: 'var(--sf-text, #f0f8ff)', fontSize: '1.2rem', fontWeight: 800, lineHeight: 1 }}>
               £{Number(price).toFixed(2)}
             </div>
             {vars.length > 1 && ((selectedVariant as any).name || (selectedVariant as any).dosage) && (
-              <div className="text-xs mt-0.5" style={{ color: '#3a5a82' }}>
+              <div className="text-xs mt-0.5" style={{ color: 'var(--sf-subtle, #3a5a82)' }}>
                 {(selectedVariant as any).name || (selectedVariant as any).dosage}
               </div>
             )}
@@ -314,16 +318,16 @@ export function ProductCard({
             style={isAdded ? {
               background: 'rgba(16,185,129,0.15)',
               border: '1px solid rgba(16,185,129,0.3)',
-              color: '#4ade80',
+              color: 'var(--sf-accent, #4ade80)',
               cursor: 'default',
             } : isOutOfStock ? {
               background: 'transparent',
-              color: '#3a5a82',
-              border: '1px solid rgba(255,255,255,0.05)',
+              color: 'var(--sf-subtle, #3a5a82)',
+              border: '1px solid var(--sf-line, rgba(255,255,255,0.05))',
               cursor: 'not-allowed',
             } : {
-              background: 'linear-gradient(135deg, #0ea572, #10b981, #059669)',
-              color: '#fff',
+              background: 'var(--sf-primary-fill, linear-gradient(135deg, #0ea572, #10b981, #059669))',
+              color: 'var(--sf-text, #fff)',
               border: '1px solid rgba(74,222,128,0.2)',
               cursor: 'pointer',
             }}
@@ -357,9 +361,9 @@ export function ProductCard({
             aria-haspopup="dialog"
             className="mt-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[11px] font-semibold transition-all duration-200"
             style={{
-              background: 'rgba(37,99,235,0.10)',
-              border: '1px solid rgba(59,130,246,0.30)',
-              color: '#60a5fa',
+              background: 'var(--sf-accent-soft, rgba(37,99,235,0.10))',
+              border: '1px solid var(--sf-line, rgba(59,130,246,0.30))',
+              color: 'var(--sf-info, #60a5fa)',
             }}
             onMouseEnter={(e) => (e.currentTarget as HTMLElement).style.background = 'rgba(37,99,235,0.18)'}
             onMouseLeave={(e) => (e.currentTarget as HTMLElement).style.background = 'rgba(37,99,235,0.10)'}
@@ -389,9 +393,9 @@ export function ProductCard({
             onClick={() => onEdit(product)}
             className="mt-2 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200"
             style={{
-              background: 'rgba(59,130,246,0.1)',
-              border: '1px solid rgba(59,130,246,0.25)',
-              color: '#60a5fa',
+              background: 'var(--sf-accent-soft, rgba(59,130,246,0.1))',
+              border: '1px solid var(--sf-line, rgba(59,130,246,0.25))',
+              color: 'var(--sf-info, #60a5fa)',
             }}
             onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = 'rgba(59,130,246,0.15)'}
             onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'rgba(59,130,246,0.1)'}

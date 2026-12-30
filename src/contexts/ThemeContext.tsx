@@ -42,6 +42,19 @@ function applyThemeCSSVars(template: ThemeTemplate) {
   const isLightMode = root.classList.contains("light");
   clearThemeSurfacePatches();
 
+  // Shop pages take their whole palette from src/styles/storefront.css.
+  // Drop anything painted inline so it cannot override that stylesheet.
+  if (root.hasAttribute('data-storefront')) {
+    for (const name of Array.from(root.style)) {
+      if (name.startsWith('--theme-') || name.startsWith('--color-')) root.style.removeProperty(name);
+    }
+    document.body.style.backgroundColor = '';
+    document.body.style.color = '';
+    document.body.style.fontFamily = '';
+    root.setAttribute('data-theme', 'storefront');
+    return;
+  }
+
   // Core palette — these map to CSS overrides in index.css
   root.style.setProperty('--theme-primary',     c.primary);
   root.style.setProperty('--theme-secondary',   c.secondary);

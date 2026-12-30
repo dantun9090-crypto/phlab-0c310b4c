@@ -26,7 +26,10 @@ header{top:0;z-index:50;min-height:64px;background:rgba(6,15,30,.92);border-bott
 .site-logo-wrap{height:48px;width:48px;display:flex;align-items:center;justify-content:center;flex:0 0 48px}
 [data-phl-banner]{min-height:32px}
 [data-phl-research-banner]{min-height:34px}
-.phl-boot{display:flex;align-items:center;justify-content:center;min-height:60vh;color:#9fb0c8;font-size:14px}`;
+.phl-boot{display:flex;align-items:center;justify-content:center;min-height:60vh;color:#9fb0c8;font-size:14px}
+html[data-storefront],html[data-storefront] body,html[data-storefront] #root{background:#142337;color:#f2f5fa}
+html[data-storefront] h1,html[data-storefront] h2,html[data-storefront] h3{font-family:'Space Grotesk Variable','Inter Tight',system-ui,sans-serif}
+html[data-storefront] header{background:#18283c;border-bottom:1px solid #35495e}`;
 
 /** Landing-only block: emitted only on /compound and /landing/* routes (it
  *  adds ~11 KB of above-the-fold rules those pages need; other routes would

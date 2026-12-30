@@ -60,7 +60,8 @@ export async function buildSitemapEntries(): Promise<SitemapEntry[]> {
     priority: "0.6",
   }));
 
-  const programmaticEntries: SitemapEntry[] = PROGRAMMATIC_PAGES.map((p) => ({
+  // A page whose canonical points elsewhere is not a URL we want indexed.
+  const programmaticEntries: SitemapEntry[] = PROGRAMMATIC_PAGES.filter((p) => !p.canonicalSlug).map((p) => ({
     path: `/compare/${p.slug}`,
     lastmod: p.updated,
     changefreq: "monthly",

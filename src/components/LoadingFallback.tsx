@@ -49,7 +49,7 @@ export function LoadingFallback() {
   const [busy, setBusy] = useState(false);
   return (
     <div
-      className="min-h-screen bg-[#060f1e] px-6 pt-24 flex items-center justify-center text-[#f0f6ff]"
+      className="min-h-screen bg-[var(--sf-bg,#060f1e)] px-6 pt-24 flex items-center justify-center text-[var(--sf-text,#f0f6ff)]"
       role="status"
       aria-live="polite"
     >

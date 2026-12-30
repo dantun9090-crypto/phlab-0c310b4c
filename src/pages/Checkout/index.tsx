@@ -94,9 +94,9 @@ const STEPS = [
 ];
 
 const inputStyle = (hasError?: boolean): React.CSSProperties => ({
-  background: '#0d1f38',
-  border: hasError ? '1.5px solid #ef4444' : '1.5px solid rgba(255,255,255,0.25)',
-  color: '#f0f6ff',
+  background: 'var(--sf-card, #0d1f38)',
+  border: hasError ? '1.5px solid #ef4444' : '1.5px solid var(--sf-line2, rgba(255,255,255,0.25))',
+  color: 'var(--sf-text, #f0f6ff)',
   borderRadius: '10px',
   padding: '11px 14px',
   fontSize: '14px',
@@ -1708,7 +1708,7 @@ export default function CheckoutPage() {
   // ── Order Success ──
   if (orderPlaced) {
     return (
-      <section ref={successRef} id="checkout-success" data-checkout-scope className="min-h-screen bg-[#060f1e] flex items-center justify-center px-4 py-16">
+      <section ref={successRef} id="checkout-success" data-checkout-scope className="min-h-screen bg-[var(--sf-bg,#060f1e)] flex items-center justify-center px-4 py-16">
         <div className="w-full max-w-lg text-center">
           <div className="flex justify-center mb-6">
             <div className="w-20 h-20 rounded-full bg-emerald-500/15 flex items-center justify-center">
@@ -1730,7 +1730,7 @@ export default function CheckoutPage() {
           )}
 
           {bankTransferRef && form.paymentMethod !== 'tide' && (
-            <div className="bg-[#0b1a30] border border-white/10 rounded-2xl p-5 sm:p-6 mb-6 text-left">
+            <div className="bg-[var(--sf-card,#0b1a30)] border border-white/10 rounded-2xl p-5 sm:p-6 mb-6 text-left">
               <p className="text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-3 flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Bank Transfer Details
               </p>
@@ -1740,7 +1740,7 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => navigator.clipboard?.writeText(siteSettings.bankTransferName || '')}
-                    className="w-full text-left bg-[#060f1e] border border-white/15 hover:border-emerald-500/50 rounded-xl px-4 py-3 transition-colors"
+                    className="w-full text-left bg-[var(--sf-bg,#060f1e)] border border-white/15 hover:border-emerald-500/50 rounded-xl px-4 py-3 transition-colors"
                   >
                     <p className="text-[10px] uppercase tracking-wider text-emerald-400/80 font-semibold mb-1">Account Name</p>
                     <p className="text-white font-semibold text-base sm:text-lg break-words">{siteSettings.bankTransferName}</p>
@@ -1751,7 +1751,7 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => navigator.clipboard?.writeText(siteSettings.bankTransferSortCode || '')}
-                    className="w-full text-left bg-[#060f1e] border border-white/15 hover:border-emerald-500/50 rounded-xl px-4 py-3 transition-colors"
+                    className="w-full text-left bg-[var(--sf-bg,#060f1e)] border border-white/15 hover:border-emerald-500/50 rounded-xl px-4 py-3 transition-colors"
                   >
                     <p className="text-[10px] uppercase tracking-wider text-emerald-400/80 font-semibold mb-1">Sort Code</p>
                     <p className="text-white font-mono font-bold text-xl sm:text-2xl tracking-widest">{siteSettings.bankTransferSortCode}</p>
@@ -1762,7 +1762,7 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => navigator.clipboard?.writeText(siteSettings.bankTransferAccountNumber || '')}
-                    className="w-full text-left bg-[#060f1e] border border-white/15 hover:border-emerald-500/50 rounded-xl px-4 py-3 transition-colors"
+                    className="w-full text-left bg-[var(--sf-bg,#060f1e)] border border-white/15 hover:border-emerald-500/50 rounded-xl px-4 py-3 transition-colors"
                   >
                     <p className="text-[10px] uppercase tracking-wider text-emerald-400/80 font-semibold mb-1">Account Number</p>
                     <p className="text-white font-mono font-bold text-xl sm:text-2xl tracking-widest">{siteSettings.bankTransferAccountNumber}</p>
@@ -1785,14 +1785,14 @@ export default function CheckoutPage() {
             </div>
           )}
 
-          <div className="bg-[#0b1a30] border border-white/10 rounded-xl p-4 mb-6 text-left text-sm">
+          <div className="bg-[var(--sf-card,#0b1a30)] border border-white/10 rounded-xl p-4 mb-6 text-left text-sm">
             <div className="flex justify-between mb-1"><span className="text-gray-400">Name</span><span className="text-white">{form.firstName} {form.lastName}</span></div>
             <div className="flex justify-between mb-1"><span className="text-gray-400">Email</span><span className="text-white break-all">{form.email}</span></div>
             <div className="flex justify-between border-t border-white/10 pt-2 mt-2"><span className="text-gray-400">Amount due</span><span className="text-amber-400 font-bold">£{confirmedTotal || total}</span></div>
           </div>
 
           {addressLine1 && (
-            <div className="bg-[#0b1a30] border border-white/10 rounded-xl p-4 mb-6 text-left text-sm">
+            <div className="bg-[var(--sf-card,#0b1a30)] border border-white/10 rounded-xl p-4 mb-6 text-left text-sm">
               <div className="flex items-center justify-between mb-2">
                 <p className="text-[10px] uppercase tracking-wider text-emerald-400/80 font-semibold">Delivery Address</p>
                 {form.country && form.country !== 'United Kingdom' && (
@@ -1839,7 +1839,7 @@ export default function CheckoutPage() {
 
   if (checkoutPaused) {
     return (
-      <section id="checkout" data-checkout-scope className="min-h-screen bg-[#060f1e] flex items-center justify-center px-4 py-16">
+      <section id="checkout" data-checkout-scope className="min-h-screen bg-[var(--sf-bg,#060f1e)] flex items-center justify-center px-4 py-16">
         <NoCacheHead title="Checkout — PH Labs" />
         <div className="w-full max-w-lg text-center bg-slate-900 border border-slate-700 rounded-lg p-8">
           <h1 className="text-2xl font-bold text-white">Checkout temporarily unavailable</h1>
@@ -1855,7 +1855,7 @@ export default function CheckoutPage() {
     <>
     <NoCacheHead title="Checkout — PH Labs" />
     <SonnerToaster position="top-center" richColors closeButton />
-    <section id="checkout" data-checkout-scope className="min-h-screen bg-[#060f1e] pt-20 pb-16">
+    <section id="checkout" data-checkout-scope className="min-h-screen bg-[var(--sf-bg,#060f1e)] pt-20 pb-16">
       <div className="max-w-5xl mx-auto px-4">
 
         {/* Header */}
@@ -2033,7 +2033,7 @@ export default function CheckoutPage() {
               )}
 
               {/* ── Always-visible Discount Code ── */}
-              <div className="rounded-2xl border border-emerald-500/20 bg-[#0b1a30] p-4">
+              <div className="rounded-2xl border border-emerald-500/20 bg-[var(--sf-card,#0b1a30)] p-4">
                 <label htmlFor="promoCodeTop" className="block text-xs font-medium text-gray-300 mb-1.5 flex items-center gap-1.5">
                   <Tag className="w-3.5 h-3.5 text-emerald-400" /> Discount Code
                 </label>
@@ -2084,7 +2084,7 @@ export default function CheckoutPage() {
               {/* ── STEP 1: Personal Details ── */}
               <div
                 ref={el => { stepRefs.current[1] = el; }}
-                className={`rounded-2xl border transition-all overflow-hidden ${currentStep === 1 ? 'border-emerald-500/30 bg-[#0b1a30]' : completedSteps.has(1) ? 'border-white/[0.07] bg-[#0b1a30]' : 'border-white/[0.05] bg-[#080f1e]'}`}
+                className={`rounded-2xl border transition-all overflow-hidden ${currentStep === 1 ? 'border-emerald-500/30 bg-[var(--sf-card,#0b1a30)]' : completedSteps.has(1) ? 'border-white/[0.07] bg-[var(--sf-card,#0b1a30)]' : 'border-white/[0.05] bg-[var(--sf-bg,#080f1e)]'}`}
               >
                 {/* Step header */}
                 <button
@@ -2195,7 +2195,7 @@ export default function CheckoutPage() {
               {/* ── STEP 2: Delivery ── */}
               <div
                 ref={el => { stepRefs.current[2] = el; }}
-                className={`rounded-2xl border transition-all overflow-hidden ${currentStep === 2 ? 'border-emerald-500/30 bg-[#0b1a30]' : completedSteps.has(2) ? 'border-white/[0.07] bg-[#0b1a30]' : 'border-white/[0.05] bg-[#080f1e]'}`}
+                className={`rounded-2xl border transition-all overflow-hidden ${currentStep === 2 ? 'border-emerald-500/30 bg-[var(--sf-card,#0b1a30)]' : completedSteps.has(2) ? 'border-white/[0.07] bg-[var(--sf-card,#0b1a30)]' : 'border-white/[0.05] bg-[var(--sf-bg,#080f1e)]'}`}
               >
                 <button
                   className="w-full flex items-center justify-between px-5 py-4 text-left"
@@ -2443,7 +2443,7 @@ export default function CheckoutPage() {
               {/* ── STEP 3: Payment ── */}
               <div
                 ref={el => { stepRefs.current[3] = el; }}
-                className={`rounded-2xl border transition-all overflow-hidden ${currentStep === 3 ? 'border-emerald-500/30 bg-[#0b1a30]' : 'border-white/[0.05] bg-[#080f1e]'}`}
+                className={`rounded-2xl border transition-all overflow-hidden ${currentStep === 3 ? 'border-emerald-500/30 bg-[var(--sf-card,#0b1a30)]' : 'border-white/[0.05] bg-[var(--sf-bg,#080f1e)]'}`}
               >
                 <button
                   className="w-full flex items-center justify-between px-5 py-4 text-left"
@@ -2535,7 +2535,7 @@ export default function CheckoutPage() {
                     </div>
 
                     {/* Totals (with discount breakdown) */}
-                    <div className="bg-[#060f1e] border border-white/[0.07] rounded-xl p-4 space-y-1.5 text-xs">
+                    <div className="bg-[var(--sf-bg,#060f1e)] border border-white/[0.07] rounded-xl p-4 space-y-1.5 text-xs">
                       <div className="flex justify-between text-gray-400">
                         <span>Subtotal</span><span className="text-white">£{subtotal.toFixed(2)}</span>
                       </div>
@@ -2582,7 +2582,7 @@ export default function CheckoutPage() {
                     </div>
 
 
-                    <div className="lg:hidden bg-[#060f1e] border border-white/[0.07] rounded-xl p-4">
+                    <div className="lg:hidden bg-[var(--sf-bg,#060f1e)] border border-white/[0.07] rounded-xl p-4">
                       <button
                         onClick={() => setSummaryExpanded(v => !v)}
                         className="w-full flex items-center justify-between text-sm font-semibold text-white"
@@ -2595,7 +2595,7 @@ export default function CheckoutPage() {
                     {/* Optional order notes / special instructions */}
                     <div>
                       <label htmlFor="customerNote" className="block text-xs font-semibold text-white mb-1.5">
-                        Order notes <span className="text-[#9cb8d9] font-normal">(optional)</span>
+                        Order notes <span className="text-[var(--sf-text2,#9cb8d9)] font-normal">(optional)</span>
                       </label>
                       <textarea
                         id="customerNote"
@@ -2606,7 +2606,7 @@ export default function CheckoutPage() {
                         placeholder="Special delivery instructions, PO number, or any requirements for our team."
                         style={{ ...inputStyle(false), resize: 'vertical', minHeight: '76px', fontFamily: 'inherit' }}
                       />
-                      <p className="text-[10px] text-[#7a96bf] mt-1 text-right">{form.customerNote.length}/500</p>
+                      <p className="text-[10px] text-[var(--sf-muted,#7a96bf)] mt-1 text-right">{form.customerNote.length}/500</p>
                     </div>
 
                     {/* Age verification 18+ — UK compliance */}
@@ -2775,7 +2775,7 @@ export default function CheckoutPage() {
             {/* ── RIGHT: Order Summary ── */}
             <div className="hidden lg:block">
               <div className="sticky top-24 space-y-4">
-                <div className="bg-[#0b1a30] border border-white/[0.07] rounded-2xl p-5">
+                <div className="bg-[var(--sf-card,#0b1a30)] border border-white/[0.07] rounded-2xl p-5">
                   <h2 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
                     <ShoppingCart className="w-4 h-4 text-gray-400" />
                     Order Summary
@@ -2789,7 +2789,7 @@ export default function CheckoutPage() {
                       const imgSrc = safeImageSrc(item.image);
                       return (
                         <div key={key} className="flex gap-3">
-                          <div className="w-14 h-14 rounded-lg overflow-hidden flex items-center justify-center bg-[#030a14] shrink-0 border border-white/5">
+                          <div className="w-14 h-14 rounded-lg overflow-hidden flex items-center justify-center bg-[var(--sf-bg,#030a14)] shrink-0 border border-white/5">
                             {imgSrc ? (
                               // codeql[js/xss] codeql[js/client-side-unvalidated-url-redirection] — URL whitelistowany przez safeImageSrc (http/https/względny/data:image)
                               <img src={imgSrc} alt={item.name} loading="lazy" width={56} height={56} className="w-full h-full object-contain" />
@@ -2843,7 +2843,7 @@ export default function CheckoutPage() {
                         onChange={e => { setCouponCode(e.target.value.toUpperCase()); setCouponError(''); }}
                         onKeyDown={e => e.key === 'Enter' && handleApplyCoupon()}
                         placeholder="Coupon code"
-                        style={{ background: '#060f1e', border: '1px solid rgba(255,255,255,0.12)', color: '#fff', borderRadius: '8px', padding: '8px 12px', fontSize: '12px', outline: 'none', flex: 1 }}
+                        style={{ background: 'var(--sf-bg, #060f1e)', border: '1px solid var(--sf-line2, rgba(255,255,255,0.12))', color: 'var(--sf-text, #fff)', borderRadius: '8px', padding: '8px 12px', fontSize: '12px', outline: 'none', flex: 1 }}
                       />
                       <button
                         onClick={handleApplyCoupon}
@@ -2902,7 +2902,7 @@ export default function CheckoutPage() {
                     the £50 free-delivery threshold itself is unchanged).
                     Values shown are the basket AFTER discounts. */}
                 {cart.length > 0 && (bundle.nextTierPercent !== null || bundle.percent > 0) && (
-                  <div className="bg-[#0b1a30] border border-white/[0.07] rounded-xl p-4">
+                  <div className="bg-[var(--sf-card,#0b1a30)] border border-white/[0.07] rounded-xl p-4">
                     {bundle.percent > 0 && (
                       <p className="text-xs text-emerald-400 mb-1.5 font-semibold">
                         Bundle saving applied: −{bundle.percent}% (−£{bundle.amount.toFixed(2)})
@@ -2939,7 +2939,7 @@ export default function CheckoutPage() {
 
       {bankWaiting && (
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-2xl border border-emerald-500/30 bg-[#0b1a30] p-6 text-center shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-emerald-500/30 bg-[var(--sf-card,#0b1a30)] p-6 text-center shadow-2xl">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15">
               <Landmark className="h-7 w-7 text-emerald-400" />
             </div>

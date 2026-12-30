@@ -75,7 +75,7 @@ exports[`Article JSON-LD snapshots > /resources/bpc-157-vs-tb-500-comparison 1`]
     },
     "datePublished": "2026-05-03",
     "description": "BPC-157 vs TB-500 (BPC 157 and TB500) compared: mechanisms, half-life and research applications side by side. For laboratory research use only.",
-    "headline": "BPC-157 vs TB-500: Which Peptide for Tissue Repair Research? Complete UK Comparison 2025",
+    "headline": "BPC-157 vs TB-500: Which Peptide for Tissue Repair Research? Complete UK Comparison 2027",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
     ],
@@ -116,7 +116,7 @@ exports[`Article JSON-LD snapshots > /resources/bpc-157-vs-tb-500-comparison 1`]
       {
         "@type": "ListItem",
         "item": "https://phlabs.co.uk/resources/bpc-157-vs-tb-500-comparison",
-        "name": "BPC-157 vs TB-500: Which Peptide for Tissue Repair Research? Complete UK Comparison 2025",
+        "name": "BPC-157 vs TB-500: Which Peptide for Tissue Repair Research? Complete UK Comparison 2027",
         "position": 3,
       },
     ],
@@ -199,7 +199,7 @@ exports[`Article JSON-LD snapshots > /resources/cjc-1295-vs-ipamorelin 1`] = `
     },
     "datePublished": "2026-12-20",
     "description": "CJC-1295 vs ipamorelin compared: GHRH analogue vs GHS-R1a agonist, half-life, selectivity and study design. For laboratory research use only.",
-    "headline": "CJC-1295 vs Ipamorelin: Comparative Research Guide (2026)",
+    "headline": "CJC-1295 vs Ipamorelin: Comparative Research Guide (2027)",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
     ],
@@ -240,7 +240,7 @@ exports[`Article JSON-LD snapshots > /resources/cjc-1295-vs-ipamorelin 1`] = `
       {
         "@type": "ListItem",
         "item": "https://phlabs.co.uk/resources/cjc-1295-vs-ipamorelin",
-        "name": "CJC-1295 vs Ipamorelin: Comparative Research Guide (2026)",
+        "name": "CJC-1295 vs Ipamorelin: Comparative Research Guide (2027)",
         "position": 3,
       },
     ],
@@ -300,8 +300,8 @@ exports[`Article JSON-LD snapshots > /resources/complete-uk-peptide-guide-2025 1
       "url": "https://phlabs.co.uk",
     },
     "datePublished": "2026-05-03",
-    "description": "The complete UK guide to research peptides in 2026: sourcing, HPLC purity verification, storage, compliance and the most-studied compounds. CoA per batch.",
-    "headline": "Complete UK Research Peptide Guide 2026: BPC-157, TB-500, Semaglutide & GLP-1 Agonists for Laboratory Use",
+    "description": "The complete UK guide to research peptides in 2027: sourcing, HPLC purity verification, storage, compliance and the most-studied compounds. CoA per batch.",
+    "headline": "Complete UK Research Peptide Guide 2027: BPC-157, TB-500, Semaglutide & GLP-1 Agonists for Laboratory Use",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
     ],
@@ -342,7 +342,7 @@ exports[`Article JSON-LD snapshots > /resources/complete-uk-peptide-guide-2025 1
       {
         "@type": "ListItem",
         "item": "https://phlabs.co.uk/resources/complete-uk-peptide-guide-2025",
-        "name": "Complete UK Research Peptide Guide 2026: BPC-157, TB-500, Semaglutide & GLP-1 Agonists for Laboratory Use",
+        "name": "Complete UK Research Peptide Guide 2027: BPC-157, TB-500, Semaglutide & GLP-1 Agonists for Laboratory Use",
         "position": 3,
       },
     ],
@@ -611,7 +611,7 @@ exports[`Article JSON-LD snapshots > /resources/ghk-cu-vs-bpc-157 1`] = `
     },
     "datePublished": "2026-12-20",
     "description": "GHK-Cu vs BPC-157 compared: copper tripeptide vs pentadecapeptide, signalling pathways, preclinical data and handling. Laboratory research use only.",
-    "headline": "GHK-Cu vs BPC-157: Comparative Research Guide (2026)",
+    "headline": "GHK-Cu vs BPC-157: Comparative Research Guide (2027)",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
     ],
@@ -652,7 +652,7 @@ exports[`Article JSON-LD snapshots > /resources/ghk-cu-vs-bpc-157 1`] = `
       {
         "@type": "ListItem",
         "item": "https://phlabs.co.uk/resources/ghk-cu-vs-bpc-157",
-        "name": "GHK-Cu vs BPC-157: Comparative Research Guide (2026)",
+        "name": "GHK-Cu vs BPC-157: Comparative Research Guide (2027)",
         "position": 3,
       },
     ],
@@ -1001,7 +1001,7 @@ exports[`Article JSON-LD snapshots > /resources/ipamorelin-vs-tesamorelin 1`] = 
     },
     "datePublished": "2026-12-20",
     "description": "Ipamorelin vs tesamorelin compared: GHS-R1a agonist vs stabilised GHRH(1-44) analogue, pharmacology and published data. Laboratory research use only.",
-    "headline": "Ipamorelin vs Tesamorelin: Comparative Research Guide (2026)",
+    "headline": "Ipamorelin vs Tesamorelin: Comparative Research Guide (2027)",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
     ],
@@ -1042,7 +1042,7 @@ exports[`Article JSON-LD snapshots > /resources/ipamorelin-vs-tesamorelin 1`] = 
       {
         "@type": "ListItem",
         "item": "https://phlabs.co.uk/resources/ipamorelin-vs-tesamorelin",
-        "name": "Ipamorelin vs Tesamorelin: Comparative Research Guide (2026)",
+        "name": "Ipamorelin vs Tesamorelin: Comparative Research Guide (2027)",
         "position": 3,
       },
     ],
@@ -1847,7 +1847,7 @@ exports[`Article JSON-LD snapshots > /resources/research-peptides-uk 1`] = `
     },
     "datePublished": "2026-05-24",
     "description": "Research peptides UK guide: how to assess purity (HPLC, LC-MS, CoA), storage, legality for laboratory research and what third-party testing proves.",
-    "headline": "Research Peptides UK: The 2026 Sourcing Guide for British Laboratories",
+    "headline": "Research Peptides UK: The 2027 Sourcing Guide for British Laboratories",
     "image": [
       "https://phlabs.co.uk/og-image.jpg",
     ],
@@ -1888,7 +1888,7 @@ exports[`Article JSON-LD snapshots > /resources/research-peptides-uk 1`] = `
       {
         "@type": "ListItem",
         "item": "https://phlabs.co.uk/resources/research-peptides-uk",
-        "name": "Research Peptides UK: The 2026 Sourcing Guide for British Laboratories",
+        "name": "Research Peptides UK: The 2027 Sourcing Guide for British Laboratories",
         "position": 3,
       },
     ],

@@ -7,7 +7,6 @@ export default function CookiePolicy() {
     title: 'Cookie Policy | PH Labs UK',
     metaDescription: 'Cookie Policy — PH Labs UK. Essential & analytics cookies on our UK research peptides store. GDPR compliant. Manage your cookie preferences easily.',
     canonical: 'https://phlabs.co.uk/cookies',
-    ogImage: 'https://cdn.wegic.ai/assets/onepage/agent/images/1779306071784_0.jpg',
   });
 
   const sections = [
@@ -116,7 +115,7 @@ export default function CookiePolicy() {
             ))}
           </div>
           <p className="leading-relaxed text-xs mt-4" style={{ color: '#9cb8d9' }}>
-            The ad click identifier comes from the advert link itself, not from a cookie. For paid orders we share it with Google Ads together with the order reference, value and time, so the sale can be counted. See our <a href="/privacy#advertising-measurement" className="underline">Privacy Policy</a> and how Google uses this data: <a href="https://business.safety.google/privacy/" target="_blank" rel="noopener noreferrer" className="underline">business.safety.google/privacy</a>.
+            The ad click identifier comes from the advert link itself, not from a cookie. For paid orders we share it with Google Ads together with the order reference, value and time, so the sale can be counted. See our <a href="/privacy-policy#advertising-measurement" className="underline">Privacy Policy</a> and how Google uses this data: <a href="https://business.safety.google/privacy/" target="_blank" rel="noopener noreferrer" className="underline">business.safety.google/privacy</a>.
           </p>
         </>
       ),
