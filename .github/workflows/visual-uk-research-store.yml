@@ -95,7 +95,11 @@ jobs:
           bunx playwright test e2e/uk-research-store-visual.spec.ts --project=chromium --reporter=line,html --output=test-results $FLAGS
 
       - name: Commit auto-generated baselines back to main
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.baselines.outputs.present == 'false' }}
+        # Also commit on manual update_snapshots dispatches — previously the
+        # refresh path only uploaded an artifact and never landed the new
+        # baselines, which left main red after the redesign until the PNGs
+        # were committed by hand.
+        if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.baselines.outputs.present == 'false') || (github.event_name == 'workflow_dispatch' && github.event.inputs.update_snapshots == 'true') }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
