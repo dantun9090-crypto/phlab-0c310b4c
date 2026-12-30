@@ -1225,6 +1225,87 @@ html.light .phl-glass-card::after {
 @media (prefers-reduced-motion: reduce) { .phl-molecule { animation: none; } .phl-home-button { transition: none; } }
 
 /* Modern laboratory: shared presentation geometry, existing colour tokens. */
+/* Final customer polish: readable surfaces and consistent control geometry. */
+html[data-storefront] main :is([data-product-card], #featured a.group) {
+  background: var(--sf-panel-fill) !important;
+}
+html[data-storefront] main [data-product-card] > .p-5 {
+  padding: 24px;
+  gap: 16px;
+}
+html[data-storefront] main [data-product-card] p {
+  line-height: 1.7;
+}
+html[data-storefront] main [data-product-card] :is(button, a) {
+  transition-duration: 180ms;
+}
+html[data-storefront] main [data-product-card] img {
+  transition-duration: 180ms;
+}
+html[data-storefront] main table {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.65;
+}
+html[data-storefront] main table th {
+  color: var(--sf-text2) !important;
+  background: var(--sf-tint2);
+}
+html[data-storefront] main table td {
+  color: var(--sf-text2) !important;
+  border-color: var(--sf-line) !important;
+}
+html[data-storefront] main table tbody tr:nth-child(even) {
+  background: var(--sf-card);
+}
+html[data-storefront] footer h3 {
+  font-family: var(--sf-font-display);
+  letter-spacing: -0.02em;
+  color: var(--sf-text);
+}
+html[data-storefront] footer li > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 5px;
+  transition: color 160ms ease;
+}
+html[data-storefront] footer li > a:hover {
+  color: var(--sf-accent);
+  text-decoration: underline;
+}
+html[data-storefront] [data-customer-account] :is(.rounded-2xl.border, .rounded-xl.border) {
+  border-color: var(--sf-panel-line) !important;
+  box-shadow: var(--sf-panel-shadow);
+}
+html[data-storefront] [data-customer-account] .rounded-2xl.border {
+  background: var(--sf-panel-fill) !important;
+}
+html[data-storefront] [data-customer-account] :is(button, a) {
+  min-height: 44px;
+}
+html[data-storefront] [data-customer-account] nav button {
+  min-height: 48px;
+  border-radius: var(--sf-radius-control);
+}
+html[data-storefront] [data-customer-account] :is(.font-mono, .font-bold.text-lg) {
+  font-variant-numeric: tabular-nums;
+}
+html[data-storefront] [data-customer-account] .font-mono {
+  overflow-wrap: anywhere;
+}
+html[data-storefront] [data-customer-account] p[class*="tracking-"] {
+  color: var(--sf-muted) !important;
+}
+html[data-storefront] [data-customer-account] h1 {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.2;
+}
+@media (max-width: 700px) {
+  html[data-storefront] main [data-product-card] > .p-5 { padding: 20px; }
+  html[data-storefront] [data-customer-account] .flex.items-start.justify-between > div { min-width: 0; }
+  html[data-storefront] [data-customer-account] .flex.items-start.justify-between > button { flex-shrink: 0; }
+}
+
 html[data-storefront] {
   --sf-radius-control: 0.625rem;
   --sf-radius-panel: 1rem;

@@ -1,5 +1,12 @@
 # Current tasks
 
+## Customer finishing pass — 30 December 2026
+
+- [x] Verify account tracking: order progress and saved tracking number are displayed; no carrier tracking link is rendered.
+- [x] Polish customer product cards, tables, footer links and account surfaces; preserve navy/emerald, content and logic; admin/VIP unchanged.
+- [x] Desktop/mobile: home, article, contact, signed-out account, privacy, checkout and VIP checked; mobile menu and empty cart passed; 34 scope/tracking tests passed. Catalogue still redirects home in preview; signed-in account remains unverified without a customer session.
+- [x] Keep changes in preview only; no publishing.
+
 - [x] Reject prototype-related NOWPayments body keys before signature processing and add regression tests.
 - [x] Update newsletter popup success wording for confirmation.
 - [x] Full suite: 845 passed, 6 skipped. Production compilation and platform build check passed.

@@ -770,7 +770,7 @@ export default function AccountPage() {
   const memberInitials = `${profile?.firstName?.[0] || ''}${profile?.lastName?.[0] || ''}`.toUpperCase() || user.email?.[0]?.toUpperCase() || 'M';
 
   return (
-    <div className="min-h-screen bg-[#060f1e] pt-24 pb-20 relative overflow-hidden">
+    <div data-customer-account className="min-h-screen bg-[#060f1e] pt-24 pb-20 relative overflow-hidden">
       {/* 18+ gate for accounts created without a date of birth (Google sign-up). */}
       <DobGateModal />
       {/* Ambient background */}
@@ -795,7 +795,7 @@ export default function AccountPage() {
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="flex items-center justify-between mb-10"
+          className="flex items-start justify-between gap-4 mb-10"
         >
           <div>
             <p className={sectionHeading}>Member Dashboard</p>
@@ -922,7 +922,7 @@ export default function AccountPage() {
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="md:col-span-3"
+            className="md:col-span-3 min-w-0"
           >
             <AnimatePresence mode="wait">
 
