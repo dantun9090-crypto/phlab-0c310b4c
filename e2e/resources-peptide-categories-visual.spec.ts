@@ -49,7 +49,7 @@ test.describe("/resources/peptide-categories-uk-research", () => {
     expect(res?.ok(), `GET returned ${res?.status()}`).toBeTruthy();
 
     // SEO head assertions (these are the regression catches for the new route).
-    await expect(page).toHaveTitle(/Peptide Categories in UK Research/i);
+    await expect(page).toHaveTitle(/Peptide Categories: 7 Classes in UK Lab Research/i);
 
     const description = await page
       .locator('meta[name="description"]')
