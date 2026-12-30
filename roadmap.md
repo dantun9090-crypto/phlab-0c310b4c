@@ -5,7 +5,9 @@
 - [x] BAC water page: laboratory intro and questions; liquid no longer described as powder; related cards no longer overlap on phones.
 - [x] Bank invoice prints "Laboratory research material".
 - [x] Refreshed 114 sitemap pages for Google (all answer with their own title).
-- [ ] Remove BAC water test claims the owner has no certificate for (sterility, endotoxin and the rest of that list).
+- [x] Removed BAC water test claims the owner has no certificate for (sterility, endotoxin and the rest of that list).
+- [ ] Waiting on owner: any certificate at all for BAC water? (HPLC/CoA wording and "USP-grade" in the product description, which also feeds google-ads-safe-feed).
+- [ ] Waiting on owner: do other products' certificates include endotoxin/bioburden tests? (research-content.ts claims them).
 - [x] Owner (30 Dec): keep the sample reviews for now (UK legal risk explained).
 - [ ] Waiting on owner: publish; then refresh the BAC water page for Google.
 
