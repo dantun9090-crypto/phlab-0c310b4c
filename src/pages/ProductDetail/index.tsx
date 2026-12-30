@@ -40,6 +40,7 @@ import { ReviewPreview } from '@/components/ReviewPreview';
 import { ReviewsModal } from '@/components/ReviewsModal';
 import { useDeterministicReviews } from '@/hooks/useDeterministicReviews';
 import { listApprovedReviewsForProduct } from '@/lib/reviews';
+import { hasServerJsonLd } from '@/lib/server-json-ld';
 import type { MockReview } from '@/data/mockReviews';
 
 // Maps product name keywords → Resources article slug
@@ -790,7 +791,7 @@ export default function ProductDetail() {
     orgEl.id = 'org-schema-product';
     orgEl.textContent = JSON.stringify(orgSchema);
     document.getElementById('org-schema-product')?.remove();
-    document.head.appendChild(orgEl);
+    if (!hasServerJsonLd(document, 'Organization')) document.head.appendChild(orgEl);
     // BreadcrumbList schema — Home > Products > [Category] > [Product Name]
     const categoryName = product.category
       ? product.category.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
@@ -825,7 +826,7 @@ export default function ProductDetail() {
     bcEl.id = 'breadcrumb-schema';
     bcEl.textContent = JSON.stringify(breadcrumb);
     document.getElementById('breadcrumb-schema')?.remove();
-    document.head.appendChild(bcEl);
+    if (!hasServerJsonLd(document, 'BreadcrumbList', productUrl)) document.head.appendChild(bcEl);
 
     // FAQPage JSON-LD schema — keyword-rich, product-specific
     const categoryContext = product.category ? ` in the ${product.category.replace(/-/g, ' ')} research area` : '';
@@ -879,7 +880,7 @@ export default function ProductDetail() {
     faqEl.id = 'faq-schema';
     faqEl.textContent = JSON.stringify(faqSchema);
     document.getElementById('faq-schema')?.remove();
-    document.head.appendChild(faqEl);
+    if (!hasServerJsonLd(document, 'FAQPage', productUrl)) document.head.appendChild(faqEl);
 
     // ══ HowTo JSON-LD — reconstitution + storage (Retatrutide page) ══
     // Targets misspellings (retatrtide, retatrutife, retatrutidw, retatide) in

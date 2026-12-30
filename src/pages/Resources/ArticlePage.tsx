@@ -7,6 +7,7 @@ import { MolecularBackground } from '@/components/MolecularBackground';
 import { filterLinkableProducts } from '@/lib/product-link-availability';
 import { getAeoFaqs } from '@/lib/aeo-faqs';
 import { ARTICLE_SEO } from '@/lib/article-seo';
+import { formatArticleParagraph } from '@/lib/article-paragraph';
 
 // Maps article slug → relevant product slugs to link to
 const ARTICLE_PRODUCT_MAP: Record<string, Array<{ name: string; slug: string; tagline: string }>> = {
@@ -215,12 +216,12 @@ function SectionBlock({ section }: { section: Section }) {
           {section.heading}
         </h2>
       )}
-      {section.body.split('\n\n').map((para, i) =>
-        para.trim() ? (
+      {section.body.split('\n\n').map((raw) => formatArticleParagraph(raw)).map((para, i) =>
+        para ? (
           <p 
             key={i} 
-            className="text-[#7a9cc0] leading-relaxed mb-4 text-[15px] [&_a]:text-[#a8ccff] [&_a]:underline [&_a]:decoration-[#4a7fb8] [&_a]:underline-offset-2 hover:[&_a]:text-white"
-            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(para.trim(), { ALLOWED_TAGS: ['a','strong','em','b','i','u','br','span','sup','sub','code'], ALLOWED_ATTR: ['href','title','target','rel','class'] }) }}
+            className="text-[#7a9cc0] leading-relaxed mb-4 text-[15px] whitespace-pre-line [&_a]:text-[#a8ccff] [&_a]:underline [&_a]:decoration-[#4a7fb8] [&_a]:underline-offset-2 hover:[&_a]:text-white"
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(para, { ALLOWED_TAGS: ['a','strong','em','b','i','u','br','span','sup','sub','code'], ALLOWED_ATTR: ['href','title','target','rel','class'] }) }}
           />
         ) : null
       )}
