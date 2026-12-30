@@ -531,7 +531,7 @@ export default function CompoundQueriesTab() {
                 />
               </label>
               <label className="text-xs text-amber-100">
-                Google Ads campaign ID (numeric) — required for live push
+                Google Ads campaign ID (numeric) — live push works only for the “PHLABS — Compound Search” campaign
                 <input
                   value={campaignResourceId}
                   onChange={(e) => setCampaignResourceId(e.target.value)}

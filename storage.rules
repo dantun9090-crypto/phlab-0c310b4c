@@ -70,8 +70,17 @@ service firebase.storage {
     }
 
     // Per-user private uploads (avatars / order docs). Only owner reads/writes.
+    // A customer the shop deactivated loses access at once, even while their
+    // sign-in lasts.
+    function ownerNotDeactivated() {
+      return !firestore.exists(/databases/(default)/documents/customers/$(request.auth.uid))
+        || firestore.get(/databases/(default)/documents/customers/$(request.auth.uid)).data.get('isActive', true) != false;
+    }
     match /users/{userId}/{allPaths=**} {
-      allow read, write: if isAuthed() && request.auth.uid == userId && isUnder10MB();
+      // The size limit applies to uploads only: a read or delete carries no
+      // incoming file to measure.
+      allow read, delete: if isAuthed() && request.auth.uid == userId && ownerNotDeactivated();
+      allow create, update: if isAuthed() && request.auth.uid == userId && ownerNotDeactivated() && isUnder10MB();
     }
 
     // Admin-only ops storage

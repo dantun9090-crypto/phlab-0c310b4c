@@ -6,12 +6,15 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 
 const VIP_ID = 'vipProd1';
 vi.mock('./server/firebase-auth-admin', () => ({
-  verifyFirebaseIdToken: vi.fn(async (t: string) => ({ uid: t === 'vip-token' ? 'vipUser' : 'plainUser' })),
+  verifyFirebaseIdToken: vi.fn(async (t: string) => ({ uid: t === 'vip-token' ? 'vipUser' : t === 'off-vip-token' ? 'offVipUser' : 'plainUser' })),
 }));
 vi.mock('./server/firestore-admin', () => ({
   findDocByFieldAdmin: vi.fn(async () => null),
   getDocAdmin: vi.fn(async (col: string, id: string) => {
-    if (col === 'customers') return id === 'vipUser' ? { isVip: true } : { isVip: false };
+    if (col === 'customers') {
+      if (id === 'offVipUser') return { isVip: true, isActive: false };
+      return id === 'vipUser' ? { isVip: true } : { isVip: false };
+    }
     if (col === 'product_stock_vip' && id === VIP_ID) return { name: 'VIP Peptide', price: 99.99, stock: 5, isVip: true };
     return null;
   }),
@@ -36,6 +39,12 @@ describe('VIP collection enforcement', () => {
     publicStock404();
     const r = await runValidateCart({ items: [{ productId: VIP_ID, quantity: 1 }] });
     expect(r.ok).toBe(false);
+  });
+  it('rejects a VIP product for a deactivated VIP', async () => {
+    publicStock404();
+    const r = await runValidateCart({ items: [{ productId: VIP_ID, quantity: 1 }], idToken: 'off-vip-token' });
+    expect(r.ok).toBe(false);
+    expect(r.items).toHaveLength(0);
   });
   it('accepts a VIP product for a VIP buyer at the server price', async () => {
     publicStock404();

@@ -48,6 +48,18 @@ const self = (name, expectation, before, after) => ({
   resource: { data: before },
   functionMocks: mocks(before, true),
 });
+const chg = (name, expectation, role, path, before, after) => ({
+  name, expectation,
+  request: { auth: { uid: 'u1', token: { auth_time: AT, agu: { [String(AT)]: nowMs + 3600000 } } }, path: `${db}/${path}`, method: 'update', time: NOW,
+    resource: { data: after } },
+  resource: { data: before },
+  functionMocks: mocks(role, true),
+});
+const visit = (name, expectation, createdAt) => ({
+  name, expectation,
+  request: { path: `${db}/visitor_events/e1`, method: 'create', time: NOW,
+    resource: { data: { type: 'pageview', sessionId: 's1', createdAt } } },
+});
 const ADMIN = { isAdmin: true }, STAFF = { staffRole: 'orders' }, CUST = {};
 const good = { agu: { [String(AT)]: nowMs + 3600000 } };
 const cases = [
@@ -112,6 +124,20 @@ const cases = [
   self('customer can still edit own name', 'ALLOW', { email: 'a@b.co', isActive: true }, { email: 'a@b.co', isActive: true, name: 'New' }),
   mk('customer cannot sign up already deactivated', 'DENY', { email: 'a@b.co', isActive: false }),
   mk('customer cannot sign up with the reward already claimed', 'DENY', { email: 'a@b.co', referralRewardClaimed: true }),
+  // Packing staff change status and dispatch fields only, never who an order is for.
+  chg('staff marks a customer order paid', 'ALLOW', STAFF, 'orders/o1', { userId: 'other', status: 'pending' }, { userId: 'other', status: 'processing', paymentStatus: 'paid', paidAt: NOW }),
+  chg('staff dispatches a customer order', 'ALLOW', STAFF, 'orders/o1', { userId: 'other', status: 'processing' }, { userId: 'other', status: 'shipped', trackingNumber: 'AB1', courier: 'Royal Mail' }),
+  chg('staff cannot claim a customer order', 'DENY', STAFF, 'orders/o1', { userId: 'other', status: 'pending' }, { userId: 'u1', status: 'paid' }),
+  chg('staff cannot redirect an order', 'DENY', STAFF, 'orders/o1', { userId: 'other', addressLine1: '1 A St' }, { userId: 'other', addressLine1: '2 B St' }),
+  chg('staff cannot change what an order costs', 'DENY', STAFF, 'orders/o1', { userId: 'other', totalAmount: 90 }, { userId: 'other', totalAmount: 1 }),
+  // Deactivated accounts lose VIP products and lab reports at once.
+  tc('active VIP reads a VIP product', 'ALLOW', 'product_stock_vip/p1', {}, { isVip: true }, true, {}),
+  tc('deactivated VIP cannot read a VIP product', 'DENY', 'product_stock_vip/p1', {}, { isVip: true, isActive: false }, true, {}),
+  tc('active customer reads own lab report', 'ALLOW', 'lab_reports/r1', {}, CUST, true, { uid: 'u1' }),
+  tc('deactivated customer cannot read own lab report', 'DENY', 'lab_reports/r1', {}, { isActive: false }, true, { uid: 'u1' }),
+  // Page views cannot be back-dated.
+  visit('page view dated now is accepted', 'ALLOW', NOW),
+  visit('page view back-dated a week is refused', 'DENY', '2026-12-11T20:00:00Z'),
 ];
 const res = await fetch(`https://firebaserules.googleapis.com/v1/projects/${sa.project_id}:test`, {
   method: 'POST', headers: { Authorization: `Bearer ${access_token}`, 'Content-Type': 'application/json' },

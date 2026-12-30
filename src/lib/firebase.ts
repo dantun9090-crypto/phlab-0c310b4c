@@ -205,6 +205,25 @@ export async function ensureAppCheckReady(): Promise<void> {
   ]);
 }
 
+/**
+ * The current App Check token, to send to our own server as proof the request
+ * comes from the shop in a real browser. Null when it cannot be had in time.
+ */
+export async function getAppCheckTokenValue(): Promise<string | null> {
+  if (typeof window === 'undefined') return null;
+  try {
+    ensureAppCheck();
+    if (!appCheckInstance) return null;
+    const result = await Promise.race([
+      getAppCheckToken(appCheckInstance, false),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 4000)),
+    ]);
+    return result?.token || null;
+  } catch {
+    return null;
+  }
+}
+
 export function onAppCheckReady(cb: () => void) {
   if (appCheckInitialised) { cb(); return; }
   appCheckReadyCallbacks.push(cb);

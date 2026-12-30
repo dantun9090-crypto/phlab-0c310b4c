@@ -32,7 +32,8 @@ async function callerIsVip(idToken: string | null | undefined): Promise<boolean>
   try {
     const { uid } = await verifyFirebaseIdToken(idToken);
     const doc = await getDocAdmin('customers', uid);
-    return doc?.isVip === true || doc?.isAdmin === true;
+    // A deactivated account keeps its token for a while, but not its VIP access.
+    return doc?.isActive !== false && (doc?.isVip === true || doc?.isAdmin === true);
   } catch {
     return false;
   }

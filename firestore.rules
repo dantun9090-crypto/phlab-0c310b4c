@@ -18,6 +18,13 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/customers/$(request.auth.uid))
         && get(/databases/$(database)/documents/customers/$(request.auth.uid)).data.isAdmin == true;
     }
+    // A customer the shop deactivated (customers/{uid}.isActive == false)
+    // loses access to their orders, lab reports and VIP products at once,
+    // even while their sign-in lasts.
+    function ownerNotDeactivated() {
+      return !exists(/databases/$(database)/documents/customers/$(request.auth.uid))
+        || get(/databases/$(database)/documents/customers/$(request.auth.uid)).data.get('isActive', true) != false;
+    }
     // Packing staff: customers/{uid}.staffRole == 'orders'. Server-set only.
     // May read/update orders (no delete) and send order emails. Read customers list and toggle isVip only. Nothing else.
     // A deactivated account (isActive == false) loses the staff role at once,
@@ -107,16 +114,18 @@ service cloud.firestore {
     function isOrderOwner() {
       return isSignedIn() && resource.data.userId == request.auth.uid;
     }
-    // A customer the shop deactivated (customers/{uid}.isActive == false)
-    // loses access to their orders at once, even while their sign-in lasts.
-    function ownerNotDeactivated() {
-      return !exists(/databases/$(database)/documents/customers/$(request.auth.uid))
-        || get(/databases/$(database)/documents/customers/$(request.auth.uid)).data.get('isActive', true) != false;
-    }
     // Packing staff may update customers' orders but never an order they
     // placed themselves, so nobody can mark their own purchase as paid.
+    // They may change only the status, payment and dispatch fields: never who
+    // the order belongs to, where it goes, what is in it or what it costs.
     function staffUpdatingOthersOrder() {
-      return staffWrite() && resource.data.get('userId', '') != request.auth.uid;
+      return staffWrite() && resource.data.get('userId', '') != request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+             'status', 'paymentStatus', 'transferReference', 'paidAt',
+             'cancelledAt', 'cancelReason', 'trackingNumber', 'courier',
+             'royalMailOrderId', 'royalMailService', 'royalMailTracking',
+             'royalMailCreatedAt'
+           ]);
     }
     function ownerNoteOnlyUpdate() {
       // Owner may only touch `customerNote` (and a timestamp) — nothing else.
@@ -243,7 +252,8 @@ service cloud.firestore {
     match /product_stock_vip/{id} {
       allow read: if isAdmin() || (isSignedIn()
         && exists(/databases/$(database)/documents/customers/$(request.auth.uid))
-        && get(/databases/$(database)/documents/customers/$(request.auth.uid)).data.get('isVip', false) == true);
+        && get(/databases/$(database)/documents/customers/$(request.auth.uid)).data.get('isVip', false) == true
+        && ownerNotDeactivated());
       allow write: if adminWrite();
     }
     match /inventory/{id}       { allow read: if true; allow write: if adminWrite(); }
@@ -524,6 +534,10 @@ service cloud.firestore {
                     && request.resource.data.sessionId.size() > 0
                     && request.resource.data.sessionId.size() < 80
                     && request.resource.data.createdAt is timestamp
+                    // The browser's own clock is used, so allow it to be a day
+                    // out, but no page view can be back-dated or post-dated.
+                    && request.resource.data.createdAt > request.time - duration.value(1, 'd')
+                    && request.resource.data.createdAt < request.time + duration.value(1, 'd')
                     && (!('path' in request.resource.data)
                         || request.resource.data.path == null
                         || (request.resource.data.path is string
@@ -667,8 +681,9 @@ service cloud.firestore {
     // Each doc is owned by a single user. Owner can CRUD their own; admins can read all.
     // Schema is locked so the collection can't be repurposed.
     match /lab_reports/{id} {
-      allow read:   if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow read:   if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid && ownerNotDeactivated());
       allow create: if isSignedIn()
+                    && ownerNotDeactivated()
                     && request.resource.data.uid == request.auth.uid
                     && request.resource.data.name is string
                     && request.resource.data.name.size() > 0
@@ -682,7 +697,7 @@ service cloud.firestore {
                     && request.resource.data.url.size() < 2048
                     && request.resource.data.createdAt == request.time;
       allow update: if false;
-      allow delete: if adminWrite() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow delete: if adminWrite() || (isSignedIn() && resource.data.uid == request.auth.uid && ownerNotDeactivated());
     }
 
 

@@ -14,7 +14,11 @@ export const lookupPostcode = createServerFn({ method: 'POST' })
     const pc = typeof (input as { postcode?: unknown })?.postcode === 'string'
       ? (input as { postcode: string }).postcode
       : '';
-    return { postcode: pc.slice(0, 12) };
+    const token = (input as { appCheckToken?: unknown })?.appCheckToken;
+    return {
+      postcode: pc.slice(0, 12),
+      appCheckToken: typeof token === 'string' ? token.slice(0, 4096) : '',
+    };
   })
   .handler(async ({ data }): Promise<PostcodeLookupResult> => {
     // Per-IP cap so visitors can't burn paid lookup credits; blocked callers
@@ -48,8 +52,13 @@ export const lookupPostcode = createServerFn({ method: 'POST' })
         message: 'Please enter a valid UK postcode.',
       };
     }
+    // Paid full-address results only for a request proven to come from the shop
+    // in a real browser. Anyone else still gets town / county from the free
+    // lookup and types the street by hand.
+    const { isValidAppCheckToken } = await import('./server/app-check.server');
+    const allowPaid = await isValidAppCheckToken(data.appCheckToken);
     const { runPostcodeLookup } = await import('./postcode-lookup.server');
-    return runPostcodeLookup(data.postcode);
+    return runPostcodeLookup(data.postcode, { allowPaid });
   });
 
 /** Admin-panel status: which provider is active + live key health. Never returns key values. */

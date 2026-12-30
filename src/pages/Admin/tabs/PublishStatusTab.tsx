@@ -211,7 +211,7 @@ export default function PublishStatusTab() {
 
       <div className="mt-4 text-xs text-slate-500">
         Diagnostic endpoints:{' '}
-        <code className="text-slate-300">/api/public/diag/build-state</code>,{' '}
+        <code className="text-slate-300">/api/public/diag/build-state</code> (monitoring key required),{' '}
         <code className="text-slate-300">/api/public/diag/cache-headers?path=/</code>,{' '}
         <code className="text-slate-300">/api/public/publish-status</code>,{' '}
         <code className="text-slate-300">/api/public/post-publish-status</code>

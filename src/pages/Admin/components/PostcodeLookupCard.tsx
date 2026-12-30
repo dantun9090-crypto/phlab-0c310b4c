@@ -89,6 +89,11 @@ export default function PostcodeLookupCard() {
           )}
 
           <p className="text-[#8caad4] text-xs">
+            Full addresses go only to visitors using the shop in a real browser (Firebase App Check).
+            Anyone else gets the free city / county lookup.
+          </p>
+
+          <p className="text-[#8caad4] text-xs">
             Lookup runs server-side and applies to United Kingdom addresses only. Germany, Poland, Ireland
             and Other keep manual entry.
           </p>

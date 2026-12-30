@@ -9,6 +9,7 @@
  *  - compound_negatives_applied/{auto}    — audit of pushes to Google Ads
  */
 import { createServerFn } from '@tanstack/react-start';
+import { isNegativesCampaign, NEGATIVES_CAMPAIGN_NAME, type CampaignSearchRow } from './negatives-campaign';
 
 const GATEWAY = 'https://connector-gateway.lovable.dev/google_search_console';
 const SITE_URL = 'https://phlabs.co.uk/';
@@ -375,7 +376,7 @@ export function buildNegativesCsv(
  */
 export function buildSampleNegativesCsv(): string {
   return buildNegativesCsv(
-    'PHLABS — Compound Search',
+    NEGATIVES_CAMPAIGN_NAME,
     ['recreational use', 'how to inject', 'weight loss', 'human consumption'],
     'Phrase',
     'Enabled',
@@ -561,6 +562,46 @@ export const applyNegativesToGoogleAds = createServerFn({ method: 'POST' })
     };
     const mccId = process.env.GOOGLE_ADS_MCC_CUSTOMER_ID || process.env.GOOGLE_ADS_LOGIN_CUSTOMER_ID;
     if (mccId) headers['login-customer-id'] = mccId.replace(/-/g, '');
+
+    // The browser names a campaign; the ad account must confirm it is the one
+    // this tool is for before anything is changed. Any doubt refuses the push.
+    let allowed = false;
+    try {
+      const res = await fetch(`${ADS_API_BASE}/customers/${cid}/googleAds:search`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          // campaignResourceId is digits only (see the validator).
+          query: `SELECT campaign.id, campaign.name, campaign.status FROM campaign WHERE campaign.id = ${data.campaignResourceId}`,
+        }),
+      });
+      if (res.ok) {
+        const found = (await res.json()) as { results?: CampaignSearchRow[] };
+        allowed = isNegativesCampaign(found.results ?? [], data.campaignResourceId);
+      }
+    } catch { /* stays refused */ }
+    if (!allowed) {
+      const error = `Not sent: campaign ${data.campaignResourceId} could not be confirmed as "${NEGATIVES_CAMPAIGN_NAME}".`;
+      try {
+        const { addDocAdmin } = await import('@/lib/server/firestore-admin');
+        // Recorded as a failed live attempt so the audit tab shows it.
+        await addDocAdmin('compound_negatives_applied', {
+          ...audit,
+          mode: 'live',
+          httpStatus: 403,
+          retryAttempts: [],
+          responseSnippet: error,
+        });
+      } catch { /* non-fatal */ }
+      return {
+        ok: false as const,
+        mode: 'live' as const,
+        correlationId: data.correlationId,
+        status: 403,
+        retryAttempts: [],
+        errorJson: error,
+      };
+    }
 
     let lastStatus = 0;
     let lastBody = '';

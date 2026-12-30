@@ -11,6 +11,9 @@ import { timingSafeEqualStr } from '@/lib/timing-safe-equal';
  * Also surfaces the last `auditLogs` entry of kind
  * `post_publish_auto_invalidation` so we can see if purge + recache were
  * requested for the current build.
+ *
+ * Monitoring only: the caller must send `x-watchdog-secret`
+ * (CLEANUP_SECRET_V2). Nothing is read or reported without it.
  */
 
 function json(body: unknown, status = 200): Response {
@@ -47,6 +50,11 @@ export const Route = createFileRoute('/api/public/diag/build-state')({
           retryAfterSec: 60,
         });
         if (limited) return limited;
+
+        const expected = process.env.CLEANUP_SECRET_V2;
+        const provided = request.headers.get('x-watchdog-secret') || '';
+        const authed = !!expected && provided.length === expected.length && timingSafeEqualStr(provided, expected);
+        if (!authed) return json({ error: 'unauthorized' }, 401);
 
         const started = Date.now();
         const currentBuildId = typeof __BUILD_ID__ === 'string' ? __BUILD_ID__ : 'unknown';
@@ -99,15 +107,6 @@ export const Route = createFileRoute('/api/public/diag/build-state')({
         if (!lastBuildId) status = 'unknown';
         else if (match) status = 'ok';
         else status = 'stale';
-
-        // Only callers holding the monitoring secret get build metadata and
-        // audit details; public callers get the status flag only.
-        const expected = process.env.CLEANUP_SECRET_V2;
-        const provided = request.headers.get('x-watchdog-secret') || '';
-        const authed = !!expected && provided.length === expected.length && timingSafeEqualStr(provided, expected);
-        if (!authed) {
-          return json({ status, match, checkedAt: new Date().toISOString() });
-        }
 
         return json({
           status,

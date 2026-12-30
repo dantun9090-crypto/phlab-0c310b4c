@@ -163,7 +163,9 @@ async function lookupPostcodesIo(pc: string): Promise<PostcodeLookupResult> {
       message: 'We could not find that postcode. Please check it or enter your address manually.',
     };
   }
-  const city = String(r.post_town || r.parish || r.admin_district || '').trim();
+  // "Westminster, unparished area" is an administrative label, not a town.
+  const parish = /unparished/i.test(String(r.parish || '')) ? '' : r.parish;
+  const city = String(r.post_town || parish || r.admin_district || '').trim();
   const county = String(r.admin_county || r.admin_district || r.region || '').trim();
   return {
     ok: true, mode: 'outcode', postcode: formatUkPostcode(pc),
@@ -305,7 +307,11 @@ async function lookupIdealPostcodes(pc: string, key: string): Promise<PostcodeLo
   };
 }
 
-export async function runPostcodeLookup(rawPostcode: string): Promise<PostcodeLookupResult> {
+/** `allowPaid: false` uses the free provider and never reads paid results from the cache. */
+export async function runPostcodeLookup(
+  rawPostcode: string,
+  { allowPaid = true }: { allowPaid?: boolean } = {},
+): Promise<PostcodeLookupResult> {
   const pc = normaliseUkPostcode(rawPostcode);
 
   if (!UK_POSTCODE_RE.test(pc)) {
@@ -315,12 +321,13 @@ export async function runPostcodeLookup(rawPostcode: string): Promise<PostcodeLo
     };
   }
 
-  const hit = cache.get(pc);
+  const cacheKey = allowPaid ? pc : `free:${pc}`;
+  const hit = cache.get(cacheKey);
   if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.value;
 
   let result: PostcodeLookupResult;
   try {
-    const provider = getPaidProviderOutage() ? 'postcodes-io' : getLookupProvider();
+    const provider = !allowPaid || getPaidProviderOutage() ? 'postcodes-io' : getLookupProvider();
     if (provider === 'getaddress') {
       const key = await resolveGetAddressKey();
       result = key ? await lookupGetAddress(pc, key) : await lookupPostcodesIo(pc);
@@ -344,7 +351,7 @@ export async function runPostcodeLookup(rawPostcode: string): Promise<PostcodeLo
       const oldest = cache.keys().next().value;
       if (oldest) cache.delete(oldest);
     }
-    cache.set(pc, { at: Date.now(), value: result });
+    cache.set(cacheKey, { at: Date.now(), value: result });
   }
   return result;
 }

@@ -9,6 +9,7 @@ import {
   addDocAdmin,
   getDocAdmin,
   listDocsAdmin,
+  transitionDocStatusAdmin,
   updateDocAdmin,
 } from "@/lib/server/firestore-admin";
 import { buildOrderStatusEmail } from "@/templates/orderStatusEmail";
@@ -130,20 +131,38 @@ export async function processReferralRewardAdmin(buyerUid: string): Promise<void
 }
 
 /**
+ * Only an order that is still open can become delivered. A closed one
+ * (cancelled, refunded, failed, expired, already delivered) stays as it is, so
+ * an old or repeated courier notice cannot undo a cancellation and keep its
+ * reserved stock from being returned.
+ */
+export const DELIVERABLE_FROM_STATUSES = [
+  "pending",
+  "pending_payment",
+  "paid",
+  "processing",
+  "dispatched",
+  "shipped",
+];
+
+/**
  * Idempotent: marks the order delivered and fires the side-effects once.
- * Returns false when the order was already delivered.
+ * Returns false when the order is not open any more (see above).
  */
 export async function markOrderDelivered(
   order: DeliverableOrder,
   opts: { statusText?: string; source: string; courierName?: string },
 ): Promise<boolean> {
-  if (String(order.status || "").toLowerCase() === "delivered") return false;
-
-  await updateDocAdmin("orders", order.id, {
-    status: "delivered",
-    deliveredAt: new Date(),
-    deliveryStatusText: opts.statusText || "delivered",
+  // Checked against the stored status, atomically with the write.
+  const { transitioned } = await transitionDocStatusAdmin("orders", order.id, {
+    allowFrom: DELIVERABLE_FROM_STATUSES,
+    updates: {
+      status: "delivered",
+      deliveredAt: new Date(),
+      deliveryStatusText: opts.statusText || "delivered",
+    },
   });
+  if (!transitioned) return false;
   await addDocAdmin("activity", {
     type: "order",
     message: `Order #${order.id.slice(0, 8)} status → delivered (${opts.source})`,

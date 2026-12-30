@@ -51,7 +51,10 @@ export default function PostcodeLookup({
     setLoading(true);
     setError('');
     try {
-      const res = await lookupPostcode({ data: { postcode: target } });
+      const appCheckToken = await import('@/lib/firebase')
+        .then((m) => m.getAppCheckTokenValue())
+        .catch(() => null);
+      const res = await lookupPostcode({ data: { postcode: target, appCheckToken } });
       if (normalise(postcode) !== target && lastLookedUp.current !== target) return;
       if (!res.ok) {
         setResult(null);

@@ -8,6 +8,13 @@
       "when": 1797724229216,
       "tag": "0000_close_public_insert_monitor_log",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798598620112,
+      "tag": "0001_analytics_events_server_timestamp",
+      "breakpoints": true
     }
   ]
 }
