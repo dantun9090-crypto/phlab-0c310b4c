@@ -83,9 +83,11 @@ export function ResearchContentBlock({ slug }: ResearchContentBlockProps) {
         <p>{content.prepStorage}</p>
       </Section>
 
-      <Section icon={ShieldCheck} title="Quality Verification">
-        <p>{content.qualityVerification}</p>
-      </Section>
+      {content.qualityVerification && (
+        <Section icon={ShieldCheck} title="Quality Verification">
+          <p>{content.qualityVerification}</p>
+        </Section>
+      )}
 
       <Section icon={FileText} title="Research FAQ">
         <dl className="space-y-4">

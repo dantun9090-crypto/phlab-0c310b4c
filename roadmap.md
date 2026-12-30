@@ -1,5 +1,14 @@
 # Current tasks
 
+## BAC water and Google refresh — 30 December 2026
+
+- [x] BAC water page: laboratory intro and questions; liquid no longer described as powder; related cards no longer overlap on phones.
+- [x] Bank invoice prints "Laboratory research material".
+- [x] Refreshed 114 sitemap pages for Google (all answer with their own title).
+- [ ] Remove BAC water test claims the owner has no certificate for (sterility, endotoxin and the rest of that list).
+- [x] Owner (30 Dec): keep the sample reviews for now (UK legal risk explained).
+- [ ] Waiting on owner: publish; then refresh the BAC water page for Google.
+
 ## Full SEO and AI-answers audit — 30 December 2026
 
 - [x] Read all 116 sitemap pages as Google, checked internal links, missing pages, redirects, robots.txt, llms.txt, Search Console and Semrush UK.

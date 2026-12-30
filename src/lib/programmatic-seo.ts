@@ -294,7 +294,7 @@ const PEPTIDES: Record<string, PeptideRef> = {
     mw: "n/a — diluent",
     chemClass: "Sterile water with 0.9% benzyl alcohol",
     diluent: "n/a — this is the diluent",
-    storage: "Room temperature; refrigerate after opening",
+    storage: "15–25 °C, protected from light",
     researchContext: "Standard laboratory diluent for reconstituting lyophilised compounds.",
     assays: "n/a — laboratory accessory",
     name: "Bacteriostatic Water",
@@ -304,7 +304,7 @@ const PEPTIDES: Record<string, PeptideRef> = {
       "Standard diluent for reconstituting lyophilised research peptides",
       "0.9% benzyl alcohol — inhibits bacterial growth in opened vials",
       "Not a peptide — laboratory accessory",
-      "Stored at room temperature; refrigerate after opening",
+      "Stored at 15–25 °C, protected from light",
     ],
   },
 };
