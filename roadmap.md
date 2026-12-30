@@ -38,3 +38,9 @@
 - [x] Sampled customer pages on desktop/mobile share the navy palette; mobile menu and cart open/close exercised. 984 tests pass; production compilation and platform checks pass.
 - [ ] Full add-to-cart/checkout and final product contrast verification blocked by preview navigating back to home during checks; no commerce or hydration logic changed. Full build wrapper still blocked by its generated-cache domain guard.
 - [x] Keep changes in preview only; no publishing.
+
+## Modern laboratory storefront — 30 December 2026
+
+- [x] Refine customer typography, scientific visual, cards, controls and surfaces with existing navy/emerald tokens.
+- [x] Sampled 10 customer pages and VIP on desktop/mobile; no horizontal overflow; menu and empty cart open/close passed; homepage badges remain above image. 29 scope tests passed. Existing SSR-shell hydration warnings and occasional return to home remain outside this visual-only change.
+- [x] Only presentation CSS changed; content, image files, SEO and commerce handlers untouched. Platform build OK; preview only, no publish.
