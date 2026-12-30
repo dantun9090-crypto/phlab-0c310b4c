@@ -45,15 +45,27 @@ export async function sendDeliveredEmail(
     courierName: order.courier || courierName,
   });
   const shortId = order.id.slice(-8).toUpperCase();
-  await addDocAdmin("mail", {
-    to: email,
-    message: {
-      subject: `Order #${shortId} — Delivered`,
-      html,
-      text: `Order #${shortId} — Delivered`,
-    },
-    createdAt: new Date(),
-  });
+  // Idempotent send: deterministic mail doc id shared with the client-side
+  // sendOrderStatusEmail path, so Royal Mail/AfterShip auto-delivery and an
+  // admin manually marking the same order delivered can never double-send.
+  const mailId = `order-status:${order.id}:delivered`.replace(/[^A-Za-z0-9_:-]/g, "_");
+  const existing = await getDocAdmin("mail", mailId);
+  if (existing) return;
+  try {
+    await addDocAdmin("mail", {
+      to: email,
+      message: {
+        subject: `Order #${shortId} — Delivered`,
+        html,
+        text: `Order #${shortId} — Delivered`,
+      },
+      source: "server:order-delivered",
+      createdAt: new Date(),
+    }, mailId);
+  } catch (err) {
+    // Lost the race with another path that created the same id first.
+    if (!/already_?exists|409/i.test(err instanceof Error ? err.message : String(err))) throw err;
+  }
 }
 
 /** Mirror of client processReferralReward (delivered trigger). */

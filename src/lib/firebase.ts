@@ -428,13 +428,15 @@ export const sendOrderStatusEmail = async (
   items?: Array<{ name: string; variantName?: string; quantity: number; priceNum: number }>,
   totalAmount?: number,
 ) => {
-  const validStatus = status as 'processing' | 'shipped' | 'delivered' | 'canceled' | 'paid' | 'refunded';
+  const validStatus = status as 'processing' | 'shipped' | 'delivered' | 'canceled' | 'cancelled' | 'paid' | 'refunded';
   const { buildOrderStatusEmail } = await import('@/templates/orderStatusEmail');
+  // Template only knows the single-L spelling; normalise the Firestore one.
+  const templateStatus = validStatus === 'cancelled' ? 'canceled' : validStatus;
   const html = buildOrderStatusEmail({
     firstName,
     email,
     orderId,
-    status: validStatus,
+    status: templateStatus,
     trackingNumber,
     trackingUrl,
     courierName,
@@ -448,11 +450,32 @@ export const sendOrderStatusEmail = async (
     shipped: `Order #${shortId} — On Its Way!`,
     delivered: `Order #${shortId} — Delivered`,
     canceled: `Order #${shortId} — Cancelled`,
+    cancelled: `Order #${shortId} — Cancelled`,
     paid: `Order #${shortId} — Payment Confirmed`,
     refunded: `Order #${shortId} — Refund Processed`,
   };
   const subject = subjects[status] || `Order #${shortId} — Status Update`;
-  await sendTransactionalEmail(email, subject, html);
+  // Idempotent send: one email per (order, status). The Trigger-Email
+  // extension fires on document CREATE, so a deterministic mail doc id makes
+  // repeat paths (updateOrderStatus + OrdersTab both send, dropdown
+  // re-clicks, Royal Mail sync + admin both marking delivered) collapse into
+  // a single message. getDoc needs isAdmin (rules); staff falls back to the
+  // optimistic write, which simply no-ops when the id already exists.
+  const mailId = `order-status:${orderId}:${status}`.replace(/[^A-Za-z0-9_:-]/g, '_');
+  const mailRef = doc(db, 'mail', mailId);
+  try {
+    const existing = await getDoc(mailRef);
+    if (existing.exists()) return;
+  } catch {
+    // read denied (staff) — continue to the create; worst case is the
+    // pre-fix behaviour, never a lost email.
+  }
+  await setDoc(mailRef, {
+    to: email,
+    message: { subject, html, text: subject },
+    source: 'admin:order-status',
+    createdAt: Timestamp.now(),
+  });
 };
 
 // ==================== AUTH ====================
