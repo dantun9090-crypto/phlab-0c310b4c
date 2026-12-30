@@ -160,7 +160,7 @@ export default function OrderInvoicesTab() {
       <div className="flex items-start gap-3 rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-4 text-sm text-emerald-200">
         <ShieldCheck className="w-4 h-4 mt-0.5 shrink-0" />
         <p>
-          Names matching research/chemical keywords print as “Health Supplement” or “Nutraceutical”
+          Names matching research/chemical keywords print as “Laboratory research material”
           plus the SKU; all other names print unchanged. No footer, no disclaimers.
         </p>
       </div>

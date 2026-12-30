@@ -842,14 +842,17 @@ export default function ProductDetail() {
     const faqItems = [
       ...overrideFaqs,
       {
+        peptideOnly: true,
         question: `What is ${product.name} and what is it used for in research?`,
         answer: `${product.name} is a research-grade peptide compound used${categoryContext} for in-vitro and preclinical laboratory studies. It is supplied exclusively for scientific research purposes and is not approved for human or veterinary therapeutic use. PH Labs supplies ${product.name} with ${purityForFaq} purity, verified by HPLC and mass spectrometry, to support reproducible laboratory results.`
       },
       {
+        peptideOnly: true,
         question: `How should ${product.name} be stored to maintain stability?`,
         answer: `Lyophilised ${product.name} should be stored sealed at −20°C in a dry, light-protected environment. Avoid repeated freeze-thaw cycles. Handle in accordance with standard laboratory safety procedures. Supplied as an analytical reference standard for in vitro research use only.`
       },
       {
+        peptideOnly: true,
         question: `What purity and quality standards does PH Labs ${product.name} meet?`,
         answer: `PH Labs ${product.name} is manufactured to ${purityForFaq} purity as verified by reverse-phase HPLC and confirmed by mass spectrometry. Each production batch includes a Certificate of Analysis (CoA) available on request. Our compounds are produced under controlled research-grade conditions to ensure lot-to-lot consistency.`
       },
@@ -858,6 +861,7 @@ export default function ProductDetail() {
         answer: `Yes. ${product.name} is legally sold in the United Kingdom as a research chemical for laboratory use only. It is not classified as a controlled substance under the Misuse of Drugs Act in Great Britain. However, it must not be sold for, or used in, human consumption, dietary supplementation, or veterinary treatment. Purchase is intended solely for qualified researchers and institutions.`
       },
       {
+        peptideOnly: true,
         question: `What concentrations of ${product.name} are available from PH Labs?`,
         answer: `PH Labs offers ${product.name} in research-appropriate quantities to support laboratory dosing protocols.${variantSentence} All variants are supplied as lyophilised powder in sealed vials with full batch documentation. Contact us if you require custom quantities for institutional research.`
       },
@@ -866,10 +870,12 @@ export default function ProductDetail() {
         answer: `Orders for ${product.name} are typically dispatched within 1 business day from our UK facility. Standard UK delivery takes 1–3 working days via tracked courier. All shipments use discreet, temperature-appropriate packaging to maintain compound integrity during transit. Free shipping is available on qualifying orders.`
       },
     ];
+    // Those entries describe a lyophilised peptide, so a solution does not get them.
+    const shownFaqItems = faqItems.filter(f => !('peptideOnly' in f && product.slug && PRODUCT_SEO_OVERRIDES[product.slug]?.liquid));
     const faqSchema = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: faqItems.map(f => ({
+      mainEntity: shownFaqItems.map(f => ({
         '@type': 'Question',
         name: f.question,
         acceptedAnswer: { '@type': 'Answer', text: f.answer }
@@ -1107,6 +1113,8 @@ export default function ProductDetail() {
     shelfLife: '24 months when stored properly',
     solvent: 'Sterile water or bacteriostatic water',
   };
+
+  const liquid = product.slug ? PRODUCT_SEO_OVERRIDES[product.slug]?.liquid : undefined;
 
   return (
     <div className="min-h-screen bg-[var(--sf-bg,#060f1e)] pt-24 pb-24">
@@ -1696,11 +1704,15 @@ export default function ProductDetail() {
                 const variantList = (product.variants ?? []).map(v => v.name).filter(Boolean).join(', ');
                 const purityStr = product.purity || '≥99%';
                 const skuStr = product.sku || 'Batch ref. available';
+                const facts = product.slug ? PRODUCT_SEO_OVERRIDES[product.slug] : undefined;
                 return (
                   <div className="space-y-4 mt-1">
                     {/* Part 1: What it does (research context) */}
                     <div>
                       <p className="text-[10px] font-bold text-[var(--sf-muted,#5a80a6)] uppercase tracking-[0.18em] mb-1.5">Research Context</p>
+                      {!merchantAliasInfo && facts?.intro && (
+                        <p className="text-[var(--sf-text2,#9cb8d9)] leading-relaxed text-[14.5px] mb-3">{facts.intro}</p>
+                      )}
                       <p className="text-[var(--sf-text2,#9cb8d9)] leading-relaxed text-[14.5px]">{sanitizeLab(seoData?.uniqueContent || product.description)}</p>
                     </div>
                     {/* Part 2: Key details */}
@@ -1708,7 +1720,7 @@ export default function ProductDetail() {
                       <p className="text-[10px] font-bold text-[var(--sf-muted,#5a80a6)] uppercase tracking-[0.18em] mb-2">Key Details</p>
                       <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
                         {variantList && <div className="flex items-start gap-2"><span className="text-[var(--sf-muted,#5a80a6)] text-xs shrink-0">Concentrations:</span><span className="text-[var(--sf-text2,#8caad4)] text-xs font-medium">{variantList}</span></div>}
-                        <div className="flex items-start gap-2"><span className="text-[var(--sf-muted,#5a80a6)] text-xs shrink-0">Form:</span><span className="text-[var(--sf-text2,#8caad4)] text-xs font-medium">Lyophilised powder, sealed vial</span></div>
+                        <div className="flex items-start gap-2"><span className="text-[var(--sf-muted,#5a80a6)] text-xs shrink-0">Form:</span><span className="text-[var(--sf-text2,#8caad4)] text-xs font-medium">{facts?.liquid?.physicalForm ?? 'Lyophilised powder, sealed vial'}</span></div>
                         <div className="flex items-start gap-2"><span className="text-[var(--sf-muted,#5a80a6)] text-xs shrink-0">Purity:</span><span className="text-[var(--sf-text2,#8caad4)] text-xs font-medium">{purityStr} by RP-HPLC</span></div>
                         <div className="flex items-start gap-2"><span className="text-[var(--sf-muted,#5a80a6)] text-xs shrink-0">Batch ref.:</span><span className="text-[var(--sf-text2,#8caad4)] text-xs font-medium">{skuStr}</span></div>
                       </div>
@@ -2015,13 +2027,13 @@ export default function ProductDetail() {
             <div className="px-6 pb-6">
               <div className="grid sm:grid-cols-2 gap-x-10 mt-5">
                 {[
-                  { label: 'CAS Number', value: specs.casNumber },
-                  { label: 'Molecular Weight', value: specs.molecularWeight },
+                  { label: 'CAS Number', value: liquid?.casNumber ?? specs.casNumber },
+                  { label: 'Molecular Weight', value: liquid?.molecularWeight ?? specs.molecularWeight },
                   { label: 'Molecular Formula', value: specs.formula },
                   { label: 'Purity', value: product.purity },
                   { label: 'Storage Conditions', value: specs.storage },
                   { label: 'Shelf Life', value: specs.shelfLife },
-                  { label: 'Physical Form', value: 'Lyophilised powder, sealed vial' },
+                  { label: 'Physical Form', value: liquid?.physicalForm ?? 'Lyophilised powder, sealed vial' },
                   { label: 'SKU / Batch Ref.', value: product.sku || 'N/A' },
                 ].map(({ label, value }) => (
                   <div key={label} className="flex justify-between items-start gap-4 py-3 border-b border-white/[0.04] last:border-0">
@@ -2157,14 +2169,17 @@ export default function ProductDetail() {
           const faqs = [
             ...overrideFaqs,
             {
+              peptideOnly: true,
               q: `What is ${product.name} and what is it used for in research?`,
               a: `${product.name} is a research-grade peptide compound used${categoryContext} for in-vitro and preclinical laboratory studies. It is supplied exclusively for scientific research and is not approved for human or veterinary therapeutic use. PH Labs supplies ${product.name} with ${purityForFaq} purity, verified by HPLC and mass spectrometry.`
             },
             {
+              peptideOnly: true,
               q: `How should ${product.name} be stored to maintain stability?`,
               a: `Lyophilised ${product.name} should be stored sealed at −20°C in a dry, light-protected environment. Avoid repeated freeze-thaw cycles. Handle in accordance with standard laboratory safety procedures. This material is supplied as an analytical reference standard for in vitro research use only.`
             },
             {
+              peptideOnly: true,
               q: `What purity standards does PH Labs ${product.name} meet?`,
               a: `Our ${product.name} is manufactured to ${purityForFaq} purity, verified by reverse-phase HPLC and confirmed by mass spectrometry. Each production batch includes a Certificate of Analysis (CoA) available on request. Lot-to-lot consistency is maintained across all production runs.`
             },
@@ -2173,6 +2188,7 @@ export default function ProductDetail() {
               a: `Yes. ${product.name} is legally sold in the UK as a research chemical for laboratory use only. It is not classified as a controlled substance under the Misuse of Drugs Act in Great Britain. It must not be used for human consumption, dietary supplementation, or veterinary treatment.`
             },
             {
+              peptideOnly: true,
               q: `What concentrations of ${product.name} are available?`,
               a: `PH Labs offers ${product.name} in research-appropriate quantities.${variantSentence} All variants are supplied as lyophilised powder in sealed vials with full batch documentation. Contact us for custom institutional quantities.`
             },
@@ -2185,6 +2201,8 @@ export default function ProductDetail() {
               a: 'We accept returns on unopened products within 14 days of delivery. Products must be in their original sealed condition. As these are specialist research compounds, opened vials cannot be accepted for return. Contact info@phlabs.co.uk to initiate a return.'
             },
           ];
+          // Those entries describe a lyophilised peptide, so a solution does not get them.
+          const shownFaqs = faqs.filter(f => !('peptideOnly' in f && product.slug && PRODUCT_SEO_OVERRIDES[product.slug]?.liquid));
           return (
             <div className="mt-8 max-w-4xl">
               <h2 className="text-lg font-bold text-[var(--sf-text,#f0f6ff)] mb-4 flex items-center gap-2">
@@ -2192,7 +2210,7 @@ export default function ProductDetail() {
                 Frequently Asked Questions
               </h2>
               <div className="space-y-2">
-                {faqs.map((faq, i) => (
+                {shownFaqs.map((faq, i) => (
                   <div key={i} className="rounded-2xl overflow-hidden transition-all duration-200"
                     style={{ background: 'var(--sf-card, #0b1a30)', border: '1px solid var(--sf-line, rgba(255,255,255,0.07))' }}
                     onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--sf-line2, rgba(255,255,255,0.11))'}

@@ -16,6 +16,11 @@ export interface ProductSeoOverride {
   /** Keyword-targeted FAQs prepended to the generic FAQ block + JSON-LD.
    *  Use to capture striking-distance long-tail queries (e.g. "retatrutide uk buy"). */
   faqs?: { q: string; a: string }[];
+  /** Visible opening paragraph above the product description. */
+  intro?: string;
+  /** Set for a liquid product: replaces the "lyophilised powder" wording and
+   *  drops the built-in peptide FAQs, which are untrue for a solution. */
+  liquid?: { physicalForm: string; casNumber: string; molecularWeight: string };
 }
 
 export const PRODUCT_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {
@@ -178,7 +183,14 @@ export const PRODUCT_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {
     // Semrush UK 2026-12: "bacteriostatic water" / "bac water" 8,100/mo each — #12 / #22
     title: "Bacteriostatic Water UK (Bac Water) 10ml | PH Labs",
     description:
-      "Bacteriostatic water (bac water) UK, 10 ml: 0.9% benzyl alcohol lab diluent. For laboratory research use only — not for human consumption.",
+      "BAC water (bacteriostatic water) UK, 10 ml: 0.9% benzyl alcohol diluent for research peptides. For laboratory research use only — not for human consumption.",
+    intro:
+      "PH Labs BAC water (bacteriostatic water) is a 10 ml sealed multi-dose vial of sterile water with 0.9% benzyl alcohol, dispatched from the UK as a laboratory diluent for reconstituting lyophilised research peptides.",
+    liquid: {
+      physicalForm: "Clear, colourless solution, sealed multi-dose vial",
+      casNumber: "7732-18-5 (water) / 100-51-6 (benzyl alcohol)",
+      molecularWeight: "108.14 g/mol (benzyl alcohol)",
+    },
     // Semrush UK: "bacteriostatic water" 6,600/mo (#18), "b a c water" 6,600/mo, "... uk" KD 3
     misspellings: [
       "bac water",
@@ -199,6 +211,18 @@ export const PRODUCT_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {
       {
         q: "What is the difference between bacteriostatic water and sterile water?",
         a: "Both are sterile, but bacteriostatic water contains 0.9% benzyl alcohol as a preservative, so a vial can be accessed multiple times. Plain sterile water has no preservative and is intended for single use once opened.",
+      },
+      {
+        q: "What is BAC water?",
+        a: "BAC water is the short name for bacteriostatic water: sterile water containing 0.9% benzyl alcohol. PH Labs supplies it as a 10 ml sealed multi-dose vial. For laboratory research use only — not for human consumption.",
+      },
+      {
+        q: "What is BAC water for peptides?",
+        a: "It is bacteriostatic water used as the diluent when a laboratory reconstitutes lyophilised research peptides for in-vitro work. The 0.9% benzyl alcohol limits bacterial growth in the vial between withdrawals. For laboratory research use only — not for human consumption.",
+      },
+      {
+        q: "How should a 10 ml BAC water vial be stored once opened?",
+        a: "Store it at 15–25 °C, protected from light, and do not freeze it. Label the vial with the date the stopper is first punctured and discard it after 28 days.",
       },
     ],
   },

@@ -1,14 +1,14 @@
 /**
  * Neutral invoice generation for bank / fintech verification.
  *
- * The document must read like an ordinary online-shop invoice: no chemical or
- * laboratory vocabulary, no disclaimers, no footer notes. Product names that
- * contain research/chemical keywords are mapped to a neutral retail
- * description; everything else keeps its original name. SKUs are printed as-is.
+ * The document must read like an ordinary online-shop invoice: no disclaimers,
+ * no footer notes. Product names that contain research/chemical keywords are
+ * mapped to one general description that still says truthfully what was sold;
+ * everything else keeps its original name. SKUs are printed as-is.
  */
 
-/** Neutral retail descriptions used when a product name must be masked. */
-export const NEUTRAL_ITEM_DESCRIPTIONS = ['Health Supplement', 'Nutraceutical'] as const;
+/** General description used when a product name is not printed. */
+export const NEUTRAL_ITEM_DESCRIPTION = 'Laboratory research material';
 
 /** Keywords that force a product name to be replaced with a neutral description. */
 export const MASKED_NAME_KEYWORDS = [
@@ -73,12 +73,12 @@ export function needsNeutralDescription(name?: string): boolean {
 }
 
 /**
- * Invoice description for the nth line: the original product name when it is
- * already neutral, otherwise a neutral retail description.
+ * Invoice description for a line: the original product name when it is
+ * already neutral, otherwise the general description.
  */
-export function invoiceItemDescription(index: number, name?: string, sku?: string): string {
+export function invoiceItemDescription(name?: string, sku?: string): string {
   const base = needsNeutralDescription(name)
-    ? NEUTRAL_ITEM_DESCRIPTIONS[index % NEUTRAL_ITEM_DESCRIPTIONS.length]
+    ? NEUTRAL_ITEM_DESCRIPTION
     : String(name).trim();
   const ref = (sku || '').trim();
   return ref ? `${base} (SKU ${ref})` : base;
@@ -129,11 +129,11 @@ function formatDate(d: Date | null): string {
 
 /** Builds the plain data rows that get printed. Exported for tests. */
 export function buildInvoiceRows(input: BankSafeInvoiceInput) {
-  return (input.items || []).map((it, i) => {
+  return (input.items || []).map((it) => {
     const qty = it.quantity > 0 ? it.quantity : 1;
     const line = it.lineTotal ?? it.unitPrice * qty;
     return {
-      description: invoiceItemDescription(i, it.name, it.sku),
+      description: invoiceItemDescription(it.name, it.sku),
       quantity: qty,
       unitPrice: it.unitPrice,
       lineTotal: line,

@@ -9,7 +9,7 @@ import {
 } from '../src/lib/bank-safe-invoice';
 
 describe('invoice line descriptions', () => {
-  it('masks names containing research/chemical keywords', () => {
+  it('prints keyword names as laboratory research material, never as a supplement', () => {
     const rows = buildInvoiceRows({
       invoiceNumber: 'INV-2026-0001',
       issuedDate: new Date('2026-01-05'),
@@ -21,8 +21,8 @@ describe('invoice line descriptions', () => {
       ],
       total: 50,
     });
-    expect(rows[0].description).toBe('Health Supplement (SKU PHL-001)');
-    expect(rows[1].description).toBe('Nutraceutical (SKU PHL-002)');
+    expect(rows[0].description).toBe('Laboratory research material (SKU PHL-001)');
+    expect(rows[1].description).toBe('Laboratory research material (SKU PHL-002)');
     expect(rows[2].description).toBe('Vitamin D3 Drops (SKU PHL-003)');
     expect(rows[0].lineTotal).toBe(20);
   });
@@ -36,7 +36,7 @@ describe('invoice line descriptions', () => {
   });
 
   it('omits the SKU suffix when no SKU is present', () => {
-    expect(invoiceItemDescription(0, 'Zinc Tablets')).toBe('Zinc Tablets');
+    expect(invoiceItemDescription('Zinc Tablets')).toBe('Zinc Tablets');
   });
 
   it('formats deterministic invoice numbers', () => {

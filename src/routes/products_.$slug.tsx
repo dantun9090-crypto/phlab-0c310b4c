@@ -527,6 +527,9 @@ function SeoProductBlock({ product, displayName }: { product: SeoProduct; displa
       {product.imageUrl ? <img src={product.imageUrl} alt={`${name} research peptide vial — PH Labs UK`} /> : null}
       {product.price ? <p>Price: £{product.price.toFixed(2)} GBP</p> : null}
       {product.purity ? <p>Purity: {product.purity}</p> : null}
+      {!displayName && PRODUCT_SEO_OVERRIDES[product.slug]?.intro ? (
+        <p>{PRODUCT_SEO_OVERRIDES[product.slug]!.intro}</p>
+      ) : null}
       <p>{product.description}</p>
       <p>
         Category: {product.category}. Supplied by PH Labs UK.{" "}
