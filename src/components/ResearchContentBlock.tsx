@@ -135,7 +135,7 @@ export function ResearchContentBlock({ slug }: ResearchContentBlockProps) {
             <li key={r.slug}>
               <a
                 href={`/products/${r.slug}`}
-                className="block p-3.5 rounded-xl bg-blue-600/[0.06] border border-blue-500/15 hover:border-blue-500/40 hover:bg-blue-600/[0.1] transition-colors"
+                className="block w-full flex-col items-start! p-3.5 rounded-xl bg-blue-600/[0.06] border border-blue-500/15 hover:border-blue-500/40 hover:bg-blue-600/[0.1] transition-colors"
               >
                 <span className="block text-[var(--sf-text,#d0e4f8)] font-semibold text-sm">{r.label}</span>
                 <span className="block text-[var(--sf-muted,#7a99c0)] text-xs mt-1 leading-relaxed">{r.relationship}</span>
