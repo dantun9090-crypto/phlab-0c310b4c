@@ -117,6 +117,72 @@ describe("Product JSON-LD (/products/$slug)", () => {
   });
 });
 
+describe("ProductGroup JSON-LD for real variants", () => {
+  it("emits the selected feed variant URL, price, SKU and stock", () => {
+    const product = {
+      ...SAMPLE_PRODUCT,
+      name: "NAD+ Research Compound",
+      slug: "nad-research-compound",
+      price: 20,
+      stock: 12,
+      imageUrl: "https://firebasestorage.googleapis.com/v0/b/example/o/nad.jpg",
+      variants: [
+        { name: "100 mg", price: 20, stock: 4, sku: "NAD-100" },
+        { name: "500 mg", price: 52, stock: 0, sku: "NAD-500" },
+        { name: "1000 mg", price: 90, stock: 3, sku: "NAD-1000" },
+      ],
+    } as SeoProduct;
+    const head = callHead(ProductRoute, {
+      params: { slug: product.slug },
+      loaderData: { product },
+    });
+    const group = extractJsonLd(head).find((b) => b["@type"] === "ProductGroup");
+    expect(group).toBeTruthy();
+    expect(group.productGroupID).toBeTruthy();
+    expect(group.offers).toBeUndefined();
+    expect(group.hasVariant).toHaveLength(3);
+
+    const variant500 = group.hasVariant.find((v: any) => v.size === "500 mg");
+    expect(variant500.url).toBe("https://phlabs.co.uk/products/nad-research-compound?variant=500mg");
+    expect(variant500.sku).toBe("NAD-500");
+    expect(variant500.offers.url).toBe(variant500.url);
+    expect(variant500.offers.price).toBe("52.00");
+    expect(variant500.offers.availability).toBe("https://schema.org/OutOfStock");
+    expect(variant500.offers.eligibleQuantity.value).toBe(500);
+
+    const variant1000 = group.hasVariant.find((v: any) => v.size === "1000 mg");
+    expect(variant1000.offers.price).toBe("90.00");
+    expect(variant1000.offers.url).toBe("https://phlabs.co.uk/products/nad-research-compound?variant=1000mg");
+
+    const preload = head.links?.find((l) => l.rel === "preload" && l.as === "image");
+    expect(preload?.imageSrcSet).toContain("400w");
+    expect(preload?.imageSizes).toBe("(max-width: 1024px) 100vw, 512px");
+  });
+
+  it("keeps the exact paid-feed alias in variant Offer URLs", () => {
+    const product = {
+      ...SAMPLE_PRODUCT,
+      name: "Retatrutide Research Peptide",
+      slug: "retatrutide-research-peptide",
+      price: 55.6,
+      variants: [
+        { name: "10 mg", price: 55.6, stock: 4, sku: "RETA-10" },
+        { name: "20 mg", price: 94.99, stock: 2, sku: "RETA-20" },
+      ],
+    } as SeoProduct;
+    const head = callHead(ProductRoute, {
+      params: { slug: "Reta-PHL" },
+      loaderData: { product, matchedBy: "id", aliasInfo: { pageTitle: "Reta-PHL" } },
+    });
+    const group = extractJsonLd(head).find((b) => b["@type"] === "ProductGroup");
+    const variant20 = group.hasVariant.find((v: any) => v.size === "20 mg");
+    expect(group.url).toBe("https://phlabs.co.uk/products/retatrutide-research-peptide");
+    expect(variant20.url).toBe("https://phlabs.co.uk/products/Reta-PHL?variant=20mg");
+    expect(variant20.offers.url).toBe(variant20.url);
+    expect(variant20.offers.price).toBe("94.99");
+  });
+});
+
 describe("Article JSON-LD (/$ splat → /resources/:slug)", () => {
   it("every article emits a complete Article + BreadcrumbList pair", () => {
     expect(articles.length).toBeGreaterThan(0);
