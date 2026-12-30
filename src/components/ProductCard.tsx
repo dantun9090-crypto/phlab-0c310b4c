@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { getProductImage } from '@/lib/productImages';
 import type { Product } from '@/lib/firebase';
 import { nameToSlug } from '@/lib/seedProducts';
+import { productUrlSlug } from '@/lib/product-url-slug';
+import { isVipProduct } from '@/lib/vip-visibility';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { cfImgProps } from '@/lib/cf-image';
 import PuritySignature from './PuritySignature';
@@ -83,6 +85,8 @@ export function ProductCard({
   const isTemporarilyUnavailable = product.visibility === 'out_of_stock';
   const isOutOfStock = isTemporarilyUnavailable || (stock ?? 0) < 1;
   const slug = nameToSlug(name);
+  // VIP products keep their existing links.
+  const pageSlug = isVipProduct(product) ? slug : productUrlSlug(product);
   const imgUrl = getProductImage(name, imageUrl, images);
   const categoryColor = CATEGORY_COLORS[category || ''] || '#3b82f6';
   const revealRef = useScrollReveal(index * 60);
@@ -130,7 +134,7 @@ export function ProductCard({
       }}
     >
       {/* Image area */}
-      <Link to={`/products/${slug}`} className="relative block overflow-hidden" style={{ aspectRatio: '4/3', background: 'var(--sf-bg, #030a14)' }}>
+      <Link to={`/products/${pageSlug}`} className="relative block overflow-hidden" style={{ aspectRatio: '4/3', background: 'var(--sf-bg, #030a14)' }}>
         {imgUrl ? (
           <img
             {...cfImgProps(imgUrl, { widths: [280, 400, 600, 800], sizes: '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 400px', quality: 90, fallbackWidth: 400 })}
@@ -236,7 +240,7 @@ export function ProductCard({
           />
         </div>
 
-        <Link to={`/products/${slug}`}>
+        <Link to={`/products/${pageSlug}`}>
           <h3 className="font-bold text-base leading-snug mb-1 transition-colors group-hover:text-emerald-400" style={{ color: 'var(--sf-text, #e4f0ff)' }}>
             <HighlightText text={name} query={highlight} />
           </h3>

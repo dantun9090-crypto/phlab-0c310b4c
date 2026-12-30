@@ -31,6 +31,7 @@ import type { Product } from '@/lib/firebase';
 import { excludeVipProducts } from '@/lib/vip-visibility';
 
 import { nameToSlug } from '@/lib/seedProducts';
+import { productUrlSlug } from '@/lib/product-url-slug';
 
 // Route-critical visuals are eager. Do not wrap route/page content in
 // Suspense with an empty fallback; stale chunks after publish can leave staging stuck
@@ -295,7 +296,7 @@ export default function Products() {
     const items = filteredProducts.slice(0, 30).map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      url: `${baseUrl}/products/${nameToSlug(p.name ?? '')}`,
+      url: `${baseUrl}/products/${productUrlSlug(p)}`,
       name: p.name,
       image: p.imageUrl,
     }));

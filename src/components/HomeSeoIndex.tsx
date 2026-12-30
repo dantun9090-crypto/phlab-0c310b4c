@@ -17,7 +17,7 @@ const ALL_PRODUCTS: Array<{ slug: string; name: string }> = [
   { slug: 'melanotan-ii-research-peptide', name: 'Melanotan II' },
   { slug: 'mots-c-research-peptide', name: 'MOTS-c' },
   { slug: 'nad-research-compound', name: 'NAD+' },
-  { slug: 'pt-141-research-peptide', name: 'PT-141' },
+  { slug: 'pt-141-research', name: 'PT-141' },
   { slug: 'tb-500-thymosin-beta-4', name: 'TB-500 (Thymosin β-4)' },
   { slug: 'bacteriostatic-water-research-compound', name: 'Bacteriostatic Water' },
   { slug: 'bpc-157', name: 'BPC-157' },

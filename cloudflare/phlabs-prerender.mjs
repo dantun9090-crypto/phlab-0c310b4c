@@ -1092,6 +1092,15 @@ export default {
         if (!prerenderRes.ok) {
           console.warn("[PHL-WARN] Prerender.io returned " + prerenderRes.status + " — falling back to origin");
           const originRes = await fetch(request);
+          // A redirect must keep its destination: rebuilding it as an HTML
+          // page dropped Location, leaving crawlers a 301 that led nowhere.
+          const originLocation = originRes.headers.get("Location");
+          if (originRes.status >= 300 && originRes.status < 400 && originLocation) {
+            return new Response(null, {
+              status: originRes.status,
+              headers: { Location: originLocation, "Cache-Control": "public, max-age=3600" },
+            });
+          }
           const body = stripHostingInjectedScriptsFromHtml(await originRes.text());
           const hashStart = Date.now();
           const response = await buildHashCspResponse(body, originRes.status, originRes.statusText);

@@ -25,6 +25,7 @@ import { excludeVipProducts } from '@/lib/vip-visibility';
 // Firebase is dynamically imported below to keep it off the home-route critical chunk.
 const loadFirebase = () => import('@/lib/firebase');
 import { nameToSlug } from '@/lib/seedProducts';
+import { productUrlSlug } from '@/lib/product-url-slug';
 import { markPrerenderPending, markPrerenderReady, flipPrerenderReadyWhenRendered } from '@/lib/prerender-ready';
 import { sendPublicMail } from '@/lib/sendPublicMail';
 import { cfImgProps } from '@/lib/cf-image';
@@ -316,7 +317,7 @@ export default function HomePage() {
       const catEntry = Object.entries(CATEGORY_MAP).find(([key]) => lower.includes(key));
       const firstVariantPrice = p.variants?.[0]?.price;
       return {
-        slug: nameToSlug(p.name),
+        slug: productUrlSlug(p),
         name: p.name,
         price: firstVariantPrice ? `£${Number(firstVariantPrice).toFixed(2)}` : `£${Number(p.price ?? 0).toFixed(2)}`,
         category: catEntry?.[1].label ?? 'Research',

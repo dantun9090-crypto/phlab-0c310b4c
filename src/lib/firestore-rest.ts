@@ -7,6 +7,8 @@
  * on the server.
  */
 
+import { SLUG_OVERRIDES } from "@/lib/product-url-slug";
+
 const PROJECT_ID = "prohealthpeptides-a0808";
 const API_KEY = "AIzaSyB5sWYCTkzeFFup0mqyg3PzCIzjP2oGJdM";
 const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
@@ -123,15 +125,6 @@ function unwrapFields(fields: Record<string, any>): Record<string, any> {
   for (const k of Object.keys(fields)) out[k] = unwrap(fields[k]);
   return out;
 }
-
-/**
- * Slug overrides by Firestore doc ID. Use when a product name was changed
- * for Google Merchant / SEO reasons but the URL must stay short and stable
- * (preserves Google's existing index + backlinks).
- */
-const SLUG_OVERRIDES: Record<string, string> = {
-  kONztvd1Xj5FQwAYMaT4: "bpc-157",
-};
 
 function toProduct(doc: any): SeoProduct | null {
   const f = unwrapFields(doc.fields ?? {});
