@@ -5,7 +5,10 @@ const store = vi.hoisted(() => ({
   mails: [] as Array<{ id: string; to: string; message: { html: string; subject: string } }>,
   retry: false,
   getDoc: vi.fn(async () => { throw new Error('permission-denied'); }),
-  setDoc: vi.fn(async () => { throw new Error('Staff cannot update mail'); }),
+  setDoc: vi.fn(async (ref: { collection: string; id: string }, data: { to: string; message: { html: string; subject: string } }) => {
+    if (store.mails.some((m) => m.id === ref.id)) throw new Error('Staff cannot update mail');
+    store.mails.push({ ...data, id: ref.id });
+  }),
 }));
 
 vi.mock('firebase/auth', async (importOriginal) => ({
@@ -90,6 +93,18 @@ describe('admin order status notifications', () => {
     expect(store.mails).toHaveLength(4);
     expect(new Set(store.mails.map(mail => mail.id)).size).toBe(4);
     expect(store.mails[3]?.message.subject).toContain('Cancelled');
+  });
+
+  it('never double-sends the delivered email across repeat transitions', async () => {
+    await updateOrderStatus('order-1', 'processing');
+    await updateOrderStatus('order-1', 'delivered');
+    await updateOrderStatus('order-1', 'processing');
+    await updateOrderStatus('order-1', 'delivered');
+    const delivered = store.mails.filter((m) => m.message.subject.includes('Delivered'));
+    expect(delivered).toHaveLength(1);
+    expect(delivered[0]?.id).toBe('order-status:order-1:delivered');
+    // 2× processing (per-transition, Lovable semantics) + 1× delivered (deduped).
+    expect(store.mails).toHaveLength(3);
   });
 
   it('works with create-only staff mail permissions, without reading or updating mail', async () => {
