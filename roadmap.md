@@ -1,5 +1,11 @@
 # Current tasks
 
+## Order status email QA — 31 December 2026
+
+- [x] Confirmed two admin send calls: the first omitted the summary and the lifetime status key blocked the complete email and later returns to that status.
+- [x] Send once after a committed status change, with stored items, total and tracking; remove the second Orders-tab send; retain create-only packing-staff mail access.
+- [x] Seven new notification tests pass; full suite: 1016 passed, 6 skipped. Build check passed. No live customer emails or publication; mailbox delivery remains untested.
+
 ## BAC water and Google refresh — 30 December 2026
 
 - [x] BAC water page: laboratory intro and questions; liquid no longer described as powder; related cards no longer overlap on phones.

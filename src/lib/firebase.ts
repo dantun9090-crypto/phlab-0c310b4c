@@ -474,22 +474,9 @@ export const sendOrderStatusEmail = async (
     refunded: `Order #${shortId} — Refund Processed`,
   };
   const subject = subjects[status] || `Order #${shortId} — Status Update`;
-  // Idempotent send: one email per (order, status). The Trigger-Email
-  // extension fires on document CREATE, so a deterministic mail doc id makes
-  // repeat paths (updateOrderStatus + OrdersTab both send, dropdown
-  // re-clicks, Royal Mail sync + admin both marking delivered) collapse into
-  // a single message. getDoc needs isAdmin (rules); staff falls back to the
-  // optimistic write, which simply no-ops when the id already exists.
-  const mailId = `order-status:${orderId}:${status}`.replace(/[^A-Za-z0-9_:-]/g, '_');
-  const mailRef = doc(db, 'mail', mailId);
-  try {
-    const existing = await getDoc(mailRef);
-    if (existing.exists()) return;
-  } catch {
-    // read denied (staff) — continue to the create; worst case is the
-    // pre-fix behaviour, never a lost email.
-  }
-  await setDoc(mailRef, {
+  // The caller sends once per committed status transition, not once for the
+  // lifetime of a status. A fresh CREATE also works for create-only staff.
+  await addDoc(collection(db, 'mail'), {
     to: email,
     message: { subject, html, text: subject },
     source: 'admin:order-status',
@@ -1639,34 +1626,56 @@ export const subscribeToOrders = (callback: (orders: Order[]) => void) => {
 };
 
 export const updateOrderStatus = async (orderId: string, status: Order['status'], extra?: Partial<Order>) => {
-  await updateDoc(doc(db, 'orders', orderId), { status, ...(extra || {}) });
+  const orderRef = doc(db, 'orders', orderId);
+  const order = await runTransaction(db, async (transaction) => {
+    const snapshot = await transaction.get(orderRef);
+    if (!snapshot.exists()) throw new Error('Order not found');
+    const previous = snapshot.data() as Order;
+    if (previous.status === status) {
+      if (extra && Object.keys(extra).length > 0) transaction.update(orderRef, { ...extra, status });
+      return null;
+    }
+    transaction.update(orderRef, { ...(extra || {}), status });
+    return { ...previous, ...(extra || {}), status };
+  });
+  if (!order) return;
   await logActivity({ type: 'order', message: `Order #${orderId.slice(0, 8)} status → ${status}`, orderId });
 
   // Send order status email to customer
   try {
-    const orderSnap = await getDoc(doc(db, 'orders', orderId));
-    if (orderSnap.exists()) {
-      const order = orderSnap.data() as Order;
-      const email = order.userEmail;
-      const firstName = order.userName?.split(' ')[0] || 'Customer';
-      if (email) {
-        await sendOrderStatusEmail(
-          email,
-          firstName,
-          orderId,
-          status,
-          extra?.trackingNumber || order.trackingNumber,
-          extra?.trackingUrl || order.trackingUrl
-        );
-      }
+    const email = order.userEmail || order.customer?.email;
+    const firstName = (order as Order & { shippingFirstName?: string }).shippingFirstName
+      || order.customer?.firstName || order.userName?.split(' ')[0] || 'Customer';
+    // Paid has its dedicated payment-confirmed email in the Orders tab.
+    if (email && status !== 'paid') {
+      await sendOrderStatusEmail(
+        email,
+        firstName,
+        orderId,
+        status,
+        extra?.trackingNumber || order.trackingNumber,
+        order.trackingUrl,
+        order.courier,
+        undefined,
+        (order.items || []).map((item) => {
+          const legacy = item as OrderItem & { name?: string; priceNum?: number };
+          return {
+            name: legacy.name || item.productName || '',
+            variantName: item.variantName,
+            quantity: item.quantity ?? 1,
+            priceNum: legacy.priceNum ?? item.price ?? 0,
+          };
+        }),
+        order.totalAmount
+      );
+    }
 
-      // ── Referral reward: trigger when order is delivered ──
-      if (status === 'delivered' && order.userId) {
-        const buyerSnap = await getDoc(doc(db, 'customers', order.userId));
-        if (buyerSnap.exists()) {
-          const newTotalSpend = buyerSnap.data().totalSpend || 0;
-          await processReferralReward(order.userId, newTotalSpend);
-        }
+    // ── Referral reward: trigger when order is delivered ──
+    if (status === 'delivered' && order.userId) {
+      const buyerSnap = await getDoc(doc(db, 'customers', order.userId));
+      if (buyerSnap.exists()) {
+        const newTotalSpend = buyerSnap.data().totalSpend || 0;
+        await processReferralReward(order.userId, newTotalSpend);
       }
     }
   } catch (e) {

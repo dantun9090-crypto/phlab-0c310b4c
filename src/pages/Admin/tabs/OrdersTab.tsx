@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import CustomerOrdersSummary, { orderEmail } from '@/components/admin/CustomerOrdersSummary';
-import { updateOrderStatus, Order, db, doc, updateDoc, addDoc, collection, query, where, getDocs, getDoc, setDoc, Timestamp, deleteDoc, sendOrderStatusEmail } from '@/lib/firebase';
+import { updateOrderStatus, Order, db, doc, updateDoc, addDoc, collection, query, where, getDocs, getDoc, setDoc, Timestamp, deleteDoc } from '@/lib/firebase';
 import { auth } from '@/lib/firebase';
 import { logAdminAction } from '@/lib/admin-audit';
 import PaymentTimeline from '@/components/admin/PaymentTimeline';
@@ -568,26 +568,9 @@ export default function OrdersTab() {
       setOrders(prev => prev.map(o => o.id === orderId ? { ...o, status } : o));
       if (selected?.id === orderId) setSelected(prev => prev ? { ...prev, status } : prev);
 
-      // Send order status email notification to customer
+      // updateOrderStatus sends the complete status email once per transition.
       const order = orders.find(o => o.id === orderId);
       const customerEmail = order?.userEmail || (order as any)?.customer?.email;
-      // 'paid' is intentionally excluded: the dedicated "Payment received"
-      // email below (shared with the automatic Wallid paths) covers it, and
-      // sending both would look like a duplicate/double charge to the buyer.
-      if (customerEmail && ['processing', 'shipped', 'delivered', 'canceled', 'refunded'].includes(status)) {
-        const firstName = (order as any)?.shippingFirstName || (order as any)?.customer?.firstName || 'Customer';
-        const orderItems = (order?.items || []).map((it: any) => ({
-          name: it.name || '',
-          variantName: it.variantName,
-          quantity: it.quantity || 1,
-          priceNum: it.priceNum || 0,
-        }));
-        sendOrderStatusEmail(
-          customerEmail, firstName, orderId, status,
-          undefined, undefined, undefined, undefined,
-          orderItems, order?.totalAmount
-        ).catch(console.error);
-      }
 
       // Manual "paid" in the panel must reach the customer with the same
       // "Payment received" email the automatic Wallid paths send. Uses the
