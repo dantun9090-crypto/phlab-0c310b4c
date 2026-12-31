@@ -474,6 +474,33 @@ export const sendOrderStatusEmail = async (
     refunded: `Order #${shortId} — Refund Processed`,
   };
   const subject = subjects[status] || `Order #${shortId} — Status Update`;
+  // 'delivered' is terminal and has a second automated sender — the Royal
+  // Mail / AfterShip sync in mark-delivered.server.ts — which writes the
+  // same deterministic mail doc id. Sharing the id keeps an admin manually
+  // marking delivered and the sync from ever double-sending, and because
+  // the Trigger Email extension fires on document CREATE only, a repeat
+  // transition (delivered → … → delivered) can not re-send either.
+  if (status === 'delivered') {
+    const mailId = `order-status:${orderId}:delivered`.replace(/[^A-Za-z0-9_:-]/g, '_');
+    try {
+      const existing = await getDoc(doc(db, 'mail', mailId));
+      if (existing.exists()) return;
+    } catch {
+      // Read denied (staff) — fall through to the create attempt.
+    }
+    try {
+      await setDoc(doc(db, 'mail', mailId), {
+        to: email,
+        message: { subject, html, text: subject },
+        source: 'admin:order-status',
+        createdAt: Timestamp.now(),
+      });
+    } catch {
+      // The doc already exists and this caller may not update mail (staff):
+      // the delivered email was already sent — suppress the duplicate.
+    }
+    return;
+  }
   // The caller sends once per committed status transition, not once for the
   // lifetime of a status. A fresh CREATE also works for create-only staff.
   await addDoc(collection(db, 'mail'), {
