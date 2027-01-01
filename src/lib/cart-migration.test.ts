@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   splitLegacyCartId,
   migrateCartItems,
@@ -102,10 +102,15 @@ describe('migrateStoredCart', () => {
       removeItem: (k: string) => { store.delete(k); },
       clear: () => store.clear(),
     };
-    // @ts-expect-error — assign global for node test env
-    globalThis.window = { localStorage: localStorageMock };
-    // @ts-expect-error — convenience direct access in assertions
-    globalThis.localStorage = localStorageMock;
+    // vitest 5 binds env globals (window, localStorage) as non-writable
+    // accessors, so plain `globalThis.window = …` throws under happy-dom.
+    // vi.stubGlobal replaces them safely on both major versions.
+    vi.stubGlobal('window', { localStorage: localStorageMock });
+    vi.stubGlobal('localStorage', localStorageMock);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it('returns null when there is no stored cart', () => {
