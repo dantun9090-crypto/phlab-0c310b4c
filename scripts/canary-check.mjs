@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Periodic canary: hit critical routes and assert
- *   1) HTTP 200
+ *   1) HTTP 200 (or 401 with the gate page for /admin)
  *   2) HTML contains a build-id + entry JS reference
  *   3) HTML has NO known-broken inline SW cleanup fragments
  *   4) The primary entry JS bundle is reachable and returns non-empty JS
@@ -64,6 +64,15 @@ for (const p of PATHS) {
     const cache = res.headers.get("x-phl-cache") || res.headers.get("cf-cache-status") || "n/a";
 
     if (!res.ok) {
+      // /admin is fronted by a hosting-level gate (Lovable): an
+      // unauthenticated probe gets 401 with the "Admin gate" page — that is
+      // the HEALTHY state (gate up and blocking), not an outage. A 401
+      // without the gate markers, or any other non-OK status, still fails.
+      const body = await res.text().catch(() => "");
+      if (p === "/admin" && res.status === 401 && /<title>\s*Admin gate\s*<\/title>/i.test(body)) {
+        summary.push(`✅ ${p} 401 (admin gate active) in ${ms}ms`);
+        continue;
+      }
       failures.push(`${p} → HTTP ${res.status}`);
       summary.push(`❌ ${p} ${res.status} in ${ms}ms`);
       continue;
